@@ -2,7 +2,7 @@ with LadezeitenDatentypen;
 
 with KartengeneratorKuesteLogik;
 with KartengeneratorFlussLogik;
-with KartengeneratorRohstoffeLogik;
+-- with KartengeneratorRohstoffeLogik;
 with KartengeneratorBasisaufteilungLogik;
 with KartengeneratorZusatzaufteilungLogik;
 with LadezeitenLogik;
@@ -28,8 +28,8 @@ package body KartengeneratorLogik is
       KartengeneratorFlussLogik.GenerierungFlüsse;
       LadezeitenLogik.KartengeneratorMaximum (BerechnungszeitExtern => LadezeitenDatentypen.Generiere_Flüsse_Enum);
       
-      KartengeneratorRohstoffeLogik.Rohstoffgenerierung;
-      LadezeitenLogik.KartengeneratorMaximum (BerechnungszeitExtern => LadezeitenDatentypen.Generiere_Rohstoffe_Enum);
+      -- KartengeneratorRohstoffeLogik.Rohstoffgenerierung;
+      -- LadezeitenLogik.KartengeneratorMaximum (BerechnungszeitExtern => LadezeitenDatentypen.Generiere_Rohstoffe_Enum);
       
    end Kartengenerator;
    

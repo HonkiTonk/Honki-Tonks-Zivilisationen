@@ -1,32 +1,21 @@
 with KartenRecords;
 with KartenzusatzgrundDatentypen;
-with KartenDatentypen;
 
-with LeseWeltkarteneinstellungen;
+with Contracts;
 
 package Zusatzgrundplatzierungssystem is
    pragma Elaborate_Body;
-   use type KartenDatentypen.SenkrechteBasis;
-   use type KartenDatentypen.WaagerechteBasis;
 
    procedure Zusatzgrundentfernung
      (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
-     with
-       Pre => (
-                 KoordinatenExtern.Senkrechte <= LeseWeltkarteneinstellungen.Senkrechte
-               and
-                 KoordinatenExtern.Waagerechte <= LeseWeltkarteneinstellungen.Waagerechte
-              );
+        with
+          Pre => (Contracts.Koordinatenprüfung (KoordinatenExtern => KoordinatenExtern) = True);
 
    procedure Zusatzgrundplatzierung
      (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
       ZusatzgrundExtern : in KartenzusatzgrundDatentypen.Zusatzgrund_Vorhanden_Enum)
-     with
-       Pre => (
-                 KoordinatenExtern.Senkrechte <= LeseWeltkarteneinstellungen.Senkrechte
-               and
-                 KoordinatenExtern.Waagerechte <= LeseWeltkarteneinstellungen.Waagerechte
-              );
+        with
+          Pre => (Contracts.Koordinatenprüfung (KoordinatenExtern => KoordinatenExtern) = True);
 
 private
 
@@ -37,10 +26,16 @@ private
    Grundnummer : Positive;
    AndersfeldigeGrundnummer : Positive;
 
+   KeinGebiet : constant Natural := 0;
+   GebietUnten : constant Positive := 1;
+   GebietOben : constant Positive := 2;
+   GebietRechts : constant Positive := 4;
+   GebietLinks : constant Positive := 8;
+
+   Grundumgebung : Natural;
+
    Kartenwert : KartenRecords.KartenfeldNaturalRecord;
    Entfernungskartenwert : KartenRecords.KartenfeldNaturalRecord;
-
-   Grundumgebung : KartenRecords.UmgebungskreuzRecord;
 
    type GrundZuNummerArray is array (KartenzusatzgrundDatentypen.Zusatzgrund_Vorhanden_Enum'Range) of Positive;
    GrundZuNummer : constant GrundZuNummerArray := (
@@ -74,73 +69,24 @@ private
                                                      - KartenzusatzgrundDatentypen.Zusatzgrund_Wald_Enum'Pos (KartenzusatzgrundDatentypen.Waldkreuzung_Vier_Enum)
                                                     );
 
-   type ZusatzgrundwertArray is array (Boolean'Range, Boolean'Range, Boolean'Range, Boolean'Range) of Positive;
+   type ZusatzgrundwertArray is array (0 .. 15) of Positive;
    Zusatzgrundwert : constant ZusatzgrundwertArray := (
-                                                       True =>
-                                                         (
-                                                          True =>
-                                                            (
-                                                             True =>
-                                                               (
-                                                                True  => KartenzusatzgrundDatentypen.Zusatzgrund_Wald_Enum'Pos (KartenzusatzgrundDatentypen.Waldkreuzung_Vier_Enum),
-                                                                False => KartenzusatzgrundDatentypen.Zusatzgrund_Wald_Enum'Pos (KartenzusatzgrundDatentypen.Waldkreuzung_Drei_Oben_Enum)
-                                                               ),
-
-                                                             False =>
-                                                               (
-                                                                True  => KartenzusatzgrundDatentypen.Zusatzgrund_Wald_Enum'Pos (KartenzusatzgrundDatentypen.Waldkreuzung_Drei_Unten_Enum),
-                                                                False => KartenzusatzgrundDatentypen.Zusatzgrund_Wald_Enum'Pos (KartenzusatzgrundDatentypen.Wald_Waagrecht_Enum)
-                                                               )
-                                                            ),
-
-                                                          False =>
-                                                            (
-                                                             True =>
-                                                               (
-                                                                True  => KartenzusatzgrundDatentypen.Zusatzgrund_Wald_Enum'Pos (KartenzusatzgrundDatentypen.Waldkreuzung_Drei_Links_Enum),
-                                                                False => KartenzusatzgrundDatentypen.Zusatzgrund_Wald_Enum'Pos (KartenzusatzgrundDatentypen.Waldkurve_Oben_Links_Enum)
-                                                               ),
-
-                                                             False =>
-                                                               (
-                                                                True  => KartenzusatzgrundDatentypen.Zusatzgrund_Wald_Enum'Pos (KartenzusatzgrundDatentypen.Waldkurve_Unten_Links_Enum),
-                                                                False => KartenzusatzgrundDatentypen.Zusatzgrund_Wald_Enum'Pos (KartenzusatzgrundDatentypen.Waldende_Rechts_Enum)
-                                                               )
-                                                            )
-                                                         ),
-
-                                                       False =>
-                                                         (
-                                                          True =>
-                                                            (
-                                                             True =>
-                                                               (
-                                                                True  => KartenzusatzgrundDatentypen.Zusatzgrund_Wald_Enum'Pos (KartenzusatzgrundDatentypen.Waldkreuzung_Drei_Rechts_Enum),
-                                                                False => KartenzusatzgrundDatentypen.Zusatzgrund_Wald_Enum'Pos (KartenzusatzgrundDatentypen.Waldkurve_Oben_Rechts_Enum)
-                                                               ),
-
-                                                             False =>
-                                                               (
-                                                                True  => KartenzusatzgrundDatentypen.Zusatzgrund_Wald_Enum'Pos (KartenzusatzgrundDatentypen.Waldkurve_Unten_Rechts_Enum),
-                                                                False => KartenzusatzgrundDatentypen.Zusatzgrund_Wald_Enum'Pos (KartenzusatzgrundDatentypen.Waldende_Links_Enum)
-                                                               )
-                                                            ),
-
-                                                          False =>
-                                                            (
-                                                             True =>
-                                                               (
-                                                                True  => KartenzusatzgrundDatentypen.Zusatzgrund_Wald_Enum'Pos (KartenzusatzgrundDatentypen.Wald_Senkrecht_Enum),
-                                                                False => KartenzusatzgrundDatentypen.Zusatzgrund_Wald_Enum'Pos (KartenzusatzgrundDatentypen.Waldende_Unten_Enum)
-                                                               ),
-
-                                                             False =>
-                                                               (
-                                                                True  => KartenzusatzgrundDatentypen.Zusatzgrund_Wald_Enum'Pos (KartenzusatzgrundDatentypen.Waldende_Oben_Enum),
-                                                                False => KartenzusatzgrundDatentypen.Zusatzgrund_Wald_Enum'Pos (KartenzusatzgrundDatentypen.Wald_Enum)
-                                                               )
-                                                            )
-                                                         )
+                                                       0   => KartenzusatzgrundDatentypen.Zusatzgrund_Wald_Enum'Pos (KartenzusatzgrundDatentypen.Wald_Enum),
+                                                       1   => KartenzusatzgrundDatentypen.Zusatzgrund_Wald_Enum'Pos (KartenzusatzgrundDatentypen.Waldende_Oben_Enum),
+                                                       2   => KartenzusatzgrundDatentypen.Zusatzgrund_Wald_Enum'Pos (KartenzusatzgrundDatentypen.Waldende_Unten_Enum),
+                                                       3   => KartenzusatzgrundDatentypen.Zusatzgrund_Wald_Enum'Pos (KartenzusatzgrundDatentypen.Wald_Senkrecht_Enum),
+                                                       4   => KartenzusatzgrundDatentypen.Zusatzgrund_Wald_Enum'Pos (KartenzusatzgrundDatentypen.Waldende_Links_Enum),
+                                                       5   => KartenzusatzgrundDatentypen.Zusatzgrund_Wald_Enum'Pos (KartenzusatzgrundDatentypen.Waldkurve_Unten_Rechts_Enum),
+                                                       6   => KartenzusatzgrundDatentypen.Zusatzgrund_Wald_Enum'Pos (KartenzusatzgrundDatentypen.Waldkurve_Oben_Rechts_Enum),
+                                                       7   => KartenzusatzgrundDatentypen.Zusatzgrund_Wald_Enum'Pos (KartenzusatzgrundDatentypen.Waldkreuzung_Drei_Rechts_Enum),
+                                                       8   => KartenzusatzgrundDatentypen.Zusatzgrund_Wald_Enum'Pos (KartenzusatzgrundDatentypen.Waldende_Rechts_Enum),
+                                                       9   => KartenzusatzgrundDatentypen.Zusatzgrund_Wald_Enum'Pos (KartenzusatzgrundDatentypen.Waldkurve_Unten_Links_Enum),
+                                                       10  => KartenzusatzgrundDatentypen.Zusatzgrund_Wald_Enum'Pos (KartenzusatzgrundDatentypen.Waldkurve_Oben_Links_Enum),
+                                                       11  => KartenzusatzgrundDatentypen.Zusatzgrund_Wald_Enum'Pos (KartenzusatzgrundDatentypen.Waldkreuzung_Drei_Links_Enum),
+                                                       12  => KartenzusatzgrundDatentypen.Zusatzgrund_Wald_Enum'Pos (KartenzusatzgrundDatentypen.Wald_Waagrecht_Enum),
+                                                       13  => KartenzusatzgrundDatentypen.Zusatzgrund_Wald_Enum'Pos (KartenzusatzgrundDatentypen.Waldkreuzung_Drei_Unten_Enum),
+                                                       14  => KartenzusatzgrundDatentypen.Zusatzgrund_Wald_Enum'Pos (KartenzusatzgrundDatentypen.Waldkreuzung_Drei_Oben_Enum),
+                                                       15  => KartenzusatzgrundDatentypen.Zusatzgrund_Wald_Enum'Pos (KartenzusatzgrundDatentypen.Waldkreuzung_Vier_Enum)
                                                       );
 
    type ZusatzgrundSeitenArray is array (KartenzusatzgrundDatentypen.Zusatzgrund_Wald_Enum'Range) of Positive;
@@ -298,48 +244,44 @@ private
 
 
 
-   function BerechnungLinks
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
-      GrundnummerExtern : in Positive)
-      return Boolean
-     with
-       Pre => (
-                 KoordinatenExtern.Senkrechte <= LeseWeltkarteneinstellungen.Senkrechte
-               and
-                 KoordinatenExtern.Waagerechte <= LeseWeltkarteneinstellungen.Waagerechte
-              );
+   protected Platzierung is
 
-   function BerechnungRechts
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
-      GrundnummerExtern : in Positive)
-      return Boolean
-     with
-       Pre => (
-                 KoordinatenExtern.Senkrechte <= LeseWeltkarteneinstellungen.Senkrechte
-               and
-                 KoordinatenExtern.Waagerechte <= LeseWeltkarteneinstellungen.Waagerechte
-              );
+      procedure ErweitertePlatzierung
+        (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+         ZusatzgrundExtern : in KartenzusatzgrundDatentypen.Zusatzgrund_Vorhanden_Enum)
+        with
+          Pre => (Contracts.Koordinatenprüfung (KoordinatenExtern => KoordinatenExtern) = True);
 
-   function BerechnungOben
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
-      GrundnummerExtern : in Positive)
-      return Boolean
-     with
-       Pre => (
-                 KoordinatenExtern.Senkrechte <= LeseWeltkarteneinstellungen.Senkrechte
-               and
-                 KoordinatenExtern.Waagerechte <= LeseWeltkarteneinstellungen.Waagerechte
-              );
+   private
 
-   function BerechnungUnten
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
-      GrundnummerExtern : in Positive)
-      return Boolean
-     with
-       Pre => (
-                 KoordinatenExtern.Senkrechte <= LeseWeltkarteneinstellungen.Senkrechte
-               and
-                 KoordinatenExtern.Waagerechte <= LeseWeltkarteneinstellungen.Waagerechte
-              );
+      function BerechnungLinks
+        (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+         GrundnummerExtern : in Positive)
+         return Natural
+        with
+          Pre => (Contracts.Koordinatenprüfung (KoordinatenExtern => KoordinatenExtern) = True);
+
+      function BerechnungRechts
+        (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+         GrundnummerExtern : in Positive)
+         return Natural
+        with
+          Pre => (Contracts.Koordinatenprüfung (KoordinatenExtern => KoordinatenExtern) = True);
+
+      function BerechnungOben
+        (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+         GrundnummerExtern : in Positive)
+         return Natural
+        with
+          Pre => (Contracts.Koordinatenprüfung (KoordinatenExtern => KoordinatenExtern) = True);
+
+      function BerechnungUnten
+        (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+         GrundnummerExtern : in Positive)
+         return Natural
+        with
+          Pre => (Contracts.Koordinatenprüfung (KoordinatenExtern => KoordinatenExtern) = True);
+
+   end Platzierung;
 
 end Zusatzgrundplatzierungssystem;

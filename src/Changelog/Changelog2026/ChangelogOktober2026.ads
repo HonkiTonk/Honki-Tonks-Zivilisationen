@@ -57,17 +57,21 @@ package ChangelogOktober2026 is
    
    
 
-   -- Version 0.06. => 0.06. (23.10.2026):
+   -- Version 0.06.7105 => 0.06. (23.10.2026):
    
    -- 
    -- Kleinigkeiten korrigiert.
    
    
 
-   -- Version 0.06.7035 => 0.06. (22.10.2026):
+   -- Version 0.06.7035 => 0.06.7105 (22.10.2026):
    
-   -- 
-   -- Kleinigkeiten korrigiert.
+   -- Weiter an den Kartengeneratoren gearbeitet.
+   -- Basisgrundplatzierungssystem vereinfacht und auf protected gesetzt.
+   -- Zusatzgrundplatzierungssystem vereinfacht und auf protected gesetzt.
+   -- Flussplatzierungssystem vereinfacht und auf protected gesetzt.
+   -- Wegeplatzierungssystem vereinfacht.
+   -- Contracts, Kommentare und Kleinigkeiten korrigiert/angepasst.
    
    
 

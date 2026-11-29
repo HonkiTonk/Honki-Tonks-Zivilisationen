@@ -1,34 +1,23 @@
-with KartenDatentypen;
 with KartenRecords;
 with AufgabenDatentypen;
 
 private with KartenwegeDatentypen;
 
-with LeseWeltkarteneinstellungen;
+with Contracts;
 
 package WegeplatzierungssystemLogik is
    pragma Elaborate_Body;
-   use type KartenDatentypen.SenkrechteBasis;
-   use type KartenDatentypen.WaagerechteBasis;
    
    procedure Wegentfernung
      (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
      with
-       Pre => (
-                 KoordinatenExtern.Senkrechte <= LeseWeltkarteneinstellungen.Senkrechte
-               and
-                 KoordinatenExtern.Waagerechte <= LeseWeltkarteneinstellungen.Waagerechte
-              );
+       Pre => (Contracts.Koordinatenprüfung (KoordinatenExtern => KoordinatenExtern) = True);
 
    procedure Wegplatzierung
      (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
       WegartExtern : in AufgabenDatentypen.Einheitenbefehle_Wege_Enum)
      with
-       Pre => (
-                 KoordinatenExtern.Senkrechte <= LeseWeltkarteneinstellungen.Senkrechte
-               and
-                 KoordinatenExtern.Waagerechte <= LeseWeltkarteneinstellungen.Waagerechte
-              );
+       Pre => (Contracts.Koordinatenprüfung (KoordinatenExtern => KoordinatenExtern) = True);
    
 private
          
@@ -36,10 +25,16 @@ private
    ZwischenWeg : KartenwegeDatentypen.Weg_Enum;
    EntfernungWeg : KartenwegeDatentypen.Weg_Enum;
    
+   KeinGebiet : constant Natural := 0;
+   GebietUnten : constant Positive := 1;
+   GebietOben : constant Positive := 2;
+   GebietRechts : constant Positive := 4;
+   GebietLinks : constant Positive := 8;
+   
+   Wegumgebung : Natural;
+   
    Entfernungskartenwert : KartenRecords.KartenfeldNaturalRecord;
    KartenWert : KartenRecords.KartenfeldNaturalRecord;
-   
-   Wegumgebung : KartenRecords.UmgebungskreuzRecord;
    
    type StandardWegArray is array (KartenwegeDatentypen.Weg_Vorhanden_Enum'Range) of AufgabenDatentypen.Einheitenbefehle_Wege_Enum;
    StandardWeg : constant StandardWegArray := (
@@ -61,73 +56,24 @@ private
                                      - KartenwegeDatentypen.Straße_Enum'Pos (KartenwegeDatentypen.Straßenkreuzung_Vier_Enum)
                                     );
    
-   type WegwertArray is array (Boolean'Range, Boolean'Range, Boolean'Range, Boolean'Range) of Positive;
+   type WegwertArray is array (0 .. 15) of Positive;
    Wegwert : constant WegwertArray := (
-                                       True =>
-                                         (
-                                          True =>
-                                            (
-                                             True =>
-                                               (
-                                                True  => KartenwegeDatentypen.Weg_Enum'Pos (KartenwegeDatentypen.Straßenkreuzung_Vier_Enum),
-                                                False => KartenwegeDatentypen.Weg_Enum'Pos (KartenwegeDatentypen.Straßenkreuzung_Drei_Oben_Enum)
-                                               ),
-                                                 
-                                             False =>
-                                               (
-                                                True  => KartenwegeDatentypen.Weg_Enum'Pos (KartenwegeDatentypen.Straßenkreuzung_Drei_Unten_Enum),
-                                                False => KartenwegeDatentypen.Weg_Enum'Pos (KartenwegeDatentypen.Straße_Waagrecht_Enum)
-                                               )
-                                            ),
-                                              
-                                          False =>
-                                            (
-                                             True =>
-                                               (
-                                                True  => KartenwegeDatentypen.Weg_Enum'Pos (KartenwegeDatentypen.Straßenkreuzung_Drei_Links_Enum),
-                                                False => KartenwegeDatentypen.Weg_Enum'Pos (KartenwegeDatentypen.Straßenkurve_Oben_Links_Enum)
-                                               ),
-                                                 
-                                             False =>
-                                               (
-                                                True  => KartenwegeDatentypen.Weg_Enum'Pos (KartenwegeDatentypen.Straßenkurve_Unten_Links_Enum),
-                                                False => KartenwegeDatentypen.Weg_Enum'Pos (KartenwegeDatentypen.Straßenende_Rechts_Enum)
-                                               )
-                                            )
-                                         ),
-                                           
-                                       False =>
-                                         (
-                                          True =>
-                                            (
-                                             True =>
-                                               (
-                                                True  => KartenwegeDatentypen.Weg_Enum'Pos (KartenwegeDatentypen.Straßenkreuzung_Drei_Rechts_Enum),
-                                                False => KartenwegeDatentypen.Weg_Enum'Pos (KartenwegeDatentypen.Straßenkurve_Oben_Rechts_Enum)
-                                               ),
-                                                 
-                                             False =>
-                                               (
-                                                True  => KartenwegeDatentypen.Weg_Enum'Pos (KartenwegeDatentypen.Straßenkurve_Unten_Rechts_Enum),
-                                                False => KartenwegeDatentypen.Weg_Enum'Pos (KartenwegeDatentypen.Straßenende_Links_Enum)
-                                               )
-                                            ),
-                                              
-                                          False =>
-                                            (
-                                             True =>
-                                               (
-                                                True  => KartenwegeDatentypen.Weg_Enum'Pos (KartenwegeDatentypen.Straße_Senkrecht_Enum),
-                                                False => KartenwegeDatentypen.Weg_Enum'Pos (KartenwegeDatentypen.Straßenende_Unten_Enum)
-                                               ),
-                                                 
-                                             False =>
-                                               (
-                                                True  => KartenwegeDatentypen.Weg_Enum'Pos (KartenwegeDatentypen.Straßenende_Oben_Enum),
-                                                False => KartenwegeDatentypen.Weg_Enum'Pos (KartenwegeDatentypen.Straße_Einzeln_Enum)
-                                               )
-                                            )
-                                         )
+                                       0   => KartenwegeDatentypen.Weg_Enum'Pos (KartenwegeDatentypen.Straße_Einzeln_Enum),
+                                       1   => KartenwegeDatentypen.Weg_Enum'Pos (KartenwegeDatentypen.Straßenende_Oben_Enum),
+                                       2   => KartenwegeDatentypen.Weg_Enum'Pos (KartenwegeDatentypen.Straßenende_Unten_Enum),
+                                       3   => KartenwegeDatentypen.Weg_Enum'Pos (KartenwegeDatentypen.Straße_Senkrecht_Enum),
+                                       4   => KartenwegeDatentypen.Weg_Enum'Pos (KartenwegeDatentypen.Straßenende_Links_Enum),
+                                       5   => KartenwegeDatentypen.Weg_Enum'Pos (KartenwegeDatentypen.Straßenkurve_Unten_Rechts_Enum),
+                                       6   => KartenwegeDatentypen.Weg_Enum'Pos (KartenwegeDatentypen.Straßenkurve_Oben_Rechts_Enum),
+                                       7   => KartenwegeDatentypen.Weg_Enum'Pos (KartenwegeDatentypen.Straßenkreuzung_Drei_Rechts_Enum),
+                                       8   => KartenwegeDatentypen.Weg_Enum'Pos (KartenwegeDatentypen.Straßenende_Rechts_Enum),
+                                       9   => KartenwegeDatentypen.Weg_Enum'Pos (KartenwegeDatentypen.Straßenkurve_Unten_Links_Enum),
+                                       10  => KartenwegeDatentypen.Weg_Enum'Pos (KartenwegeDatentypen.Straßenkurve_Oben_Links_Enum),
+                                       11  => KartenwegeDatentypen.Weg_Enum'Pos (KartenwegeDatentypen.Straßenkreuzung_Drei_Links_Enum),
+                                       12  => KartenwegeDatentypen.Weg_Enum'Pos (KartenwegeDatentypen.Straße_Waagrecht_Enum),
+                                       13  => KartenwegeDatentypen.Weg_Enum'Pos (KartenwegeDatentypen.Straßenkreuzung_Drei_Unten_Enum),
+                                       14  => KartenwegeDatentypen.Weg_Enum'Pos (KartenwegeDatentypen.Straßenkreuzung_Drei_Oben_Enum),
+                                       15  => KartenwegeDatentypen.Weg_Enum'Pos (KartenwegeDatentypen.Straßenkreuzung_Vier_Enum)
                                       );
    
    type WegeSeitenArray is array (KartenwegeDatentypen.Straße_Enum'Range) of Positive;
@@ -287,42 +233,26 @@ private
    
    function BerechnungUnten
      (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
-      return Boolean
+      return Natural
      with
-       Pre => (
-                 KoordinatenExtern.Senkrechte <= LeseWeltkarteneinstellungen.Senkrechte
-               and
-                 KoordinatenExtern.Waagerechte <= LeseWeltkarteneinstellungen.Waagerechte
-              );
+       Pre => (Contracts.Koordinatenprüfung (KoordinatenExtern => KoordinatenExtern) = True);
    
    function BerechnungOben
      (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
-      return Boolean
+      return Natural
      with
-       Pre => (
-                 KoordinatenExtern.Senkrechte <= LeseWeltkarteneinstellungen.Senkrechte
-               and
-                 KoordinatenExtern.Waagerechte <= LeseWeltkarteneinstellungen.Waagerechte
-              );
+       Pre => (Contracts.Koordinatenprüfung (KoordinatenExtern => KoordinatenExtern) = True);
    
    function BerechnungRechts
      (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
-      return Boolean
+      return Natural
      with
-       Pre => (
-                 KoordinatenExtern.Senkrechte <= LeseWeltkarteneinstellungen.Senkrechte
-               and
-                 KoordinatenExtern.Waagerechte <= LeseWeltkarteneinstellungen.Waagerechte
-              );
+       Pre => (Contracts.Koordinatenprüfung (KoordinatenExtern => KoordinatenExtern) = True);
    
    function BerechnungLinks
      (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
-      return Boolean
+      return Natural
      with
-       Pre => (
-                 KoordinatenExtern.Senkrechte <= LeseWeltkarteneinstellungen.Senkrechte
-               and
-                 KoordinatenExtern.Waagerechte <= LeseWeltkarteneinstellungen.Waagerechte
-              );
+       Pre => (Contracts.Koordinatenprüfung (KoordinatenExtern => KoordinatenExtern) = True);
    
 end WegeplatzierungssystemLogik;

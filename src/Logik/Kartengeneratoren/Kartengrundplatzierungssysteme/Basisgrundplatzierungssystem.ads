@@ -18,82 +18,38 @@ private
    GrundSchreiben : KartenbasisgrundDatentypen.Basisgrund_Enum;
 
    Umrechnungswert : Natural;
+   Grundumgebung : Natural;
 
    Kartenwert : KartenRecords.KartenfeldNaturalRecord;
 
-   Grundumgebung : KartenRecords.UmgebungskreuzRecord;
-
    Hügelzusatz : constant Natural := 0;
    Gebirgezusatz : constant Natural := KartenbasisgrundDatentypen.Basisgrund_Gebirge_Enum'Pos (KartenbasisgrundDatentypen.Gebirgekreuzung_Vier_Enum)
-                                                   - KartenbasisgrundDatentypen.Basisgrund_Hügel_Enum'Pos (KartenbasisgrundDatentypen.Hügelkreuzung_Vier_Enum);
+     - KartenbasisgrundDatentypen.Basisgrund_Hügel_Enum'Pos (KartenbasisgrundDatentypen.Hügelkreuzung_Vier_Enum);
 
-   type BasisgrundwertArray is array (Boolean'Range, Boolean'Range, Boolean'Range, Boolean'Range) of Positive;
+   KeinGebiet : constant Natural := 0;
+   GebietUnten : constant Positive := 1;
+   GebietOben : constant Positive := 2;
+   GebietRechts : constant Positive := 4;
+   GebietLinks : constant Positive := 8;
+
+   type BasisgrundwertArray is array (0 .. 15) of Positive;
    Basisgrundwert : constant BasisgrundwertArray := (
-                                                     True =>
-                                                       (
-                                                        True =>
-                                                          (
-                                                           True =>
-                                                             (
-                                                              True  => KartenbasisgrundDatentypen.Basisgrund_Hügel_Enum'Pos (KartenbasisgrundDatentypen.Hügelkreuzung_Vier_Enum),
-                                                              False => KartenbasisgrundDatentypen.Basisgrund_Hügel_Enum'Pos (KartenbasisgrundDatentypen.Hügelkreuzung_Drei_Oben_Enum)
-                                                             ),
-
-                                                           False =>
-                                                             (
-                                                              True  => KartenbasisgrundDatentypen.Basisgrund_Hügel_Enum'Pos (KartenbasisgrundDatentypen.Hügelkreuzung_Drei_Unten_Enum),
-                                                              False => KartenbasisgrundDatentypen.Basisgrund_Hügel_Enum'Pos (KartenbasisgrundDatentypen.Hügel_Waagrecht_Enum)
-                                                             )
-                                                          ),
-
-                                                        False =>
-                                                          (
-                                                           True =>
-                                                             (
-                                                              True  => KartenbasisgrundDatentypen.Basisgrund_Hügel_Enum'Pos (KartenbasisgrundDatentypen.Hügelkreuzung_Drei_Links_Enum),
-                                                              False => KartenbasisgrundDatentypen.Basisgrund_Hügel_Enum'Pos (KartenbasisgrundDatentypen.Hügelkurve_Oben_Links_Enum)
-                                                             ),
-
-                                                           False =>
-                                                             (
-                                                              True  => KartenbasisgrundDatentypen.Basisgrund_Hügel_Enum'Pos (KartenbasisgrundDatentypen.Hügelkurve_Unten_Links_Enum),
-                                                              False => KartenbasisgrundDatentypen.Basisgrund_Hügel_Enum'Pos (KartenbasisgrundDatentypen.Hügelende_Rechts_Enum)
-                                                             )
-                                                          )
-                                                       ),
-
-                                                     False =>
-                                                       (
-                                                        True =>
-                                                          (
-                                                           True =>
-                                                             (
-                                                              True  => KartenbasisgrundDatentypen.Basisgrund_Hügel_Enum'Pos (KartenbasisgrundDatentypen.Hügelkreuzung_Drei_Rechts_Enum),
-                                                              False => KartenbasisgrundDatentypen.Basisgrund_Hügel_Enum'Pos (KartenbasisgrundDatentypen.Hügelkurve_Oben_Rechts_Enum)
-                                                             ),
-
-                                                           False =>
-                                                             (
-                                                              True  => KartenbasisgrundDatentypen.Basisgrund_Hügel_Enum'Pos (KartenbasisgrundDatentypen.Hügelkurve_Unten_Rechts_Enum),
-                                                              False => KartenbasisgrundDatentypen.Basisgrund_Hügel_Enum'Pos (KartenbasisgrundDatentypen.Hügelende_Links_Enum)
-                                                             )
-                                                          ),
-
-                                                        False =>
-                                                          (
-                                                           True =>
-                                                             (
-                                                              True  => KartenbasisgrundDatentypen.Basisgrund_Hügel_Enum'Pos (KartenbasisgrundDatentypen.Hügel_Senkrecht_Enum),
-                                                              False => KartenbasisgrundDatentypen.Basisgrund_Hügel_Enum'Pos (KartenbasisgrundDatentypen.Hügelende_Unten_Enum)
-                                                             ),
-
-                                                           False =>
-                                                             (
-                                                              True  => KartenbasisgrundDatentypen.Basisgrund_Hügel_Enum'Pos (KartenbasisgrundDatentypen.Hügelende_Oben_Enum),
-                                                              False => KartenbasisgrundDatentypen.Basisgrund_Hügel_Enum'Pos (KartenbasisgrundDatentypen.Hügel_Enum)
-                                                             )
-                                                          )
-                                                       )
+                                                     0   => KartenbasisgrundDatentypen.Basisgrund_Hügel_Enum'Pos (KartenbasisgrundDatentypen.Hügel_Enum),
+                                                     1   => KartenbasisgrundDatentypen.Basisgrund_Hügel_Enum'Pos (KartenbasisgrundDatentypen.Hügelende_Oben_Enum),
+                                                     2   => KartenbasisgrundDatentypen.Basisgrund_Hügel_Enum'Pos (KartenbasisgrundDatentypen.Hügelende_Unten_Enum),
+                                                     3   => KartenbasisgrundDatentypen.Basisgrund_Hügel_Enum'Pos (KartenbasisgrundDatentypen.Hügel_Senkrecht_Enum),
+                                                     4   => KartenbasisgrundDatentypen.Basisgrund_Hügel_Enum'Pos (KartenbasisgrundDatentypen.Hügelende_Links_Enum),
+                                                     5   => KartenbasisgrundDatentypen.Basisgrund_Hügel_Enum'Pos (KartenbasisgrundDatentypen.Hügelkurve_Unten_Rechts_Enum),
+                                                     6   => KartenbasisgrundDatentypen.Basisgrund_Hügel_Enum'Pos (KartenbasisgrundDatentypen.Hügelkurve_Oben_Rechts_Enum),
+                                                     7   => KartenbasisgrundDatentypen.Basisgrund_Hügel_Enum'Pos (KartenbasisgrundDatentypen.Hügelkreuzung_Drei_Rechts_Enum),
+                                                     8   => KartenbasisgrundDatentypen.Basisgrund_Hügel_Enum'Pos (KartenbasisgrundDatentypen.Hügelende_Rechts_Enum),
+                                                     9   => KartenbasisgrundDatentypen.Basisgrund_Hügel_Enum'Pos (KartenbasisgrundDatentypen.Hügelkurve_Unten_Links_Enum),
+                                                     10  => KartenbasisgrundDatentypen.Basisgrund_Hügel_Enum'Pos (KartenbasisgrundDatentypen.Hügelkurve_Oben_Links_Enum),
+                                                     11  => KartenbasisgrundDatentypen.Basisgrund_Hügel_Enum'Pos (KartenbasisgrundDatentypen.Hügelkreuzung_Drei_Links_Enum),
+                                                     12  => KartenbasisgrundDatentypen.Basisgrund_Hügel_Enum'Pos (KartenbasisgrundDatentypen.Hügel_Waagrecht_Enum),
+                                                     13  => KartenbasisgrundDatentypen.Basisgrund_Hügel_Enum'Pos (KartenbasisgrundDatentypen.Hügelkreuzung_Drei_Unten_Enum),
+                                                     14  => KartenbasisgrundDatentypen.Basisgrund_Hügel_Enum'Pos (KartenbasisgrundDatentypen.Hügelkreuzung_Drei_Oben_Enum),
+                                                     15  => KartenbasisgrundDatentypen.Basisgrund_Hügel_Enum'Pos (KartenbasisgrundDatentypen.Hügelkreuzung_Vier_Enum)
                                                     );
 
    type BasisgrundSeitenArray is array (KartenbasisgrundDatentypen.Basisgrund_Hügel_Enum'Range) of Positive;
@@ -249,30 +205,40 @@ private
                                                         => KartenbasisgrundDatentypen.Basisgrund_Hügel_Enum'Pos (KartenbasisgrundDatentypen.Hügelkreuzung_Vier_Enum)
                                                        );
 
+   protected Platzierung is
 
+      procedure ErweitertePlatzierung
+        (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+         BasisgrundExtern : in KartenbasisgrundDatentypen.Basisgrund_Vorhanden_Enum)
+        with
+          Pre => (Contracts.Koordinatenprüfung (KoordinatenExtern => KoordinatenExtern) = True);
 
-   function BerechnungLinks
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
-      return Boolean
-     with
-       Pre => (Contracts.Koordinatenprüfung (KoordinatenExtern => KoordinatenExtern) = True);
+   private
 
-   function BerechnungRechts
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
-      return Boolean
-     with
-       Pre => (Contracts.Koordinatenprüfung (KoordinatenExtern => KoordinatenExtern) = True);
+      function BerechnungLinks
+        (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+         return Natural
+        with
+          Pre => (Contracts.Koordinatenprüfung (KoordinatenExtern => KoordinatenExtern) = True);
 
-   function BerechnungOben
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
-      return Boolean
-     with
-       Pre => (Contracts.Koordinatenprüfung (KoordinatenExtern => KoordinatenExtern) = True);
+      function BerechnungRechts
+        (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+         return Natural
+        with
+          Pre => (Contracts.Koordinatenprüfung (KoordinatenExtern => KoordinatenExtern) = True);
 
-   function BerechnungUnten
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
-      return Boolean
-     with
-       Pre => (Contracts.Koordinatenprüfung (KoordinatenExtern => KoordinatenExtern) = True);
+      function BerechnungOben
+        (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+         return Natural
+        with
+          Pre => (Contracts.Koordinatenprüfung (KoordinatenExtern => KoordinatenExtern) = True);
+
+      function BerechnungUnten
+        (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+         return Natural
+        with
+          Pre => (Contracts.Koordinatenprüfung (KoordinatenExtern => KoordinatenExtern) = True);
+
+   end Platzierung;
 
 end Basisgrundplatzierungssystem;
