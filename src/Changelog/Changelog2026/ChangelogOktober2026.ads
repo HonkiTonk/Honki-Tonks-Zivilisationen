@@ -50,16 +50,16 @@ package ChangelogOktober2026 is
    
    
 
-   -- Version 0.06. => 0.06. (24.10.2026):
+   -- Version 0.06.7130 => 0.06. (24.10.2026):
    
    -- 
    -- Kleinigkeiten korrigiert.
    
    
 
-   -- Version 0.06.7105 => 0.06. (23.10.2026):
+   -- Version 0.06.7105 => 0.06.7130 (23.10.2026):
    
-   -- 
+   -- GNAT 16.2.0.5 auf GNAT 16.2.0.6 aktualisiert.
    -- Kleinigkeiten korrigiert.
    
    
