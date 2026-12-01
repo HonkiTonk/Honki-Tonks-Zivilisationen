@@ -87,11 +87,11 @@ private
                                               (KartenwegeDatentypen.Straßenkreuzung_Drei_Oben_Enum),
                                             KartenwegeDatentypen.Straßenkreuzung_Drei_Links_Enum  => KartenwegeDatentypen.Weg_Vorhanden_Enum'Pos
                                               (KartenwegeDatentypen.Straßenkreuzung_Vier_Enum),
-                                            KartenwegeDatentypen.Straßenende_Rechts_Enum      => KartenwegeDatentypen.Weg_Vorhanden_Enum'Pos
+                                            KartenwegeDatentypen.Straßenende_Rechts_Enum          => KartenwegeDatentypen.Weg_Vorhanden_Enum'Pos
                                               (KartenwegeDatentypen.Straße_Waagrecht_Enum),
-                                            KartenwegeDatentypen.Straßenende_Unten_Enum       => KartenwegeDatentypen.Weg_Vorhanden_Enum'Pos
+                                            KartenwegeDatentypen.Straßenende_Unten_Enum           => KartenwegeDatentypen.Weg_Vorhanden_Enum'Pos
                                               (KartenwegeDatentypen.Straßenkurve_Oben_Rechts_Enum),
-                                            KartenwegeDatentypen.Straßenende_Oben_Enum        => KartenwegeDatentypen.Weg_Vorhanden_Enum'Pos
+                                            KartenwegeDatentypen.Straßenende_Oben_Enum            => KartenwegeDatentypen.Weg_Vorhanden_Enum'Pos
                                               (KartenwegeDatentypen.Straßenkurve_Unten_Rechts_Enum),
                                             KartenwegeDatentypen.Straße_Einzeln_Enum              => KartenwegeDatentypen.Weg_Vorhanden_Enum'Pos
                                               (KartenwegeDatentypen.Straßenende_Links_Enum),
@@ -103,7 +103,7 @@ private
                                               (KartenwegeDatentypen.Straßenkurve_Unten_Rechts_Enum),
                                             KartenwegeDatentypen.Straßenkurve_Oben_Rechts_Enum    => KartenwegeDatentypen.Weg_Vorhanden_Enum'Pos
                                               (KartenwegeDatentypen.Straßenkurve_Oben_Rechts_Enum),
-                                            KartenwegeDatentypen.Straßenende_Links_Enum       => KartenwegeDatentypen.Weg_Vorhanden_Enum'Pos
+                                            KartenwegeDatentypen.Straßenende_Links_Enum           => KartenwegeDatentypen.Weg_Vorhanden_Enum'Pos
                                               (KartenwegeDatentypen.Straßenende_Links_Enum),
                                             KartenwegeDatentypen.Straßenkreuzung_Drei_Oben_Enum   => KartenwegeDatentypen.Weg_Vorhanden_Enum'Pos
                                               (KartenwegeDatentypen.Straßenkreuzung_Drei_Oben_Enum),
@@ -125,11 +125,11 @@ private
                                                (KartenwegeDatentypen.Straßenkreuzung_Drei_Oben_Enum),
                                              KartenwegeDatentypen.Straßenkreuzung_Drei_Rechts_Enum => KartenwegeDatentypen.Weg_Vorhanden_Enum'Pos
                                                (KartenwegeDatentypen.Straßenkreuzung_Vier_Enum),
-                                             KartenwegeDatentypen.Straßenende_Links_Enum       => KartenwegeDatentypen.Weg_Vorhanden_Enum'Pos
+                                             KartenwegeDatentypen.Straßenende_Links_Enum           => KartenwegeDatentypen.Weg_Vorhanden_Enum'Pos
                                                (KartenwegeDatentypen.Straße_Waagrecht_Enum),
-                                             KartenwegeDatentypen.Straßenende_Unten_Enum       => KartenwegeDatentypen.Weg_Vorhanden_Enum'Pos
+                                             KartenwegeDatentypen.Straßenende_Unten_Enum           => KartenwegeDatentypen.Weg_Vorhanden_Enum'Pos
                                                (KartenwegeDatentypen.Straßenkurve_Oben_Links_Enum),
-                                             KartenwegeDatentypen.Straßenende_Oben_Enum        => KartenwegeDatentypen.Weg_Vorhanden_Enum'Pos
+                                             KartenwegeDatentypen.Straßenende_Oben_Enum            => KartenwegeDatentypen.Weg_Vorhanden_Enum'Pos
                                                (KartenwegeDatentypen.Straßenkurve_Unten_Links_Enum),
                                              KartenwegeDatentypen.Straße_Einzeln_Enum              => KartenwegeDatentypen.Weg_Vorhanden_Enum'Pos
                                                (KartenwegeDatentypen.Straßenende_Rechts_Enum),
@@ -141,7 +141,7 @@ private
                                                (KartenwegeDatentypen.Straßenkurve_Unten_Links_Enum),
                                              KartenwegeDatentypen.Straßenkreuzung_Drei_Links_Enum  => KartenwegeDatentypen.Weg_Vorhanden_Enum'Pos
                                                (KartenwegeDatentypen.Straßenkreuzung_Drei_Links_Enum),
-                                             KartenwegeDatentypen.Straßenende_Rechts_Enum      => KartenwegeDatentypen.Weg_Vorhanden_Enum'Pos
+                                             KartenwegeDatentypen.Straßenende_Rechts_Enum          => KartenwegeDatentypen.Weg_Vorhanden_Enum'Pos
                                                (KartenwegeDatentypen.Straßenende_Rechts_Enum),
                                              KartenwegeDatentypen.Straßenkurve_Oben_Links_Enum     => KartenwegeDatentypen.Weg_Vorhanden_Enum'Pos
                                                (KartenwegeDatentypen.Straßenkurve_Oben_Links_Enum),
@@ -163,11 +163,11 @@ private
                                              (KartenwegeDatentypen.Straßenkreuzung_Drei_Links_Enum),
                                            KartenwegeDatentypen.Straßenkreuzung_Drei_Oben_Enum   => KartenwegeDatentypen.Weg_Vorhanden_Enum'Pos
                                              (KartenwegeDatentypen.Straßenkreuzung_Vier_Enum),
-                                           KartenwegeDatentypen.Straßenende_Links_Enum       => KartenwegeDatentypen.Weg_Vorhanden_Enum'Pos
+                                           KartenwegeDatentypen.Straßenende_Links_Enum           => KartenwegeDatentypen.Weg_Vorhanden_Enum'Pos
                                              (KartenwegeDatentypen.Straßenkurve_Unten_Rechts_Enum),
-                                           KartenwegeDatentypen.Straßenende_Rechts_Enum      => KartenwegeDatentypen.Weg_Vorhanden_Enum'Pos
+                                           KartenwegeDatentypen.Straßenende_Rechts_Enum          => KartenwegeDatentypen.Weg_Vorhanden_Enum'Pos
                                              (KartenwegeDatentypen.Straßenkurve_Unten_Links_Enum),
-                                           KartenwegeDatentypen.Straßenende_Unten_Enum       => KartenwegeDatentypen.Weg_Vorhanden_Enum'Pos
+                                           KartenwegeDatentypen.Straßenende_Unten_Enum           => KartenwegeDatentypen.Weg_Vorhanden_Enum'Pos
                                              (KartenwegeDatentypen.Straße_Senkrecht_Enum),
                                            KartenwegeDatentypen.Straße_Einzeln_Enum              => KartenwegeDatentypen.Weg_Vorhanden_Enum'Pos
                                              (KartenwegeDatentypen.Straßenende_Oben_Enum),
@@ -185,7 +185,7 @@ private
                                              (KartenwegeDatentypen.Straßenkreuzung_Drei_Rechts_Enum),
                                            KartenwegeDatentypen.Straßenkreuzung_Drei_Links_Enum  => KartenwegeDatentypen.Weg_Vorhanden_Enum'Pos
                                              (KartenwegeDatentypen.Straßenkreuzung_Drei_Links_Enum),
-                                           KartenwegeDatentypen.Straßenende_Oben_Enum        => KartenwegeDatentypen.Weg_Vorhanden_Enum'Pos
+                                           KartenwegeDatentypen.Straßenende_Oben_Enum            => KartenwegeDatentypen.Weg_Vorhanden_Enum'Pos
                                              (KartenwegeDatentypen.Straßenende_Oben_Enum),
                                            KartenwegeDatentypen.Straßenkreuzung_Vier_Enum        => KartenwegeDatentypen.Weg_Vorhanden_Enum'Pos
                                              (KartenwegeDatentypen.Straßenkreuzung_Vier_Enum)
@@ -201,11 +201,11 @@ private
                                               (KartenwegeDatentypen.Straßenkreuzung_Drei_Links_Enum),
                                             KartenwegeDatentypen.Straßenkreuzung_Drei_Unten_Enum  => KartenwegeDatentypen.Weg_Vorhanden_Enum'Pos
                                               (KartenwegeDatentypen.Straßenkreuzung_Vier_Enum),
-                                            KartenwegeDatentypen.Straßenende_Links_Enum       => KartenwegeDatentypen.Weg_Vorhanden_Enum'Pos
+                                            KartenwegeDatentypen.Straßenende_Links_Enum           => KartenwegeDatentypen.Weg_Vorhanden_Enum'Pos
                                               (KartenwegeDatentypen.Straßenkurve_Oben_Rechts_Enum),
-                                            KartenwegeDatentypen.Straßenende_Rechts_Enum      => KartenwegeDatentypen.Weg_Vorhanden_Enum'Pos
+                                            KartenwegeDatentypen.Straßenende_Rechts_Enum          => KartenwegeDatentypen.Weg_Vorhanden_Enum'Pos
                                               (KartenwegeDatentypen.Straßenkurve_Oben_Links_Enum),
-                                            KartenwegeDatentypen.Straßenende_Oben_Enum        => KartenwegeDatentypen.Weg_Vorhanden_Enum'Pos
+                                            KartenwegeDatentypen.Straßenende_Oben_Enum            => KartenwegeDatentypen.Weg_Vorhanden_Enum'Pos
                                               (KartenwegeDatentypen.Straße_Senkrecht_Enum),
                                             KartenwegeDatentypen.Straße_Einzeln_Enum              => KartenwegeDatentypen.Weg_Vorhanden_Enum'Pos
                                               (KartenwegeDatentypen.Straßenende_Unten_Enum),
@@ -223,7 +223,7 @@ private
                                               (KartenwegeDatentypen.Straßenkreuzung_Drei_Rechts_Enum),
                                             KartenwegeDatentypen.Straßenkreuzung_Drei_Links_Enum  => KartenwegeDatentypen.Weg_Vorhanden_Enum'Pos
                                               (KartenwegeDatentypen.Straßenkreuzung_Drei_Links_Enum),
-                                            KartenwegeDatentypen.Straßenende_Unten_Enum       => KartenwegeDatentypen.Weg_Vorhanden_Enum'Pos
+                                            KartenwegeDatentypen.Straßenende_Unten_Enum           => KartenwegeDatentypen.Weg_Vorhanden_Enum'Pos
                                               (KartenwegeDatentypen.Straßenende_Unten_Enum),
                                             KartenwegeDatentypen.Straßenkreuzung_Vier_Enum        => KartenwegeDatentypen.Weg_Vorhanden_Enum'Pos
                                               (KartenwegeDatentypen.Straßenkreuzung_Vier_Enum)

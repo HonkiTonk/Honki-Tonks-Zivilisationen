@@ -1,3 +1,5 @@
+with SystemDatentypenHTSEB;
+
 with KartenRecords;
 with KartenDatentypen;
 
@@ -31,6 +33,16 @@ package Contracts is
                  KoordinatenExtern.Senkrechte <= LeseWeltkarteneinstellungen.Senkrechte
                and
                  KoordinatenExtern.Waagerechte <= LeseWeltkarteneinstellungen.Waagerechte
+              );
+
+   function Ladezeiten
+     (LadezeitbasisExtern : in SystemDatentypenHTSEB.LadezeitBasis)
+      return Boolean
+     with
+       Pre => (
+                 LadezeitbasisExtern > 0.00
+               and
+                 LadezeitbasisExtern <= 100.00
               );
 
 end Contracts;

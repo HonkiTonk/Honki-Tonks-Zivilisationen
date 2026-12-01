@@ -1,7 +1,6 @@
-with MeldungssystemHTSEB;
-
 with KartenKonstanten;
 with LadezeitenDatentypen;
+with RohstoffKonstanten;
 
 with SchreibeWeltkarte;
 with LeseWeltkarte;
@@ -14,7 +13,7 @@ with LadezeitenLogik;
 package body KartengeneratorOberrohstoffeLogik is
 
    procedure Rohstoffe
-      (LadezeitbasisExtern : in SystemDatentypenHTSEB.LadezeitBasis)
+     (LadezeitbasisExtern : in SystemDatentypenHTSEB.LadezeitBasis)
    is begin
       
       SenkrechteSchleife:
@@ -58,55 +57,41 @@ package body KartengeneratorOberrohstoffeLogik is
          GenerierungSchleife:
          loop
             
-            case
-              VorhandenerGrund.Basisgrund
-            is
-               when KartenbasisgrundDatentypen.Basisgrund_Oberfläche_Land_Enum'Range | KartenbasisgrundDatentypen.Basisgrund_Eis_Enum'Range =>
-                 -- Rohstoff := ZufallsgeneratorenKartenLogik.KartengeneratorRohstoffbereich (AnfangExtern => ,
-                 --                                                                           EndeExtern   => );
-                  null;
+            -- Eventuell den Bereich einschränken, wenn dies irgendwo sinnvoll ist? äöü
+            -- case
+            --   VorhandenerGrund.Basisgrund
+            -- is
+            --     when KartenbasisgrundDatentypen.Basisgrund_Oberfläche_Land_Enum'Range | KartenbasisgrundDatentypen.Basisgrund_Eis_Enum'Range =>
+            -- Rohstoff := ZufallsgeneratorenKartenLogik.KartengeneratorRohstoffbereich (AnfangExtern => ,
+            --                                                                           EndeExtern   => );
+            --       null;
                   
-               when KartenbasisgrundDatentypen.Basisgrund_Oberfläche_Wasser_Enum'Range =>
-                  null;
+            --    when KartenbasisgrundDatentypen.Basisgrund_Oberfläche_Wasser_Enum'Range =>
+            --       null;
                   
-               when others =>
-                  MeldungssystemHTSEB.Logik (MeldungExtern => "KartengeneratorOberrohstoffeLogik.RohstoffMehrfach: Ungültiger Grund: " & VorhandenerGrund.Basisgrund'Wide_Wide_Image);
-                  Rohstoff := KartenrohstoffeDatentypen.Gemüse_Enum;
-            end case;
+            --    when others =>
+            --       MeldungssystemHTSEB.Logik (MeldungExtern => "KartengeneratorOberrohstoffeLogik.RohstoffMehrfach: Ungültiger Grund: " & VorhandenerGrund.Basisgrund'Wide_Wide_Image);
+            --       Rohstoff := KartenrohstoffeDatentypen.Gemüse_Enum;
+            -- end case;
             
             Rohstoff := ZufallsgeneratorenKartenLogik.KartengeneratorRohstoffe;
             
             if
-              BasisgrundRohstoffe (VorhandenerGrund.Basisgrund, Rohstoff) = False
+              RohstoffKonstanten.BasisgrundRohstoffe (VorhandenerGrund.Basisgrund, Rohstoff) = True
+              or
+                ZusatzgrundRohstoffe (VorhandenerGrund.Zusatzgrund, Rohstoff) = True
+              or
+                FlussRohstoffe (VorhandenerFluss, Rohstoff) = True
             then
-               null;
-              
-            elsif
-              ZusatzgrundRohstoffe (VorhandenerGrund.Zusatzgrund, Rohstoff) = False
-            then
-               null;
-               
-            else
                SchreibeWeltkarte.Rohstoffe (KoordinatenExtern    => UmwandlungenRecords.KartenfeldVorhandenNatural (KoordinatenExtern => KoordinatenExtern),
                                             RohstoffnummerExtern => RohstoffeSchleifenwert,
                                             RohstoffExtern       => Rohstoff);
                   
                exit GenerierungSchleife;
+               
+            else
+               null;
             end if;
-            
-            case
-              FlussRohstoffe (VorhandenerFluss, Rohstoff)
-            is
-               when True =>
-                  SchreibeWeltkarte.Rohstoffe (KoordinatenExtern    => UmwandlungenRecords.KartenfeldVorhandenNatural (KoordinatenExtern => KoordinatenExtern),
-                                               RohstoffnummerExtern => RohstoffeSchleifenwert,
-                                               RohstoffExtern       => Rohstoff);
-                  
-                  exit GenerierungSchleife;
-                  
-               when False =>
-                  null;
-            end case;
                     
          end loop GenerierungSchleife;
       end loop RohstoffeSchleife;
@@ -137,7 +122,7 @@ package body KartengeneratorOberrohstoffeLogik is
                null;
             
             elsif
-              BasisgrundRohstoffe (VorhandenerGrund.Basisgrund, Rohstoff) = False
+              RohstoffKonstanten.BasisgrundRohstoffe (VorhandenerGrund.Basisgrund, Rohstoff) = False
             then
                null;
               

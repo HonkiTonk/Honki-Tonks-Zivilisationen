@@ -1,4 +1,5 @@
 with KartenDatentypen;
+with KartenKonstanten;
 
 with KartengeneratorVariablenLogik;
 with KartengeneratorOberrohstoffeLogik;
@@ -12,50 +13,52 @@ package body KartengeneratorRohstoffeLogik is
    is
       use type KartenDatentypen.EbeneVorhanden;
       
-      task RohstoffeUnterfläche;
       task RohstoffeKern;
-      
-      task body RohstoffeUnterfläche
-      is begin
-         
-         if
-           KartengeneratorVariablenLogik.KartenebenenLesen.EbeneAnfang <= -1
-         then
-            KartengeneratorUnterrohstoffeLogik.Rohstoffe (LadezeitbasisExtern => LadezeitenAllgemeinesLogik.ZeiteinheitPlanetBerechnen);
-                                  
-            
-         else
-            null;
-         end if;
-         
-      end RohstoffeUnterfläche;
-      
-      
+      task RohstoffeUnterfläche;
       
       task body RohstoffeKern
       is begin
          
-         if
-           KartengeneratorVariablenLogik.KartenebenenLesen.EbeneAnfang = -2
-         then
-           KartengeneratorKernrohstoffeLogik.Rohstoffe (LadezeitbasisExtern => LadezeitenAllgemeinesLogik.ZeiteinheitPlanetBerechnen);
+         case
+           KartengeneratorVariablenLogik.KartenebenenLesen.EbeneAnfang
+         is
+            when KartenKonstanten.KernKonstante =>
+               KartengeneratorKernrohstoffeLogik.Rohstoffe (LadezeitbasisExtern => LadezeitenAllgemeinesLogik.ZeiteinheitPlanetBerechnen);
             
-         else
-            null;
-         end if;
+            when others =>
+               null;
+         end case;
          
       end RohstoffeKern;
+      
+      
+      
+      task body RohstoffeUnterfläche
+      is begin
+         
+         case
+           KartengeneratorVariablenLogik.KartenebenenLesen.EbeneAnfang
+         is
+            when KartenDatentypen.EbeneUntergrund'Range =>
+               KartengeneratorUnterrohstoffeLogik.Rohstoffe (LadezeitbasisExtern => LadezeitenAllgemeinesLogik.ZeiteinheitPlanetBerechnen);
+            
+            when others =>
+               null;
+         end case;
+         
+      end RohstoffeUnterfläche;
    
    begin
 
-      if
-        KartengeneratorVariablenLogik.KartenebenenLesen.EbeneEnde >= 0
-      then
-         KartengeneratorOberrohstoffeLogik.Rohstoffe (LadezeitbasisExtern => LadezeitenAllgemeinesLogik.ZeiteinheitPlanetBerechnen);
+      case
+        KartengeneratorVariablenLogik.KartenebenenLesen.EbeneEnde
+      is
+         when KartenDatentypen.EbeneOberfläche'Range =>
+            KartengeneratorOberrohstoffeLogik.Rohstoffe (LadezeitbasisExtern => LadezeitenAllgemeinesLogik.ZeiteinheitPlanetBerechnen);
          
-      else
-         null;
-      end if;
+         when others =>
+            null;
+      end case;
       
    end Rohstoffgenerierung;
 

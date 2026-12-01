@@ -42,5 +42,25 @@ package body Contracts is
       end if;
       
    end VorhandeneKoordinatenprüfung;
+   
+   
+   
+   function Ladezeiten
+     (LadezeitbasisExtern : in SystemDatentypenHTSEB.LadezeitBasis)
+      return Boolean
+   is begin
+      
+      if
+        LadezeitbasisExtern > 0.00
+        and
+          LadezeitbasisExtern <= 100.00
+      then
+         return True;
+         
+      else
+         return False;
+      end if;
+      
+   end Ladezeiten;
 
 end Contracts;

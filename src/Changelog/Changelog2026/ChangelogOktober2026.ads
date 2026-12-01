@@ -43,17 +43,19 @@ package ChangelogOktober2026 is
    
    
 
-   -- Version 0.06. => 0.06. (25.10.2026):
+   -- Version 0.06.7180 => 0.06. (25.10.2026):
    
    -- 
    -- Kleinigkeiten korrigiert.
    
    
 
-   -- Version 0.06.7130 => 0.06. (24.10.2026):
+   -- Version 0.06.7130 => 0.06.7180 (24.10.2026):
    
-   -- 
-   -- Kleinigkeiten korrigiert.
+   -- Weiter an den Kartengeneratoren gearbeitet.
+   -- Neues Flussermittlungssystem fertiggestellt.
+   -- Angefangen die Rohstoffgeneratoren zu überarbeiten.
+   -- Contracts, Kommentare und Kleinigkeiten korrigiert/angepasst.
    
    
 
