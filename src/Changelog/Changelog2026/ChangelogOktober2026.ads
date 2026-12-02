@@ -36,17 +36,18 @@ package ChangelogOktober2026 is
    
    
 
-   -- Version 0.06. => 0.06. (26.10.2026):
+   -- Version 0.06.7220 => 0.06. (26.10.2026):
    
    -- 
    -- Kleinigkeiten korrigiert.
    
    
 
-   -- Version 0.06.7180 => 0.06. (25.10.2026):
+   -- Version 0.06.7180 => 0.06.7220 (25.10.2026):
    
-   -- 
-   -- Kleinigkeiten korrigiert.
+   -- Weiter an den Kartengeneratoren gearbeitet.
+   -- Weiter an den Rohstoffgeneratoren gearbeitet.
+   -- Contracs, Kommentare und Kleinigkeiten korrigiert/angepasst.
    
    
 

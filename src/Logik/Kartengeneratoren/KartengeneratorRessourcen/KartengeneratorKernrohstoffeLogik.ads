@@ -1,24 +1,20 @@
 with SystemDatentypenHTSEB;
 
-private with KartenDatentypen;
 private with KartenRecords;
 private with KartenrohstoffeDatentypen;
--- private with KartenzusatzgrundDatentypen;
 private with KartenfluesseDatentypen;
 
-private with LeseWeltkarteneinstellungen;
+with Contracts;
 
 package KartengeneratorKernrohstoffeLogik is
    pragma Elaborate_Body;
 
    procedure Rohstoffe
-     (LadezeitbasisExtern : in SystemDatentypenHTSEB.LadezeitBasis);
+     (LadezeitbasisExtern : in SystemDatentypenHTSEB.LadezeitBasis)
+     with
+       Pre => (Contracts.Ladezeiten (LadezeitbasisExtern => LadezeitbasisExtern));
 
 private
-   use type KartenDatentypen.SenkrechteBasis;
-   use type KartenDatentypen.WaagerechteBasis;
-
-   RohstoffEinzigartig : Boolean;
 
    Rohstoff : KartenrohstoffeDatentypen.Rohstoffe_Vorhanden_Enum;
 
@@ -26,44 +22,15 @@ private
 
    VorhandenerGrund : KartenRecords.KartengrundRecord;
 
-   -- Hier muss ein nicht vorhandener Zusatzgrund mitbeachtet werden.
-  -- type ZusatzgrundRohstoffeArray is array (KartenzusatzgrundDatentypen.Zusatzgrund_Unterfläche_Enum'Range, KartenrohstoffeDatentypen.Rohstoffe_Vorhanden_Enum'Range) of Boolean;
-  -- ZusatzgrundRohstoffe : constant ZusatzgrundRohstoffeArray := (
-  --                                                               KartenzusatzgrundDatentypen.Zusatzgrund_Korallen_Enum'Range =>
-   --                                                                (
-  --                                                                  others => True
-   --                                                                ),
-
-   --                                                              KartenzusatzgrundDatentypen.Zusatzgrund_Unterwald_Enum'Range =>
-   --                                                                (
-   --                                                                 others => True
-   --                                                                )
-   --                                                             );
-
-   type FlussRohstoffeArray is array (KartenfluesseDatentypen.Fluss_Kernfläche_Enum'Range, KartenrohstoffeDatentypen.Rohstoffe_Vorhanden_Enum'Range) of Boolean;
-   FlussRohstoffe : constant FlussRohstoffeArray := (KartenfluesseDatentypen.Fluss_Kernfläche_Enum'Range =>
-                                                       (
-                                                        others                                => False
-                                                       )
-                                                    );
-
    procedure RohstoffMehrfach
      (KoordinatenExtern : in KartenRecords.KartenfeldVorhandenRecord)
      with
-       Pre => (
-                 KoordinatenExtern.Senkrechte <= LeseWeltkarteneinstellungen.Senkrechte
-               and
-                 KoordinatenExtern.Waagerechte <= LeseWeltkarteneinstellungen.Waagerechte
-              );
+       Pre => (Contracts.VorhandeneKoordinatenprüfung (KoordinatenExtern => KoordinatenExtern));
 
    procedure RohstoffEinmal
      (KoordinatenExtern : in KartenRecords.KartenfeldVorhandenRecord)
      with
-       Pre => (
-                 KoordinatenExtern.Senkrechte <= LeseWeltkarteneinstellungen.Senkrechte
-               and
-                 KoordinatenExtern.Waagerechte <= LeseWeltkarteneinstellungen.Waagerechte
-              );
+       Pre => (Contracts.VorhandeneKoordinatenprüfung (KoordinatenExtern => KoordinatenExtern));
 
 
 
@@ -72,10 +39,6 @@ private
       RohstoffExtern : in KartenrohstoffeDatentypen.Rohstoffe_Vorhanden_Enum)
       return Boolean
      with
-       Pre => (
-                 KoordinatenExtern.Senkrechte <= LeseWeltkarteneinstellungen.Senkrechte
-               and
-                 KoordinatenExtern.Waagerechte <= LeseWeltkarteneinstellungen.Waagerechte
-              );
+       Pre => (Contracts.VorhandeneKoordinatenprüfung (KoordinatenExtern => KoordinatenExtern));
 
 end KartengeneratorKernrohstoffeLogik;

@@ -47,10 +47,7 @@ package body KartengeneratorKernrohstoffeLogik is
    
    procedure RohstoffMehrfach
      (KoordinatenExtern : in KartenRecords.KartenfeldVorhandenRecord)
-   is
-      -- use type KartenzusatzgrundDatentypen.Zusatzgrund_Enum;
-      use type KartenfluesseDatentypen.Fluss_Enum;
-   begin
+   is begin
       
       VorhandenerGrund := LeseWeltkarte.Gesamtgrund (KoordinatenExtern => UmwandlungenRecords.KartenfeldVorhandenNatural (KoordinatenExtern => KoordinatenExtern));
       VorhandenerFluss := LeseWeltkarte.Fluss (KoordinatenExtern => UmwandlungenRecords.KartenfeldVorhandenNatural (KoordinatenExtern => KoordinatenExtern));
@@ -63,24 +60,17 @@ package body KartengeneratorKernrohstoffeLogik is
             Rohstoff := ZufallsgeneratorenKartenLogik.KartengeneratorRohstoffe;
             
             if
-              (RohstoffKonstanten.BasisgrundRohstoffe (VorhandenerGrund.Basisgrund, Rohstoff) = True)
+              RohstoffKonstanten.BasisgrundRohstoffe (VorhandenerGrund.Basisgrund, Rohstoff) = True
               or
-                (VorhandenerFluss /= KartenfluesseDatentypen.Leer_Fluss_Enum
-                 and then
-                 FlussRohstoffe (VorhandenerFluss, Rohstoff) = True)
+                RohstoffKonstanten.ZusatzgrundRohstoffe (VorhandenerGrund.Zusatzgrund, Rohstoff) = True
+              or
+                RohstoffKonstanten.FlussRohstoffe (VorhandenerFluss, Rohstoff) = True
             then
                SchreibeWeltkarte.Rohstoffe (KoordinatenExtern    => UmwandlungenRecords.KartenfeldVorhandenNatural (KoordinatenExtern => KoordinatenExtern),
                                             RohstoffnummerExtern => RohstoffeSchleifenwert,
                                             RohstoffExtern       => Rohstoff);
                   
                exit GenerierungSchleife;
-              
-               -- elsif
-               --  VorhandenerGrund.Zusatzgrund /= KartenzusatzgrundDatentypen.Leer_Zusatzgrund_Enum
-               --  and then
-               --    ZusatzgrundRohstoffe (VorhandenerGrund.Zusatzgrund, Rohstoff) = False
-               -- then
-               --    null;
                
             else
                null;
@@ -95,10 +85,7 @@ package body KartengeneratorKernrohstoffeLogik is
    
    procedure RohstoffEinmal
      (KoordinatenExtern : in KartenRecords.KartenfeldVorhandenRecord)
-   is
-      -- use type KartenzusatzgrundDatentypen.Zusatzgrund_Enum;
-      use type KartenfluesseDatentypen.Fluss_Enum;
-   begin
+   is begin
       
       VorhandenerGrund := LeseWeltkarte.Gesamtgrund (KoordinatenExtern => UmwandlungenRecords.KartenfeldVorhandenNatural (KoordinatenExtern => KoordinatenExtern));
       
@@ -108,44 +95,19 @@ package body KartengeneratorKernrohstoffeLogik is
          loop
       
             Rohstoff := ZufallsgeneratorenKartenLogik.KartengeneratorRohstoffe;
-            
-            RohstoffEinzigartig := RohstoffeVergleichen (KoordinatenExtern => KoordinatenExtern,
-                                                         RohstoffExtern    => Rohstoff);
-            
+                        
             if
-              RohstoffEinzigartig = False
+              False = RohstoffeVergleichen (KoordinatenExtern => KoordinatenExtern,
+                                            RohstoffExtern    => Rohstoff)
             then
                null;
             
             elsif
-              RohstoffKonstanten.BasisgrundRohstoffe (VorhandenerGrund.Basisgrund, Rohstoff) = False
-            then
-               null;
-              
-               -- elsif
-               --   VorhandenerGrund.Zusatzgrund /= KartenzusatzgrundDatentypen.Leer_Zusatzgrund_Enum
-               --   and then
-               --     ZusatzgrundRohstoffe (VorhandenerGrund.Zusatzgrund, Rohstoff) = False
-               --  then
-               --     null;
-               
-            else
-               SchreibeWeltkarte.Rohstoffe (KoordinatenExtern    => UmwandlungenRecords.KartenfeldVorhandenNatural (KoordinatenExtern => KoordinatenExtern),
-                                            RohstoffnummerExtern => RohstoffeSchleifenwert,
-                                            RohstoffExtern       => Rohstoff);
-                  
-               exit GenerierungSchleife;
-            end if;
-            
-            if
-              RohstoffEinzigartig = False
-            then
-               null;
-               
-            elsif
-              VorhandenerFluss /= KartenfluesseDatentypen.Leer_Fluss_Enum
-              and then
-                FlussRohstoffe (VorhandenerFluss, Rohstoff) = True
+              RohstoffKonstanten.BasisgrundRohstoffe (VorhandenerGrund.Basisgrund, Rohstoff) = True
+              or
+                RohstoffKonstanten.ZusatzgrundRohstoffe (VorhandenerGrund.Zusatzgrund, Rohstoff) = True
+              or
+                RohstoffKonstanten.FlussRohstoffe (VorhandenerFluss, Rohstoff) = True
             then
                SchreibeWeltkarte.Rohstoffe (KoordinatenExtern    => UmwandlungenRecords.KartenfeldVorhandenNatural (KoordinatenExtern => KoordinatenExtern),
                                             RohstoffnummerExtern => RohstoffeSchleifenwert,

@@ -1,6 +1,6 @@
 package body Contracts is
 
-   -- Brauche ich diese Prüfungen hier überhaupt, wenn sie schon im Contracts selsbt geprüft werden? äöü
+   -- Brauche ich diese Prüfungen hier überhaupt, wenn sie schon im Contracts selbst geprüft werden? äöü
    function Koordinatenprüfung
      (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
       return Boolean

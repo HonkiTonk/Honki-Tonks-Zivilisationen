@@ -1,5 +1,7 @@
 with KartenbasisgrundDatentypen;
 with KartenrohstoffeDatentypen;
+with KartenzusatzgrundDatentypen;
+with KartenfluesseDatentypen;
 
 package RohstoffKonstanten is
    pragma Pure;
@@ -10,7 +12,9 @@ package RohstoffKonstanten is
                                                                  (
                                                                   KartenrohstoffeDatentypen.Rohstoffe_Wassertiere_Enum'Range => True,
                                                                   KartenrohstoffeDatentypen.Vögel_Enum                       => True,
+                                                                  KartenrohstoffeDatentypen.Seltene_Tiere_Enum               => True,
                                                                   KartenrohstoffeDatentypen.Meersalz_Enum                    => True,
+                                                                  
                                                                   others                                                     => False
                                                                  ),
 
@@ -18,7 +22,9 @@ package RohstoffKonstanten is
                                                                  (
                                                                   KartenrohstoffeDatentypen.Rohstoffe_Wassertiere_Enum'Range => True,
                                                                   KartenrohstoffeDatentypen.Vögel_Enum                       => True,
+                                                                  KartenrohstoffeDatentypen.Seltene_Tiere_Enum               => True,
                                                                   KartenrohstoffeDatentypen.Meersalz_Enum                    => True,
+                                                                  
                                                                   others                                                     => False
                                                                  ),
 
@@ -33,47 +39,86 @@ package RohstoffKonstanten is
                                                                   KartenrohstoffeDatentypen.Wildtiere_Enum                               => True,
                                                                   KartenrohstoffeDatentypen.Rohstoffe_Mineralien_Oberbegriffe_Enum'Range => True,
                                                                   KartenrohstoffeDatentypen.Rohstoffe_Eis_Enum'Range                     => True,
+                                                                  
                                                                   others                                                                 => False
                                                                  ),
 
                                                                KartenbasisgrundDatentypen.Basisgrund_Arktis_Enum'Range =>
                                                                  (
-                                                                  others => True
+                                                                  KartenrohstoffeDatentypen.Algen_Enum                                   => True,
+                                                                  KartenrohstoffeDatentypen.Pilze_Enum                                   => True,
+                                                                  KartenrohstoffeDatentypen.Pinguine_Enum                                => True,
+                                                                  KartenrohstoffeDatentypen.Robben_Enum                                  => True,
+                                                                  KartenrohstoffeDatentypen.Krebse_Enum                                  => True,
+                                                                  KartenrohstoffeDatentypen.Vögel_Enum                                   => True,
+                                                                  KartenrohstoffeDatentypen.Wildtiere_Enum                               => True,
+                                                                  KartenrohstoffeDatentypen.Rohstoffe_Mineralien_Oberbegriffe_Enum'Range => True,
+                                                                  KartenrohstoffeDatentypen.Rohstoffe_Eis_Enum'Range                     => True,
+                                                                  
+                                                                  others                                                                 => False
                                                                  ),
 
                                                                KartenbasisgrundDatentypen.Basisgrund_Tundra_Enum'Range =>
                                                                  (
-                                                                  others => True
+                                                                  KartenrohstoffeDatentypen.Rohstoffe_Pflanzen_Holz_Enum'Range    => False,
+                                                                  KartenrohstoffeDatentypen.Rohstoffe_Wassertiere_Enum'Range      => False,
+                                                                  KartenrohstoffeDatentypen.Rohstoffe_Wassermineralien_Enum'Range => False,
+                                                                  
+                                                                  others                                                          => True
                                                                  ),
 
                                                                KartenbasisgrundDatentypen.Basisgrund_Grasland_Enum'Range =>
                                                                  (
-                                                                  others => True
+                                                                  KartenrohstoffeDatentypen.Rohstoffe_Pflanzen_Holz_Enum'Range    => False,
+                                                                  KartenrohstoffeDatentypen.Rohstoffe_Wassertiere_Enum'Range      => False,
+                                                                  KartenrohstoffeDatentypen.Rohstoffe_Wassermineralien_Enum'Range => False,
+                                                                  
+                                                                  others                                                          => True
                                                                  ),
 
                                                                KartenbasisgrundDatentypen.Basisgrund_Steppe_Enum'Range =>
                                                                  (
-                                                                  others => True
+                                                                  KartenrohstoffeDatentypen.Rohstoffe_Pflanzen_Holz_Enum'Range    => False,
+                                                                  KartenrohstoffeDatentypen.Rohstoffe_Wassertiere_Enum'Range      => False,
+                                                                  KartenrohstoffeDatentypen.Rohstoffe_Wassermineralien_Enum'Range => False,
+                                                                  
+                                                                  others                                                          => True
                                                                  ),
 
                                                                KartenbasisgrundDatentypen.Basisgrund_Savanne_Enum'Range =>
                                                                  (
-                                                                  others => True
+                                                                  KartenrohstoffeDatentypen.Rohstoffe_Pflanzen_Holz_Enum'Range    => False,
+                                                                  KartenrohstoffeDatentypen.Rohstoffe_Wassertiere_Enum'Range      => False,
+                                                                  KartenrohstoffeDatentypen.Rohstoffe_Wassermineralien_Enum'Range => False,
+                                                                  
+                                                                  others                                                          => True
                                                                  ),
 
                                                                KartenbasisgrundDatentypen.Basisgrund_Wüste_Enum'Range =>
                                                                  (
-                                                                  others => True
+                                                                  KartenrohstoffeDatentypen.Rohstoffe_Pflanzen_Holz_Enum'Range    => False,
+                                                                  KartenrohstoffeDatentypen.Rohstoffe_Wassertiere_Enum'Range      => False,
+                                                                  KartenrohstoffeDatentypen.Rohstoffe_Wassermineralien_Enum'Range => False,
+                                                                  
+                                                                  others                                                          => True
                                                                  ),
 
                                                                KartenbasisgrundDatentypen.Basisgrund_Hügel_Enum'Range =>
                                                                  (
-                                                                  others => True
+                                                                  KartenrohstoffeDatentypen.Rohstoffe_Pflanzen_Holz_Enum'Range    => False,
+                                                                  KartenrohstoffeDatentypen.Rohstoffe_Wassertiere_Enum'Range      => False,
+                                                                  KartenrohstoffeDatentypen.Rohstoffe_Wassermineralien_Enum'Range => False,
+                                                                  
+                                                                  others                                                          => True
                                                                  ),
 
                                                                KartenbasisgrundDatentypen.Basisgrund_Gebirge_Enum'Range =>
                                                                  (
-                                                                  others => True
+                                                                  KartenrohstoffeDatentypen.Rohstoffe_Pflanzen_Holz_Enum'Range    => False,
+                                                                  KartenrohstoffeDatentypen.Rohstoffe_Wassertiere_Enum'Range      => False,
+                                                                  KartenrohstoffeDatentypen.Rohstoffe_Wassermineralien_Enum'Range => False,
+                                                                  
+                                                                  others                                                          => True
                                                                  ),
                                                                
                                                                KartenbasisgrundDatentypen.Meeresgrund_Enum =>
@@ -97,6 +142,7 @@ package RohstoffKonstanten is
                                                                   KartenrohstoffeDatentypen.Wildtiere_Enum                               => True,
                                                                   KartenrohstoffeDatentypen.Rohstoffe_Mineralien_Oberbegriffe_Enum'Range => True,
                                                                   KartenrohstoffeDatentypen.Rohstoffe_Eis_Enum'Range                     => True,
+                                                                  
                                                                   others                                                                 => False
                                                                  ),
 
@@ -132,16 +178,7 @@ package RohstoffKonstanten is
 
                                                                KartenbasisgrundDatentypen.Ringwoodit_Enum =>
                                                                  (
-                                                                  KartenrohstoffeDatentypen.Algen_Enum                                   => True,
-                                                                  KartenrohstoffeDatentypen.Pilze_Enum                                   => True,
-                                                                  KartenrohstoffeDatentypen.Pinguine_Enum                                => True,
-                                                                  KartenrohstoffeDatentypen.Robben_Enum                                  => True,
-                                                                  KartenrohstoffeDatentypen.Krebse_Enum                                  => True,
-                                                                  KartenrohstoffeDatentypen.Vögel_Enum                                   => True,
-                                                                  KartenrohstoffeDatentypen.Wildtiere_Enum                               => True,
-                                                                  KartenrohstoffeDatentypen.Rohstoffe_Mineralien_Oberbegriffe_Enum'Range => True,
-                                                                  KartenrohstoffeDatentypen.Rohstoffe_Eis_Enum'Range                     => True,
-                                                                  others                                                                 => False
+                                                                  others => True
                                                                  ),
 
                                                                KartenbasisgrundDatentypen.Majorit_Enum =>
@@ -161,5 +198,69 @@ package RohstoffKonstanten is
                                                                
                                                                others => (others => False)
                                                               );
+   
+   type ZusatzgrundRohstoffeArray is array (KartenzusatzgrundDatentypen.Zusatzgrund_Enum'Range,
+                                            KartenrohstoffeDatentypen.Rohstoffe_Vorhanden_Enum'Range) of Boolean;
+   ZusatzgrundRohstoffe : constant ZusatzgrundRohstoffeArray := (
+                                                                 KartenzusatzgrundDatentypen.Leer_Zusatzgrund_Enum =>
+                                                                   (
+                                                                    others => False
+                                                                   ),
 
+                                                                 KartenzusatzgrundDatentypen.Zusatzgrund_Wald_Enum'Range =>
+                                                                   (
+                                                                    others => True
+                                                                   ),
+
+                                                                 KartenzusatzgrundDatentypen.Zusatzgrund_Dschungel_Enum'Range =>
+                                                                   (
+                                                                    others => True
+                                                                   ),
+
+                                                                 KartenzusatzgrundDatentypen.Zusatzgrund_Sumpf_Enum'Range =>
+                                                                   (
+                                                                    others => True
+                                                                   ),
+
+                                                                 KartenzusatzgrundDatentypen.Riffe_Enum =>
+                                                                   (
+                                                                    others => True
+                                                                   ),
+                                                                     
+                                                                 KartenzusatzgrundDatentypen.Zusatzgrund_Korallen_Enum'Range =>
+                                                                   (
+                                                                    others => True
+                                                                   ),
+                                                                 
+                                                                 KartenzusatzgrundDatentypen.Zusatzgrund_Unterwald_Enum'Range =>
+                                                                   (
+                                                                    others => True
+                                                                   )
+                                                                );
+
+   type FlussRohstoffeArray is array (KartenfluesseDatentypen.Fluss_Enum'Range, KartenrohstoffeDatentypen.Rohstoffe_Vorhanden_Enum'Range) of Boolean;
+   FlussRohstoffe : constant FlussRohstoffeArray := (
+                                                     KartenfluesseDatentypen.Leer_Fluss_Enum =>
+                                                       (
+                                                        others => False
+                                                       ),
+
+                                                     KartenfluesseDatentypen.Fluss_Oberfläche_Enum'Range =>
+                                                       (
+                                                        KartenrohstoffeDatentypen.Fische_Enum => True,
+                                                        others                                => False
+                                                       ),
+                                                     
+                                                     KartenfluesseDatentypen.Fluss_Unterfläche_Enum'Range =>
+                                                       (
+                                                        KartenrohstoffeDatentypen.Fische_Enum => True,
+                                                        others                                => False
+                                                       ),
+                                                       
+                                                     KartenfluesseDatentypen.Fluss_Kernfläche_Enum'Range =>
+                                                       (
+                                                        others => False
+                                                       )
+                                                    );
+   
 end RohstoffKonstanten;

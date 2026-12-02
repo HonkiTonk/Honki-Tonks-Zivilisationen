@@ -57,31 +57,14 @@ package body KartengeneratorOberrohstoffeLogik is
          GenerierungSchleife:
          loop
             
-            -- Eventuell den Bereich einschränken, wenn dies irgendwo sinnvoll ist? äöü
-            -- case
-            --   VorhandenerGrund.Basisgrund
-            -- is
-            --     when KartenbasisgrundDatentypen.Basisgrund_Oberfläche_Land_Enum'Range | KartenbasisgrundDatentypen.Basisgrund_Eis_Enum'Range =>
-            -- Rohstoff := ZufallsgeneratorenKartenLogik.KartengeneratorRohstoffbereich (AnfangExtern => ,
-            --                                                                           EndeExtern   => );
-            --       null;
-                  
-            --    when KartenbasisgrundDatentypen.Basisgrund_Oberfläche_Wasser_Enum'Range =>
-            --       null;
-                  
-            --    when others =>
-            --       MeldungssystemHTSEB.Logik (MeldungExtern => "KartengeneratorOberrohstoffeLogik.RohstoffMehrfach: Ungültiger Grund: " & VorhandenerGrund.Basisgrund'Wide_Wide_Image);
-            --       Rohstoff := KartenrohstoffeDatentypen.Gemüse_Enum;
-            -- end case;
-            
             Rohstoff := ZufallsgeneratorenKartenLogik.KartengeneratorRohstoffe;
             
             if
               RohstoffKonstanten.BasisgrundRohstoffe (VorhandenerGrund.Basisgrund, Rohstoff) = True
               or
-                ZusatzgrundRohstoffe (VorhandenerGrund.Zusatzgrund, Rohstoff) = True
+                RohstoffKonstanten.ZusatzgrundRohstoffe (VorhandenerGrund.Zusatzgrund, Rohstoff) = True
               or
-                FlussRohstoffe (VorhandenerFluss, Rohstoff) = True
+                RohstoffKonstanten.FlussRohstoffe (VorhandenerFluss, Rohstoff) = True
             then
                SchreibeWeltkarte.Rohstoffe (KoordinatenExtern    => UmwandlungenRecords.KartenfeldVorhandenNatural (KoordinatenExtern => KoordinatenExtern),
                                             RohstoffnummerExtern => RohstoffeSchleifenwert,
@@ -113,44 +96,23 @@ package body KartengeneratorOberrohstoffeLogik is
       
             Rohstoff := ZufallsgeneratorenKartenLogik.KartengeneratorRohstoffe;
             
-            RohstoffEinzigartig := RohstoffeVergleichen (KoordinatenExtern => KoordinatenExtern,
-                                                         RohstoffExtern    => Rohstoff);
-            
             if
-              RohstoffEinzigartig = False
+              False = RohstoffeVergleichen (KoordinatenExtern => KoordinatenExtern,
+                                            RohstoffExtern    => Rohstoff)
             then
                null;
             
             elsif
-              RohstoffKonstanten.BasisgrundRohstoffe (VorhandenerGrund.Basisgrund, Rohstoff) = False
-            then
-               null;
-              
-            elsif
-              ZusatzgrundRohstoffe (VorhandenerGrund.Zusatzgrund, Rohstoff) = False
-            then
-               null;
-               
-            else
-               SchreibeWeltkarte.Rohstoffe (KoordinatenExtern    => UmwandlungenRecords.KartenfeldVorhandenNatural (KoordinatenExtern => KoordinatenExtern),
-                                            RohstoffnummerExtern => RohstoffeSchleifenwert,
-                                            RohstoffExtern       => Rohstoff);
-                  
-               exit GenerierungSchleife;
-            end if;
-            
-            if
-              RohstoffEinzigartig = False
-            then
-               null;
-               
-            elsif
-              FlussRohstoffe (VorhandenerFluss, Rohstoff) = True
+              RohstoffKonstanten.BasisgrundRohstoffe (VorhandenerGrund.Basisgrund, Rohstoff) = True
+              or
+                RohstoffKonstanten.ZusatzgrundRohstoffe (VorhandenerGrund.Zusatzgrund, Rohstoff) = True
+              or
+                RohstoffKonstanten.FlussRohstoffe (VorhandenerFluss, Rohstoff) = True
             then
                SchreibeWeltkarte.Rohstoffe (KoordinatenExtern    => UmwandlungenRecords.KartenfeldVorhandenNatural (KoordinatenExtern => KoordinatenExtern),
                                             RohstoffnummerExtern => RohstoffeSchleifenwert,
                                             RohstoffExtern       => Rohstoff);
-                  
+               
                exit GenerierungSchleife;
                   
             else
