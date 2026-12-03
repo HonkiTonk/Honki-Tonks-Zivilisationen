@@ -3,7 +3,6 @@ with ZufallsgeneratorenHTSEB;
 with KartenbasisgrundDatentypen;
 with KartenKonstanten;
 with LadezeitenDatentypen;
-with SystemDatentypen;
 
 with SchreibeWeltkarte;
 with LeseWeltkarte;
@@ -171,8 +170,7 @@ package body KartengeneratorBasisstrukturenLogik is
             for WaagerechteSchleifenwert in WaagerechteAnfang .. WaagerechteEnde loop
             
                KartenWert := KartenkoordinatenberechnungssystemLogik.Koordinatenberechnung (KoordinatenExtern => (KoordinatenExtern.Ebene, SenkrechteZwischenwert, WaagerechteZwischenwert),
-                                                                                            ÄnderungExtern    => (KartenKonstanten.LeerEbeneÄnderung, SenkrechteSchleifenwert, WaagerechteSchleifenwert),
-                                                                                            TaskExtern        => SystemDatentypen.Logik_Task_Enum);
+                                                                                            ÄnderungExtern    => (KartenKonstanten.LeerEbeneÄnderung, SenkrechteSchleifenwert, WaagerechteSchleifenwert));
             
                if
                  Quadrantenwert <= Quadranten (QuadrantenSchleifenwert)
@@ -194,8 +192,7 @@ package body KartengeneratorBasisstrukturenLogik is
                            
             KartenWert
               := KartenkoordinatenberechnungssystemLogik.Koordinatenberechnung (KoordinatenExtern => (KoordinatenExtern.Ebene, SenkrechteZwischenwert, WaagerechteZwischenwert),
-                                                                                ÄnderungExtern    => (KartenKonstanten.LeerEbeneÄnderung, SenkrechteabstandSchleifenwert, WaagerechteabstandSchleifenwert),
-                                                                                TaskExtern        => SystemDatentypen.Logik_Task_Enum);
+                                                                                ÄnderungExtern    => (KartenKonstanten.LeerEbeneÄnderung, SenkrechteabstandSchleifenwert, WaagerechteabstandSchleifenwert));
             
             if
               SenkrechteabstandSchleifenwert in -Landmassen (SystemDatentypenHTSEB.Anfang_Enum).Senkrechte .. Landmassen (SystemDatentypenHTSEB.Ende_Enum).Senkrechte

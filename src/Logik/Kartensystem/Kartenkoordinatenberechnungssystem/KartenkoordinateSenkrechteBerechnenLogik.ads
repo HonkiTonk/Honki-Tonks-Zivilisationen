@@ -1,9 +1,6 @@
 with KartenDatentypen;
-with SystemDatentypen;
 
 private with KartenartDatentypen;
-
-private with KartenkoordinatenWerteLogik;
 
 with LeseWeltkarteneinstellungen;
 
@@ -13,8 +10,7 @@ package KartenkoordinateSenkrechteBerechnenLogik is
 
    function KartenkoordinateSenkrechteBerechnen
      (SenkrechteExtern : in KartenDatentypen.SenkrechtePositiv;
-      ÄnderungSenkrechteExtern : in KartenDatentypen.SenkrechteBasis;
-      TaskExtern : in SystemDatentypen.Task_Enum)
+      ÄnderungSenkrechteExtern : in KartenDatentypen.SenkrechteBasis)
       return KartenDatentypen.SenkrechteNatural
      with
        Pre => (
@@ -39,17 +35,15 @@ package KartenkoordinateSenkrechteBerechnenLogik is
    
 private
       
-   ÜberhangSenkrechte : KartenkoordinatenWerteLogik.ÜberhangArray;
+   Kartenart : KartenartDatentypen.Kartenform_Senkrechte_Einstellbar_Enum;
    
-   type KartenartArray is array (SystemDatentypen.Task_Enum'Range) of KartenartDatentypen.Kartenform_Senkrechte_Einstellbar_Enum;
-   Kartenart : KartenartArray;
+   ÜberhangSenkrechte : Integer;
    
    
    
    function ÜbergangNorden
      (SenkrechteExtern : in KartenDatentypen.SenkrechtePositiv;
-      ÄnderungSenkrechteExtern : in KartenDatentypen.SenkrechteBasis;
-      TaskExtern : in SystemDatentypen.Task_Enum)
+      ÄnderungSenkrechteExtern : in KartenDatentypen.SenkrechteBasis)
       return KartenDatentypen.SenkrechteNatural
      with
        Pre => (
@@ -62,8 +56,7 @@ private
    
    function ÜbergangNordenNormal
      (SenkrechteExtern : in KartenDatentypen.SenkrechtePositiv;
-      ÄnderungSenkrechteExtern : in KartenDatentypen.SenkrechteBasis;
-      TaskExtern : in SystemDatentypen.Task_Enum)
+      ÄnderungSenkrechteExtern : in KartenDatentypen.SenkrechteBasis)
       return KartenDatentypen.SenkrechtePositiv
      with
        Pre => (
@@ -89,8 +82,7 @@ private
    
    function ÜbergangSüden
      (SenkrechteExtern : in KartenDatentypen.SenkrechtePositiv;
-      ÄnderungSenkrechteExtern : in KartenDatentypen.SenkrechteBasis;
-      TaskExtern : in SystemDatentypen.Task_Enum)
+      ÄnderungSenkrechteExtern : in KartenDatentypen.SenkrechteBasis)
       return KartenDatentypen.SenkrechteNatural
      with
        Pre => (
@@ -103,8 +95,7 @@ private
    
    function ÜbergangSüdenNormal
      (SenkrechteExtern : in KartenDatentypen.SenkrechtePositiv;
-      ÄnderungSenkrechteExtern : in KartenDatentypen.SenkrechteBasis;
-      TaskExtern : in SystemDatentypen.Task_Enum)
+      ÄnderungSenkrechteExtern : in KartenDatentypen.SenkrechteBasis)
       return KartenDatentypen.SenkrechtePositiv
      with
        Pre => (

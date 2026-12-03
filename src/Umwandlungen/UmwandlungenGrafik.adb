@@ -1,6 +1,5 @@
 with KartenKonstanten;
 with GrafikRecordKonstanten;
-with SystemDatentypen;
 
 with LeseZeiger;
 
@@ -28,8 +27,7 @@ package body UmwandlungenGrafik is
          for WaagerechteSchleifenwert in -Sichtbereich.Waagerechte .. Sichtbereich.Waagerechte loop
             
             KartenWert := KartenkoordinatenberechnungssystemLogik.Koordinatenberechnung (KoordinatenExtern => ZeigerKoordinatenAlt,
-                                                                                         ÄnderungExtern    => (KartenKonstanten.LeerEbeneÄnderung, SenkrechteSchleifenwert, WaagerechteSchleifenwert),
-                                                                                         TaskExtern        => SystemDatentypen.Grafik_Task_Enum);
+                                                                                         ÄnderungExtern    => (KartenKonstanten.LeerEbeneÄnderung, SenkrechteSchleifenwert, WaagerechteSchleifenwert));
             
             if
               KartenWert.Waagerechte = KartenKonstanten.LeerWaagerechte

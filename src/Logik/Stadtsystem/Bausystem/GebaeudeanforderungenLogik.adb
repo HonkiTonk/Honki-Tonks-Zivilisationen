@@ -1,5 +1,4 @@
 with KartenKonstanten;
-with SystemDatentypen;
 
 with LeseWeltkarte;
 with LeseStadtGebaut;
@@ -106,8 +105,7 @@ package body GebaeudeanforderungenLogik is
          for WaagerechteSchleifenwert in -Stadtumgebung.Waagerechte .. Stadtumgebung.Waagerechte loop
                
             KartenWert := KartenkoordinatenberechnungssystemLogik.Koordinatenberechnung (KoordinatenExtern => Stadtkoordinaten,
-                                                                                                      ÄnderungExtern    => (KartenKonstanten.LeerEbeneÄnderung, SenkrechteSchleifenwert, WaagerechteSchleifenwert),
-                                                                                                      TaskExtern        => SystemDatentypen.Logik_Task_Enum);
+                                                                                         ÄnderungExtern    => (KartenKonstanten.LeerEbeneÄnderung, SenkrechteSchleifenwert, WaagerechteSchleifenwert));
             
             if
               KartenWert.Waagerechte = KartenKonstanten.LeerWaagerechte
@@ -226,8 +224,8 @@ package body GebaeudeanforderungenLogik is
          
          if
            False = LeseGebaeudeDatenbank.RohstoffBenötigt (SpeziesExtern   => SpeziesExtern,
-                                                             IDExtern        => GebäudeIDExtern,
-                                                             RohstoffeExtern => RohstoffeSchleifenwert)
+                                                            IDExtern        => GebäudeIDExtern,
+                                                            RohstoffeExtern => RohstoffeSchleifenwert)
          then
             null;
             

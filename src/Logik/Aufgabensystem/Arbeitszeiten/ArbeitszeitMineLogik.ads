@@ -18,7 +18,7 @@ package ArbeitszeitMineLogik is
                                                             KartenbasisgrundDatentypen.Basisgrund_Tundra_Enum'Range   => 3,
                                                             KartenbasisgrundDatentypen.Basisgrund_Steppe_Enum'Range   => 3,
                                                             KartenbasisgrundDatentypen.Basisgrund_Savanne_Enum'Range  => 3,
-                                                            KartenbasisgrundDatentypen.Basisgrund_Arktis_Enum'Range => 3,
+                                                            KartenbasisgrundDatentypen.Basisgrund_Arktis_Enum'Range   => 3,
                                                             KartenbasisgrundDatentypen.Basisgrund_Hügel_Enum'Range    => 3,
                                                             KartenbasisgrundDatentypen.Basisgrund_Gebirge_Enum'Range  => 5,
                                                             KartenbasisgrundDatentypen.Untereis_Enum                  => 5,

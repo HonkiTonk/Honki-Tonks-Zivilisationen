@@ -1,6 +1,7 @@
 with KartenKonstanten;
 with LadezeitenDatentypen;
 with RohstoffKonstanten;
+with KartenbasisgrundDatentypen;
 
 with SchreibeWeltkarte;
 with LeseWeltkarte;
@@ -24,15 +25,15 @@ package body KartengeneratorKernrohstoffeLogik is
             -- Die beiden Generatoren in einen Zusammenfassen. äöü
             -- Sollte möglich sein mit einer einzelnen Boolean abfrage. äöü
             -- Oder doch nicht so einfach? äöü
-            case
-              KartengeneratorVariablenLogik.RohstoffMehrfachLesen
-            is
-               when True =>
-                  RohstoffMehrfach (KoordinatenExtern => (KartenKonstanten.KernKonstante, SenkrechteSchleifenwert, WaagerechteSchleifenwert));
+            -- case
+            --   KartengeneratorVariablenLogik.RohstoffMehrfachLesen
+            --  is
+            --    when True =>
+            RohstoffMehrfach (KoordinatenExtern => (KartenKonstanten.KernKonstante, SenkrechteSchleifenwert, WaagerechteSchleifenwert));
             
-               when False =>
-                  RohstoffEinmal (KoordinatenExtern => (KartenKonstanten.KernKonstante, SenkrechteSchleifenwert, WaagerechteSchleifenwert));
-            end case;
+            --    when False =>
+            --       RohstoffEinmal (KoordinatenExtern => (KartenKonstanten.KernKonstante, SenkrechteSchleifenwert, WaagerechteSchleifenwert));
+            --   end case;
             
          end loop WaagerechteSchleife;
          
@@ -50,14 +51,24 @@ package body KartengeneratorKernrohstoffeLogik is
    is begin
       
       VorhandenerGrund := LeseWeltkarte.Gesamtgrund (KoordinatenExtern => UmwandlungenRecords.KartenfeldVorhandenNatural (KoordinatenExtern => KoordinatenExtern));
-      VorhandenerFluss := LeseWeltkarte.Fluss (KoordinatenExtern => UmwandlungenRecords.KartenfeldVorhandenNatural (KoordinatenExtern => KoordinatenExtern));
+      
+      case
+        VorhandenerGrund.Basisgrund
+      is
+         when KartenbasisgrundDatentypen.Basisgrund_Kernfläche_Flüssig_Enum'Range =>
+            return;
+            
+         when others =>
+            VorhandenerFluss := LeseWeltkarte.Fluss (KoordinatenExtern => UmwandlungenRecords.KartenfeldVorhandenNatural (KoordinatenExtern => KoordinatenExtern));
+      end case;
       
       RohstoffeSchleife:
       for RohstoffeSchleifenwert in KartenrohstoffeDatentypen.Rohstoffanzahl_Enum'Range loop
          GenerierungSchleife:
          loop
       
-            Rohstoff := ZufallsgeneratorenKartenLogik.KartengeneratorRohstoffe;
+            Rohstoff := ZufallsgeneratorenKartenLogik.KartengeneratorRohstoffbereich (AnfangExtern => KartenrohstoffeDatentypen.Rohstoffe_Mineralien_Erde'First,
+                                                                                      EndeExtern   => KartenrohstoffeDatentypen.Rohstoffe_Mineralien_Erde'Last);
             
             if
               RohstoffKonstanten.BasisgrundRohstoffe (VorhandenerGrund.Basisgrund, Rohstoff) = True
@@ -94,7 +105,8 @@ package body KartengeneratorKernrohstoffeLogik is
          GenerierungSchleife:
          loop
       
-            Rohstoff := ZufallsgeneratorenKartenLogik.KartengeneratorRohstoffe;
+            Rohstoff := ZufallsgeneratorenKartenLogik.KartengeneratorRohstoffbereich (AnfangExtern => KartenrohstoffeDatentypen.Rohstoffe_Mineralien_Erde'First,
+                                                                                      EndeExtern   => KartenrohstoffeDatentypen.Rohstoffe_Mineralien_Erde'Last);
                         
             if
               False = RohstoffeVergleichen (KoordinatenExtern => KoordinatenExtern,

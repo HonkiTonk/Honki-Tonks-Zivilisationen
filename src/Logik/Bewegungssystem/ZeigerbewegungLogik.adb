@@ -1,6 +1,5 @@
 with TextnummernKonstanten;
 with KartenKonstanten;
-with SystemDatentypen;
 with KartenDatentypen;
 
 with LeseWeltkarteneinstellungen;
@@ -48,8 +47,7 @@ package body ZeigerbewegungLogik is
          
       else
          KartenWert := KartenkoordinatenberechnungssystemLogik.Koordinatenberechnung (KoordinatenExtern => BasisKoordinaten,
-                                                                                                   ÄnderungExtern    => Richtung (RichtungExtern),
-                                                                                                   TaskExtern        => SystemDatentypen.Logik_Task_Enum);
+                                                                                      ÄnderungExtern    => Richtung (RichtungExtern));
       end if;
       
       case

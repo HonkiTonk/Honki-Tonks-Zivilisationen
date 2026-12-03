@@ -1,5 +1,4 @@
 with KartenKonstanten;
-with SystemDatentypen;
 with KartenbasisgrundDatentypen;
 
 with LeseWeltkarte;
@@ -183,8 +182,7 @@ package body PassierbarkeitspruefungLogik is
          for WaagerechteSchleifenwert in KartenDatentypen.WaagerechteUmgebungEins'Range loop
             
             Ekropaumgebung := KartenkoordinatenberechnungssystemLogik.Koordinatenberechnung (KoordinatenExtern => NeueKoordinatenExtern,
-                                                                                                          ÄnderungExtern    => (KartenKonstanten.LeerEbeneÄnderung, SenkrechteSchleifenwert, WaagerechteSchleifenwert),
-                                                                                                          TaskExtern        => SystemDatentypen.Logik_Task_Enum);
+                                                                                             ÄnderungExtern    => (KartenKonstanten.LeerEbeneÄnderung, SenkrechteSchleifenwert, WaagerechteSchleifenwert));
             
             case
               Ekropaumgebung.Waagerechte
@@ -229,8 +227,7 @@ package body PassierbarkeitspruefungLogik is
          for WaagerechteSchleifenwert in -Stadtumgebung.Waagerechte .. Stadtumgebung.Waagerechte loop
             
             KartenWert := KartenkoordinatenberechnungssystemLogik.Koordinatenberechnung (KoordinatenExtern => StadtKoordinaten,
-                                                                                                      ÄnderungExtern    => (KartenKonstanten.LeerEbeneÄnderung, SenkrechteSchleifenwert, WaagerechteSchleifenwert),
-                                                                                                      TaskExtern        => SystemDatentypen.Logik_Task_Enum);
+                                                                                         ÄnderungExtern    => (KartenKonstanten.LeerEbeneÄnderung, SenkrechteSchleifenwert, WaagerechteSchleifenwert));
             
             if
               KartenWert.Waagerechte = KartenKonstanten.LeerWaagerechte

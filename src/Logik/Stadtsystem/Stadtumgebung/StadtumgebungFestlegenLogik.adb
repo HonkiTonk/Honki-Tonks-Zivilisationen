@@ -1,6 +1,5 @@
 with KartenKonstanten;
 with KartenRecordKonstanten;
-with SystemDatentypen;
 
 with SchreibeWeltkarte;
 with SchreibeStadtGebaut;
@@ -55,8 +54,7 @@ package body StadtumgebungFestlegenLogik is
          for WaagerechteSchleifenwert in KartenDatentypen.WaagerechteUmgebungDrei'Range loop
             
             KartenWert := KartenkoordinatenberechnungssystemLogik.Koordinatenberechnung (KoordinatenExtern => Stadtkoordinaten,
-                                                                                                      ÄnderungExtern    => (KartenKonstanten.LeerEbeneÄnderung, SenkrechteSchleifenwert, WaagerechteSchleifenwert),
-                                                                                                      TaskExtern        => SystemDatentypen.Logik_Task_Enum);
+                                                                                         ÄnderungExtern    => (KartenKonstanten.LeerEbeneÄnderung, SenkrechteSchleifenwert, WaagerechteSchleifenwert));
             
             if
               KartenWert.Waagerechte = KartenKonstanten.LeerWaagerechte
@@ -170,8 +168,7 @@ package body StadtumgebungFestlegenLogik is
             for WaagerechteSchleifenwert in KartenDatentypen.WaagerechteUmgebungEins'Range loop
                
                BelegungKartenwert := KartenkoordinatenberechnungssystemLogik.Koordinatenberechnung (KoordinatenExtern => KoordinatenExtern,
-                                                                                                                 ÄnderungExtern    => (EbeneSchleifenwert, SenkrechteSchleifenwert, WaagerechteSchleifenwert),
-                                                                                                                 TaskExtern        => SystemDatentypen.Logik_Task_Enum);
+                                                                                                    ÄnderungExtern    => (EbeneSchleifenwert, SenkrechteSchleifenwert, WaagerechteSchleifenwert));
                
                if
                  BelegungKartenwert.Waagerechte = KartenKonstanten.LeerWaagerechte
@@ -232,8 +229,7 @@ package body StadtumgebungFestlegenLogik is
             else
                UmgebendesKartenwert
                  := KartenkoordinatenberechnungssystemLogik.Koordinatenberechnung (KoordinatenExtern => KoordinatenExtern,
-                                                                                                ÄnderungExtern    => (KartenKonstanten.LeerEbeneÄnderung, SenkrechteSchleifenwert, WaagerechteSchleifenwert),
-                                                                                                TaskExtern        => SystemDatentypen.Logik_Task_Enum);
+                                                                                   ÄnderungExtern    => (KartenKonstanten.LeerEbeneÄnderung, SenkrechteSchleifenwert, WaagerechteSchleifenwert));
 
                case
                  UmgebendesKartenwert.Waagerechte

@@ -6,7 +6,6 @@ with Views;
 with ViewKonstanten;
 with KartenDatentypen;
 with GrafikKonstanten;
-with SystemDatentypen;
 with InteraktionAuswahl;
 with KartenRecordKonstanten;
 
@@ -83,8 +82,7 @@ package body ZeigerplatzierungGrafik is
       end if;
       
       KartenWert := KartenkoordinatenberechnungssystemLogik.Koordinatenberechnung (KoordinatenExtern => LeseZeiger.KoordinatenAlt (SpeziesExtern => SpeziesExtern),
-                                                                                                ÄnderungExtern    => (KartenKonstanten.LeerEbeneÄnderung, Kartenänderung.Senkrechte, Kartenänderung.Waagerechte),
-                                                                                                TaskExtern        => SystemDatentypen.Grafik_Task_Enum);
+                                                                                   ÄnderungExtern    => (KartenKonstanten.LeerEbeneÄnderung, Kartenänderung.Senkrechte, Kartenänderung.Waagerechte));
       
       case
         KartenWert.Ebene

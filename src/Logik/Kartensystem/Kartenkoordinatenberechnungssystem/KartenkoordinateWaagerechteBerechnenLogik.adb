@@ -1,11 +1,12 @@
 with KartenKonstanten;
 
+with KartenkoordinatenWerteLogik;
+
 package body KartenkoordinateWaagerechteBerechnenLogik is
 
    function KartenkoordinateWaagerechteBerechnen
      (WaagerechteExtern : in KartenDatentypen.WaagerechtePositiv;
-      ÄnderungWaagerechteExtern : in KartenDatentypen.WaagerechteBasis;
-      TaskExtern : in SystemDatentypen.Task_Enum)
+      ÄnderungWaagerechteExtern : in KartenDatentypen.WaagerechteBasis)
       return KartenDatentypen.WaagerechteNatural
    is begin
       
@@ -13,15 +14,13 @@ package body KartenkoordinateWaagerechteBerechnenLogik is
         WaagerechteExtern + ÄnderungWaagerechteExtern < KartenKonstanten.AnfangWaagerechte
       then
          return ÜbergangWesten (WaagerechteExtern         => WaagerechteExtern,
-                                 ÄnderungWaagerechteExtern => ÄnderungWaagerechteExtern,
-                                 TaskExtern    => TaskExtern);
+                                 ÄnderungWaagerechteExtern => ÄnderungWaagerechteExtern);
         
       elsif
         WaagerechteExtern + ÄnderungWaagerechteExtern > LeseWeltkarteneinstellungen.Waagerechte
       then
          return ÜbergangOsten (WaagerechteExtern         => WaagerechteExtern,
-                                ÄnderungWaagerechteExtern => ÄnderungWaagerechteExtern,
-                                TaskExtern    => TaskExtern);
+                                ÄnderungWaagerechteExtern => ÄnderungWaagerechteExtern);
          
       else
          return WaagerechteExtern + ÄnderungWaagerechteExtern;
@@ -33,33 +32,29 @@ package body KartenkoordinateWaagerechteBerechnenLogik is
    
    function ÜbergangWesten
      (WaagerechteExtern : in KartenDatentypen.WaagerechtePositiv;
-      ÄnderungWaagerechteExtern : in KartenDatentypen.WaagerechteBasis;
-      TaskExtern : in SystemDatentypen.Task_Enum)
+      ÄnderungWaagerechteExtern : in KartenDatentypen.WaagerechteBasis)
       return KartenDatentypen.WaagerechteNatural
    is begin
       
-      Kartenart (TaskExtern) := LeseWeltkarteneinstellungen.WaagerechteWesten;
+      Kartenart := LeseWeltkarteneinstellungen.WaagerechteWesten;
       
       case
-        Kartenart (TaskExtern)
+        Kartenart
       is
          when KartenartDatentypen.Waagerechte_Übergangslos_Enum =>
             return KartenKonstanten.LeerWaagerechte;
             
          when KartenartDatentypen.Waagerechte_Übergang_Enum | KartenartDatentypen.Waagerechte_Verschobener_Übergang_Enum =>
-            KartenkoordinatenWerteLogik.WaagerechteVerschiebungSchreiben (TaskExtern   => TaskExtern,
-                                                                     ÜbergangExtern      => Kartenart (TaskExtern));
+            KartenkoordinatenWerteLogik.WaagerechteVerschiebungSchreiben (ÜbergangExtern => Kartenart);
             
             return ÜbergangWestenNormal (WaagerechteExtern         => WaagerechteExtern,
-                                          ÄnderungWaagerechteExtern => ÄnderungWaagerechteExtern,
-                                          TaskExtern    => TaskExtern);
+                                          ÄnderungWaagerechteExtern => ÄnderungWaagerechteExtern);
             
          when KartenartDatentypen.Waagerechte_Rückwärts_Verschobener_Übergang_Enum =>
-            KartenkoordinatenWerteLogik.WaagerechteVerschiebungSchreiben (TaskExtern   => TaskExtern,
-                                                                     ÜbergangExtern      => Kartenart (TaskExtern));
+            KartenkoordinatenWerteLogik.WaagerechteVerschiebungSchreiben (ÜbergangExtern => Kartenart);
       
             return ÜbergangWestenRückwärts (WaagerechteExtern         => WaagerechteExtern,
-                                               ÄnderungWaagerechteExtern => ÄnderungWaagerechteExtern);
+                                            ÄnderungWaagerechteExtern => ÄnderungWaagerechteExtern);
       end case;
       
    end ÜbergangWesten;
@@ -68,21 +63,20 @@ package body KartenkoordinateWaagerechteBerechnenLogik is
    
    function ÜbergangWestenNormal
      (WaagerechteExtern : in KartenDatentypen.WaagerechtePositiv;
-      ÄnderungWaagerechteExtern : in KartenDatentypen.WaagerechteBasis;
-      TaskExtern : in SystemDatentypen.Task_Enum)
+      ÄnderungWaagerechteExtern : in KartenDatentypen.WaagerechteBasis)
       return KartenDatentypen.WaagerechtePositiv
    is begin
       
-      ÜberhangWaagerechte (TaskExtern) := Integer (WaagerechteExtern + ÄnderungWaagerechteExtern + LeseWeltkarteneinstellungen.Waagerechte);
+      ÜberhangWaagerechte := Integer (WaagerechteExtern + ÄnderungWaagerechteExtern + LeseWeltkarteneinstellungen.Waagerechte);
          
       WaagerechteKleinerSchleife:
-      while ÜberhangWaagerechte (TaskExtern) < Positive (KartenKonstanten.AnfangWaagerechte) loop
+      while ÜberhangWaagerechte < Positive (KartenKonstanten.AnfangWaagerechte) loop
             
-         ÜberhangWaagerechte (TaskExtern) := ÜberhangWaagerechte (TaskExtern) + Positive (LeseWeltkarteneinstellungen.Waagerechte);
+         ÜberhangWaagerechte := ÜberhangWaagerechte + Positive (LeseWeltkarteneinstellungen.Waagerechte);
 
       end loop WaagerechteKleinerSchleife;
          
-      return KartenDatentypen.WaagerechtePositiv (ÜberhangWaagerechte (TaskExtern));
+      return KartenDatentypen.WaagerechtePositiv (ÜberhangWaagerechte);
       
    end ÜbergangWestenNormal;
    
@@ -109,30 +103,26 @@ package body KartenkoordinateWaagerechteBerechnenLogik is
    
    function ÜbergangOsten
      (WaagerechteExtern : in KartenDatentypen.WaagerechtePositiv;
-      ÄnderungWaagerechteExtern : in KartenDatentypen.WaagerechteBasis;
-      TaskExtern : in SystemDatentypen.Task_Enum)
+      ÄnderungWaagerechteExtern : in KartenDatentypen.WaagerechteBasis)
       return KartenDatentypen.WaagerechteNatural
    is begin
       
-      Kartenart (TaskExtern) := LeseWeltkarteneinstellungen.WaagerechteOsten;
+      Kartenart := LeseWeltkarteneinstellungen.WaagerechteOsten;
       
       case
-        Kartenart (TaskExtern)
+        Kartenart
       is
          when KartenartDatentypen.Waagerechte_Übergangslos_Enum =>
             return KartenKonstanten.LeerWaagerechte;
             
          when KartenartDatentypen.Waagerechte_Übergang_Enum | KartenartDatentypen.Waagerechte_Verschobener_Übergang_Enum =>
-            KartenkoordinatenWerteLogik.WaagerechteVerschiebungSchreiben (TaskExtern     => TaskExtern,
-                                                                     ÜbergangExtern => Kartenart (TaskExtern));
+            KartenkoordinatenWerteLogik.WaagerechteVerschiebungSchreiben (ÜbergangExtern => Kartenart);
             
             return ÜbergangOstenNormal (WaagerechteExtern         => WaagerechteExtern,
-                                         ÄnderungWaagerechteExtern => ÄnderungWaagerechteExtern,
-                                         TaskExtern    => TaskExtern);
+                                         ÄnderungWaagerechteExtern => ÄnderungWaagerechteExtern);
             
          when KartenartDatentypen.Waagerechte_Rückwärts_Verschobener_Übergang_Enum =>
-            KartenkoordinatenWerteLogik.WaagerechteVerschiebungSchreiben (TaskExtern     => TaskExtern,
-                                                                     ÜbergangExtern => Kartenart (TaskExtern));
+            KartenkoordinatenWerteLogik.WaagerechteVerschiebungSchreiben (ÜbergangExtern => Kartenart);
       
             return ÜbergangOstenRückwärts (WaagerechteExtern         => WaagerechteExtern,
                                               ÄnderungWaagerechteExtern => ÄnderungWaagerechteExtern);
@@ -144,21 +134,20 @@ package body KartenkoordinateWaagerechteBerechnenLogik is
    
    function ÜbergangOstenNormal
      (WaagerechteExtern : in KartenDatentypen.WaagerechtePositiv;
-      ÄnderungWaagerechteExtern : in KartenDatentypen.WaagerechteBasis;
-      TaskExtern : in SystemDatentypen.Task_Enum)
+      ÄnderungWaagerechteExtern : in KartenDatentypen.WaagerechteBasis)
       return KartenDatentypen.WaagerechtePositiv
    is begin
       
-      ÜberhangWaagerechte (TaskExtern) := Positive (WaagerechteExtern + ÄnderungWaagerechteExtern - LeseWeltkarteneinstellungen.Waagerechte);
+      ÜberhangWaagerechte := Positive (WaagerechteExtern + ÄnderungWaagerechteExtern - LeseWeltkarteneinstellungen.Waagerechte);
          
       WaagerechteGrößerSchleife:
-      while ÜberhangWaagerechte (TaskExtern) > Positive (LeseWeltkarteneinstellungen.Waagerechte) loop
+      while ÜberhangWaagerechte > Positive (LeseWeltkarteneinstellungen.Waagerechte) loop
             
-         ÜberhangWaagerechte (TaskExtern) := ÜberhangWaagerechte (TaskExtern) - Positive (LeseWeltkarteneinstellungen.Waagerechte);
+         ÜberhangWaagerechte := ÜberhangWaagerechte - Positive (LeseWeltkarteneinstellungen.Waagerechte);
             
       end loop WaagerechteGrößerSchleife;
          
-      return KartenDatentypen.WaagerechtePositiv (ÜberhangWaagerechte (TaskExtern));
+      return KartenDatentypen.WaagerechtePositiv (ÜberhangWaagerechte);
       
    end ÜbergangOstenNormal;
    

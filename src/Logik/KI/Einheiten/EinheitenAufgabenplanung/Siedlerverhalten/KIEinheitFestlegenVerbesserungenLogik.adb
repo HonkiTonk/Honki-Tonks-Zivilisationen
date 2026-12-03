@@ -1,7 +1,6 @@
 with KartenverbesserungDatentypen;
 with KartenRecordKonstanten;
 with KartenKonstanten;
-with SystemDatentypen;
 
 with LeseStadtGebaut;
 with SchreibeEinheitenGebaut;
@@ -120,8 +119,7 @@ package body KIEinheitFestlegenVerbesserungenLogik is
             for WaagerechteSchleifenwert in KartenDatentypen.WaagerechteUmgebungEins'Range loop
                
                VerbesserungKoordinaten := KartenkoordinatenberechnungssystemLogik.Koordinatenberechnung (KoordinatenExtern => EinheitKoordinaten,
-                                                                                                                      ÄnderungExtern    => (EbeneSchleifenwert, SenkrechteSchleifenwert, WaagerechteSchleifenwert),
-                                                                                                                      TaskExtern        => SystemDatentypen.Logik_Task_Enum);
+                                                                                                         ÄnderungExtern    => (EbeneSchleifenwert, SenkrechteSchleifenwert, WaagerechteSchleifenwert));
                
                if
                  VerbesserungKoordinaten.Waagerechte = KartenKonstanten.LeerWaagerechte
@@ -174,8 +172,7 @@ package body KIEinheitFestlegenVerbesserungenLogik is
             -- else
             VerbesserungKoordinaten
               := KartenkoordinatenberechnungssystemLogik.Koordinatenberechnung (KoordinatenExtern => StadtKoordinaten,
-                                                                                             ÄnderungExtern    => (KartenKonstanten.LeerEbeneÄnderung, SenkrechteSchleifenwert, WaagerechteSchleifenwert),
-                                                                                             TaskExtern        => SystemDatentypen.Logik_Task_Enum);
+                                                                                ÄnderungExtern    => (KartenKonstanten.LeerEbeneÄnderung, SenkrechteSchleifenwert, WaagerechteSchleifenwert));
             
             if
               VerbesserungKoordinaten.Waagerechte = KartenKonstanten.LeerWaagerechte

@@ -1,6 +1,5 @@
 with KartenKonstanten;
 with StadtDatentypen;
-with SystemDatentypen;
 
 with SchreibeStadtGebaut;
 with LeseStadtGebaut;
@@ -73,8 +72,7 @@ package body FelderbewirtschaftungLogik is
          for WaagerechteSchleifenwert in -NutzbarerBereich.Waagerechte .. NutzbarerBereich.Waagerechte loop
             
             Kartenwert := KartenkoordinatenberechnungssystemLogik.Koordinatenberechnung (KoordinatenExtern => Stadtkoordinaten,
-                                                                                                      ÄnderungExtern    => (KartenKonstanten.LeerEbeneÄnderung, SenkrechteSchleifenwert, WaagerechteSchleifenwert),
-                                                                                                      TaskExtern        => SystemDatentypen.Logik_Task_Enum);
+                                                                                         ÄnderungExtern    => (KartenKonstanten.LeerEbeneÄnderung, SenkrechteSchleifenwert, WaagerechteSchleifenwert));
             
             Bewertung := ProduktionDatentypen.Stadtproduktion'First;
             

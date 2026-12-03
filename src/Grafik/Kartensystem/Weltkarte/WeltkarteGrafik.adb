@@ -5,7 +5,6 @@ with GrafikKonstanten;
 with ViewKonstanten;
 with EinheitenKonstanten;
 with KartenverbesserungDatentypen;
-with SystemDatentypen;
 
 with LeseWeltkarte;
 with LeseZeiger;
@@ -41,8 +40,7 @@ package body WeltkarteGrafik is
          for WaagerechteSchleifenwert in -Sichtbereich.Waagerechte .. Sichtbereich.Waagerechte loop
             
             KartenWert := KartenkoordinatenberechnungssystemLogik.Koordinatenberechnung (KoordinatenExtern => ZeigerKoordinatenAlt,
-                                                                                         ÄnderungExtern    => (KartenKonstanten.LeerEbeneÄnderung, SenkrechteSchleifenwert, WaagerechteSchleifenwert),
-                                                                                         TaskExtern        => SystemDatentypen.Grafik_Task_Enum);
+                                                                                         ÄnderungExtern    => (KartenKonstanten.LeerEbeneÄnderung, SenkrechteSchleifenwert, WaagerechteSchleifenwert));
             
             if
               KartenWert.Waagerechte = KartenKonstanten.LeerWaagerechte
@@ -96,8 +94,7 @@ package body WeltkarteGrafik is
          for WaagerechteSchleifenwert in -Sichtbereich.Waagerechte .. Sichtbereich.Waagerechte loop
             
             KartenWert := KartenkoordinatenberechnungssystemLogik.KoordinatenberechnungEbenenfest (KoordinatenExtern => ZeigerKoordinatenAlt,
-                                                                                                   ÄnderungExtern    => (SenkrechteSchleifenwert, WaagerechteSchleifenwert),
-                                                                                                   TaskExtern        => SystemDatentypen.Grafik_Task_Enum);
+                                                                                                   ÄnderungExtern    => (SenkrechteSchleifenwert, WaagerechteSchleifenwert));
             
             if
               KartenWert.Waagerechte = KartenKonstanten.LeerWaagerechte

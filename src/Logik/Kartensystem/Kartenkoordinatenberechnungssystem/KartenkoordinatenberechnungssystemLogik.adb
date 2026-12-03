@@ -11,111 +11,12 @@ package body KartenkoordinatenberechnungssystemLogik is
 
    function Koordinatenberechnung
      (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
-      ÄnderungExtern : in KartenRecords.KartenfeldRecord;
-      TaskExtern : in SystemDatentypen.Task_Enum)
+      ÄnderungExtern : in KartenRecords.KartenfeldRecord)
       return KartenRecords.KartenfeldNaturalRecord
-   is
-      use type KartenRecords.KartenfeldNaturalRecord;
-   begin
+   is begin
       
-      if
-        KoordinatenExtern = KartenRecordKonstanten.LeerKoordinate
-      then
-         return KartenRecordKonstanten.LeerKoordinate;
-         
-      else
-         null;
-      end if;
-      
-      case
-        ÄnderungExtern.Ebene
-      is
-         when KartenKonstanten.LeerEbeneÄnderung =>
-            NeueKoordinate (TaskExtern).Ebene := KoordinatenExtern.Ebene;
-            
-         when others =>
-            NeueKoordinate (TaskExtern).Ebene := KartenkoordinateEbeneBerechnenLogik.KartenkoordinateEbeneBerechnen (EbeneExtern         => KoordinatenExtern.Ebene,
-                                                                                                                     ÄnderungEbeneExtern => ÄnderungExtern.Ebene,
-                                                                                                                     TaskExtern          => TaskExtern);
-            
-            if
-              NeueKoordinate (TaskExtern).Ebene = KartenKonstanten.LeerEbene
-            then
-               return KartenRecordKonstanten.LeerKoordinate;
-            else
-               null;
-            end if;
-      end case;
-      
-      KartenkoordinatenWerteLogik.SenkrechteVerschiebungSchreiben (TaskExtern     => TaskExtern,
-                                                                   ÜbergangExtern => KartenartDatentypen.Senkrechte_Übergangslos_Enum);
-      
-      case
-        ÄnderungExtern.Senkrechte
-      is
-         when KartenKonstanten.LeerSenkrechteÄnderung =>
-            NeueKoordinate (TaskExtern).Senkrechte := KoordinatenExtern.Senkrechte;
-            
-         when others =>
-            NeueKoordinate (TaskExtern).Senkrechte := KartenkoordinateSenkrechteBerechnenLogik.KartenkoordinateSenkrechteBerechnen (SenkrechteExtern         => KoordinatenExtern.Senkrechte,
-                                                                                                                                    ÄnderungSenkrechteExtern => ÄnderungExtern.Senkrechte,
-                                                                                                                                    TaskExtern               => TaskExtern);
-      
-            if
-              NeueKoordinate (TaskExtern).Senkrechte = KartenKonstanten.LeerSenkrechte
-            then
-               return KartenRecordKonstanten.LeerKoordinate;
-            
-            else
-               null;
-            end if;
-      end case;
-      
-      KartenkoordinatenWerteLogik.WaagerechteVerschiebungSchreiben (TaskExtern     => TaskExtern,
-                                                                    ÜbergangExtern => KartenartDatentypen.Waagerechte_Übergangslos_Enum);
-            
-      case
-        ÄnderungExtern.Waagerechte
-      is
-         when KartenKonstanten.LeerWaagerechteÄnderung =>
-            NeueKoordinate (TaskExtern).Waagerechte := KoordinatenExtern.Waagerechte;
-            
-         when others =>
-            NeueKoordinate (TaskExtern).Waagerechte := KartenkoordinateWaagerechteBerechnenLogik.KartenkoordinateWaagerechteBerechnen (WaagerechteExtern         => KoordinatenExtern.Waagerechte,
-                                                                                                                                       ÄnderungWaagerechteExtern => ÄnderungExtern.Waagerechte,
-                                                                                                                                       TaskExtern                => TaskExtern);
-            
-            if
-              NeueKoordinate (TaskExtern).Waagerechte = KartenKonstanten.LeerWaagerechte
-            then
-               return KartenRecordKonstanten.LeerKoordinate;
-                  
-            else
-               null;
-            end if;
-      end case;
-      
-      case
-        KartenkoordinatenWerteLogik.SenkrechteVerschiebungLesen (TaskExtern => TaskExtern)
-      is
-         when KartenartDatentypen.Senkrechte_Übergangslos_Enum | KartenartDatentypen.Senkrechte_Übergang_Enum =>
-            null;
-            
-         when KartenartDatentypen.Senkrechte_Rückwärts_Verschobener_Übergang_Enum | KartenartDatentypen.Senkrechte_Verschobener_Übergang_Enum =>
-            NeueKoordinate (TaskExtern).Waagerechte := KartenkoordinateWaagerechteBerechnenLogik.WaagerechteVerschieben (WaagerechteExtern => NeueKoordinate (TaskExtern).Waagerechte);
-      end case;
-      
-      case
-        KartenkoordinatenWerteLogik.WaagerechteVerschiebungLesen (TaskExtern => TaskExtern)
-      is
-         when KartenartDatentypen.Waagerechte_Übergangslos_Enum | KartenartDatentypen.Waagerechte_Übergang_Enum =>
-            null;
-            
-         when KartenartDatentypen.Waagerechte_Rückwärts_Verschobener_Übergang_Enum | KartenartDatentypen.Waagerechte_Verschobener_Übergang_Enum =>
-            NeueKoordinate (TaskExtern).Senkrechte := KartenkoordinateSenkrechteBerechnenLogik.SenkrechteVerschieben (SenkrechteExtern => NeueKoordinate (TaskExtern).Senkrechte);
-      end case;
-      
-      return NeueKoordinate (TaskExtern);
+      return Berechnen.Berechnungen (KoordinatenExtern => KoordinatenExtern,
+                                     ÄnderungExtern    => ÄnderungExtern);
       
    end Koordinatenberechnung;
    
@@ -123,14 +24,12 @@ package body KartenkoordinatenberechnungssystemLogik is
    
    function KoordinatenberechnungEbenenfest
      (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
-      ÄnderungExtern : in KartenRecords.KartenfeldumgebungRecord;
-      TaskExtern : in SystemDatentypen.Task_Enum)
+      ÄnderungExtern : in KartenRecords.KartenfeldumgebungRecord)
       return KartenRecords.KartenfeldNaturalRecord
    is begin
       
-      return Koordinatenberechnung (KoordinatenExtern => KoordinatenExtern,
-                                    ÄnderungExtern    => (KartenKonstanten.LeerEbeneÄnderung, ÄnderungExtern.Senkrechte, ÄnderungExtern.Waagerechte),
-                                    TaskExtern        => TaskExtern);
+      return Berechnen.Berechnungen (KoordinatenExtern => KoordinatenExtern,
+                                     ÄnderungExtern    => (KartenKonstanten.LeerEbeneÄnderung, ÄnderungExtern.Senkrechte, ÄnderungExtern.Waagerechte));
       
    end KoordinatenberechnungEbenenfest;
    
@@ -138,15 +37,123 @@ package body KartenkoordinatenberechnungssystemLogik is
    
    function KoordinatenberechnungUmgebungfest
      (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
-      ÄnderungExtern : in KartenDatentypen.EbeneBasis;
-      TaskExtern : in SystemDatentypen.Task_Enum)
+      ÄnderungExtern : in KartenDatentypen.EbeneBasis)
       return KartenRecords.KartenfeldNaturalRecord
    is begin
       
-      return Koordinatenberechnung (KoordinatenExtern => KoordinatenExtern,
-                                    ÄnderungExtern    => (ÄnderungExtern, KartenKonstanten.LeerSenkrechteÄnderung, KartenKonstanten.LeerWaagerechte),
-                                    TaskExtern        => TaskExtern);
+      return Berechnen.Berechnungen (KoordinatenExtern => KoordinatenExtern,
+                                     ÄnderungExtern    => (ÄnderungExtern, KartenKonstanten.LeerSenkrechteÄnderung, KartenKonstanten.LeerWaagerechte));
       
    end KoordinatenberechnungUmgebungfest;
+   
+   
+   
+   protected body Berechnen is
+      
+      function Berechnungen
+        (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+         ÄnderungExtern : in KartenRecords.KartenfeldRecord)
+         return KartenRecords.KartenfeldNaturalRecord
+      is
+         use type KartenRecords.KartenfeldNaturalRecord;
+      begin
+      
+         if
+           KoordinatenExtern = KartenRecordKonstanten.LeerKoordinate
+         then
+            return KartenRecordKonstanten.LeerKoordinate;
+         
+         else
+            null;
+         end if;
+      
+         case
+           ÄnderungExtern.Ebene
+         is
+            when KartenKonstanten.LeerEbeneÄnderung =>
+               NeueKoordinate.Ebene := KoordinatenExtern.Ebene;
+            
+            when others =>
+               NeueKoordinate.Ebene := KartenkoordinateEbeneBerechnenLogik.KartenkoordinateEbeneBerechnen (EbeneExtern         => KoordinatenExtern.Ebene,
+                                                                                                           ÄnderungEbeneExtern => ÄnderungExtern.Ebene);
+            
+               if
+                 NeueKoordinate.Ebene = KartenKonstanten.LeerEbene
+               then
+                  return KartenRecordKonstanten.LeerKoordinate;
+               else
+                  null;
+               end if;
+         end case;
+      
+         KartenkoordinatenWerteLogik.SenkrechteVerschiebungSchreiben (ÜbergangExtern => KartenartDatentypen.Senkrechte_Übergangslos_Enum);
+      
+         case
+           ÄnderungExtern.Senkrechte
+         is
+            when KartenKonstanten.LeerSenkrechteÄnderung =>
+               NeueKoordinate.Senkrechte := KoordinatenExtern.Senkrechte;
+            
+            when others =>
+               NeueKoordinate.Senkrechte := KartenkoordinateSenkrechteBerechnenLogik.KartenkoordinateSenkrechteBerechnen (SenkrechteExtern         => KoordinatenExtern.Senkrechte,
+                                                                                                                          ÄnderungSenkrechteExtern => ÄnderungExtern.Senkrechte);
+      
+               if
+                 NeueKoordinate.Senkrechte = KartenKonstanten.LeerSenkrechte
+               then
+                  return KartenRecordKonstanten.LeerKoordinate;
+            
+               else
+                  null;
+               end if;
+         end case;
+      
+         KartenkoordinatenWerteLogik.WaagerechteVerschiebungSchreiben (ÜbergangExtern => KartenartDatentypen.Waagerechte_Übergangslos_Enum);
+            
+         case
+           ÄnderungExtern.Waagerechte
+         is
+            when KartenKonstanten.LeerWaagerechteÄnderung =>
+               NeueKoordinate.Waagerechte := KoordinatenExtern.Waagerechte;
+            
+            when others =>
+               NeueKoordinate.Waagerechte := KartenkoordinateWaagerechteBerechnenLogik.KartenkoordinateWaagerechteBerechnen (WaagerechteExtern         => KoordinatenExtern.Waagerechte,
+                                                                                                                             ÄnderungWaagerechteExtern => ÄnderungExtern.Waagerechte);
+            
+               if
+                 NeueKoordinate.Waagerechte = KartenKonstanten.LeerWaagerechte
+               then
+                  return KartenRecordKonstanten.LeerKoordinate;
+                  
+               else
+                  null;
+               end if;
+         end case;
+      
+         case
+           KartenkoordinatenWerteLogik.SenkrechteVerschiebungLesen
+         is
+            when KartenartDatentypen.Senkrechte_Übergangslos_Enum | KartenartDatentypen.Senkrechte_Übergang_Enum =>
+               null;
+            
+            when KartenartDatentypen.Senkrechte_Rückwärts_Verschobener_Übergang_Enum | KartenartDatentypen.Senkrechte_Verschobener_Übergang_Enum =>
+               NeueKoordinate.Waagerechte := KartenkoordinateWaagerechteBerechnenLogik.WaagerechteVerschieben (WaagerechteExtern => NeueKoordinate.Waagerechte);
+         end case;
+      
+         case
+           KartenkoordinatenWerteLogik.WaagerechteVerschiebungLesen
+         is
+            when KartenartDatentypen.Waagerechte_Übergangslos_Enum | KartenartDatentypen.Waagerechte_Übergang_Enum =>
+               null;
+            
+            when KartenartDatentypen.Waagerechte_Rückwärts_Verschobener_Übergang_Enum | KartenartDatentypen.Waagerechte_Verschobener_Übergang_Enum =>
+               NeueKoordinate.Senkrechte := KartenkoordinateSenkrechteBerechnenLogik.SenkrechteVerschieben (SenkrechteExtern => NeueKoordinate.Senkrechte);
+         end case;
+      
+         return NeueKoordinate;
+      
+      end Berechnungen;
+      
+   end Berechnen;
 
 end KartenkoordinatenberechnungssystemLogik;

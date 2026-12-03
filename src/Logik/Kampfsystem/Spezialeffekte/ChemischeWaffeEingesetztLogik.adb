@@ -50,8 +50,7 @@ package body ChemischeWaffeEingesetztLogik is
             for WaagerechteSchleifenwert in Gefahrenbereich.WaagerechteAnfang .. Gefahrenbereich.WaagerechteEnde loop
 
                Kartenwert := KartenkoordinatenberechnungssystemLogik.Koordinatenberechnung (KoordinatenExtern => (EbeneSchleifenwert, Koordinaten.Senkrechte, Koordinaten.Waagerechte),
-                                                                                                         ÄnderungExtern    => (KartenKonstanten.LeerEbeneÄnderung, SenkrechteSchleifenwert, WaagerechteSchleifenwert),
-                                                                                                         TaskExtern        => SystemDatentypen.Logik_Task_Enum);
+                                                                                            ÄnderungExtern    => (KartenKonstanten.LeerEbeneÄnderung, SenkrechteSchleifenwert, WaagerechteSchleifenwert));
                
                case
                  Kartenwert.Ebene
@@ -150,8 +149,7 @@ package body ChemischeWaffeEingesetztLogik is
          for WaagerechteSchleifenwert in KartenDatentypen.WaagerechteUmgebungEins'Range loop
 
             KartenwertFluss := KartenkoordinatenberechnungssystemLogik.Koordinatenberechnung (KoordinatenExtern => KoordinatenExtern,
-                                                                                                           ÄnderungExtern    => (KartenKonstanten.LeerEbeneÄnderung, SenkrechteSchleifenwert, WaagerechteSchleifenwert),
-                                                                                                           TaskExtern        => SystemDatentypen.Logik_Task_Enum);
+                                                                                              ÄnderungExtern    => (KartenKonstanten.LeerEbeneÄnderung, SenkrechteSchleifenwert, WaagerechteSchleifenwert));
                
             if
               KartenwertFluss.Ebene = KartenKonstanten.LeerEbene

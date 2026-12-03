@@ -38,8 +38,7 @@ package body KIEinheitSuchenLogik is
             for WaagerechteSchleifenwert in -WaagerechtePrüfen .. WaagerechtePrüfen loop
             
                KartenWert := KartenkoordinatenberechnungssystemLogik.Koordinatenberechnung (KoordinatenExtern => Einheitenkoordinaten,
-                                                                                                         ÄnderungExtern    => (KartenKonstanten.LeerEbeneÄnderung, SenkrechteSchleifenwert, WaagerechteSchleifenwert),
-                                                                                                         TaskExtern        => SystemDatentypen.Logik_Task_Enum);
+                                                                                            ÄnderungExtern    => (KartenKonstanten.LeerEbeneÄnderung, SenkrechteSchleifenwert, WaagerechteSchleifenwert));
             
                if
                  KartenWert.Waagerechte = KartenKonstanten.LeerWaagerechte

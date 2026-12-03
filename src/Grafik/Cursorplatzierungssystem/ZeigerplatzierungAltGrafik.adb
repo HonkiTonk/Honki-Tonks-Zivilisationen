@@ -8,7 +8,6 @@ with Views;
 with EinheitenKonstanten;
 with ViewKonstanten;
 with GrafikKonstanten;
-with SystemDatentypen;
 with InteraktionAuswahl;
 
 with LeseZeiger;
@@ -91,7 +90,7 @@ package body ZeigerplatzierungAltGrafik is
                                                                  view         => Views.WeltkarteAccesse (ViewKonstanten.WeltKarte));
       
       SchreibeZeiger.EbeneAlt (SpeziesExtern => EinheitSpeziesNummerExtern.Spezies,
-                                EbeneExtern  => LeseZeiger.EbeneAktuell (SpeziesExtern => EinheitSpeziesNummerExtern.Spezies));
+                               EbeneExtern  => LeseZeiger.EbeneAktuell (SpeziesExtern => EinheitSpeziesNummerExtern.Spezies));
       
       case
         EinheitSpeziesNummerExtern.Nummer
@@ -113,17 +112,16 @@ package body ZeigerplatzierungAltGrafik is
             
          when True =>
             Koordinatenänderung.Senkrechte := AlteSenkrechteFestlegen (MauspositionExtern => Mausposition,
-                                                                SenkrechteAltExtern    => LeseZeiger.SenkrechteAlt (SpeziesExtern => EinheitSpeziesNummerExtern.Spezies));
+                                                                        SenkrechteAltExtern    => LeseZeiger.SenkrechteAlt (SpeziesExtern => EinheitSpeziesNummerExtern.Spezies));
             
             Koordinatenänderung.Waagerechte := AlteWaagerechteFestlegen (MausachseExtern => Mausposition.x,
-                                                                WaagerechteAltExtern => LeseZeiger.WaagerechteAlt (SpeziesExtern => EinheitSpeziesNummerExtern.Spezies));
+                                                                          WaagerechteAltExtern => LeseZeiger.WaagerechteAlt (SpeziesExtern => EinheitSpeziesNummerExtern.Spezies));
       end case;
       
       Koordinatenänderung.Ebene := KartenKonstanten.LeerEbeneÄnderung;
       
       Kartenwert := KartenkoordinatenberechnungssystemLogik.Koordinatenberechnung (KoordinatenExtern => LeseZeiger.KoordinatenAlt (SpeziesExtern => EinheitSpeziesNummerExtern.Spezies),
-                                                                                                ÄnderungExtern    => Koordinatenänderung,
-                                                                                                TaskExtern        => SystemDatentypen.Grafik_Task_Enum);
+                                                                                   ÄnderungExtern    => Koordinatenänderung);
       
       case
         Kartenwert.Waagerechte
@@ -167,8 +165,7 @@ package body ZeigerplatzierungAltGrafik is
          for WaagerechteSchleifenwert in -Sichtbereich.Waagerechte .. Sichtbereich.Waagerechte loop
             
             Kartenwert := KartenkoordinatenberechnungssystemLogik.Koordinatenberechnung (KoordinatenExtern => AlteZeigerkoordinaten,
-                                                                                                      ÄnderungExtern    => (KartenKonstanten.LeerEbeneÄnderung, SenkrechteSchleifenwert, WaagerechteSchleifenwert),
-                                                                                                      TaskExtern        => SystemDatentypen.Grafik_Task_Enum);
+                                                                                         ÄnderungExtern    => (KartenKonstanten.LeerEbeneÄnderung, SenkrechteSchleifenwert, WaagerechteSchleifenwert));
             
             if
               Kartenwert.Waagerechte = KartenKonstanten.LeerWaagerechte
@@ -199,7 +196,7 @@ package body ZeigerplatzierungAltGrafik is
    is begin
             
       if
-       InteraktionAuswahl.LeseXMausachse < GrafikKonstanten.Nullwert
+        InteraktionAuswahl.LeseXMausachse < GrafikKonstanten.Nullwert
         or
           InteraktionAuswahl.LeseYMausachse < GrafikKonstanten.Nullwert
       then

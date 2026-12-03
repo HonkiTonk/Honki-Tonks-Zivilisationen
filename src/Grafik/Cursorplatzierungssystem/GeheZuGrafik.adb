@@ -1,7 +1,6 @@
 with KartenartDatentypen;
 with KartenRecordKonstanten;
 with KartenKonstanten;
-with SystemDatentypen;
 
 with SchreibeZeiger;
 with LeseGrafiktask;
@@ -155,8 +154,7 @@ package body GeheZuGrafik is
       return KartenkoordinatenberechnungssystemLogik.Koordinatenberechnung (KoordinatenExtern => KartenwertKoordinatenberechnung,
                                                                                          ÄnderungExtern    => (KartenKonstanten.LeerEbeneÄnderung,
                                                                                                                 KartenKonstanten.LeerSenkrechteÄnderung,
-                                                                                                                KartenKonstanten.LeerWaagerechteÄnderung),
-                                                                                         TaskExtern        => SystemDatentypen.Grafik_Task_Enum);
+                                                                                                                KartenKonstanten.LeerWaagerechteÄnderung));
       
    end Koordinatenberechnung;
 

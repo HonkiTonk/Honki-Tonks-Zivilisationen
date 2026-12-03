@@ -65,8 +65,7 @@ package body EinheitenbewegungsbereichLogik is
    begin
 
       Kartenwert := KartenkoordinatenberechnungssystemLogik.Koordinatenberechnung (KoordinatenExtern => KoordinatenExtern,
-                                                                                                ÄnderungExtern    => (BewegungsfeldExtern.Ebene, BewegungsfeldExtern.Senkrechte, BewegungsfeldExtern.Waagerechte),
-                                                                                                TaskExtern        => SystemDatentypen.Logik_Task_Enum);
+                                                                                   ÄnderungExtern    => (BewegungsfeldExtern.Ebene, BewegungsfeldExtern.Senkrechte, BewegungsfeldExtern.Waagerechte));
 
       case
         FeldPrüfen (NeueKoordinatenExtern           => Kartenwert,

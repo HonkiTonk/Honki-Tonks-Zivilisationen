@@ -31,8 +31,7 @@ package body StadtumgebungErreichbarLogik is
             for WaagerechteSchleifenwert in -Umgebung.Waagerechte .. Umgebung.Waagerechte loop
                
                KartenWert := KartenkoordinatenberechnungssystemLogik.Koordinatenberechnung (KoordinatenExtern => StadtKoordinatenExtern,
-                                                                                                         ÄnderungExtern    => (KartenKonstanten.LeerEbeneÄnderung, SenkrechteSchleifenwert, WaagerechteSchleifenwert),
-                                                                                                         TaskExtern        => SystemDatentypen.Logik_Task_Enum);
+                                                                                            ÄnderungExtern    => (KartenKonstanten.LeerEbeneÄnderung, SenkrechteSchleifenwert, WaagerechteSchleifenwert));
                
                if
                  KartenWert.Waagerechte = KartenKonstanten.LeerWaagerechte
@@ -114,8 +113,7 @@ package body StadtumgebungErreichbarLogik is
             for WaagerechteSchleifenwert in KartenDatentypen.WaagerechteUmgebungEins'Range loop
                
                KartenWertZwei := KartenkoordinatenberechnungssystemLogik.Koordinatenberechnung (KoordinatenExtern => StadtKoordinatenExtern,
-                                                                                                             ÄnderungExtern    => (KartenKonstanten.LeerEbeneÄnderung, SenkrechteSchleifenwert, WaagerechteSchleifenwert),
-                                                                                                             TaskExtern        => SystemDatentypen.Logik_Task_Enum);
+                                                                                                ÄnderungExtern    => (KartenKonstanten.LeerEbeneÄnderung, SenkrechteSchleifenwert, WaagerechteSchleifenwert));
                
                if
                  KartenWert.Waagerechte = KartenKonstanten.LeerWaagerechte

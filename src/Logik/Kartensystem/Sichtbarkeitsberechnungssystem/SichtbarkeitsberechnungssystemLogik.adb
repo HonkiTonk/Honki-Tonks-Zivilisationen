@@ -1,5 +1,4 @@
 with KartenKonstanten;
-with SystemDatentypen;
 with KartenDatentypen;
 
 with LeseEinheitenGebaut;
@@ -32,10 +31,10 @@ package body SichtbarkeitsberechnungssystemLogik is
                                             SichtweiteExtern           => SichtweiteEinheit);
          return;
             
-            -- Das hier auch noch einmal überarbeiten, eventuell will ich mehr als drei Felder aufdecken? äöü
-            -- Die Sichtweite auch in die EinheitenDatenbank packen'und dann hier Einheitenabhängig berechnen? äöü
-            -- Eventuell mit dem Gelände als Abzug/Teiler? äöü
-            -- Eventuell auch unter Berücksichtigung der nun aufgeteilten Achsen. äöü
+         -- Das hier auch noch einmal überarbeiten, eventuell will ich mehr als drei Felder aufdecken? äöü
+         -- Die Sichtweite auch in die EinheitenDatenbank packen'und dann hier Einheitenabhängig berechnen? äöü
+         -- Eventuell mit dem Gelände als Abzug/Teiler? äöü
+         -- Eventuell auch unter Berücksichtigung der nun aufgeteilten Achsen. äöü
       elsif
         SichtweiteEinheit.Senkrechte = 3
         or
@@ -90,8 +89,7 @@ package body SichtbarkeitsberechnungssystemLogik is
          for WaagerechteSchleifenwert in -SichtweiteExtern.Waagerechte .. SichtweiteExtern.Waagerechte loop
             
             KartenWert := KartenkoordinatenberechnungssystemLogik.Koordinatenberechnung (KoordinatenExtern => Einheitenkoordinaten,
-                                                                                                      ÄnderungExtern    => (KartenKonstanten.LeerEbeneÄnderung, SenkrechteSchleifenwert, WaagerechteSchleifenwert),
-                                                                                                      TaskExtern        => SystemDatentypen.Logik_Task_Enum);
+                                                                                         ÄnderungExtern    => (KartenKonstanten.LeerEbeneÄnderung, SenkrechteSchleifenwert, WaagerechteSchleifenwert));
             
             case
               KartenWert.Waagerechte
@@ -130,8 +128,7 @@ package body SichtbarkeitsberechnungssystemLogik is
          for WaagerechteSchleifenwert in -SichtweiteStadt.Waagerechte .. SichtweiteStadt.Waagerechte loop
             
             KartenWert := KartenkoordinatenberechnungssystemLogik.Koordinatenberechnung (KoordinatenExtern => Stadtkoordinaten,
-                                                                                                      ÄnderungExtern    => (KartenKonstanten.LeerEbeneÄnderung, SenkrechteSchleifenwert, WaagerechteSchleifenwert),
-                                                                                                      TaskExtern        => SystemDatentypen.Logik_Task_Enum);
+                                                                                         ÄnderungExtern    => (KartenKonstanten.LeerEbeneÄnderung, SenkrechteSchleifenwert, WaagerechteSchleifenwert));
             
             case
               KartenWert.Waagerechte

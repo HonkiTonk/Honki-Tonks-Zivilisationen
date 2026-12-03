@@ -3,7 +3,6 @@ with ZufallsgeneratorenHTSEB;
 with KartenbasisgrundDatentypen;
 with LadezeitenDatentypen;
 with KartenKonstanten;
-with SystemDatentypen;
 
 with SchreibeWeltkarte;
 with LeseWeltkarte;
@@ -201,8 +200,7 @@ package body KartengeneratorKernstrukturenLogik is
             for WaagerechteSchleifenwert in WaagerechteAnfang .. WaagerechteEnde loop
             
                KartenWert := KartenkoordinatenberechnungssystemLogik.Koordinatenberechnung (KoordinatenExtern => (KartenKonstanten.KernKonstante, SenkrechteZwischenwert, WaagerechteZwischenwert),
-                                                                                            ÄnderungExtern    => (KartenKonstanten.LeerEbeneÄnderung, SenkrechteSchleifenwert, WaagerechteSchleifenwert),
-                                                                                            TaskExtern        => SystemDatentypen.Grafik_Task_Enum);
+                                                                                            ÄnderungExtern    => (KartenKonstanten.LeerEbeneÄnderung, SenkrechteSchleifenwert, WaagerechteSchleifenwert));
             
                if
                  Quadrantenwert <= Quadranten (QuadrantenSchleifenwert)
@@ -226,8 +224,7 @@ package body KartengeneratorKernstrukturenLogik is
                            
             KartenWert
               := KartenkoordinatenberechnungssystemLogik.Koordinatenberechnung (KoordinatenExtern => (KartenKonstanten.KernKonstante, SenkrechteZwischenwert, WaagerechteZwischenwert),
-                                                                                ÄnderungExtern    => (KartenKonstanten.LeerEbeneÄnderung, SenkrechteabstandSchleifenwert, WaagerechteabstandSchleifenwert),
-                                                                                TaskExtern        => SystemDatentypen.Grafik_Task_Enum);
+                                                                                ÄnderungExtern    => (KartenKonstanten.LeerEbeneÄnderung, SenkrechteabstandSchleifenwert, WaagerechteabstandSchleifenwert));
             
             if
               KartenWert.Ebene = KartenKonstanten.LeerEbene

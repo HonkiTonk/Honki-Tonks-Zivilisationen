@@ -1,13 +1,13 @@
+with ZufallsgeneratorenHTSEB;
+
 with KartenRecordKonstanten;
 with KartenKonstanten;
 with KartenbasisgrundDatentypen;
-with SystemDatentypen;
 
 with LeseEinheitenGebaut;
 with LeseWeltkarte;
 with LeseAllgemeines;
 
-with ZufallsgeneratorenHTSEB;
 with KartenkoordinatenberechnungssystemLogik;
 with PassierbarkeitspruefungLogik;
 
@@ -41,7 +41,7 @@ package body KIZielSuchenLogik is
             loop
             
                WelcherQuadrant := KartenDatentypen.StandardQuadranten (ZufallsgeneratorenHTSEB.VorgegebenerZahlenbereich (AnfangExtern => Positive (QuadrantenDurchgegangenArray'First),
-                                                                                                                              EndeExtern   => Positive (QuadrantenDurchgegangenArray'Last)));
+                                                                                                                          EndeExtern   => Positive (QuadrantenDurchgegangenArray'Last)));
             
                case
                  QuadrantenDurchgegangen (WelcherQuadrant)
@@ -90,10 +90,9 @@ package body KIZielSuchenLogik is
                for WaagerechteSchleifenwert in XQuadrantenbereich.Anfang .. XQuadrantenbereich.Ende loop
             
                   Kartenwert := KartenkoordinatenberechnungssystemLogik.Koordinatenberechnung (KoordinatenExtern => EinheitenKoordinaten,
-                                                                                                            ÄnderungExtern    => (EbeneSchleifenwert,
-                                                                                                                                   Multiplikator.Senkrechte * SenkrechteSchleifenwert,
-                                                                                                                                   Multiplikator.Waagerechte * WaagerechteSchleifenwert),
-                                                                                                            TaskExtern        => SystemDatentypen.Logik_Task_Enum);
+                                                                                               ÄnderungExtern    => (EbeneSchleifenwert,
+                                                                                                                      Multiplikator.Senkrechte * SenkrechteSchleifenwert,
+                                                                                                                      Multiplikator.Waagerechte * WaagerechteSchleifenwert));
                   
                   -- Könnte man ZielGefunden nicht vor der Schleife auf False setze und sich hier das Neusetzen bei LeerAchse sparen? äöü
                   case

@@ -2,7 +2,6 @@ with StadtKonstanten;
 with KartenKonstanten;
 with KartenRecordKonstanten;
 with AufgabenDatentypen;
-with SystemDatentypen;
 with KartenverbesserungDatentypen;
 
 with LeseGrenzen;
@@ -94,7 +93,7 @@ package body KIStaedteverbindungssystemLogik is
    is
       use type KartenDatentypen.EbeneBasis;
       use type KartenbasisgrundDatentypen.Basisgrund_Enum;
-     -- use type SpeziesDatentypen.Spezies_Enum;
+      -- use type SpeziesDatentypen.Spezies_Enum;
    begin
             
       if
@@ -254,8 +253,7 @@ package body KIStaedteverbindungssystemLogik is
          for WaagerechteSchleifenwert in KartenDatentypen.WaagerechteUmgebungEins'Range loop
                
             KartenWert := KartenkoordinatenberechnungssystemLogik.Koordinatenberechnung (KoordinatenExtern => AktuelleKoordinatenExtern,
-                                                                                                      ÄnderungExtern    => (KartenKonstanten.LeerEbeneÄnderung, SenkrechteSchleifenwert, WaagerechteSchleifenwert),
-                                                                                                      TaskExtern        => SystemDatentypen.Logik_Task_Enum);
+                                                                                         ÄnderungExtern    => (KartenKonstanten.LeerEbeneÄnderung, SenkrechteSchleifenwert, WaagerechteSchleifenwert));
                
             Bewertung (BewertungPosition).Koordinaten := KartenWert;
                
@@ -268,7 +266,7 @@ package body KIStaedteverbindungssystemLogik is
                
             elsif
               True = FeldUngeeignet (SpeziesExtern     => SpeziesExtern,
-                                          KoordinatenExtern => KartenWert)
+                                     KoordinatenExtern => KartenWert)
             then
                Bewertung (BewertungPosition).Bewertung := KartenDatentypen.SenkrechtePositiv'Last;
             
@@ -359,7 +357,7 @@ package body KIStaedteverbindungssystemLogik is
          
          if
            KartenKonstanten.LeerWaagerechte = LeseKIVariablen.Stadtverbindung (SpeziesExtern   => SpeziesExtern,
-                                                                          AbschnittExtern => VerbindungSchleifenwert).Waagerechte
+                                                                               AbschnittExtern => VerbindungSchleifenwert).Waagerechte
          then
             null;
             

@@ -42,8 +42,7 @@ package body BewegungsplanLogik is
       else
          EinzelbewegungKartenwert
            := KartenkoordinatenberechnungssystemLogik.Koordinatenberechnung (KoordinatenExtern => LeseEinheitenGebaut.Koordinaten (EinheitSpeziesNummerExtern => EinheitSpeziesNummerExtern),
-                                                                                          ÄnderungExtern    => ÄnderungExtern,
-                                                                                          TaskExtern        => SystemDatentypen.Logik_Task_Enum);
+                                                                             ÄnderungExtern    => ÄnderungExtern);
       end if;
       
       case
@@ -406,8 +405,7 @@ package body BewegungsplanLogik is
             for WaagerechteSchleifenwert in KartenDatentypen.WaagerechteUmgebungEins'Range loop
                
                KartenWert := KartenkoordinatenberechnungssystemLogik.Koordinatenberechnung (KoordinatenExtern => AktuelleKoordinatenExtern,
-                                                                                                         ÄnderungExtern    => (EbeneSchleifenwert, SenkrechteSchleifenwert, WaagerechteSchleifenwert),
-                                                                                                         TaskExtern        => SystemDatentypen.Logik_Task_Enum);
+                                                                                            ÄnderungExtern    => (EbeneSchleifenwert, SenkrechteSchleifenwert, WaagerechteSchleifenwert));
                
                Bewertung (BewertungPosition).Koordinaten := KartenWert;
                

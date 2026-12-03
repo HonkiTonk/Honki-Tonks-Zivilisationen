@@ -7,7 +7,6 @@ with KartenKonstanten;
 with TextaccessVariablen;
 with GrafikKonstanten;
 with GrafikDatentypen;
-with SystemDatentypen;
 
 with LeseWeltkarte;
 with LeseStadtGebaut;
@@ -65,8 +64,7 @@ package body WeltkartenzusatzZeichnenGrafik is
       for UmgebungSchleifenwert in UmgebungArray'Range loop
          
          KartenWertRahmen := KartenkoordinatenberechnungssystemLogik.Koordinatenberechnung (KoordinatenExtern => KoordinatenExtern,
-                                                                                                         ÄnderungExtern    => Umgebung (UmgebungSchleifenwert),
-                                                                                                         TaskExtern        => SystemDatentypen.Grafik_Task_Enum);
+                                                                                                         ÄnderungExtern    => Umgebung (UmgebungSchleifenwert));
                
          if
            KartenWertRahmen.Waagerechte = KartenKonstanten.LeerWaagerechte

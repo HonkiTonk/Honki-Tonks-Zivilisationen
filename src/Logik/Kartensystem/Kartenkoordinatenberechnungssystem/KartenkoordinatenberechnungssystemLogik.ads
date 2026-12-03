@@ -1,7 +1,6 @@
 with KartenDatentypen;
 with KartenKonstanten;
 with KartenRecords;
-with SystemDatentypen;
 
 with LeseWeltkarteneinstellungen;
 
@@ -13,8 +12,7 @@ package KartenkoordinatenberechnungssystemLogik is
 
    function Koordinatenberechnung
      (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
-      ÄnderungExtern : in KartenRecords.KartenfeldRecord;
-      TaskExtern : in SystemDatentypen.Task_Enum)
+      ÄnderungExtern : in KartenRecords.KartenfeldRecord)
       return KartenRecords.KartenfeldNaturalRecord
      with
        Pre => (
@@ -62,8 +60,7 @@ package KartenkoordinatenberechnungssystemLogik is
    
    function KoordinatenberechnungEbenenfest
      (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
-      ÄnderungExtern : in KartenRecords.KartenfeldumgebungRecord;
-      TaskExtern : in SystemDatentypen.Task_Enum)
+      ÄnderungExtern : in KartenRecords.KartenfeldumgebungRecord)
       return KartenRecords.KartenfeldNaturalRecord
      with
        Pre => (
@@ -110,8 +107,7 @@ package KartenkoordinatenberechnungssystemLogik is
    
    function KoordinatenberechnungUmgebungfest
      (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
-      ÄnderungExtern : in KartenDatentypen.EbeneBasis;
-      TaskExtern : in SystemDatentypen.Task_Enum)
+      ÄnderungExtern : in KartenDatentypen.EbeneBasis)
       return KartenRecords.KartenfeldNaturalRecord
      with
        Pre => (
@@ -158,7 +154,58 @@ package KartenkoordinatenberechnungssystemLogik is
      
 private
    
-   type NeueKoordinateArray is array (SystemDatentypen.Task_Enum'Range) of KartenRecords.KartenfeldNaturalRecord;
-   NeueKoordinate : NeueKoordinateArray;
+   NeueKoordinate : KartenRecords.KartenfeldNaturalRecord;
+   
+   protected Berechnen is
+      
+      function Berechnungen
+        (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+         ÄnderungExtern : in KartenRecords.KartenfeldRecord)
+         return KartenRecords.KartenfeldNaturalRecord
+        with
+          Pre => (
+                    KoordinatenExtern.Senkrechte <= LeseWeltkarteneinstellungen.Senkrechte
+                  and
+                    KoordinatenExtern.Waagerechte <= LeseWeltkarteneinstellungen.Waagerechte
+                  and
+                    KoordinatenExtern.Ebene in LeseWeltkarteneinstellungen.EbeneAnfang .. LeseWeltkarteneinstellungen.EbeneEnde
+                 ),
+           
+          Post => (
+                   (if
+                         Berechnungen'Result.Senkrechte = KartenKonstanten.LeerSenkrechte
+                           then
+                     (Berechnungen'Result.Waagerechte = KartenKonstanten.LeerWaagerechte
+                      and
+                        Berechnungen'Result.Ebene = KartenKonstanten.LeerEbene)
+                  )
+                   and
+                     (if
+                            Berechnungen'Result.Waagerechte = KartenKonstanten.LeerWaagerechte
+                              then
+                        (Berechnungen'Result.Senkrechte = KartenKonstanten.LeerSenkrechte
+                         and
+                           Berechnungen'Result.Ebene = KartenKonstanten.LeerEbene)
+                     )
+                   and
+                     (if
+                            Berechnungen'Result.Ebene = KartenKonstanten.LeerEbene
+                              then
+                        (Berechnungen'Result.Senkrechte = KartenKonstanten.LeerSenkrechte
+                         and
+                           Berechnungen'Result.Waagerechte = KartenKonstanten.LeerWaagerechte)
+                     )
+                   and
+                     Berechnungen'Result.Senkrechte <= LeseWeltkarteneinstellungen.Senkrechte
+                   and
+                     Berechnungen'Result.Waagerechte <= LeseWeltkarteneinstellungen.Waagerechte
+                   and
+                   -- Entweder so lösen oder auch mit <= EbeneEnde, wobei die meisten Dinge gar keine -3 bei der Koordinatenebene erlauben sollten. äöü
+                     (Berechnungen'Result.Ebene in LeseWeltkarteneinstellungen.EbeneAnfang .. LeseWeltkarteneinstellungen.EbeneEnde
+                      or
+                        Berechnungen'Result.Ebene = KartenKonstanten.LeerEbene)
+                  );
+   
+   end Berechnen;
    
 end KartenkoordinatenberechnungssystemLogik;

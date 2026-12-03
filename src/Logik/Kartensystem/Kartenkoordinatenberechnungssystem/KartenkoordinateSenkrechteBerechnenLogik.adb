@@ -1,11 +1,12 @@
 with KartenKonstanten;
 
+with KartenkoordinatenWerteLogik;
+
 package body KartenkoordinateSenkrechteBerechnenLogik is
 
    function KartenkoordinateSenkrechteBerechnen
      (SenkrechteExtern : in KartenDatentypen.SenkrechtePositiv;
-      ÄnderungSenkrechteExtern : in KartenDatentypen.SenkrechteBasis;
-      TaskExtern : in SystemDatentypen.Task_Enum)
+      ÄnderungSenkrechteExtern : in KartenDatentypen.SenkrechteBasis)
       return KartenDatentypen.SenkrechteNatural
    is begin
       
@@ -13,15 +14,13 @@ package body KartenkoordinateSenkrechteBerechnenLogik is
         SenkrechteExtern + ÄnderungSenkrechteExtern < KartenKonstanten.AnfangSenkrechte
       then
          return ÜbergangNorden (SenkrechteExtern         => SenkrechteExtern,
-                                 ÄnderungSenkrechteExtern => ÄnderungSenkrechteExtern,
-                                 TaskExtern    => TaskExtern);
+                                 ÄnderungSenkrechteExtern => ÄnderungSenkrechteExtern);
         
       elsif
         SenkrechteExtern + ÄnderungSenkrechteExtern > LeseWeltkarteneinstellungen.Senkrechte
       then
          return ÜbergangSüden (SenkrechteExtern         => SenkrechteExtern,
-                                 ÄnderungSenkrechteExtern => ÄnderungSenkrechteExtern,
-                                 TaskExtern    => TaskExtern);
+                                 ÄnderungSenkrechteExtern => ÄnderungSenkrechteExtern);
          
       else
          return SenkrechteExtern + ÄnderungSenkrechteExtern;
@@ -33,30 +32,26 @@ package body KartenkoordinateSenkrechteBerechnenLogik is
    
    function ÜbergangNorden
      (SenkrechteExtern : in KartenDatentypen.SenkrechtePositiv;
-      ÄnderungSenkrechteExtern : in KartenDatentypen.SenkrechteBasis;
-      TaskExtern : in SystemDatentypen.Task_Enum)
+      ÄnderungSenkrechteExtern : in KartenDatentypen.SenkrechteBasis)
       return KartenDatentypen.SenkrechteNatural
    is begin
       
-      Kartenart (TaskExtern) := LeseWeltkarteneinstellungen.SenkrechteNorden;
+      Kartenart := LeseWeltkarteneinstellungen.SenkrechteNorden;
       
       case
-        Kartenart (TaskExtern)
+        Kartenart
       is
          when KartenartDatentypen.Senkrechte_Übergangslos_Enum =>
             return KartenKonstanten.LeerSenkrechte;
                         
          when KartenartDatentypen.Senkrechte_Übergang_Enum | KartenartDatentypen.Senkrechte_Verschobener_Übergang_Enum =>
-            KartenkoordinatenWerteLogik.SenkrechteVerschiebungSchreiben (TaskExtern     => TaskExtern,
-                                                                     ÜbergangExtern => Kartenart (TaskExtern));
+            KartenkoordinatenWerteLogik.SenkrechteVerschiebungSchreiben (ÜbergangExtern => Kartenart);
             
             return ÜbergangNordenNormal (SenkrechteExtern         => SenkrechteExtern,
-                                          ÄnderungSenkrechteExtern => ÄnderungSenkrechteExtern,
-                                          TaskExtern    => TaskExtern);
+                                          ÄnderungSenkrechteExtern => ÄnderungSenkrechteExtern);
             
          when KartenartDatentypen.Senkrechte_Rückwärts_Verschobener_Übergang_Enum =>
-            KartenkoordinatenWerteLogik.SenkrechteVerschiebungSchreiben (TaskExtern     => TaskExtern,
-                                                                     ÜbergangExtern => Kartenart (TaskExtern));
+            KartenkoordinatenWerteLogik.SenkrechteVerschiebungSchreiben (ÜbergangExtern => Kartenart);
             
             return ÜbergangNordenRückwärts (SenkrechteExtern         => SenkrechteExtern,
                                                ÄnderungSenkrechteExtern => ÄnderungSenkrechteExtern);
@@ -68,21 +63,20 @@ package body KartenkoordinateSenkrechteBerechnenLogik is
    
    function ÜbergangNordenNormal
      (SenkrechteExtern : in KartenDatentypen.SenkrechtePositiv;
-      ÄnderungSenkrechteExtern : in KartenDatentypen.SenkrechteBasis;
-      TaskExtern : in SystemDatentypen.Task_Enum)
+      ÄnderungSenkrechteExtern : in KartenDatentypen.SenkrechteBasis)
       return KartenDatentypen.SenkrechtePositiv
    is begin
       
-      ÜberhangSenkrechte (TaskExtern) := Integer (SenkrechteExtern + ÄnderungSenkrechteExtern + LeseWeltkarteneinstellungen.Senkrechte);
+      ÜberhangSenkrechte := Integer (SenkrechteExtern + ÄnderungSenkrechteExtern + LeseWeltkarteneinstellungen.Senkrechte);
       
       SenkrechteKleinerSchleife:
-      while ÜberhangSenkrechte (TaskExtern) < Positive (KartenKonstanten.AnfangSenkrechte) loop
+      while ÜberhangSenkrechte < Positive (KartenKonstanten.AnfangSenkrechte) loop
             
-         ÜberhangSenkrechte (TaskExtern) := ÜberhangSenkrechte (TaskExtern) + Positive (LeseWeltkarteneinstellungen.Senkrechte);
+         ÜberhangSenkrechte := ÜberhangSenkrechte + Positive (LeseWeltkarteneinstellungen.Senkrechte);
 
       end loop SenkrechteKleinerSchleife;
          
-      return KartenDatentypen.SenkrechtePositiv (ÜberhangSenkrechte (TaskExtern));
+      return KartenDatentypen.SenkrechtePositiv (ÜberhangSenkrechte);
       
    end ÜbergangNordenNormal;
    
@@ -109,30 +103,26 @@ package body KartenkoordinateSenkrechteBerechnenLogik is
    
    function ÜbergangSüden
      (SenkrechteExtern : in KartenDatentypen.SenkrechtePositiv;
-      ÄnderungSenkrechteExtern : in KartenDatentypen.SenkrechteBasis;
-      TaskExtern : in SystemDatentypen.Task_Enum)
+      ÄnderungSenkrechteExtern : in KartenDatentypen.SenkrechteBasis)
       return KartenDatentypen.SenkrechteNatural
    is begin
       
-      Kartenart (TaskExtern) := LeseWeltkarteneinstellungen.SenkrechteSüden;
+      Kartenart := LeseWeltkarteneinstellungen.SenkrechteSüden;
       
       case
-        Kartenart (TaskExtern)
+        Kartenart
       is
          when KartenartDatentypen.Senkrechte_Übergangslos_Enum =>
             return KartenKonstanten.LeerSenkrechte;
             
          when KartenartDatentypen.Senkrechte_Übergang_Enum | KartenartDatentypen.Senkrechte_Verschobener_Übergang_Enum =>
-            KartenkoordinatenWerteLogik.SenkrechteVerschiebungSchreiben (TaskExtern     => TaskExtern,
-                                                                     ÜbergangExtern => Kartenart (TaskExtern));
+            KartenkoordinatenWerteLogik.SenkrechteVerschiebungSchreiben (ÜbergangExtern => Kartenart);
             
             return ÜbergangSüdenNormal (SenkrechteExtern         => SenkrechteExtern,
-                                          ÄnderungSenkrechteExtern => ÄnderungSenkrechteExtern,
-                                          TaskExtern    => TaskExtern);
+                                          ÄnderungSenkrechteExtern => ÄnderungSenkrechteExtern);
             
          when KartenartDatentypen.Senkrechte_Rückwärts_Verschobener_Übergang_Enum =>
-            KartenkoordinatenWerteLogik.SenkrechteVerschiebungSchreiben (TaskExtern     => TaskExtern,
-                                                                     ÜbergangExtern => Kartenart (TaskExtern));
+            KartenkoordinatenWerteLogik.SenkrechteVerschiebungSchreiben (ÜbergangExtern => Kartenart);
             
             return ÜbergangSüdenRückwärts (SenkrechteExtern         => SenkrechteExtern,
                                                ÄnderungSenkrechteExtern => ÄnderungSenkrechteExtern);
@@ -144,21 +134,20 @@ package body KartenkoordinateSenkrechteBerechnenLogik is
    
    function ÜbergangSüdenNormal
      (SenkrechteExtern : in KartenDatentypen.SenkrechtePositiv;
-      ÄnderungSenkrechteExtern : in KartenDatentypen.SenkrechteBasis;
-      TaskExtern : in SystemDatentypen.Task_Enum)
+      ÄnderungSenkrechteExtern : in KartenDatentypen.SenkrechteBasis)
       return KartenDatentypen.SenkrechtePositiv
    is begin
       
-      ÜberhangSenkrechte (TaskExtern) := Positive (SenkrechteExtern + ÄnderungSenkrechteExtern - LeseWeltkarteneinstellungen.Senkrechte);
+      ÜberhangSenkrechte := Positive (SenkrechteExtern + ÄnderungSenkrechteExtern - LeseWeltkarteneinstellungen.Senkrechte);
          
       SenkrechteGrößerSchleife:
-      while ÜberhangSenkrechte (TaskExtern) > Positive (LeseWeltkarteneinstellungen.Senkrechte) loop
+      while ÜberhangSenkrechte > Positive (LeseWeltkarteneinstellungen.Senkrechte) loop
             
-         ÜberhangSenkrechte (TaskExtern) := ÜberhangSenkrechte (TaskExtern) - Positive (LeseWeltkarteneinstellungen.Senkrechte);
+         ÜberhangSenkrechte := ÜberhangSenkrechte - Positive (LeseWeltkarteneinstellungen.Senkrechte);
             
       end loop SenkrechteGrößerSchleife;
          
-      return KartenDatentypen.SenkrechtePositiv (ÜberhangSenkrechte (TaskExtern));
+      return KartenDatentypen.SenkrechtePositiv (ÜberhangSenkrechte);
       
    end ÜbergangSüdenNormal;
    

@@ -48,8 +48,7 @@ package body StrahlungswaffeEingesetztLogik is
             for WaagerechteSchleifenwert in Strahlungsbereich.WaagerechteAnfang .. Strahlungsbereich.WaagerechteEnde loop
 
                Kartenwert := KartenkoordinatenberechnungssystemLogik.Koordinatenberechnung (KoordinatenExtern => (EbeneSchleifenwert, Koordinaten.Senkrechte, Koordinaten.Waagerechte),
-                                                                                                         ÄnderungExtern    => (KartenKonstanten.LeerEbeneÄnderung, SenkrechteSchleifenwert, WaagerechteSchleifenwert),
-                                                                                                         TaskExtern        => SystemDatentypen.Logik_Task_Enum);
+                                                                                            ÄnderungExtern    => (KartenKonstanten.LeerEbeneÄnderung, SenkrechteSchleifenwert, WaagerechteSchleifenwert));
                
                case
                  Kartenwert.Ebene

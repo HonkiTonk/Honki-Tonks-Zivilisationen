@@ -134,8 +134,7 @@ package body PZBEingesetztLogik is
             for WaagerechteSchleifenwert in VernichtungsbereichExtern.WaagerechteAnfang .. VernichtungsbereichExtern.WaagerechteEnde loop
 
                Kartenwert := KartenkoordinatenberechnungssystemLogik.Koordinatenberechnung (KoordinatenExtern => (EbeneSchleifenwert, KoordinatenExtern.Senkrechte, KoordinatenExtern.Waagerechte),
-                                                                                                         ÄnderungExtern    => (KartenKonstanten.LeerEbeneÄnderung, SenkrechteSchleifenwert, WaagerechteSchleifenwert),
-                                                                                                         TaskExtern        => SystemDatentypen.Logik_Task_Enum);
+                                                                                            ÄnderungExtern    => (KartenKonstanten.LeerEbeneÄnderung, SenkrechteSchleifenwert, WaagerechteSchleifenwert));
                
                case
                  Kartenwert.Ebene
@@ -194,7 +193,7 @@ package body PZBEingesetztLogik is
       SchreibeWeltkarte.Verbesserung (KoordinatenExtern  => KoordinatenExtern,
                                       VerbesserungExtern => KartenverbesserungDatentypen.Leer_Verbesserungen_Enum);
       SchreibeWeltkarte.Rohstoff (KoordinatenExtern => KoordinatenExtern,
-                                   RohstoffeExtern   => KartenrohstoffeDatentypen.Leer_Rohstoffe_Enum);
+                                  RohstoffeExtern   => KartenrohstoffeDatentypen.Leer_Rohstoffe_Enum);
       
    end FeldVernichten;
 

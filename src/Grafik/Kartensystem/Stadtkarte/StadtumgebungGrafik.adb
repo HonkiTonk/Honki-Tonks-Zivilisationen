@@ -10,7 +10,6 @@ with SpeziesKonstanten;
 with GrafikKonstanten;
 with TextnummernKonstanten;
 with ProduktionDatentypen;
-with SystemDatentypen;
 with KarteneffekteDatentypen;
 with KartenrohstoffeDatentypen;
 
@@ -52,8 +51,7 @@ package body StadtumgebungGrafik is
          for WaagerechteSchleifenwert in KartenDatentypen.WaagerechteUmgebungDrei'Range loop
             
             KartenWert := KartenkoordinatenberechnungssystemLogik.Koordinatenberechnung (KoordinatenExtern => StadtauswahlExtern.Koordinaten,
-                                                                                         ÄnderungExtern    => (KartenKonstanten.LeerEbeneÄnderung, SenkrechteSchleifenwert, WaagerechteSchleifenwert),
-                                                                                         TaskExtern        => SystemDatentypen.Grafik_Task_Enum);
+                                                                                         ÄnderungExtern    => (KartenKonstanten.LeerEbeneÄnderung, SenkrechteSchleifenwert, WaagerechteSchleifenwert));
             
             if
               KartenWert.Ebene = KartenKonstanten.LeerEbene

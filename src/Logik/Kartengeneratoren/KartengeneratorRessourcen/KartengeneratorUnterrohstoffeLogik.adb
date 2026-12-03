@@ -1,6 +1,7 @@
 with KartenKonstanten;
 with LadezeitenDatentypen;
 with RohstoffKonstanten;
+with KartenbasisgrundDatentypen;
 
 with SchreibeWeltkarte;
 with LeseWeltkarte;
@@ -24,15 +25,15 @@ package body KartengeneratorUnterrohstoffeLogik is
             -- Die beiden Generatoren in einen Zusammenfassen. äöü
             -- Sollte möglich sein mit einer einzelnen Boolean abfrage. äöü
             -- Oder doch nicht so einfach? äöü
-            case
-              KartengeneratorVariablenLogik.RohstoffMehrfachLesen
-            is
-               when True =>
-                  RohstoffMehrfach (KoordinatenExtern => (KartenKonstanten.UnterflächeKonstante, SenkrechteSchleifenwert, WaagerechteSchleifenwert));
+            -- case
+            --   KartengeneratorVariablenLogik.RohstoffMehrfachLesen
+            -- is
+            --    when True =>
+            RohstoffMehrfach (KoordinatenExtern => (KartenKonstanten.UnterflächeKonstante, SenkrechteSchleifenwert, WaagerechteSchleifenwert));
             
-               when False =>
-                  RohstoffEinmal (KoordinatenExtern => (KartenKonstanten.UnterflächeKonstante, SenkrechteSchleifenwert, WaagerechteSchleifenwert));
-            end case;
+            --    when False =>
+            --       RohstoffEinmal (KoordinatenExtern => (KartenKonstanten.UnterflächeKonstante, SenkrechteSchleifenwert, WaagerechteSchleifenwert));
+            -- end case;
             
          end loop WaagerechteSchleife;
          
@@ -57,7 +58,16 @@ package body KartengeneratorUnterrohstoffeLogik is
          GenerierungSchleife:
          loop
       
-            Rohstoff := ZufallsgeneratorenKartenLogik.KartengeneratorRohstoffe;
+            case
+              VorhandenerGrund.Basisgrund
+            is
+               when KartenbasisgrundDatentypen.Basisgrund_Unterfläche_Wasser_Enum'Range =>
+                  Rohstoff := ZufallsgeneratorenKartenLogik.KartengeneratorRohstoffbereich (AnfangExtern => KartenrohstoffeDatentypen.Rohstoffe_Wassertiere_Enum'First,
+                                                                                            EndeExtern   => KartenrohstoffeDatentypen.Rohstoffe_Wassermineralien_Enum'Last);
+                  
+               when others =>
+                  Rohstoff := ZufallsgeneratorenKartenLogik.KartengeneratorRohstoffe;
+            end case;
             
             if
               RohstoffKonstanten.BasisgrundRohstoffe (VorhandenerGrund.Basisgrund, Rohstoff) = True

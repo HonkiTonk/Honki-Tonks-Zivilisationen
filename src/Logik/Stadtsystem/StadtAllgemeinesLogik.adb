@@ -2,7 +2,6 @@ with KartenKonstanten;
 with EinheitenKonstanten;
 with EinheitenDatentypen;
 with StadtRecordKonstanten;
-with SystemDatentypen;
 with KartenDatentypen;
 
 with SchreibeStadtGebaut;
@@ -104,8 +103,7 @@ package body StadtAllgemeinesLogik is
                   for WaagerechteSchleifenwert in -Stadtumgebung.Waagerechte .. Stadtumgebung.Waagerechte loop
                   
                      Kartenwert := KartenkoordinatenberechnungssystemLogik.Koordinatenberechnung (KoordinatenExtern => Stadtkoordinaten,
-                                                                                                               ÄnderungExtern    => (KartenKonstanten.LeerEbeneÄnderung, SenkrechteSchleifenwert, WaagerechteSchleifenwert),
-                                                                                                               TaskExtern        => SystemDatentypen.Logik_Task_Enum);
+                                                                                                  ÄnderungExtern    => (KartenKonstanten.LeerEbeneÄnderung, SenkrechteSchleifenwert, WaagerechteSchleifenwert));
                   
                      if
                        Kartenwert.Waagerechte = KartenKonstanten.LeerWaagerechte

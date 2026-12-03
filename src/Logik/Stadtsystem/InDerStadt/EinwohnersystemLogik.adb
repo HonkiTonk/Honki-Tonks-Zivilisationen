@@ -5,7 +5,6 @@ with KartenKonstanten;
 with GrafikKonstanten;
 with Views;
 with ViewKonstanten;
-with SystemDatentypen;
 
 with LeseWeltkarte;
 with LeseStadtGebaut;
@@ -37,9 +36,9 @@ package body EinwohnersystemLogik is
          Feldfläche.x := Feldfläche.x / GrafikKonstanten.AnzahlStadtumgebungsfelder;
          Feldfläche.y := Feldfläche.y / GrafikKonstanten.AnzahlStadtumgebungsfelder;
          Stadtfeld.Senkrechte := YMausfeldPrüfen (MausachseExtern   => Mausposition.y,
-                                               BasiswertExtern   => Feldfläche.y,
-                                               AnfangswertExtern => 0,
-                                               EndwertExtern     => KartenDatentypen.SenkrechteBasis (Positive (GrafikKonstanten.AnzahlStadtumgebungsfelder) - 1));
+                                                   BasiswertExtern   => Feldfläche.y,
+                                                   AnfangswertExtern => 0,
+                                                   EndwertExtern     => KartenDatentypen.SenkrechteBasis (Positive (GrafikKonstanten.AnzahlStadtumgebungsfelder) - 1));
       end if;
       
       case
@@ -51,9 +50,9 @@ package body EinwohnersystemLogik is
          when others =>
             Stadtfeld.Senkrechte := Stadtfeld.Senkrechte - YKoordinatenausgleich;
             Stadtfeld.Waagerechte := XMausfeldPrüfen (MausachseExtern   => Mausposition.x,
-                                                  BasiswertExtern   => Feldfläche.x,
-                                                  AnfangswertExtern => 0,
-                                                  EndwertExtern     => KartenDatentypen.WaagerechteBasis (Positive (GrafikKonstanten.AnzahlStadtumgebungsfelder) - 1));
+                                                       BasiswertExtern   => Feldfläche.x,
+                                                       AnfangswertExtern => 0,
+                                                       EndwertExtern     => KartenDatentypen.WaagerechteBasis (Positive (GrafikKonstanten.AnzahlStadtumgebungsfelder) - 1));
       end case;
       
       case
@@ -65,8 +64,7 @@ package body EinwohnersystemLogik is
          when others =>
             Stadtfeld.Waagerechte := Stadtfeld.Waagerechte - XKoordinatenausgleich;
             Kartenwert := KartenkoordinatenberechnungssystemLogik.Koordinatenberechnung (KoordinatenExtern => LeseStadtGebaut.Koordinaten (StadtSpeziesNummerExtern => StadtSpeziesNummerExtern),
-                                                                                                      ÄnderungExtern    => (KartenKonstanten.LeerEbeneÄnderung, Stadtfeld.Senkrechte, Stadtfeld.Waagerechte),
-                                                                                                      TaskExtern        => SystemDatentypen.Logik_Task_Enum);
+                                                                                         ÄnderungExtern    => (KartenKonstanten.LeerEbeneÄnderung, Stadtfeld.Senkrechte, Stadtfeld.Waagerechte));
       end case;
       
       case

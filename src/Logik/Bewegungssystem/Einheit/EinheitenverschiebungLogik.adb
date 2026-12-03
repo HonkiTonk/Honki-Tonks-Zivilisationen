@@ -70,8 +70,7 @@ package body EinheitenverschiebungLogik is
          for WaagerechteSchleifenwert in -Umgebungsgröße.Waagerechte .. Umgebungsgröße.Waagerechte loop
                
             Kartenwert := KartenkoordinatenberechnungssystemLogik.Koordinatenberechnung (KoordinatenExtern => Stadtkoordinaten,
-                                                                                                      ÄnderungExtern    => (Stadtkoordinaten.Ebene, SenkrechteSchleifenwert, WaagerechteSchleifenwert),
-                                                                                                      TaskExtern        => SystemDatentypen.Logik_Task_Enum);
+                                                                                         ÄnderungExtern    => (Stadtkoordinaten.Ebene, SenkrechteSchleifenwert, WaagerechteSchleifenwert));
                      
             if
               Kartenwert.Waagerechte = KartenKonstanten.LeerWaagerechte
@@ -130,8 +129,7 @@ package body EinheitenverschiebungLogik is
                      
                KartenwertVerschieben
                  := KartenkoordinatenberechnungssystemLogik.Koordinatenberechnung (KoordinatenExtern => Einheitenkoordinaten,
-                                                                                                ÄnderungExtern    => (KartenKonstanten.LeerEbeneÄnderung, SenkrechteSchleifenwert, WaagerechteSchleifenwert),
-                                                                                                TaskExtern        => SystemDatentypen.Logik_Task_Enum);
+                                                                                   ÄnderungExtern    => (KartenKonstanten.LeerEbeneÄnderung, SenkrechteSchleifenwert, WaagerechteSchleifenwert));
             
                if
                  KartenwertVerschieben.Waagerechte = KartenKonstanten.LeerWaagerechte

@@ -1,5 +1,4 @@
 with KartenKonstanten;
-with SystemDatentypen;
 with KartenDatentypen;
 
 with SchreibeWeltkarte;
@@ -49,8 +48,7 @@ package body Basisgrundplatzierungssystem is
             for WaagerechteSchleifenwert in KartenDatentypen.WaagerechteUmgebungEins'Range loop
             
                Kartenwert := KartenkoordinatenberechnungssystemLogik.Koordinatenberechnung (KoordinatenExtern => KoordinatenExtern,
-                                                                                            ÄnderungExtern    => (KartenKonstanten.LeerEbeneÄnderung, SenkrechteSchleifenwert, WaagerechteSchleifenwert),
-                                                                                            TaskExtern        => SystemDatentypen.Logik_Task_Enum);
+                                                                                            ÄnderungExtern    => (KartenKonstanten.LeerEbeneÄnderung, SenkrechteSchleifenwert, WaagerechteSchleifenwert));
             
                if
                  Kartenwert.Waagerechte = KartenKonstanten.LeerWaagerechte

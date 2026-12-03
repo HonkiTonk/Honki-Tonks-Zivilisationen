@@ -1,7 +1,6 @@
 with KartenDatentypen;
 with KartenRecordKonstanten;
 with KartenKonstanten;
-with SystemDatentypen;
 
 with LeseEinheitenGebaut;
 with SchreibeEinheitenGebaut;
@@ -55,8 +54,7 @@ package body KIBewegungsplanVereinfachenLogik is
             for WaagerechteSchleifenwert in KartenDatentypen.WaagerechteUmgebungEins'Range loop
                
                KartenwertVereinfachung := KartenkoordinatenberechnungssystemLogik.Koordinatenberechnung (KoordinatenExtern => AktuellePlankoordinaten,
-                                                                                                                      ÄnderungExtern    => (EbeneSchleifenwert, SenkrechteSchleifenwert, WaagerechteSchleifenwert),
-                                                                                                                      TaskExtern        => SystemDatentypen.Logik_Task_Enum);
+                                                                                                         ÄnderungExtern    => (EbeneSchleifenwert, SenkrechteSchleifenwert, WaagerechteSchleifenwert));
                
                if
                  KartenwertVereinfachung.Waagerechte = KartenKonstanten.LeerWaagerechte

@@ -1,4 +1,3 @@
-with SystemDatentypen;
 with KartenDatentypen;
 
 with KartenkoordinatenberechnungssystemLogik;
@@ -85,10 +84,9 @@ package body QuadrantenberechnungenLogik is
    begin
               
       KartenQuadrantenwert := KartenkoordinatenberechnungssystemLogik.Koordinatenberechnung (KoordinatenExtern => KoordinatenExtern,
-                                                                                                          ÄnderungExtern    => (KartenKonstanten.LeerEbeneÄnderung,
-                                                                                                                                 -SichtweiteRichtungExtern.Senkrechte,
-                                                                                                                                 SichtweiteRichtungExtern.Waagerechte),
-                                                                                                          TaskExtern        => SystemDatentypen.Logik_Task_Enum);
+                                                                                             ÄnderungExtern    => (KartenKonstanten.LeerEbeneÄnderung,
+                                                                                                                    -SichtweiteRichtungExtern.Senkrechte,
+                                                                                                                    SichtweiteRichtungExtern.Waagerechte));
       
       case
         KartenQuadrantenwert.Waagerechte
@@ -219,10 +217,9 @@ package body QuadrantenberechnungenLogik is
    begin
                     
       KartenQuadrantenwert := KartenkoordinatenberechnungssystemLogik.Koordinatenberechnung (KoordinatenExtern => KoordinatenExtern,
-                                                                                                          ÄnderungExtern    => (KartenKonstanten.LeerEbeneÄnderung,
-                                                                                                                                 SichtweiteRichtungExtern.Senkrechte,
-                                                                                                                                 SichtweiteRichtungExtern.Waagerechte),
-                                                                                                          TaskExtern        => SystemDatentypen.Logik_Task_Enum);
+                                                                                             ÄnderungExtern    => (KartenKonstanten.LeerEbeneÄnderung,
+                                                                                                                    SichtweiteRichtungExtern.Senkrechte,
+                                                                                                                    SichtweiteRichtungExtern.Waagerechte));
       
       case
         KartenQuadrantenwert.Waagerechte
@@ -353,10 +350,9 @@ package body QuadrantenberechnungenLogik is
    begin
                     
       KartenQuadrantenwert := KartenkoordinatenberechnungssystemLogik.Koordinatenberechnung (KoordinatenExtern => KoordinatenExtern,
-                                                                                                          ÄnderungExtern    => (KartenKonstanten.LeerEbeneÄnderung,
-                                                                                                                                 SichtweiteRichtungExtern.Senkrechte,
-                                                                                                                                 -SichtweiteRichtungExtern.Waagerechte),
-                                                                                                          TaskExtern        => SystemDatentypen.Logik_Task_Enum);
+                                                                                             ÄnderungExtern    => (KartenKonstanten.LeerEbeneÄnderung,
+                                                                                                                    SichtweiteRichtungExtern.Senkrechte,
+                                                                                                                    -SichtweiteRichtungExtern.Waagerechte));
       
       case
         KartenQuadrantenwert.Waagerechte
@@ -487,10 +483,9 @@ package body QuadrantenberechnungenLogik is
    begin
                     
       KartenQuadrantenwert := KartenkoordinatenberechnungssystemLogik.Koordinatenberechnung (KoordinatenExtern => KoordinatenExtern,
-                                                                                                          ÄnderungExtern    => (KartenKonstanten.LeerEbeneÄnderung,
-                                                                                                                                 -SichtweiteRichtungExtern.Senkrechte,
-                                                                                                                                 -SichtweiteRichtungExtern.Waagerechte),
-                                                                                                          TaskExtern        => SystemDatentypen.Logik_Task_Enum);
+                                                                                             ÄnderungExtern    => (KartenKonstanten.LeerEbeneÄnderung,
+                                                                                                                    -SichtweiteRichtungExtern.Senkrechte,
+                                                                                                                    -SichtweiteRichtungExtern.Waagerechte));
       
       case
         KartenQuadrantenwert.Waagerechte

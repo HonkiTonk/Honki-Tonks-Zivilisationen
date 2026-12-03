@@ -1,9 +1,6 @@
 with KartenDatentypen;
-with SystemDatentypen;
 
 private with KartenartDatentypen;
-
-private with KartenkoordinatenWerteLogik;
 
 with LeseWeltkarteneinstellungen;
 
@@ -13,8 +10,7 @@ package KartenkoordinateWaagerechteBerechnenLogik is
 
    function KartenkoordinateWaagerechteBerechnen
      (WaagerechteExtern : in KartenDatentypen.WaagerechtePositiv;
-      ÄnderungWaagerechteExtern : in KartenDatentypen.WaagerechteBasis;
-      TaskExtern : in SystemDatentypen.Task_Enum)
+      ÄnderungWaagerechteExtern : in KartenDatentypen.WaagerechteBasis)
       return KartenDatentypen.WaagerechteNatural
      with
        Pre => (
@@ -38,18 +34,16 @@ package KartenkoordinateWaagerechteBerechnenLogik is
                );
    
 private
-      
-   ÜberhangWaagerechte : KartenkoordinatenWerteLogik.ÜberhangArray;
    
-   type KartenartArray is array (SystemDatentypen.Task_Enum'Range) of KartenartDatentypen.Kartenform_Waagerechte_Einstellbar_Enum;
-   Kartenart : KartenartArray;
+   Kartenart : KartenartDatentypen.Kartenform_Waagerechte_Einstellbar_Enum;
+      
+   ÜberhangWaagerechte : Integer;
    
    
    
    function ÜbergangWesten
      (WaagerechteExtern : in KartenDatentypen.WaagerechtePositiv;
-      ÄnderungWaagerechteExtern : in KartenDatentypen.WaagerechteBasis;
-      TaskExtern : in SystemDatentypen.Task_Enum)
+      ÄnderungWaagerechteExtern : in KartenDatentypen.WaagerechteBasis)
       return KartenDatentypen.WaagerechteNatural
      with
        Pre => (
@@ -62,8 +56,7 @@ private
    
    function ÜbergangWestenNormal
      (WaagerechteExtern : in KartenDatentypen.WaagerechtePositiv;
-      ÄnderungWaagerechteExtern : in KartenDatentypen.WaagerechteBasis;
-      TaskExtern : in SystemDatentypen.Task_Enum)
+      ÄnderungWaagerechteExtern : in KartenDatentypen.WaagerechteBasis)
       return KartenDatentypen.WaagerechtePositiv
      with
        Pre => (
@@ -89,8 +82,7 @@ private
    
    function ÜbergangOsten
      (WaagerechteExtern : in KartenDatentypen.WaagerechtePositiv;
-      ÄnderungWaagerechteExtern : in KartenDatentypen.WaagerechteBasis;
-      TaskExtern : in SystemDatentypen.Task_Enum)
+      ÄnderungWaagerechteExtern : in KartenDatentypen.WaagerechteBasis)
       return KartenDatentypen.WaagerechteNatural
      with
        Pre => (
@@ -103,8 +95,7 @@ private
    
    function ÜbergangOstenNormal
      (WaagerechteExtern : in KartenDatentypen.WaagerechtePositiv;
-      ÄnderungWaagerechteExtern : in KartenDatentypen.WaagerechteBasis;
-      TaskExtern : in SystemDatentypen.Task_Enum)
+      ÄnderungWaagerechteExtern : in KartenDatentypen.WaagerechteBasis)
       return KartenDatentypen.WaagerechtePositiv
      with
        Pre => (

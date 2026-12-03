@@ -7,8 +7,7 @@ package body KartenkoordinateEbeneBerechnenLogik is
 
    function KartenkoordinateEbeneBerechnen
      (EbeneExtern : in KartenDatentypen.EbeneVorhanden;
-      ÄnderungEbeneExtern : in KartenDatentypen.EbeneBasis;
-      TaskExtern : in SystemDatentypen.Task_Enum)
+      ÄnderungEbeneExtern : in KartenDatentypen.EbeneBasis)
       return KartenDatentypen.EbeneBasis
    is
       use type KartenDatentypen.EbeneBasis;
@@ -18,15 +17,13 @@ package body KartenkoordinateEbeneBerechnenLogik is
         EbeneExtern + ÄnderungEbeneExtern < LeseWeltkarteneinstellungen.EbeneAnfang
       then
          return KartenkoordinateEbeneÜbergangUnten (EbeneExtern         => EbeneExtern,
-                                                     ÄnderungEbeneExtern => ÄnderungEbeneExtern,
-                                                     TaskExtern          => TaskExtern);
+                                                     ÄnderungEbeneExtern => ÄnderungEbeneExtern);
          
       elsif
         EbeneExtern + ÄnderungEbeneExtern > LeseWeltkarteneinstellungen.EbeneEnde
       then
          return KartenkoordinateEbeneÜbergangOben (EbeneExtern         => EbeneExtern,
-                                                    ÄnderungEbeneExtern => ÄnderungEbeneExtern,
-                                                    TaskExtern          => TaskExtern);
+                                                    ÄnderungEbeneExtern => ÄnderungEbeneExtern);
          
       else
          return EbeneExtern + ÄnderungEbeneExtern;
@@ -38,8 +35,7 @@ package body KartenkoordinateEbeneBerechnenLogik is
    
    function KartenkoordinateEbeneÜbergangUnten
      (EbeneExtern : in KartenDatentypen.EbeneVorhanden;
-      ÄnderungEbeneExtern : in KartenDatentypen.EbeneBasis;
-      TaskExtern : in SystemDatentypen.Task_Enum)
+      ÄnderungEbeneExtern : in KartenDatentypen.EbeneBasis)
       return KartenDatentypen.EbeneBasis
    is begin
       
@@ -50,27 +46,27 @@ package body KartenkoordinateEbeneBerechnenLogik is
             return KartenKonstanten.LeerEbene;
             
          when others =>
-            ZwischenwertEbene (TaskExtern) := abs (Integer (ÄnderungEbeneExtern));
-            ÜberhangEbene (TaskExtern) := Integer (EbeneExtern);
+            ZwischenwertEbene := abs (Integer (ÄnderungEbeneExtern));
+            ÜberhangEbene := Integer (EbeneExtern);
       end case;
       
       EbeneKleinerSchleife:
-      while ZwischenwertEbene (TaskExtern) > 0 loop
+      while ZwischenwertEbene > 0 loop
             
          if
-           ÜberhangEbene (TaskExtern) - 1 < Integer (LeseWeltkarteneinstellungen.EbeneAnfang)
+           ÜberhangEbene - 1 < Integer (LeseWeltkarteneinstellungen.EbeneAnfang)
          then
-            ÜberhangEbene (TaskExtern) := Positive (LeseWeltkarteneinstellungen.EbeneEnde);
+            ÜberhangEbene := Positive (LeseWeltkarteneinstellungen.EbeneEnde);
                
          else
-            ÜberhangEbene (TaskExtern) := ÜberhangEbene (TaskExtern) - 1;
+            ÜberhangEbene := ÜberhangEbene - 1;
          end if;
             
-         ZwischenwertEbene (TaskExtern) := ZwischenwertEbene (TaskExtern) - 1;
+         ZwischenwertEbene := ZwischenwertEbene - 1;
             
       end loop EbeneKleinerSchleife;
          
-      return KartenDatentypen.EbeneVorhanden (ÜberhangEbene (TaskExtern));
+      return KartenDatentypen.EbeneVorhanden (ÜberhangEbene);
       
    end KartenkoordinateEbeneÜbergangUnten;
    
@@ -78,8 +74,7 @@ package body KartenkoordinateEbeneBerechnenLogik is
    
    function KartenkoordinateEbeneÜbergangOben
      (EbeneExtern : in KartenDatentypen.EbeneVorhanden;
-      ÄnderungEbeneExtern : in KartenDatentypen.EbeneBasis;
-      TaskExtern : in SystemDatentypen.Task_Enum)
+      ÄnderungEbeneExtern : in KartenDatentypen.EbeneBasis)
       return KartenDatentypen.EbeneBasis
    is begin
       
@@ -90,27 +85,27 @@ package body KartenkoordinateEbeneBerechnenLogik is
             return KartenKonstanten.LeerEbene;
             
          when others =>
-            ZwischenwertEbene (TaskExtern) := (Positive (ÄnderungEbeneExtern));
-            ÜberhangEbene (TaskExtern) := Integer (EbeneExtern);
+            ZwischenwertEbene := (Positive (ÄnderungEbeneExtern));
+            ÜberhangEbene := Integer (EbeneExtern);
       end case;
                
       EbeneGrößerSchleife:
-      while ZwischenwertEbene (TaskExtern) > 0 loop
+      while ZwischenwertEbene > 0 loop
             
          if
-           ÜberhangEbene (TaskExtern) + 1 > Positive (LeseWeltkarteneinstellungen.EbeneEnde)
+           ÜberhangEbene + 1 > Positive (LeseWeltkarteneinstellungen.EbeneEnde)
          then
-            ÜberhangEbene (TaskExtern) := Integer (LeseWeltkarteneinstellungen.EbeneAnfang);
+            ÜberhangEbene := Integer (LeseWeltkarteneinstellungen.EbeneAnfang);
                
          else
-            ÜberhangEbene (TaskExtern) := ÜberhangEbene (TaskExtern) + 1;
+            ÜberhangEbene := ÜberhangEbene + 1;
          end if;
             
-         ZwischenwertEbene (TaskExtern) := ZwischenwertEbene (TaskExtern) - 1;
+         ZwischenwertEbene := ZwischenwertEbene - 1;
             
       end loop EbeneGrößerSchleife;
          
-      return KartenDatentypen.EbeneVorhanden (ÜberhangEbene (TaskExtern));
+      return KartenDatentypen.EbeneVorhanden (ÜberhangEbene);
       
    end KartenkoordinateEbeneÜbergangOben;
 

@@ -1,5 +1,4 @@
 with KartenzusatzgrundDatentypen;
-with SystemDatentypen;
 with KartenbasisgrundDatentypen;
 
 with LeseEinheitenGebaut;
@@ -79,8 +78,7 @@ package body SichtbereicheErmittelnLogik is
    begin
       
       KartenBlockadeWert := KartenkoordinatenberechnungssystemLogik.Koordinatenberechnung (KoordinatenExtern => KoordinatenExtern,
-                                                                                                        ÄnderungExtern    => (KartenKonstanten.LeerEbeneÄnderung, SenkrechteÄnderungExtern, WaagerechteÄnderungExtern),
-                                                                                                        TaskExtern        => SystemDatentypen.Logik_Task_Enum);
+                                                                                           ÄnderungExtern    => (KartenKonstanten.LeerEbeneÄnderung, SenkrechteÄnderungExtern, WaagerechteÄnderungExtern));
       
       case
         KartenBlockadeWert.Waagerechte
