@@ -16,7 +16,7 @@ package KartenverbesserungDatentypen is
                                 -- Wie weit will ich das überhaupt aufdrösseln? äöü
                                 -- Friedlich
                                 Farm_Enum, Mine_Enum,
-                                     
+                                
                                 -- Krieg
                                 Festung_Enum
                                );
@@ -28,6 +28,19 @@ package KartenverbesserungDatentypen is
    subtype Verbesserungen_Gebilde_Enum is Verbesserungen_Vorhanden_Enum range Farm_Enum .. Verbesserungen_Vorhanden_Enum'Last;
    subtype Verbesserungen_Gebilde_Friedlich_Enum is Verbesserungen_Gebilde_Enum range Farm_Enum .. Mine_Enum;
    subtype Verbesserungen_Gebilde_Kampf_Enum is Verbesserungen_Gebilde_Enum range Festung_Enum .. Festung_Enum;
+   
+   type Verbesserungen_Enum_Neu is (
+                                    Leer_Verbesserungen_Enum,
+                                     
+                                    -- Städte
+                                    Hauptstadt_Enum, Stadt_Enum,
+                                     
+                                    -- 
+                                    Farm_Enum, Mine_Enum,
+                                
+                                    -- 
+                                    Festung_Enum
+                                   );
    
    
    

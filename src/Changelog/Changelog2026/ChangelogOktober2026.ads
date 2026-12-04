@@ -15,17 +15,19 @@ package ChangelogOktober2026 is
    
    
 
-   -- Version 0.06. => 0.06. (29.10.2026):
+   -- Version 0.06.7345 => 0.06. (29.10.2026):
    
    -- 
    -- Kleinigkeiten korrigiert.
    
    
 
-   -- Version 0.06.7295 => 0.06. (28.10.2026):
+   -- Version 0.06.7295 => 0.06.7345 (28.10.2026):
    
-   -- 
-   -- Kleinigkeiten korrigiert.
+   -- Contracts erweitert.
+   -- Angefangen die Art des Weges und seine Ausrichtugn zu separieren.
+   -- Angefangen die Wegegrafiken zu erstellen.
+   -- Contracts, Kommentare und Kleinigkeiten korrigiert/angepasst/überarbeitet.
    
    
 

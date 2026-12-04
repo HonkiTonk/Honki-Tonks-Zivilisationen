@@ -39,7 +39,7 @@ package body DiagnosesystemHTSEB is
       use Ada.Wide_Wide_Text_IO;
    begin
       
-      Put_Line (ZahlExtern'Wide_Wide_Image);
+      Put_Line (Item => ZahlExtern'Wide_Wide_Image);
       
    end Zahl;
    
@@ -47,7 +47,9 @@ package body DiagnosesystemHTSEB is
    
    procedure Zählen
      (ZahlbestimmungExtern : in Boolean)
-   is begin
+   is
+      use Ada.Wide_Wide_Text_IO;
+   begin
       
       case
         ZahlbestimmungExtern
@@ -55,12 +57,12 @@ package body DiagnosesystemHTSEB is
          when True =>
             ZählerEins := ZählerEins + 1;
       
-            Zahl (ZahlExtern => ZählerEins);
+            Put_Line (Item => 'A' & ZählerEins'Wide_Wide_Image);
             
          when False =>
             ZählerZwei := ZählerZwei + 1;
       
-            Zahl (ZahlExtern => ZählerZwei);
+            Put_Line (Item => 'B' & ZählerZwei'Wide_Wide_Image);
       end case;
       
    end Zählen;

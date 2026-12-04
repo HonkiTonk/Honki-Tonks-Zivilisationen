@@ -3,18 +3,17 @@ with RueckgabeDatentypen;
 
 private with TastenbelegungDatentypen;
 
-with LeseSpeziesbelegung;
+with Contracts;
 
 package BefehlsauswahlLogik is
    pragma Elaborate_Body;
-   use type SpeziesDatentypen.Spieler_Enum;
 
    function Befehlsauswahl
      (SpeziesExtern : in SpeziesDatentypen.Spezies_Vorhanden_Enum)
       return RueckgabeDatentypen.Rückgabe_Werte_Enum
      with
        Pre => (
-                 LeseSpeziesbelegung.Belegung (SpeziesExtern => SpeziesExtern) = SpeziesDatentypen.Mensch_Spieler_Enum
+                 Contracts.SpeziesSpieler (SpeziesExtern => SpeziesExtern)
               );
    
 private
@@ -33,7 +32,7 @@ private
       return RueckgabeDatentypen.Rückgabe_Werte_Enum
      with
        Pre => (
-                 LeseSpeziesbelegung.Belegung (SpeziesExtern => SpeziesExtern) = SpeziesDatentypen.Mensch_Spieler_Enum
+                 Contracts.SpeziesSpieler (SpeziesExtern => SpeziesExtern)
               );
 
 end BefehlsauswahlLogik;

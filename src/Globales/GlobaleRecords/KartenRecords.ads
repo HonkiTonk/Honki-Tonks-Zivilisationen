@@ -5,6 +5,7 @@ with KartenartDatentypen;
 with KarteneffekteDatentypen;
 with KartenbasisgrundDatentypen;
 with KartenrohstoffeDatentypen;
+with KartenwegeDatentypenNeu;
 
 package KartenRecords is
    pragma Pure;
@@ -323,6 +324,16 @@ package KartenRecords is
       
       Bewertung : KartenDatentypen.SenkrechteNatural;
             
+   end record;
+   
+   
+   
+   type WegRecord is record
+      
+      Weg : KartenwegeDatentypenNeu.Weg_Enum;
+      
+      Ausrichtung : KartenwegeDatentypenNeu.Ausrichtung_Enum;
+      
    end record;
    
 end KartenRecords;

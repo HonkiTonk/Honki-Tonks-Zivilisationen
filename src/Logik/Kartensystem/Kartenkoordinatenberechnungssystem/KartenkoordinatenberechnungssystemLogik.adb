@@ -7,6 +7,7 @@ with KartenkoordinateWaagerechteBerechnenLogik;
 with KartenkoordinatenWerteLogik;
 
 -- Erweitern das es auch direkt einen Zweidimensionalen Bereich zurück gibt. äöü
+-- Ist das Sinnvoll? Immerhin ist der Ebenenwert auch für die Korrektheit notwendig? äöü
 package body KartenkoordinatenberechnungssystemLogik is
 
    function Koordinatenberechnung

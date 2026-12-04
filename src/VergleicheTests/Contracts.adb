@@ -1,10 +1,18 @@
+with KartenDatentypen;
+
+with LeseWeltkarteneinstellungen;
+with LeseSpeziesbelegung;
+
 package body Contracts is
 
-   -- Brauche ich diese Prüfungen hier überhaupt, wenn sie schon im Contracts selbst geprüft werden? äöü
    function Koordinatenprüfung
      (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
       return Boolean
-   is begin
+   is
+      use type KartenDatentypen.EbeneBasis;
+      use type KartenDatentypen.SenkrechteBasis;
+      use type KartenDatentypen.WaagerechteBasis;
+   begin
       
       if
         KoordinatenExtern.Ebene <= LeseWeltkarteneinstellungen.EbeneEnde
@@ -26,7 +34,10 @@ package body Contracts is
    function VorhandeneKoordinatenprüfung
      (KoordinatenExtern : in KartenRecords.KartenfeldVorhandenRecord)
       return Boolean
-   is begin
+   is
+      use type KartenDatentypen.SenkrechteBasis;
+      use type KartenDatentypen.WaagerechteBasis;
+   begin
       
       if
         KoordinatenExtern.Ebene in LeseWeltkarteneinstellungen.EbeneAnfang .. LeseWeltkarteneinstellungen.EbeneEnde
@@ -62,5 +73,43 @@ package body Contracts is
       end if;
       
    end Ladezeiten;
+   
+   
+   
+   function SpeziesSpieler
+     (SpeziesExtern : in SpeziesDatentypen.Spezies_Vorhanden_Enum)
+      return Boolean
+   is begin
+      
+      case
+        LeseSpeziesbelegung.Belegung (SpeziesExtern => SpeziesExtern)
+      is
+         when SpeziesDatentypen.Mensch_Spieler_Enum =>
+            return True;
+            
+         when others =>
+            return False;
+      end case;
+      
+   end SpeziesSpieler;
+     
+   
+   
+   function SpeziesBelegt
+     (SpeziesExtern : in SpeziesDatentypen.Spezies_Vorhanden_Enum)
+      return Boolean
+   is begin
+      
+      case
+        LeseSpeziesbelegung.Belegung (SpeziesExtern => SpeziesExtern)
+      is
+         when SpeziesDatentypen.Leer_Spieler_Enum =>
+            return False;
+            
+         when others =>
+            return True;
+      end case;
+      
+   end SpeziesBelegt;
 
 end Contracts;
