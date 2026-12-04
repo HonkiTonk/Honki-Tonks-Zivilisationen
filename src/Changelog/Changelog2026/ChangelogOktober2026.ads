@@ -22,16 +22,16 @@ package ChangelogOktober2026 is
    
    
 
-   -- Version 0.06. => 0.06. (28.10.2026):
+   -- Version 0.06.7295 => 0.06. (28.10.2026):
    
    -- 
    -- Kleinigkeiten korrigiert.
    
    
 
-   -- Version 0.06.7270 => 0.06. (27.10.2026):
+   -- Version 0.06.7270 => 0.06.7295 (27.10.2026):
    
-   -- 
+   -- Unifont 18.0.01 auf Version 18.0.02 aktualisiert.
    -- Kleinigkeiten korrigiert.
    
    
