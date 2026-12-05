@@ -1,14 +1,7 @@
 package ChangelogOktober2026 is
    pragma Pure;
    
-   -- Version 0.06. => 0.06. (31.10.2026):
-   
-   -- 
-   -- Kleinigkeiten korrigiert.
-   
-   
-
-   -- Version 0.06.7370 => 0.06. (30.10.2026):
+   -- Version 0.06.7395 => 0.06. (31.10.2026):
    
    -- Weiter an den Wegegrafiken gearbeitet.
    -- 
@@ -16,9 +9,16 @@ package ChangelogOktober2026 is
    
    
 
+   -- Version 0.06.7370 => 0.06.7395 (30.10.2026):
+   
+   -- GNAT 16.2.0-6 auf 16.2.0-7 aktualisiert.
+   -- Kleinigkeiten korrigiert.
+   
+   
+
    -- Version 0.06.7345 => 0.06.7370 (29.10.2026):
    
-   -- HTSEB von 0.01.2850 auf 0.01.2900 aktualisiert.
+   -- HTSEB 0.01.2850 auf 0.01.2900 aktualisiert.
    -- Kleinigkeiten korrigiert.
    
    
@@ -34,7 +34,7 @@ package ChangelogOktober2026 is
 
    -- Version 0.06.7270 => 0.06.7295 (27.10.2026):
    
-   -- Unifont 18.0.01 auf Version 18.0.02 aktualisiert.
+   -- Unifont 18.0.01 auf 18.0.02 aktualisiert.
    -- Kleinigkeiten korrigiert.
    
    
@@ -67,7 +67,7 @@ package ChangelogOktober2026 is
 
    -- Version 0.06.7105 => 0.06.7130 (23.10.2026):
    
-   -- GNAT 16.2.0.5 auf GNAT 16.2.0.6 aktualisiert.
+   -- GNAT 16.2.0-5 auf GNAT 16.2.0-6 aktualisiert.
    -- Kleinigkeiten korrigiert.
    
    
