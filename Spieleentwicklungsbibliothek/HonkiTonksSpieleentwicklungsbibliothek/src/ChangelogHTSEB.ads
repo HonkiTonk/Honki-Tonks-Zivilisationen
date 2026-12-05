@@ -1,9 +1,15 @@
 package ChangelogHTSEB is
    pragma Pure;
    
-   -- Version 0.01.2850 => 0.01.2 (..2026):
+   -- Version 0.01.2900 => 0.01.2 (..2027):
    
    -- 
+   
+   
+   
+   -- Version 0.01.2850 => 0.01.2900 (05.12.2026):
+   
+   -- Kleine Änderungen am Diagnosesystem vorgenommen.
    
    
    

@@ -8,16 +8,17 @@ package ChangelogOktober2026 is
    
    
 
-   -- Version 0.06. => 0.06. (30.10.2026):
+   -- Version 0.06.7370 => 0.06. (30.10.2026):
    
+   -- Weiter an den Wegegrafiken gearbeitet.
    -- 
    -- Kleinigkeiten korrigiert.
    
    
 
-   -- Version 0.06.7345 => 0.06. (29.10.2026):
+   -- Version 0.06.7345 => 0.06.7370 (29.10.2026):
    
-   -- 
+   -- HTSEB von 0.01.2850 auf 0.01.2900 aktualisiert.
    -- Kleinigkeiten korrigiert.
    
    
@@ -26,7 +27,7 @@ package ChangelogOktober2026 is
    
    -- Contracts erweitert.
    -- Angefangen die Art des Weges und seine Ausrichtugn zu separieren.
-   -- Angefangen die Wegegrafiken zu erstellen.
+   -- Angefangen die Wegegrafiken neu zu erstellen.
    -- Contracts, Kommentare und Kleinigkeiten korrigiert/angepasst/überarbeitet.
    
    
