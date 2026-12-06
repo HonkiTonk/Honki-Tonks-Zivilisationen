@@ -1,10 +1,9 @@
 package ChangelogOktober2026 is
    pragma Pure;
    
-   -- Version 0.06.7395 => 0.06. (31.10.2026):
+   -- Version 0.06.7395 => 0.06.7420 (31.10.2026):
    
-   -- Weiter an den Wegegrafiken gearbeitet.
-   -- 
+   -- GNAT 16.2.0-7 auf 16.2.0-8 aktualisiert.
    -- Kleinigkeiten korrigiert.
    
    
