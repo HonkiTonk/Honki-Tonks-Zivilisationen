@@ -197,17 +197,16 @@ package ChangelogNovember2026 is
    
    
 
-   -- Version 0.06. => 0.06. (02.11.2026):
+   -- Version 0.06.7445 => 0.06. (02.11.2026):
    
    -- 
    -- Kleinigkeiten korrigiert.
    
    
 
-   -- Version 0.06.7420 => 0.06. (01.11.2026):
+   -- Version 0.06.7420 => 0.06.7445 (01.11.2026):
    
-   -- Weiter an den Wegegrafiken gearbeitet.
-   -- 
+   -- Weiter an den neuen Wegegrafiken gearbeitet.
    -- Kleinigkeiten korrigiert.
 
 end ChangelogNovember2026;
