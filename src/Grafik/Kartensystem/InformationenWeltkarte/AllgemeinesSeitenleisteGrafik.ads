@@ -12,7 +12,7 @@ private with KartenverbesserungDatentypen;
 private with TextaccessVariablen;
 private with KartenfluesseDatentypen;
 private with KartenbasisgrundDatentypen;
-private with KartenwegeDatentypen;
+private with KartenwegeDatentypenNeu;
 private with KartenArrays;
 
 with LeseSpeziesbelegung;
@@ -77,8 +77,8 @@ private
      (VerbesserungExtern : in KartenverbesserungDatentypen.Verbesserungen_Enum)
       return Unbounded_Wide_Wide_String;
    
-   function Weg
-     (WegExtern : in KartenwegeDatentypen.Weg_Enum)
+   function Wegart
+     (WegartExtern : in KartenwegeDatentypenNeu.Wegart_Enum)
       return Unbounded_Wide_Wide_String;
    
    function Fluss

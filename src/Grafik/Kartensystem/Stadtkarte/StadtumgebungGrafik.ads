@@ -13,7 +13,6 @@ private with KartenKonstanten;
 private with KartenfluesseDatentypen;
 private with GrafikRecordKonstanten;
 private with StadtRecords;
-private with KartenwegeDatentypen;
 private with KartenArrays;
 
 with LeseGrenzen;
@@ -41,7 +40,7 @@ private
    
    KartenfeldFluss : KartenfluesseDatentypen.Fluss_Enum;
    
-   Wegfeld : KartenwegeDatentypen.Weg_Enum;
+   Wegfeld : KartenRecords.WegRecord;
 
    Stadtfeld : KartenverbesserungDatentypen.Verbesserungen_Stadt_ID_Enum;
    Verbesserungsfeld : KartenverbesserungDatentypen.Verbesserungen_Enum;

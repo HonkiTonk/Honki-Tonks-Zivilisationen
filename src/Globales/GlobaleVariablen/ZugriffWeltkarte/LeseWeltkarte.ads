@@ -13,7 +13,7 @@ with KartenArrays;
 with KartenrohstoffeDatentypen;
 with KarteneffekteDatentypen;
 with KartenbasisgrundDatentypen;
-with KartenwegeDatentypen;
+with KartenwegeDatentypenNeu;
 
 with LeseWeltkarteneinstellungen;
 with LeseGrenzen;
@@ -109,9 +109,29 @@ package LeseWeltkarte is
                  KoordinatenExtern.Waagerechte <= LeseWeltkarteneinstellungen.Waagerechte
               );
 
-   function Weg
+   function Wegart
      (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
-      return KartenwegeDatentypen.Weg_Enum
+      return KartenwegeDatentypenNeu.Wegart_Enum
+     with
+       Pre => (
+                 KoordinatenExtern.Senkrechte <= LeseWeltkarteneinstellungen.Senkrechte
+               and
+                 KoordinatenExtern.Waagerechte <= LeseWeltkarteneinstellungen.Waagerechte
+              );
+   
+   function Wegausrichtung
+     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+      return KartenwegeDatentypenNeu.Ausrichtung_Enum
+     with
+       Pre => (
+                 KoordinatenExtern.Senkrechte <= LeseWeltkarteneinstellungen.Senkrechte
+               and
+                 KoordinatenExtern.Waagerechte <= LeseWeltkarteneinstellungen.Waagerechte
+              );
+   
+   function Gesamtweg
+     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+      return KartenRecords.WegRecord
      with
        Pre => (
                  KoordinatenExtern.Senkrechte <= LeseWeltkarteneinstellungen.Senkrechte

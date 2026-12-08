@@ -8,7 +8,7 @@ with StadtKonstanten;
 with EinheitenKonstanten;
 
 private with StadtDatentypen;
-private with KartenwegeDatentypen;
+private with KartenwegeDatentypenNeu;
 
 with LeseWeltkarteneinstellungen;
 with LeseGrenzen;
@@ -65,7 +65,7 @@ private
    
    Passierbar : Boolean;
    
-   WegVorhanden : KartenwegeDatentypen.Weg_Enum;
+   WegVorhanden : KartenwegeDatentypenNeu.Wegart_Enum;
       
    IDEinheit : EinheitenDatentypen.EinheitenIDBasis;
    

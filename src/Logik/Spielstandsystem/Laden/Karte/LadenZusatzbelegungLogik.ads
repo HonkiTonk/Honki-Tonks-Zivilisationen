@@ -10,7 +10,6 @@ private with StadtRecords;
 private with KartenzusatzgrundDatentypen;
 private with KartenfluesseDatentypen;
 private with KartenArrays;
-private with KartenwegeDatentypen;
 
 package LadenZusatzbelegungLogik is
    pragma Elaborate_Body;
@@ -43,7 +42,7 @@ private
    
    Fluss : KartenfluesseDatentypen.Fluss_Vorhanden_Enum;
    
-   Weg : KartenwegeDatentypen.Weg_Vorhanden_Enum;
+   Weg : KartenRecords.WegRecord;
    
    Verbesserung : KartenverbesserungDatentypen.Verbesserungen_Vorhanden_Enum;
    

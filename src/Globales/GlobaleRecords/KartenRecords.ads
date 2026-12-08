@@ -330,7 +330,7 @@ package KartenRecords is
    
    type WegRecord is record
       
-      Weg : KartenwegeDatentypenNeu.Weg_Enum;
+      Wegart : KartenwegeDatentypenNeu.Wegart_Enum;
       
       Ausrichtung : KartenwegeDatentypenNeu.Ausrichtung_Enum;
       

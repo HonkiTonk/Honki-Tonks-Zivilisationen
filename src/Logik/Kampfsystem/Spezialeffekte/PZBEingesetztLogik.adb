@@ -8,7 +8,7 @@ with SystemDatentypen;
 with KartenrohstoffeDatentypen;
 with KarteneffekteDatentypen;
 with KartenbasisgrundDatentypen;
-with KartenwegeDatentypen;
+with KartenRecordKonstanten;
 
 with LeseEinheitenDatenbank;
 with LeseEinheitenGebaut;
@@ -188,8 +188,8 @@ package body PZBEingesetztLogik is
                                      GrundExtern       => (KartenbasisgrundDatentypen.Vernichtet_Enum, KartenzusatzgrundDatentypen.Leer_Zusatzgrund_Enum));
       SchreibeWeltkarte.Fluss (KoordinatenExtern => KoordinatenExtern,
                                FlussExtern       => KartenfluesseDatentypen.Leer_Fluss_Enum);
-      SchreibeWeltkarte.Weg (KoordinatenExtern => KoordinatenExtern,
-                             WegExtern         => KartenwegeDatentypen.Leer_Weg_Enum);
+      SchreibeWeltkarte.Gesamtweg (KoordinatenExtern => KoordinatenExtern,
+                                   WegExtern         => KartenRecordKonstanten.LeerWeg);
       SchreibeWeltkarte.Verbesserung (KoordinatenExtern  => KoordinatenExtern,
                                       VerbesserungExtern => KartenverbesserungDatentypen.Leer_Verbesserungen_Enum);
       SchreibeWeltkarte.Rohstoff (KoordinatenExtern => KoordinatenExtern,

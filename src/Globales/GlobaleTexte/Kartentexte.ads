@@ -7,7 +7,7 @@ with KartenfluesseDatentypen;
 with KartenrohstoffeDatentypen;
 with KarteneffekteDatentypen;
 with KartenbasisgrundDatentypen;
-with KartenwegeDatentypen;
+with KartenwegeDatentypenNeu;
 
 package Kartentexte is
    pragma Elaborate_Body;
@@ -26,7 +26,7 @@ package Kartentexte is
    
    Verbesserungen : ArraysHTSEB.AllgemeinesTextArray (1 .. NameBeschreibungMultiplikator * KartenverbesserungDatentypen.Verbesserungen_Enum'Pos (KartenverbesserungDatentypen.Verbesserungen_Enum'Last))
      := (others => TextKonstantenHTSEB.FehlenderText);
-   Wege : ArraysHTSEB.AllgemeinesTextArray (1 .. NameBeschreibungMultiplikator * KartenwegeDatentypen.Weg_Enum'Pos (KartenwegeDatentypen.Weg_Enum'Last))
+   Wege : ArraysHTSEB.AllgemeinesTextArray (1 .. NameBeschreibungMultiplikator * KartenwegeDatentypenNeu.Wegart_Enum'Pos (KartenwegeDatentypenNeu.Wegart_Enum'Last))
      := (others => TextKonstantenHTSEB.FehlenderText);
    
    

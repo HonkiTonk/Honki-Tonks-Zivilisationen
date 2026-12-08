@@ -190,17 +190,20 @@ package ChangelogNovember2026 is
    
    
 
-   -- Version 0.06. => 0.06. (03.11.2026):
+   -- Version 0.06.7505 => 0.06. (03.11.2026):
    
    -- 
    -- Kleinigkeiten korrigiert.
    
    
 
-   -- Version 0.06.7445 => 0.06. (02.11.2026):
+   -- Version 0.06.7445 => 0.06.7505 (02.11.2026):
    
-   -- 
-   -- Kleinigkeiten korrigiert.
+   -- Die neuen Wegegrafiken fertig gestellt.
+   -- Die Art des Weges und seine Ausrichtung separiert.
+   -- Die Texte an die neue Separierung angepasst.
+   -- Angefangen das Wegeplatzierungssystem neu zu schreiben.
+   -- Contracts, Kommentare und Kleinigkeiten korrigiert/angepasst/überarbeitet.
    
    
 

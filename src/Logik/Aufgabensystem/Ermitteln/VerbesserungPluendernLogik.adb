@@ -1,6 +1,6 @@
 with KartenverbesserungDatentypen;
 with TextnummernKonstanten;
-with KartenwegeDatentypen;
+with KartenwegeDatentypenNeu;
 
 with LeseWeltkarte;
 with SchreibeWeltkarte;
@@ -18,13 +18,13 @@ package body VerbesserungPluendernLogik is
       return Boolean
    is
       use type KartenverbesserungDatentypen.Verbesserungen_Enum;
-      use type KartenwegeDatentypen.Weg_Enum;
+      use type KartenwegeDatentypenNeu.Wegart_Enum;
    begin
             
       if
         LeseWeltkarte.Verbesserung (KoordinatenExtern => KoordinatenExtern) = KartenverbesserungDatentypen.Leer_Verbesserungen_Enum
         and
-          LeseWeltkarte.Weg (KoordinatenExtern => KoordinatenExtern) = KartenwegeDatentypen.Leer_Weg_Enum
+          LeseWeltkarte.Wegart (KoordinatenExtern => KoordinatenExtern) = KartenwegeDatentypenNeu.Leer_Wegart_Enum
       then
          return False;
          
@@ -69,9 +69,9 @@ package body VerbesserungPluendernLogik is
       end case;
       
       case
-        LeseWeltkarte.Weg (KoordinatenExtern => KoordinatenExtern)
+        LeseWeltkarte.Wegart (KoordinatenExtern => KoordinatenExtern)
       is
-         when KartenwegeDatentypen.Leer_Weg_Enum =>
+         when KartenwegeDatentypenNeu.Leer_Wegart_Enum =>
             null;
             
          when others =>

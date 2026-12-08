@@ -1,5 +1,6 @@
 with KartenKonstanten;
 with KartenDatentypen;
+with KartenRecordKonstanten;
 
 with LeseWeltkarte;
 with SchreibeWeltkarte;
@@ -11,13 +12,13 @@ package body WegeplatzierungssystemLogik is
    procedure Wegentfernung
      (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
    is
-      use type KartenwegeDatentypen.Weg_Enum;
+      use type KartenwegeDatentypenNeu.Wegart_Enum;
       use type KartenDatentypen.SenkrechteBasis;
       use type KartenDatentypen.WaagerechteBasis;
    begin
       
-      SchreibeWeltkarte.Weg (KoordinatenExtern => KoordinatenExtern,
-                             WegExtern         => KartenwegeDatentypen.Leer_Weg_Enum);
+      SchreibeWeltkarte.Gesamtweg (KoordinatenExtern => KoordinatenExtern,
+                                   WegExtern         => KartenRecordKonstanten.LeerWeg);
       
       SenkrechteSchleife:
       for SenkrechteSchleifenwert in KartenDatentypen.SenkrechteUmgebungEins'Range loop
@@ -41,10 +42,10 @@ package body WegeplatzierungssystemLogik is
                      null;
                
                   when others =>
-                     EntfernungWeg := LeseWeltkarte.Weg (KoordinatenExtern => Entfernungskartenwert);
+                     EntfernungWeg := LeseWeltkarte.Wegart (KoordinatenExtern => Entfernungskartenwert);
                      
                      if
-                       EntfernungWeg = KartenwegeDatentypen.Leer_Weg_Enum
+                       EntfernungWeg = KartenwegeDatentypenNeu.Leer_Wegart_Enum
                      then
                         null;
                         
@@ -120,30 +121,31 @@ package body WegeplatzierungssystemLogik is
          end loop WaagerechteSchleife;
       end loop SenkrechteSchleife;
       
-      SchreibeWeltkarte.Weg (KoordinatenExtern => KoordinatenExtern,
-                             WegExtern         => KartenwegeDatentypen.Weg_Enum'Val (Wegwert (Wegumgebung) + Wegtyp (WegartExtern)));
+      SchreibeWeltkarte.Gesamtweg (KoordinatenExtern => KoordinatenExtern,
+                                   WegExtern         => (Test (WegartExtern), KartenwegeDatentypenNeu.Ausrichtung_Vorhanden_Enum'Val (Ausrichtung (Wegumgebung))));
       
    end Wegplatzierung;
    
    
    
+   -- Brauche ich in den Unterpunkten die Wegeart überhaupt oder reicht auch die Ausrichtung? äöü
    function BerechnungLinks
      (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
       return Natural
    is begin
       
-      WelcherWeg := LeseWeltkarte.Weg (KoordinatenExtern => KoordinatenExtern);
+      WelcherWeg := LeseWeltkarte.Gesamtweg (KoordinatenExtern => KoordinatenExtern);
       
       case
-        WelcherWeg
+        WelcherWeg.Wegart
       is
-         when KartenwegeDatentypen.Leer_Weg_Enum =>
+         when KartenwegeDatentypenNeu.Leer_Wegart_Enum =>
             return KeinGebiet;
             
          when others =>
-            ZwischenWeg := KartenwegeDatentypen.Weg_Vorhanden_Enum'Val (KartenwegeDatentypen.Weg_Vorhanden_Enum'Pos (WelcherWeg) - (Wegtyp (StandardWeg (WelcherWeg))));
+            ZwischenWeg := KartenwegeDatentypenNeu.Wegart_Vorhanden_Enum'Val (KartenwegeDatentypenNeu.Wegart_Vorhanden_Enum'Pos (WelcherWeg) - (Wegtyp (StandardWeg (WelcherWeg))));
             SchreibeWeltkarte.Weg (KoordinatenExtern => KoordinatenExtern,
-                                   WegExtern         => KartenwegeDatentypen.Weg_Vorhanden_Enum'Val (WegeLinks (ZwischenWeg) + Wegtyp (StandardWeg (WelcherWeg))));
+                                   WegExtern         => KartenwegeDatentypenNeu.Wegart_Vorhanden_Enum'Val (WegeLinks (ZwischenWeg) + Wegtyp (StandardWeg (WelcherWeg))));
             return GebietLinks;
       end case;
       
@@ -156,18 +158,18 @@ package body WegeplatzierungssystemLogik is
       return Natural
    is begin
       
-      WelcherWeg := LeseWeltkarte.Weg (KoordinatenExtern => KoordinatenExtern);
+      WelcherWeg := LeseWeltkarte.Gesamtweg (KoordinatenExtern => KoordinatenExtern);
       
       case
-        WelcherWeg
+        WelcherWeg.Wegart
       is
-         when KartenwegeDatentypen.Leer_Weg_Enum =>
+         when KartenwegeDatentypenNeu.Leer_Wegart_Enum =>
             return KeinGebiet;
             
          when others =>
-            ZwischenWeg := KartenwegeDatentypen.Weg_Vorhanden_Enum'Val (KartenwegeDatentypen.Weg_Vorhanden_Enum'Pos (WelcherWeg) - (Wegtyp (StandardWeg (WelcherWeg))));
+            ZwischenWeg := KartenwegeDatentypenNeu.Wegart_Vorhanden_Enum'Val (KartenwegeDatentypenNeu.Wegart_Vorhanden_Enum'Pos (WelcherWeg) - (Wegtyp (StandardWeg (WelcherWeg))));
             SchreibeWeltkarte.Weg (KoordinatenExtern => KoordinatenExtern,
-                                   WegExtern         => KartenwegeDatentypen.Weg_Vorhanden_Enum'Val (WegeRechts (ZwischenWeg) + Wegtyp (StandardWeg (WelcherWeg))));
+                                   WegExtern         => KartenwegeDatentypenNeu.Wegart_Vorhanden_Enum'Val (WegeRechts (ZwischenWeg) + Wegtyp (StandardWeg (WelcherWeg))));
             return GebietRechts;
       end case;
       
@@ -180,18 +182,18 @@ package body WegeplatzierungssystemLogik is
       return Natural
    is begin
       
-      WelcherWeg := LeseWeltkarte.Weg (KoordinatenExtern => KoordinatenExtern);
+      WelcherWeg := LeseWeltkarte.Gesamtweg (KoordinatenExtern => KoordinatenExtern);
       
       case
-        WelcherWeg
+        WelcherWeg.Wegart
       is
-         when KartenwegeDatentypen.Leer_Weg_Enum =>
+         when KartenwegeDatentypenNeu.Leer_Wegart_Enum =>
             return KeinGebiet;
             
          when others =>
-            ZwischenWeg := KartenwegeDatentypen.Weg_Vorhanden_Enum'Val (KartenwegeDatentypen.Weg_Vorhanden_Enum'Pos (WelcherWeg) - (Wegtyp (StandardWeg (WelcherWeg))));
+            ZwischenWeg := KartenwegeDatentypenNeu.Wegart_Vorhanden_Enum'Val (KartenwegeDatentypenNeu.Wegart_Vorhanden_Enum'Pos (WelcherWeg) - (Wegtyp (StandardWeg (WelcherWeg))));
             SchreibeWeltkarte.Weg (KoordinatenExtern => KoordinatenExtern,
-                                   WegExtern         => KartenwegeDatentypen.Weg_Vorhanden_Enum'Val (WegeOben (ZwischenWeg) + Wegtyp (StandardWeg (WelcherWeg))));
+                                   WegExtern         => KartenwegeDatentypenNeu.Wegart_Vorhanden_Enum'Val (WegeOben (ZwischenWeg) + Wegtyp (StandardWeg (WelcherWeg))));
             return GebietOben;
       end case;
       
@@ -204,18 +206,18 @@ package body WegeplatzierungssystemLogik is
       return Natural
    is begin
       
-      WelcherWeg := LeseWeltkarte.Weg (KoordinatenExtern => KoordinatenExtern);
+      WelcherWeg := LeseWeltkarte.Gesamtweg (KoordinatenExtern => KoordinatenExtern);
       
       case
-        WelcherWeg
+        WelcherWeg.Wegart
       is
-         when KartenwegeDatentypen.Leer_Weg_Enum =>
+         when KartenwegeDatentypenNeu.Leer_Wegart_Enum =>
             return KeinGebiet;
             
          when others =>
-            ZwischenWeg := KartenwegeDatentypen.Weg_Vorhanden_Enum'Val (KartenwegeDatentypen.Weg_Vorhanden_Enum'Pos (WelcherWeg) - (Wegtyp (StandardWeg (WelcherWeg))));
+            ZwischenWeg := KartenwegeDatentypenNeu.Wegart_Vorhanden_Enum'Val (KartenwegeDatentypenNeu.Wegart_Vorhanden_Enum'Pos (WelcherWeg) - (Wegtyp (StandardWeg (WelcherWeg))));
             SchreibeWeltkarte.Weg (KoordinatenExtern => KoordinatenExtern,
-                                   WegExtern         => KartenwegeDatentypen.Weg_Vorhanden_Enum'Val (WegeUnten (ZwischenWeg) + Wegtyp (StandardWeg (WelcherWeg))));
+                                   WegExtern         => KartenwegeDatentypenNeu.Wegart_Vorhanden_Enum'Val (WegeUnten (ZwischenWeg) + Wegtyp (StandardWeg (WelcherWeg))));
             return GebietUnten;
       end case;
       

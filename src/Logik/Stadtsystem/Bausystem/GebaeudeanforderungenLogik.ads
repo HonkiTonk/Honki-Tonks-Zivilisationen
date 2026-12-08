@@ -10,7 +10,7 @@ private with KartenDatentypen;
 private with KartenfluesseDatentypen;
 private with KartenrohstoffeDatentypen;
 private with KartenbasisgrundDatentypen;
-private with KartenwegeDatentypen;
+private with KartenwegeDatentypenNeu;
 
 with LeseGrenzen;
 with LeseSpeziesbelegung;
@@ -36,7 +36,7 @@ private
    use type KartenfluesseDatentypen.Fluss_Enum;
    use type KartenrohstoffeDatentypen.Rohstoffe_Enum;
    use type KartenverbesserungDatentypen.Verbesserungen_Enum;
-   use type KartenwegeDatentypen.Weg_Enum;
+   use type KartenwegeDatentypenNeu.Wegart_Enum;
    
    Stadtumgebung : KartenRecords.UmgebungDreiRecord;
    
@@ -51,7 +51,7 @@ private
       Fluss : KartenfluesseDatentypen.Fluss_Enum;
       Rohstoffe : KartenrohstoffeDatentypen.Rohstoffe_Enum;
       Verbesserung : KartenverbesserungDatentypen.Verbesserungen_Enum;
-      Weg : KartenwegeDatentypen.Weg_Enum;
+      Wegart : KartenwegeDatentypenNeu.Wegart_Enum;
       
    end record;
    
@@ -61,7 +61,7 @@ private
                                               Fluss        => KartenfluesseDatentypen.Leer_Fluss_Enum,
                                               Rohstoffe    => KartenrohstoffeDatentypen.Leer_Rohstoffe_Enum,
                                               Verbesserung => KartenverbesserungDatentypen.Leer_Verbesserungen_Enum,
-                                              Weg          => KartenwegeDatentypen.Leer_Weg_Enum
+                                              Wegart       => KartenwegeDatentypenNeu.Leer_Wegart_Enum
                                              );
    
    type UmgebungArray is array (KartenDatentypen.SenkrechteUmgebungDrei'Range, KartenDatentypen.WaagerechteUmgebungDrei'Range) of UmgebungRecord;
@@ -95,7 +95,7 @@ private
       FlussExtern : in KartenfluesseDatentypen.Fluss_Enum;
       RohstoffeExtern : in KartenrohstoffeDatentypen.Rohstoffe_Enum;
       VerbesserungExtern : in KartenverbesserungDatentypen.Verbesserungen_Enum;
-      WegExtern : in KartenwegeDatentypen.Weg_Enum)
+      WegartExtern : in KartenwegeDatentypenNeu.Wegart_Enum)
       return Boolean
      with
        Pre => (
@@ -109,7 +109,7 @@ private
                or
                  VerbesserungExtern /= KartenverbesserungDatentypen.Leer_Verbesserungen_Enum
                or
-                 WegExtern /= KartenwegeDatentypen.Leer_Weg_Enum
+                 WegartExtern /= KartenwegeDatentypenNeu.Leer_Wegart_Enum
               );
    
    function NotwendigeUmgebung

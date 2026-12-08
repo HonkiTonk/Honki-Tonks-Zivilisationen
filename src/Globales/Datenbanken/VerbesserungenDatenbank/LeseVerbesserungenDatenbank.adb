@@ -6,19 +6,19 @@ with EinheitenKonstanten;
 package body LeseVerbesserungenDatenbank is
       
    function PassierbarkeitWeg
-     (WegExtern : in KartenwegeDatentypen.Weg_Enum;
+     (WegartExtern : in KartenwegeDatentypenNeu.Wegart_Enum;
       UmgebungExtern : in EinheitenDatentypen.Passierbarkeit_Enum)
       return Boolean
    is begin
       
       case
-        WegExtern
+        WegartExtern
       is
-         when KartenwegeDatentypen.Leer_Weg_Enum =>
+         when KartenwegeDatentypenNeu.Leer_Wegart_Enum =>
             return False;
             
          when others =>
-            return VerbesserungenDatenbank.Wegeliste (WegExtern).Passierbarkeit (UmgebungExtern);
+            return VerbesserungenDatenbank.Wegeliste (WegartExtern).Passierbarkeit (UmgebungExtern);
       end case;
       
    end PassierbarkeitWeg;
@@ -26,19 +26,19 @@ package body LeseVerbesserungenDatenbank is
    
    
    function BewegungWeg
-     (WegExtern : in KartenwegeDatentypen.Weg_Enum;
+     (WegartExtern : in KartenwegeDatentypenNeu.Wegart_Enum;
       SpeziesExtern : in SpeziesDatentypen.Spezies_Vorhanden_Enum)
       return EinheitenDatentypen.BewegungspunkteBasis
    is begin
       
       case
-        WegExtern
+        WegartExtern
       is
-         when KartenwegeDatentypen.Leer_Weg_Enum =>
+         when KartenwegeDatentypenNeu.Leer_Wegart_Enum =>
             return EinheitenKonstanten.LeerBewegungspunkte;
             
          when others =>
-            return VerbesserungenDatenbank.Wegeliste (WegExtern).Bewegung (SpeziesExtern);
+            return VerbesserungenDatenbank.Wegeliste (WegartExtern).Bewegung (SpeziesExtern);
       end case;
       
    end BewegungWeg;
@@ -67,20 +67,20 @@ package body LeseVerbesserungenDatenbank is
       
    
    function ProduktionWeg
-     (WegExtern : in KartenwegeDatentypen.Weg_Enum;
+     (WegartExtern : in KartenwegeDatentypenNeu.Wegart_Enum;
       SpeziesExtern : in SpeziesDatentypen.Spezies_Vorhanden_Enum;
       ProduktionsartExtern : in ProduktionDatentypen.Produktion_Enum)
       return ProduktionDatentypen.Produktionsbonus
    is begin
       
       case
-        WegExtern
+        WegartExtern
       is
-         when KartenwegeDatentypen.Leer_Weg_Enum =>
+         when KartenwegeDatentypenNeu.Leer_Wegart_Enum =>
             return ProduktionKonstanten.LeerBonus;
             
          when others =>
-            return VerbesserungenDatenbank.Wegeliste (WegExtern).Wirtschaft (ProduktionsartExtern, SpeziesExtern);
+            return VerbesserungenDatenbank.Wegeliste (WegartExtern).Wirtschaft (ProduktionsartExtern, SpeziesExtern);
       end case;
       
    end ProduktionWeg;
@@ -109,20 +109,20 @@ package body LeseVerbesserungenDatenbank is
       
    
    function KampfWeg
-     (WegExtern : in KartenwegeDatentypen.Weg_Enum;
+     (WegartExtern : in KartenwegeDatentypenNeu.Wegart_Enum;
       SpeziesExtern : in SpeziesDatentypen.Spezies_Vorhanden_Enum;
       KampfartExtern : in KampfDatentypen.Kampf_Enum)
       return KampfDatentypen.Kampfbonus
    is begin
       
       case
-        WegExtern
+        WegartExtern
       is
-         when KartenwegeDatentypen.Leer_Weg_Enum =>
+         when KartenwegeDatentypenNeu.Leer_Wegart_Enum =>
             return KampfKonstanten.LeerBonus;
             
          when others =>
-            return VerbesserungenDatenbank.Wegeliste (WegExtern).Kampf (KampfartExtern, SpeziesExtern);
+            return VerbesserungenDatenbank.Wegeliste (WegartExtern).Kampf (KampfartExtern, SpeziesExtern);
       end case;
       
    end KampfWeg;

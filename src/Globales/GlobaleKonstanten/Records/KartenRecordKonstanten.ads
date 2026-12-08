@@ -8,6 +8,7 @@ with SpeziesKonstanten;
 with KartenArrays;
 with KartenrohstoffeDatentypen;
 with KartenverbesserungDatentypen;
+with KartenwegeDatentypenNeu;
 
 package KartenRecordKonstanten is
    pragma Elaborate_Body;
@@ -100,4 +101,10 @@ package KartenRecordKonstanten is
    
    LeerVerbesserungen : constant KartenArrays.VerbesserungenArray := (others => KartenverbesserungDatentypen.Leer_Verbesserungen_Enum);
 
+   LeerWeg : constant KartenRecords.WegRecord := (
+                                                  Wegart      => KartenwegeDatentypenNeu.Leer_Wegart_Enum,
+                                                  
+                                                  Ausrichtung => KartenwegeDatentypenNeu.Leer_Ausrichtung_Enum
+                                                 );
+     
 end KartenRecordKonstanten;

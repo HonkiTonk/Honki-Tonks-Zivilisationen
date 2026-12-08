@@ -216,25 +216,28 @@ package body TexturenfelderBerechnenGrafik is
       
       AktuelleFeldposition := (1, 1);
       
-      WegeSchleife:
-      for WegeSchleifenwert in TexturenfelderVariablenGrafik.Wege'Range loop
+      WegartSchleife:
+      for WegartSchleifenwert in TexturenfelderVariablenGrafik.Wege'Range (1) loop
+         AusrichtungSchleife:
+         for AusrichtungSchleifenwert in TexturenfelderVariablenGrafik.Wege'Range (2) loop
          
-         TexturenfelderVariablenGrafik.Wege (WegeSchleifenwert) := (Integer (AktuelleFeldposition.x * Feldgröße.x - Feldgröße.x),
-                                                                    Integer (AktuelleFeldposition.y * Feldgröße.y - Feldgröße.y),
-                                                                    Integer (Feldgröße.x),
-                                                                    Integer (Feldgröße.y));
+            TexturenfelderVariablenGrafik.Wege (WegartSchleifenwert, AusrichtungSchleifenwert) := (Integer (AktuelleFeldposition.x * Feldgröße.x - Feldgröße.x),
+                                                                                                   Integer (AktuelleFeldposition.y * Feldgröße.y - Feldgröße.y),
+                                                                                                   Integer (Feldgröße.x),
+                                                                                                   Integer (Feldgröße.y));
          
-         if
-           AktuelleFeldposition.x < FelderanzahlWege.x
-         then
-            AktuelleFeldposition.x := AktuelleFeldposition.x + 1;
+            if
+              AktuelleFeldposition.x < FelderanzahlWege.x
+            then
+               AktuelleFeldposition.x := AktuelleFeldposition.x + 1;
             
-         else
-            AktuelleFeldposition.x := 1;
-            AktuelleFeldposition.y := AktuelleFeldposition.y + 1;
-         end if;
+            else
+               AktuelleFeldposition.x := 1;
+               AktuelleFeldposition.y := AktuelleFeldposition.y + 1;
+            end if;
          
-      end loop WegeSchleife;
+         end loop AusrichtungSchleife;
+      end loop WegartSchleife;
       
    end WegeBerechnen;
    

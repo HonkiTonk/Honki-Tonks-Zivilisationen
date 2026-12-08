@@ -111,22 +111,22 @@ package body TexturenfelderVariablenGrafik is
    
    
    function WegeRechteck
-     (WegExtern : in KartenwegeDatentypen.Weg_Vorhanden_Enum)
+     (WegExtern : in KartenRecords.WegRecord)
       return Sf.Graphics.Rect.sfIntRect
    is begin
       
-      return Wege (WegExtern);
+      return Wege (WegExtern.Wegart, WegExtern.Ausrichtung);
       
    end WegeRechteck;
    
    
    
    function WegeVektor
-     (WegExtern : in KartenwegeDatentypen.Weg_Vorhanden_Enum)
+     (WegExtern : in KartenRecords.WegRecord)
       return Sf.System.Vector2.sfVector2f
    is begin
       
-      return (Float (Wege (WegExtern).width), Float (Wege (WegExtern).height));
+      return (Float (Wege (WegExtern.Wegart, WegExtern.Ausrichtung).width), Float (Wege (WegExtern.Wegart, WegExtern.Ausrichtung).height));
       
    end WegeVektor;
    

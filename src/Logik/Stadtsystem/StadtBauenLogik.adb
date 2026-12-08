@@ -2,7 +2,7 @@ with KartenDatentypen;
 with Speziestexte;
 with TextnummernKonstanten;
 with KartenbasisgrundDatentypen;
-with KartenwegeDatentypen;
+with KartenwegeDatentypenNeu;
 
 with SchreibeStadtGebaut;
 with SchreibeWichtiges;
@@ -224,9 +224,9 @@ package body StadtBauenLogik is
       end case;
       
       case
-        LeseWeltkarte.Weg (KoordinatenExtern => KoordinatenExtern)
+        LeseWeltkarte.Wegart (KoordinatenExtern => KoordinatenExtern)
       is
-         when KartenwegeDatentypen.Leer_Weg_Enum =>
+         when KartenwegeDatentypenNeu.Leer_Wegart_Enum =>
             null;
             
          when others =>
@@ -243,7 +243,7 @@ package body StadtBauenLogik is
             -- Das hier mal auslagern und auch in WegErmittelnLogik anpassen/zusammenführen/sinnvoller gestalten. äöü
             if
               True = ForschungstestsLogik.TechnologieVorhanden (SpeziesExtern     => SpeziesExtern,
-                                                                TechnologieExtern => LeseForschungenDatenbank.Wege (WegExtern     => AufgabenDatentypen.Schiene_Bauen_Enum,
+                                                                TechnologieExtern => LeseForschungenDatenbank.Wege (WegartExtern  => AufgabenDatentypen.Schiene_Bauen_Enum,
                                                                                                                     SpeziesExtern => SpeziesExtern))
             then
                WelcherWeg := AufgabenDatentypen.Schiene_Bauen_Enum;

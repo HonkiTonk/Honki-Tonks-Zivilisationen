@@ -345,11 +345,11 @@ package body KIStaedteverbindungssystemLogik is
      (SpeziesExtern : in SpeziesDatentypen.Spezies_Vorhanden_Enum)
       return Boolean
    is
-      use type KartenwegeDatentypen.Weg_Enum;
+      use type KartenwegeDatentypenNeu.Wegart_Enum;
    begin
       
       TechnologieVorhanden := ForschungstestsLogik.TechnologieVorhanden (SpeziesExtern     => SpeziesExtern,
-                                                                         TechnologieExtern => LeseForschungenDatenbank.Wege (WegExtern     => AufgabenDatentypen.Schiene_Bauen_Enum,
+                                                                         TechnologieExtern => LeseForschungenDatenbank.Wege (WegartExtern  => AufgabenDatentypen.Schiene_Bauen_Enum,
                                                                                                                              SpeziesExtern => SpeziesExtern));
       
       VerbindungSchleife:
@@ -372,16 +372,16 @@ package body KIStaedteverbindungssystemLogik is
                                                  KoordinatenExtern => KartenRecordKonstanten.LeerKoordinate);
                
          else
-            VorhandenerWeg := LeseWeltkarte.Weg (KoordinatenExtern => LeseKIVariablen.Stadtverbindung (SpeziesExtern   => SpeziesExtern,
-                                                                                                       AbschnittExtern => VerbindungSchleifenwert));
-                             
+            VorhandenerWeg := LeseWeltkarte.Wegart (KoordinatenExtern => LeseKIVariablen.Stadtverbindung (SpeziesExtern   => SpeziesExtern,
+                                                                                                          AbschnittExtern => VerbindungSchleifenwert));
+            
             if
-              VorhandenerWeg = KartenwegeDatentypen.Leer_Weg_Enum
+              VorhandenerWeg = KartenwegeDatentypenNeu.Leer_Wegart_Enum
             then
                null;
          
             elsif
-              VorhandenerWeg in KartenwegeDatentypen.Straße_Enum'Range
+              VorhandenerWeg = KartenwegeDatentypenNeu.Straße_Enum
               and
                 TechnologieVorhanden
             then

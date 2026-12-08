@@ -41,7 +41,7 @@ package LeseForschungenDatenbank is
               );
 
    function Wege
-     (WegExtern : in AufgabenDatentypen.Einheitenbefehle_Wege_Enum;
+     (WegartExtern : in AufgabenDatentypen.Einheitenbefehle_Wege_Enum;
       SpeziesExtern : in SpeziesDatentypen.Spezies_Vorhanden_Enum)
       return ForschungenDatentypen.ForschungIDUnmöglich
      with

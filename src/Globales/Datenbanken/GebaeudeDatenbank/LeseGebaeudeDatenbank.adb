@@ -237,7 +237,7 @@ package body LeseGebaeudeDatenbank is
    function WegBenötigt
      (SpeziesExtern : in SpeziesDatentypen.Spezies_Vorhanden_Enum;
       IDExtern : in StadtDatentypen.GebäudeIDBasis;
-      WegExtern : in KartenwegeDatentypen.Weg_Vorhanden_Enum)
+      WegartExtern : in KartenwegeDatentypenNeu.Wegart_Vorhanden_Enum)
       return Boolean
    is begin
       
@@ -248,7 +248,7 @@ package body LeseGebaeudeDatenbank is
             return False;
             
          when others =>
-            return GebaeudeDatenbank.Gebäudeliste (SpeziesExtern, IDExtern).WegBenötigt (WegExtern);
+            return GebaeudeDatenbank.Gebäudeliste (SpeziesExtern, IDExtern).WegBenötigt (WegartExtern);
       end case;
       
    end WegBenötigt;

@@ -124,7 +124,7 @@ package body GebaeudeanforderungenLogik is
                Umgebung (SenkrechteSchleifenwert, WaagerechteSchleifenwert).Fluss := LeseWeltkarte.Fluss (KoordinatenExtern => KartenWert);
                Umgebung (SenkrechteSchleifenwert, WaagerechteSchleifenwert).Rohstoffe := LeseWeltkarte.Rohstoff (KoordinatenExtern => KartenWert);
                Umgebung (SenkrechteSchleifenwert, WaagerechteSchleifenwert).Verbesserung := LeseWeltkarte.Verbesserung (KoordinatenExtern => KartenWert);
-               Umgebung (SenkrechteSchleifenwert, WaagerechteSchleifenwert).Weg := LeseWeltkarte.Weg (KoordinatenExtern => KartenWert);
+               Umgebung (SenkrechteSchleifenwert, WaagerechteSchleifenwert).Wegart := LeseWeltkarte.Wegart (KoordinatenExtern => KartenWert);
             end if;
             
          end loop WaagerechteSchleife;
@@ -157,7 +157,7 @@ package body GebaeudeanforderungenLogik is
                                      FlussExtern        => KartenfluesseDatentypen.Leer_Fluss_Enum,
                                      RohstoffeExtern    => KartenrohstoffeDatentypen.Leer_Rohstoffe_Enum,
                                      VerbesserungExtern => KartenverbesserungDatentypen.Leer_Verbesserungen_Enum,
-                                     WegExtern          => KartenwegeDatentypen.Leer_Weg_Enum)
+                                     WegartExtern       => KartenwegeDatentypenNeu.Leer_Wegart_Enum)
          then
             null;
             
@@ -183,7 +183,7 @@ package body GebaeudeanforderungenLogik is
                                      FlussExtern        => KartenfluesseDatentypen.Leer_Fluss_Enum,
                                      RohstoffeExtern    => KartenrohstoffeDatentypen.Leer_Rohstoffe_Enum,
                                      VerbesserungExtern => KartenverbesserungDatentypen.Leer_Verbesserungen_Enum,
-                                     WegExtern          => KartenwegeDatentypen.Leer_Weg_Enum)
+                                     WegartExtern       => KartenwegeDatentypenNeu.Leer_Wegart_Enum)
          then
             null;
             
@@ -209,7 +209,7 @@ package body GebaeudeanforderungenLogik is
                                      FlussExtern        => FlussSchleifenwert,
                                      RohstoffeExtern    => KartenrohstoffeDatentypen.Leer_Rohstoffe_Enum,
                                      VerbesserungExtern => KartenverbesserungDatentypen.Leer_Verbesserungen_Enum,
-                                     WegExtern          => KartenwegeDatentypen.Leer_Weg_Enum)
+                                     WegartExtern       => KartenwegeDatentypenNeu.Leer_Wegart_Enum)
          then
             null;
             
@@ -235,7 +235,7 @@ package body GebaeudeanforderungenLogik is
                                      FlussExtern        => KartenfluesseDatentypen.Leer_Fluss_Enum,
                                      RohstoffeExtern    => RohstoffeSchleifenwert,
                                      VerbesserungExtern => KartenverbesserungDatentypen.Leer_Verbesserungen_Enum,
-                                     WegExtern          => KartenwegeDatentypen.Leer_Weg_Enum)
+                                     WegartExtern       => KartenwegeDatentypenNeu.Leer_Wegart_Enum)
          then
             null;
             
@@ -261,7 +261,7 @@ package body GebaeudeanforderungenLogik is
                                      FlussExtern        => KartenfluesseDatentypen.Leer_Fluss_Enum,
                                      RohstoffeExtern    => KartenrohstoffeDatentypen.Leer_Rohstoffe_Enum,
                                      VerbesserungExtern => VerbesserungenSchleifenwert,
-                                     WegExtern          => KartenwegeDatentypen.Leer_Weg_Enum)
+                                     WegartExtern       => KartenwegeDatentypenNeu.Leer_Wegart_Enum)
          then
             null;
             
@@ -272,12 +272,12 @@ package body GebaeudeanforderungenLogik is
       end loop VerbesserungenSchleife;
       
       WegeSchleife:
-      for WegeSchleifenwert in KartenwegeDatentypen.Weg_Vorhanden_Enum'Range loop
+      for WegeSchleifenwert in KartenwegeDatentypenNeu.Wegart_Vorhanden_Enum'Range loop
          
          if
            False = LeseGebaeudeDatenbank.WegBenötigt (SpeziesExtern => SpeziesExtern,
                                                        IDExtern      => GebäudeIDExtern,
-                                                       WegExtern     => WegeSchleifenwert)
+                                                       WegartExtern  => WegeSchleifenwert)
          then
             null;
             
@@ -287,7 +287,7 @@ package body GebaeudeanforderungenLogik is
                                      FlussExtern        => KartenfluesseDatentypen.Leer_Fluss_Enum,
                                      RohstoffeExtern    => KartenrohstoffeDatentypen.Leer_Rohstoffe_Enum,
                                      VerbesserungExtern => KartenverbesserungDatentypen.Leer_Verbesserungen_Enum,
-                                     WegExtern          => WegeSchleifenwert)
+                                     WegartExtern       => WegeSchleifenwert)
          then
             null;
             
@@ -309,7 +309,7 @@ package body GebaeudeanforderungenLogik is
       FlussExtern : in KartenfluesseDatentypen.Fluss_Enum;
       RohstoffeExtern : in KartenrohstoffeDatentypen.Rohstoffe_Enum;
       VerbesserungExtern : in KartenverbesserungDatentypen.Verbesserungen_Enum;
-      WegExtern : in KartenwegeDatentypen.Weg_Enum)
+      WegartExtern : in KartenwegeDatentypenNeu.Wegart_Enum)
       return Boolean
    is begin
       
@@ -354,9 +354,9 @@ package body GebaeudeanforderungenLogik is
                return True;
                
             elsif
-              WegExtern /= KartenwegeDatentypen.Leer_Weg_Enum
+              WegartExtern /= KartenwegeDatentypenNeu.Leer_Wegart_Enum
               and then
-                Umgebung (SenkrechteSchleifenwert, WaagerechteSchleifenwert).Weg = WegExtern
+                Umgebung (SenkrechteSchleifenwert, WaagerechteSchleifenwert).Wegart = WegartExtern
             then
                return True;
                

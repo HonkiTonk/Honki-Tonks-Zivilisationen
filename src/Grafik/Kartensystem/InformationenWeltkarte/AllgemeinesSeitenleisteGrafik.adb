@@ -36,7 +36,7 @@ package body AllgemeinesSeitenleisteGrafik is
             AnzuzeigenderText (1) := Gesamtgrund (GesamtgrundExtern => LeseWeltkarte.Gesamtgrund (KoordinatenExtern => AktuelleKoordinaten));
             AnzuzeigenderText (2) := Rohstoffe (RohstoffeExtern => LeseWeltkarte.AlleRohstoffe (KoordinatenExtern => AktuelleKoordinaten));
             AnzuzeigenderText (3) := Verbesserung (VerbesserungExtern => LeseWeltkarte.Verbesserung (KoordinatenExtern => AktuelleKoordinaten));
-            AnzuzeigenderText (4) := Weg (WegExtern => LeseWeltkarte.Weg (KoordinatenExtern => AktuelleKoordinaten));
+            AnzuzeigenderText (4) := Wegart (WegartExtern => LeseWeltkarte.Wegart (KoordinatenExtern => AktuelleKoordinaten));
             AnzuzeigenderText (5) := Fluss (FlussExtern => LeseWeltkarte.Fluss (KoordinatenExtern => AktuelleKoordinaten));
             AnzuzeigenderText (6) := Feldeffekte (KoordinatenExtern => AktuelleKoordinaten);
       
@@ -153,22 +153,22 @@ package body AllgemeinesSeitenleisteGrafik is
    
    
    
-   function Weg
-     (WegExtern : in KartenwegeDatentypen.Weg_Enum)
+   function Wegart
+     (WegartExtern : in KartenwegeDatentypenNeu.Wegart_Enum)
       return Unbounded_Wide_Wide_String
    is begin
       
       case
-        WegExtern
+        WegartExtern
       is
-         when KartenwegeDatentypen.Leer_Weg_Enum =>
+         when KartenwegeDatentypenNeu.Leer_Wegart_Enum =>
             return TextKonstantenHTSEB.LeerUnboundedString;
             
          when others =>
-            return AufgabenbeschreibungenGrafik.KurzbeschreibungWeg (KartenWegExtern => WegExtern);
+            return AufgabenbeschreibungenGrafik.KurzbeschreibungWeg (KartenWegExtern => WegartExtern);
       end case;
       
-   end Weg;
+   end Wegart;
    
    
    

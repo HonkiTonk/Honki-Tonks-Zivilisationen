@@ -261,8 +261,8 @@ package body LadenZusatzbelegungLogik is
                if
                  VorhandeneFeldelemente >= 2**(WegSchleifenwert - 1)
                then
-                  KartenwegeDatentypen.Weg_Vorhanden_Enum'Read (Stream (File => DateiLadenExtern),
-                                                                Weg);
+                  KartenRecords.WegRecord'Read (Stream (File => DateiLadenExtern),
+                                                Weg);
             
                   VorhandeneFeldelemente := VorhandeneFeldelemente - 2**(WegSchleifenwert - 1);
             
@@ -270,8 +270,8 @@ package body LadenZusatzbelegungLogik is
                     LadenPrüfenExtern
                   is
                      when True =>
-                        SchreibeWeltkarte.Weg (KoordinatenExtern => KoordinatenExtern (WegSchleifenwert),
-                                               WegExtern         => Weg);
+                        SchreibeWeltkarte.Gesamtweg (KoordinatenExtern => KoordinatenExtern (WegSchleifenwert),
+                                                     WegExtern         => Weg);
                         
                      when False =>
                         null;

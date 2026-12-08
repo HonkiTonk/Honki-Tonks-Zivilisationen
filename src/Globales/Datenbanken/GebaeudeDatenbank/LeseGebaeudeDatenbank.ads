@@ -9,7 +9,7 @@ with KartenverbesserungDatentypen;
 with KartenfluesseDatentypen;
 with KartenrohstoffeDatentypen;
 with KartenbasisgrundDatentypen;
-with KartenwegeDatentypen;
+with KartenwegeDatentypenNeu;
 
 with LeseSpeziesbelegung;
 
@@ -127,7 +127,7 @@ package LeseGebaeudeDatenbank is
    function WegBenötigt
      (SpeziesExtern : in SpeziesDatentypen.Spezies_Vorhanden_Enum;
       IDExtern : in StadtDatentypen.GebäudeIDBasis;
-      WegExtern : in KartenwegeDatentypen.Weg_Vorhanden_Enum)
+      WegartExtern : in KartenwegeDatentypenNeu.Wegart_Vorhanden_Enum)
       return Boolean
      with
        Pre => (

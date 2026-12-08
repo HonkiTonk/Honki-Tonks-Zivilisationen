@@ -12,6 +12,7 @@ with TextnummernKonstanten;
 with ProduktionDatentypen;
 with KarteneffekteDatentypen;
 with KartenrohstoffeDatentypen;
+with KartenwegeDatentypenNeu;
 
 with LeseWeltkarte;
 
@@ -365,12 +366,12 @@ package body StadtumgebungGrafik is
       PositionExtern : in Sf.System.Vector2.sfVector2f)
    is begin
       
-      Wegfeld := LeseWeltkarte.Weg (KoordinatenExtern => KoordinatenExtern);
+      Wegfeld := LeseWeltkarte.Gesamtweg (KoordinatenExtern => KoordinatenExtern);
       
       case
-        Wegfeld
+        Wegfeld.Wegart
       is
-         when KartenwegeDatentypen.Leer_Weg_Enum =>
+         when KartenwegeDatentypenNeu.Leer_Wegart_Enum =>
             null;
             
          when others =>

@@ -63,7 +63,7 @@ package body FeldproduktionLogik is
          
          Gesamtwert := Produktionsgrenzen.ProduktionswertProduktionsbonus (ProduktionswertExtern  => Gesamtwert,
                                                                            ProduktionsbonusExtern =>
-                                                                             LeseVerbesserungenDatenbank.ProduktionWeg (WegExtern            => LeseWeltkarte.Weg (KoordinatenExtern => KoordinatenExtern),
+                                                                             LeseVerbesserungenDatenbank.ProduktionWeg (WegartExtern         => LeseWeltkarte.Wegart (KoordinatenExtern => KoordinatenExtern),
                                                                                                                         SpeziesExtern        => SpeziesExtern,
                                                                                                                         ProduktionsartExtern => ProduktionsartExtern));
          

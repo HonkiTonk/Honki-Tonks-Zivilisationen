@@ -11,7 +11,7 @@ with KartenArrays;
 with KartenrohstoffeDatentypen;
 with KarteneffekteDatentypen;
 with KartenbasisgrundDatentypen;
-with KartenwegeDatentypen;
+with KartenwegeDatentypenNeu;
 
 with LeseWeltkarteneinstellungen;
 with LeseSpeziesbelegung;
@@ -136,9 +136,29 @@ package SchreibeWeltkarte is
                  KoordinatenExtern.Waagerechte <= LeseWeltkarteneinstellungen.Waagerechte
               );
 
-   procedure Weg
+   procedure Wegart
      (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
-      WegExtern : in KartenwegeDatentypen.Weg_Enum)
+      WegartExtern : in KartenwegeDatentypenNeu.Wegart_Enum)
+     with
+       Pre => (
+                 KoordinatenExtern.Senkrechte <= LeseWeltkarteneinstellungen.Senkrechte
+               and
+                 KoordinatenExtern.Waagerechte <= LeseWeltkarteneinstellungen.Waagerechte
+              );
+
+   procedure Wegausrichtung
+     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+      AusrichtungExtern : in KartenwegeDatentypenNeu.Ausrichtung_Enum)
+     with
+       Pre => (
+                 KoordinatenExtern.Senkrechte <= LeseWeltkarteneinstellungen.Senkrechte
+               and
+                 KoordinatenExtern.Waagerechte <= LeseWeltkarteneinstellungen.Waagerechte
+              );
+
+   procedure Gesamtweg
+     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+      WegExtern : in KartenRecords.WegRecord)
      with
        Pre => (
                  KoordinatenExtern.Senkrechte <= LeseWeltkarteneinstellungen.Senkrechte

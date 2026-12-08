@@ -3,7 +3,7 @@ with EinheitenDatentypen;
 with KartenverbesserungDatentypen;
 with ProduktionDatentypen;
 with KampfDatentypen;
-with KartenwegeDatentypen;
+with KartenwegeDatentypenNeu;
 
 with LeseSpeziesbelegung;
 
@@ -12,12 +12,12 @@ package LeseVerbesserungenDatenbank is
    use type SpeziesDatentypen.Spieler_Enum;
    
    function PassierbarkeitWeg
-     (WegExtern : in KartenwegeDatentypen.Weg_Enum;
+     (WegartExtern : in KartenwegeDatentypenNeu.Wegart_Enum;
       UmgebungExtern : in EinheitenDatentypen.Passierbarkeit_Enum)
       return Boolean;
    
    function BewegungWeg
-     (WegExtern : in KartenwegeDatentypen.Weg_Enum;
+     (WegartExtern : in KartenwegeDatentypenNeu.Wegart_Enum;
       SpeziesExtern : in SpeziesDatentypen.Spezies_Vorhanden_Enum)
       return EinheitenDatentypen.BewegungspunkteBasis
      with
@@ -36,7 +36,7 @@ package LeseVerbesserungenDatenbank is
               );
    
    function ProduktionWeg
-     (WegExtern : in KartenwegeDatentypen.Weg_Enum;
+     (WegartExtern : in KartenwegeDatentypenNeu.Wegart_Enum;
       SpeziesExtern : in SpeziesDatentypen.Spezies_Vorhanden_Enum;
       ProduktionsartExtern : in ProduktionDatentypen.Produktion_Enum)
       return ProduktionDatentypen.Produktionsbonus
@@ -56,7 +56,7 @@ package LeseVerbesserungenDatenbank is
               );
    
    function KampfWeg
-     (WegExtern : in KartenwegeDatentypen.Weg_Enum;
+     (WegartExtern : in KartenwegeDatentypenNeu.Wegart_Enum;
       SpeziesExtern : in SpeziesDatentypen.Spezies_Vorhanden_Enum;
       KampfartExtern : in KampfDatentypen.Kampf_Enum)
       return KampfDatentypen.Kampfbonus

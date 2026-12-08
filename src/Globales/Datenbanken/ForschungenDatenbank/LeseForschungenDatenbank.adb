@@ -58,12 +58,12 @@ package body LeseForschungenDatenbank is
 
 
    function Wege
-     (WegExtern : in AufgabenDatentypen.Einheitenbefehle_Wege_Enum;
+     (WegartExtern : in AufgabenDatentypen.Einheitenbefehle_Wege_Enum;
       SpeziesExtern : in SpeziesDatentypen.Spezies_Vorhanden_Enum)
       return ForschungenDatentypen.ForschungIDUnmöglich
    is begin
 
-      return ForschungenDatenbank.TechnologieWege (WegExtern, SpeziesExtern);
+      return ForschungenDatenbank.TechnologieWege (WegartExtern, SpeziesExtern);
 
    end Wege;
 

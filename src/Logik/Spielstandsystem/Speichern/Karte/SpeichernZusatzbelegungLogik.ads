@@ -10,7 +10,6 @@ private with KartenfluesseDatentypen;
 private with KartenverbesserungDatentypen;
 private with StadtRecords;
 private with KartenArrays;
-private with KartenwegeDatentypen;
 
 with LeseWeltkarteneinstellungen;
 
@@ -49,7 +48,7 @@ private
    type FlussArray is array (ZusatzgrundArray'Range) of KartenfluesseDatentypen.Fluss_Enum;
    Fluss : FlussArray;
    
-   type WegArray is array (ZusatzgrundArray'Range) of KartenwegeDatentypen.Weg_Enum;
+   type WegArray is array (ZusatzgrundArray'Range) of KartenRecords.WegRecord;
    Weg : WegArray;
    
    type VerbesserungArray is array (ZusatzgrundArray'Range) of KartenverbesserungDatentypen.Verbesserungen_Enum;

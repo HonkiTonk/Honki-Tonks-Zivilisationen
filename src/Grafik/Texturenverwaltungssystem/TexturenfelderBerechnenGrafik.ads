@@ -31,8 +31,8 @@ private
    FelderanzahlVerbesserungen : constant Sf.System.Vector2.sfVector2u := (Sf.sfUint32 (Float'Ceiling (Sqrt (Float (TexturenfelderVariablenGrafik.VerbesserungenArray'Length)))),
                                                                           Sf.sfUint32 (Float'Ceiling (Sqrt (Float (TexturenfelderVariablenGrafik.VerbesserungenArray'Length)))));
    
-   FelderanzahlWege : constant Sf.System.Vector2.sfVector2u := (Sf.sfUint32 (Float'Ceiling (Sqrt (Float (TexturenfelderVariablenGrafik.WegeArray'Length)))),
-                                                                Sf.sfUint32 (Float'Ceiling (Sqrt (Float (TexturenfelderVariablenGrafik.WegeArray'Length)))));
+   FelderanzahlWege : constant Sf.System.Vector2.sfVector2u := (Sf.sfUint32 (Float'Ceiling (Sqrt (Float (TexturenfelderVariablenGrafik.WegeArray'Length (1) * TexturenfelderVariablenGrafik.WegeArray'Length (2))))),
+                                                                Sf.sfUint32 (Float'Ceiling (Sqrt (Float (TexturenfelderVariablenGrafik.WegeArray'Length (1) * TexturenfelderVariablenGrafik.WegeArray'Length (2))))));
    
    FelderanzahlFeldeffekte : constant Sf.System.Vector2.sfVector2u := (Sf.sfUint32 (Float'Ceiling (Sqrt (Float (TexturenfelderVariablenGrafik.FeldeffekteArray'Length)))),
                                                                        Sf.sfUint32 (Float'Ceiling (Sqrt (Float (TexturenfelderVariablenGrafik.FeldeffekteArray'Length)))));
@@ -80,6 +80,7 @@ private
    procedure RohstoffeBerechnen;
    procedure VerbesserungenBerechnen;
    procedure WegeBerechnen;
+   
    procedure FeldeffekteBerechnen;
    
    procedure Speziesberechnungen;

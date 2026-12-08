@@ -10,7 +10,7 @@ with KartenfluesseDatentypen;
 with StadtArrays;
 with KartenrohstoffeDatentypen;
 with KartenbasisgrundDatentypen;
-with KartenwegeDatentypen;
+with KartenwegeDatentypenNeu;
 
 -- Wenn ich die Array als Record mit zwei Booleans gestalte dann könnte ich einen Boolean verwenden um zu prüfen ob das jeweilige Objekt zum Bau benötigt wird
 -- und den zweite Boolean ob es sich um ein UND oder ein ODER handelt. äöü
@@ -39,7 +39,7 @@ package GebaeudedatenbankRecord is
    type FlussArray is array (KartenfluesseDatentypen.Fluss_Vorhanden_Enum'Range) of Boolean;
    type RohstoffeArray is array (KartenrohstoffeDatentypen.Rohstoffe_Vorhanden_Enum'Range) of Boolean;
    type VerbesserungenArray is array (KartenverbesserungDatentypen.Verbesserungen_Vorhanden_Enum'Range) of Boolean;
-   type WegeArray is array (KartenwegeDatentypen.Weg_Vorhanden_Enum'Range) of Boolean;
+   type WegeArray is array (KartenwegeDatentypenNeu.Wegart_Vorhanden_Enum'Range) of Boolean;
    
    
    -- Bei der Ebene reicht immer ein ODER, da eine Stadt sich ja niemals auf zwei Ebenen gleichzeitig befinden kann!

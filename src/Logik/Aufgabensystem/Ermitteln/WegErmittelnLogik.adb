@@ -28,7 +28,7 @@ package body WegErmittelnLogik is
             return False;
          
          when others =>
-            WegVorhanden := LeseWeltkarte.Weg (KoordinatenExtern => KoordinatenExtern);
+            WegVorhanden := LeseWeltkarte.Wegart (KoordinatenExtern => KoordinatenExtern);
       end case;
 
       case
@@ -36,22 +36,22 @@ package body WegErmittelnLogik is
       is
          when KartenbasisgrundDatentypen.Basisgrund_Oberfläche_Land_Enum'Range =>
             Arbeitswerte := OberflächeLand (SpeziesExtern => EinheitSpeziesNummerExtern.Spezies,
-                                             WegExtern     => WegVorhanden,
+                                             WegartExtern  => WegVorhanden,
                                              GrundExtern   => Gesamtgrund);
             
          when KartenbasisgrundDatentypen.Basisgrund_Oberfläche_Wasser_Enum'Range =>
             Arbeitswerte := OberflächeWasser (SpeziesExtern => EinheitSpeziesNummerExtern.Spezies,
-                                               WegExtern     => WegVorhanden,
+                                             WegartExtern  => WegVorhanden,
                                                GrundExtern   => Gesamtgrund);
             
          when KartenbasisgrundDatentypen.Basisgrund_Unterfläche_Land_Enum'Range =>
             Arbeitswerte := UnterflächeLand (SpeziesExtern => EinheitSpeziesNummerExtern.Spezies,
-                                              WegExtern     => WegVorhanden,
+                                             WegartExtern  => WegVorhanden,
                                               GrundExtern   => Gesamtgrund);
             
          when KartenbasisgrundDatentypen.Basisgrund_Unterfläche_Wasser_Enum'Range =>
             Arbeitswerte := UnterflächeWasser (SpeziesExtern => EinheitSpeziesNummerExtern.Spezies,
-                                                WegExtern     => WegVorhanden,
+                                             WegartExtern  => WegVorhanden,
                                                 GrundExtern   => Gesamtgrund);
                
          when others =>
@@ -91,21 +91,21 @@ package body WegErmittelnLogik is
    
    function OberflächeLand
      (SpeziesExtern : in SpeziesDatentypen.Spezies_Vorhanden_Enum;
-      WegExtern : in KartenwegeDatentypen.Weg_Enum;
+      WegartExtern : in KartenwegeDatentypenNeu.Wegart_Enum;
       GrundExtern : in KartenRecords.KartengrundRecord)
       return EinheitenRecords.ArbeitRecord
    is begin
             
       case
-        WegExtern
+        WegartExtern
       is
-         when KartenwegeDatentypen.Straße_Enum'Range | KartenwegeDatentypen.Leer_Weg_Enum =>
+         when KartenwegeDatentypenNeu.Straße_Enum | KartenwegeDatentypenNeu.Leer_Wegart_Enum =>
             if
               True = ForschungstestsLogik.TechnologieVorhanden (SpeziesExtern     => SpeziesExtern,
-                                                                TechnologieExtern => LeseForschungenDatenbank.Wege (WegExtern     => WelcheWegart (WegExtern),
+                                                                TechnologieExtern => LeseForschungenDatenbank.Wege (WegartExtern  => WelcheWegart (WegartExtern),
                                                                                                                     SpeziesExtern => SpeziesExtern))
             then
-               WelcheArbeit := WelcheWegart (WegExtern);
+               WelcheArbeit := WelcheWegart (WegartExtern);
                
             else
                return EinheitenRecordKonstanten.KeineArbeit;
@@ -137,7 +137,7 @@ package body WegErmittelnLogik is
      
    function OberflächeWasser
      (SpeziesExtern : in SpeziesDatentypen.Spezies_Vorhanden_Enum;
-      WegExtern : in KartenwegeDatentypen.Weg_Enum;
+      WegartExtern : in KartenwegeDatentypenNeu.Wegart_Enum;
       GrundExtern : in KartenRecords.KartengrundRecord)
       return EinheitenRecords.ArbeitRecord
    is
@@ -157,15 +157,15 @@ package body WegErmittelnLogik is
       end if;
       
       case
-        WegExtern
+        WegartExtern
       is
-         when KartenwegeDatentypen.Straße_Enum'Range | KartenwegeDatentypen.Leer_Weg_Enum =>
+         when KartenwegeDatentypenNeu.Straße_Enum | KartenwegeDatentypenNeu.Leer_Wegart_Enum =>
             if
               True = ForschungstestsLogik.TechnologieVorhanden (SpeziesExtern     => SpeziesExtern,
-                                                                TechnologieExtern => LeseForschungenDatenbank.Wege (WegExtern     => WelcheWegart (KartenwegeDatentypen.Schiene_Einzeln_Enum),
+                                                                TechnologieExtern => LeseForschungenDatenbank.Wege (WegartExtern  => WelcheWegart (KartenwegeDatentypenNeu.Schiene_Enum),
                                                                                                                     SpeziesExtern => SpeziesExtern))
             then
-               WelcheArbeit := WelcheWegart (KartenwegeDatentypen.Schiene_Einzeln_Enum);
+               WelcheArbeit := WelcheWegart (KartenwegeDatentypenNeu.Schiene_Enum);
                
             else
                return EinheitenRecordKonstanten.KeineArbeit;
@@ -197,21 +197,21 @@ package body WegErmittelnLogik is
      
    function UnterflächeLand
      (SpeziesExtern : in SpeziesDatentypen.Spezies_Vorhanden_Enum;
-      WegExtern : in KartenwegeDatentypen.Weg_Enum;
+      WegartExtern : in KartenwegeDatentypenNeu.Wegart_Enum;
       GrundExtern : in KartenRecords.KartengrundRecord)
       return EinheitenRecords.ArbeitRecord
    is begin
       
       case
-        WegExtern
+        WegartExtern
       is
-         when KartenwegeDatentypen.Leer_Weg_Enum => -- KartenwegeDatentypen.Straße_Enum'Range | KartenwegeDatentypen.Leer_Weg_Enum =>
+         when KartenwegeDatentypenNeu.Leer_Wegart_Enum => -- KartenwegeDatentypen.Straße_Enum | KartenwegeDatentypen.Leer_Wegart_Enum =>
             if
               True = ForschungstestsLogik.TechnologieVorhanden (SpeziesExtern     => SpeziesExtern,
-                                                                TechnologieExtern => LeseForschungenDatenbank.Wege (WegExtern     => WelcheWegart (KartenwegeDatentypen.Tunnel_Einzeln_Enum),
+                                                                TechnologieExtern => LeseForschungenDatenbank.Wege (WegartExtern  => WelcheWegart (KartenwegeDatentypenNeu.Tunnel_Enum),
                                                                                                                     SpeziesExtern => SpeziesExtern))
             then
-               WelcheArbeit := WelcheWegart (KartenwegeDatentypen.Tunnel_Einzeln_Enum);
+               WelcheArbeit := WelcheWegart (KartenwegeDatentypenNeu.Tunnel_Enum);
                
             else
                return EinheitenRecordKonstanten.KeineArbeit;
@@ -245,21 +245,21 @@ package body WegErmittelnLogik is
    -- Vielleicht Wasserröhren? Ähnlich wie ein Tunnel? äöü
    function UnterflächeWasser
      (SpeziesExtern : in SpeziesDatentypen.Spezies_Vorhanden_Enum;
-      WegExtern : in KartenwegeDatentypen.Weg_Enum;
+      WegartExtern : in KartenwegeDatentypenNeu.Wegart_Enum;
       GrundExtern : in KartenRecords.KartengrundRecord)
       return EinheitenRecords.ArbeitRecord
    is begin
       
       case
-        WegExtern
+        WegartExtern
       is
-         when KartenwegeDatentypen.Straße_Enum'Range | KartenwegeDatentypen.Leer_Weg_Enum =>
+         when KartenwegeDatentypenNeu.Straße_Enum | KartenwegeDatentypenNeu.Leer_Wegart_Enum =>
             if
               True = ForschungstestsLogik.TechnologieVorhanden (SpeziesExtern     => SpeziesExtern,
-                                                                TechnologieExtern => LeseForschungenDatenbank.Wege (WegExtern     => WelcheWegart (WegExtern),
+                                                                TechnologieExtern => LeseForschungenDatenbank.Wege (WegartExtern  => WelcheWegart (WegartExtern),
                                                                                                                     SpeziesExtern => SpeziesExtern))
             then
-               WelcheArbeit := WelcheWegart (WegExtern);
+               WelcheArbeit := WelcheWegart (WegartExtern);
                
             else
                return EinheitenRecordKonstanten.KeineArbeit;

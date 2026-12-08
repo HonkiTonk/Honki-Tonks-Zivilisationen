@@ -163,22 +163,60 @@ package body LeseWeltkarte is
    
    
    
-   function Weg
+   function Wegart
      (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
-      return KartenwegeDatentypen.Weg_Enum
+      return KartenwegeDatentypenNeu.Wegart_Enum
    is begin
             
       case
         KoordinatenExtern.Ebene
       is
          when KartenKonstanten.LeerEbene =>
-            return KartenwegeDatentypen.Leer_Weg_Enum;
+            return KartenwegeDatentypenNeu.Leer_Wegart_Enum;
+            
+         when others =>
+            return Weltkarte.Karte (KoordinatenExtern.Ebene, KoordinatenExtern.Senkrechte, KoordinatenExtern.Waagerechte).Weg.Wegart;
+      end case;
+      
+   end Wegart;
+   
+   
+   
+   function Wegausrichtung
+     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+      return KartenwegeDatentypenNeu.Ausrichtung_Enum
+   is begin
+            
+      case
+        KoordinatenExtern.Ebene
+      is
+         when KartenKonstanten.LeerEbene =>
+            return KartenwegeDatentypenNeu.Leer_Ausrichtung_Enum;
+            
+         when others =>
+            return Weltkarte.Karte (KoordinatenExtern.Ebene, KoordinatenExtern.Senkrechte, KoordinatenExtern.Waagerechte).Weg.Ausrichtung;
+      end case;
+      
+   end Wegausrichtung;
+   
+   
+   
+   function Gesamtweg
+     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+      return KartenRecords.WegRecord
+   is begin
+            
+      case
+        KoordinatenExtern.Ebene
+      is
+         when KartenKonstanten.LeerEbene =>
+            return KartenRecordKonstanten.LeerWeg;
             
          when others =>
             return Weltkarte.Karte (KoordinatenExtern.Ebene, KoordinatenExtern.Senkrechte, KoordinatenExtern.Waagerechte).Weg;
       end case;
       
-   end Weg;
+   end Gesamtweg;
    
    
    

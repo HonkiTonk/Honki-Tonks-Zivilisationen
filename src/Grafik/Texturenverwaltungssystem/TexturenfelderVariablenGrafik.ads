@@ -13,7 +13,8 @@ with BefehleDatentypen;
 with KartenrohstoffeDatentypen;
 with KarteneffekteDatentypen;
 with KartenbasisgrundDatentypen;
-with KartenwegeDatentypen;
+with KartenwegeDatentypenNeu;
+with KartenRecords;
 
 -- Auch mal Lese/Schreibeteile einbauen? äöü
 package TexturenfelderVariablenGrafik is
@@ -35,7 +36,7 @@ package TexturenfelderVariablenGrafik is
    type VerbesserungenArray is array (KartenverbesserungDatentypen.Verbesserungen_Vorhanden_Enum'Range) of Sf.Graphics.Rect.sfIntRect;
    Verbesserungen : VerbesserungenArray;
    
-   type WegeArray is array (KartenwegeDatentypen.Weg_Vorhanden_Enum'Range) of Sf.Graphics.Rect.sfIntRect;
+   type WegeArray is array (KartenwegeDatentypenNeu.Wegart_Vorhanden_Enum'Range, KartenwegeDatentypenNeu.Ausrichtung_Vorhanden_Enum'Range) of Sf.Graphics.Rect.sfIntRect;
    Wege : WegeArray;
    
    type FeldeffekteArray is array (KarteneffekteDatentypen.Effekt_Vorhanden_Enum'Range) of Sf.Graphics.Rect.sfIntRect;
@@ -193,7 +194,7 @@ package TexturenfelderVariablenGrafik is
                );
    
    function WegeRechteck
-     (WegExtern : in KartenwegeDatentypen.Weg_Vorhanden_Enum)
+     (WegExtern : in KartenRecords.WegRecord)
       return Sf.Graphics.Rect.sfIntRect
      with
        Post => (
@@ -207,7 +208,7 @@ package TexturenfelderVariablenGrafik is
                );
    
    function WegeVektor
-     (WegExtern : in KartenwegeDatentypen.Weg_Vorhanden_Enum)
+     (WegExtern : in KartenRecords.WegRecord)
       return Sf.System.Vector2.sfVector2f
      with
        Post => (

@@ -5,6 +5,7 @@ with UmwandlungssystemHTSEB;
 
 with KartenRecordKonstanten;
 with StadtKonstanten;
+with KartenwegeDatentypenNeu;
 
 with LeseWeltkarte;
 
@@ -16,7 +17,7 @@ package body SpeichernZusatzbelegungLogik is
       Zusatzgrund := (others => KartenzusatzgrundDatentypen.Leer_Zusatzgrund_Enum);
       Feldeffekte := (others => KartenRecordKonstanten.LeerEffekte);
       Fluss := (others => KartenfluesseDatentypen.Leer_Fluss_Enum);
-      Weg := (others => KartenwegeDatentypen.Leer_Weg_Enum);
+      Weg := (others => KartenRecordKonstanten.LeerWeg);
       Verbesserung := (others => KartenverbesserungDatentypen.Leer_Verbesserungen_Enum);
       Stadt := (others => StadtKonstanten.LeerStadt);
       
@@ -31,7 +32,7 @@ package body SpeichernZusatzbelegungLogik is
       
       Zusatzgrund (FelderanzahlExtern) := LeseWeltkarte.Zusatzgrund (KoordinatenExtern => KoordinatenExtern);
       Fluss (FelderanzahlExtern) := LeseWeltkarte.Fluss (KoordinatenExtern => KoordinatenExtern);
-      Weg (FelderanzahlExtern) := LeseWeltkarte.Weg (KoordinatenExtern => KoordinatenExtern);
+      Weg (FelderanzahlExtern) := LeseWeltkarte.Gesamtweg (KoordinatenExtern => KoordinatenExtern);
       Verbesserung (FelderanzahlExtern) := LeseWeltkarte.Verbesserung (KoordinatenExtern => KoordinatenExtern);
                   
       -- Stadt wird weiterhin gebraucht, da die Stadtbelegung damit auch gespeichert wird.
@@ -249,9 +250,9 @@ package body SpeichernZusatzbelegungLogik is
       for WegSchleifenwert in WegExtern'Range loop
          
          case
-           WegExtern (WegSchleifenwert)
+           WegExtern (WegSchleifenwert).Wegart
          is
-            when KartenwegeDatentypen.Leer_Weg_Enum =>
+            when KartenwegeDatentypenNeu.Leer_Wegart_Enum =>
                null;
                
             when others =>
@@ -279,14 +280,14 @@ package body SpeichernZusatzbelegungLogik is
       for WegSpeichernSchleifenwert in reverse WegExtern'Range loop
          
          case
-           WegExtern (WegSpeichernSchleifenwert)
+           WegExtern (WegSpeichernSchleifenwert).Wegart
          is
-            when KartenwegeDatentypen.Leer_Weg_Enum =>
+            when KartenwegeDatentypenNeu.Leer_Wegart_Enum =>
                null;
                
             when others =>
-               KartenwegeDatentypen.Weg_Vorhanden_Enum'Write (Stream (File => DateiSpeichernExtern),
-                                                              WegExtern (WegSpeichernSchleifenwert));
+               KartenRecords.WegRecord'Write (Stream (File => DateiSpeichernExtern),
+                                              WegExtern (WegSpeichernSchleifenwert));
          end case;
          
       end loop WegSpeichernSchleife;

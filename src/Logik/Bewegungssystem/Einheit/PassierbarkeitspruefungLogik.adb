@@ -141,14 +141,15 @@ package body PassierbarkeitspruefungLogik is
       return Boolean
    is
       use type SpeziesDatentypen.Spezies_Enum;
+      use type KartenwegeDatentypenNeu.Wegart_Enum;
    begin
             
-      WegVorhanden := LeseWeltkarte.Weg (KoordinatenExtern => NeueKoordinatenExtern);
+      WegVorhanden := LeseWeltkarte.Wegart (KoordinatenExtern => NeueKoordinatenExtern);
       
       case
         WegVorhanden
       is
-         when KartenwegeDatentypen.Leer_Weg_Enum =>
+         when KartenwegeDatentypenNeu.Leer_Wegart_Enum =>
             if
               SpeziesExtern = SpeziesDatentypen.Ekropa_Enum
             then
@@ -159,7 +160,7 @@ package body PassierbarkeitspruefungLogik is
             end if;
             
          when others =>
-            return LeseVerbesserungenDatenbank.PassierbarkeitWeg (WegExtern      => WegVorhanden,
+            return LeseVerbesserungenDatenbank.PassierbarkeitWeg (WegartExtern   => WegVorhanden,
                                                                   UmgebungExtern => UmgebungExtern);
       end case;
       
@@ -192,7 +193,7 @@ package body PassierbarkeitspruefungLogik is
                   
                when others =>
                   if
-                    LeseWeltkarte.Weg (KoordinatenExtern => Ekropaumgebung) in KartenwegeDatentypen.Schiene_Enum'Range
+                    LeseWeltkarte.Wegart (KoordinatenExtern => Ekropaumgebung) = KartenwegeDatentypenNeu.Schiene_Enum
                   then
                      return True;
                      

@@ -1,7 +1,7 @@
 with KartenRecords;
 with AufgabenDatentypen;
 
-private with KartenwegeDatentypen;
+private with KartenwegeDatentypenNeu;
 
 with Contracts;
 
@@ -20,10 +20,9 @@ package WegeplatzierungssystemLogik is
        Pre => (Contracts.Koordinatenprüfung (KoordinatenExtern => KoordinatenExtern) = True);
    
 private
-         
-   WelcherWeg : KartenwegeDatentypen.Weg_Enum;
-   ZwischenWeg : KartenwegeDatentypen.Weg_Enum;
-   EntfernungWeg : KartenwegeDatentypen.Weg_Enum;
+   
+   ZwischenWeg : KartenwegeDatentypenNeu.Wegart_Enum;
+   EntfernungWeg : KartenwegeDatentypenNeu.Wegart_Enum;
    
    KeinGebiet : constant Natural := 0;
    GebietUnten : constant Positive := 1;
@@ -33,201 +32,197 @@ private
    
    Wegumgebung : Natural;
    
+   WelcherWeg : KartenRecords.WegRecord;
+   
    Entfernungskartenwert : KartenRecords.KartenfeldNaturalRecord;
    KartenWert : KartenRecords.KartenfeldNaturalRecord;
    
-   type StandardWegArray is array (KartenwegeDatentypen.Weg_Vorhanden_Enum'Range) of AufgabenDatentypen.Einheitenbefehle_Wege_Enum;
+   type StandardWegArray is array (KartenwegeDatentypenNeu.Wegart_Vorhanden_Enum'Range) of AufgabenDatentypen.Einheitenbefehle_Wege_Enum;
    StandardWeg : constant StandardWegArray := (
-                                               KartenwegeDatentypen.Straße_Enum'Range  => AufgabenDatentypen.Straße_Bauen_Enum,
-                                               KartenwegeDatentypen.Schiene_Enum'Range => AufgabenDatentypen.Schiene_Bauen_Enum,
-                                               KartenwegeDatentypen.Tunnel_Enum'Range  => AufgabenDatentypen.Tunnel_Bauen_Enum
+                                               KartenwegeDatentypenNeu.Straße_Enum  => AufgabenDatentypen.Straße_Bauen_Enum,
+                                               KartenwegeDatentypenNeu.Schiene_Enum => AufgabenDatentypen.Schiene_Bauen_Enum,
+                                               KartenwegeDatentypenNeu.Tunnel_Enum  => AufgabenDatentypen.Tunnel_Bauen_Enum
                                               );
    
-   type WegtypArray is array (AufgabenDatentypen.Einheitenbefehle_Wege_Enum'Range) of Natural;
-   Wegtyp : constant WegtypArray := (
-                                     AufgabenDatentypen.Straße_Bauen_Enum  => 0,
-                                     
-                                     AufgabenDatentypen.Schiene_Bauen_Enum =>
-                                       KartenwegeDatentypen.Schiene_Enum'Pos (KartenwegeDatentypen.Schienenkreuzung_Vier_Enum)
-                                     - KartenwegeDatentypen.Straße_Enum'Pos (KartenwegeDatentypen.Straßenkreuzung_Vier_Enum),
-                                     
-                                     AufgabenDatentypen.Tunnel_Bauen_Enum  =>
-                                       KartenwegeDatentypen.Tunnel_Enum'Pos (KartenwegeDatentypen.Tunnelkreuzung_Vier_Enum)
-                                     - KartenwegeDatentypen.Straße_Enum'Pos (KartenwegeDatentypen.Straßenkreuzung_Vier_Enum)
-                                    );
+   type TestArray is array (AufgabenDatentypen.Einheitenbefehle_Wege_Enum'Range) of KartenwegeDatentypenNeu.Wegart_Vorhanden_Enum;
+   Test : constant TestArray := (
+                                 AufgabenDatentypen.Straße_Bauen_Enum  => KartenwegeDatentypenNeu.Straße_Enum,
+                                 AufgabenDatentypen.Schiene_Bauen_Enum => KartenwegeDatentypenNeu.Schiene_Enum,
+                                 AufgabenDatentypen.Tunnel_Bauen_Enum  => KartenwegeDatentypenNeu.Tunnel_Enum
+                                );
    
-   type WegwertArray is array (0 .. 15) of Positive;
-   Wegwert : constant WegwertArray := (
-                                       0   => KartenwegeDatentypen.Weg_Enum'Pos (KartenwegeDatentypen.Straße_Einzeln_Enum),
-                                       1   => KartenwegeDatentypen.Weg_Enum'Pos (KartenwegeDatentypen.Straßenende_Oben_Enum),
-                                       2   => KartenwegeDatentypen.Weg_Enum'Pos (KartenwegeDatentypen.Straßenende_Unten_Enum),
-                                       3   => KartenwegeDatentypen.Weg_Enum'Pos (KartenwegeDatentypen.Straße_Senkrecht_Enum),
-                                       4   => KartenwegeDatentypen.Weg_Enum'Pos (KartenwegeDatentypen.Straßenende_Links_Enum),
-                                       5   => KartenwegeDatentypen.Weg_Enum'Pos (KartenwegeDatentypen.Straßenkurve_Unten_Rechts_Enum),
-                                       6   => KartenwegeDatentypen.Weg_Enum'Pos (KartenwegeDatentypen.Straßenkurve_Oben_Rechts_Enum),
-                                       7   => KartenwegeDatentypen.Weg_Enum'Pos (KartenwegeDatentypen.Straßenkreuzung_Drei_Rechts_Enum),
-                                       8   => KartenwegeDatentypen.Weg_Enum'Pos (KartenwegeDatentypen.Straßenende_Rechts_Enum),
-                                       9   => KartenwegeDatentypen.Weg_Enum'Pos (KartenwegeDatentypen.Straßenkurve_Unten_Links_Enum),
-                                       10  => KartenwegeDatentypen.Weg_Enum'Pos (KartenwegeDatentypen.Straßenkurve_Oben_Links_Enum),
-                                       11  => KartenwegeDatentypen.Weg_Enum'Pos (KartenwegeDatentypen.Straßenkreuzung_Drei_Links_Enum),
-                                       12  => KartenwegeDatentypen.Weg_Enum'Pos (KartenwegeDatentypen.Straße_Waagrecht_Enum),
-                                       13  => KartenwegeDatentypen.Weg_Enum'Pos (KartenwegeDatentypen.Straßenkreuzung_Drei_Unten_Enum),
-                                       14  => KartenwegeDatentypen.Weg_Enum'Pos (KartenwegeDatentypen.Straßenkreuzung_Drei_Oben_Enum),
-                                       15  => KartenwegeDatentypen.Weg_Enum'Pos (KartenwegeDatentypen.Straßenkreuzung_Vier_Enum)
-                                      );
+   type AusrichtungArray is array (0 .. 15) of Positive;
+   Ausrichtung : constant AusrichtungArray := (
+                                               0  => KartenwegeDatentypenNeu.Ausrichtung_Enum'Pos (KartenwegeDatentypenNeu.Einzeln_Enum),
+                                               1  => KartenwegeDatentypenNeu.Ausrichtung_Enum'Pos (KartenwegeDatentypenNeu.Senkrecht_Enum),
+                                               2  => KartenwegeDatentypenNeu.Ausrichtung_Enum'Pos (KartenwegeDatentypenNeu.Waagrecht_Enum),
+                                               3  => KartenwegeDatentypenNeu.Ausrichtung_Enum'Pos (KartenwegeDatentypenNeu.Oben_Rechts_Enum),
+                                               4  => KartenwegeDatentypenNeu.Ausrichtung_Enum'Pos (KartenwegeDatentypenNeu.Oben_Links_Enum),
+                                               5  => KartenwegeDatentypenNeu.Ausrichtung_Enum'Pos (KartenwegeDatentypenNeu.Unten_Rechts_Enum),
+                                               6  => KartenwegeDatentypenNeu.Ausrichtung_Enum'Pos (KartenwegeDatentypenNeu.Unten_Links_Enum),
+                                               7  => KartenwegeDatentypenNeu.Ausrichtung_Enum'Pos (KartenwegeDatentypenNeu.Drei_Oben_Enum),
+                                               8  => KartenwegeDatentypenNeu.Ausrichtung_Enum'Pos (KartenwegeDatentypenNeu.Drei_Rechts_Enum),
+                                               9  => KartenwegeDatentypenNeu.Ausrichtung_Enum'Pos (KartenwegeDatentypenNeu.Drei_Unten_Enum),
+                                               10 => KartenwegeDatentypenNeu.Ausrichtung_Enum'Pos (KartenwegeDatentypenNeu.Drei_Links_Enum),
+                                               11 => KartenwegeDatentypenNeu.Ausrichtung_Enum'Pos (KartenwegeDatentypenNeu.Vier_Enum),
+                                               12 => KartenwegeDatentypenNeu.Ausrichtung_Enum'Pos (KartenwegeDatentypenNeu.Ende_Oben_Enum),
+                                               13 => KartenwegeDatentypenNeu.Ausrichtung_Enum'Pos (KartenwegeDatentypenNeu.Ende_Rechts_Enum),
+                                               14 => KartenwegeDatentypenNeu.Ausrichtung_Enum'Pos (KartenwegeDatentypenNeu.Ende_Unten_Enum),
+                                               15 => KartenwegeDatentypenNeu.Ausrichtung_Enum'Pos (KartenwegeDatentypenNeu.Ende_Links_Enum)
+                                              );
    
-   type WegeSeitenArray is array (KartenwegeDatentypen.Straße_Enum'Range) of Positive;
-   WegeLinks : constant WegeSeitenArray := (
-                                            -- Alle Möglichkeiten die sich ändern.
-                                            KartenwegeDatentypen.Straße_Senkrecht_Enum            => KartenwegeDatentypen.Weg_Vorhanden_Enum'Pos
-                                              (KartenwegeDatentypen.Straßenkreuzung_Drei_Rechts_Enum),
-                                            KartenwegeDatentypen.Straßenkurve_Unten_Links_Enum    => KartenwegeDatentypen.Weg_Vorhanden_Enum'Pos
-                                              (KartenwegeDatentypen.Straßenkreuzung_Drei_Unten_Enum),
-                                            KartenwegeDatentypen.Straßenkurve_Oben_Links_Enum     => KartenwegeDatentypen.Weg_Vorhanden_Enum'Pos
-                                              (KartenwegeDatentypen.Straßenkreuzung_Drei_Oben_Enum),
-                                            KartenwegeDatentypen.Straßenkreuzung_Drei_Links_Enum  => KartenwegeDatentypen.Weg_Vorhanden_Enum'Pos
-                                              (KartenwegeDatentypen.Straßenkreuzung_Vier_Enum),
-                                            KartenwegeDatentypen.Straßenende_Rechts_Enum          => KartenwegeDatentypen.Weg_Vorhanden_Enum'Pos
-                                              (KartenwegeDatentypen.Straße_Waagrecht_Enum),
-                                            KartenwegeDatentypen.Straßenende_Unten_Enum           => KartenwegeDatentypen.Weg_Vorhanden_Enum'Pos
-                                              (KartenwegeDatentypen.Straßenkurve_Oben_Rechts_Enum),
-                                            KartenwegeDatentypen.Straßenende_Oben_Enum            => KartenwegeDatentypen.Weg_Vorhanden_Enum'Pos
-                                              (KartenwegeDatentypen.Straßenkurve_Unten_Rechts_Enum),
-                                            KartenwegeDatentypen.Straße_Einzeln_Enum              => KartenwegeDatentypen.Weg_Vorhanden_Enum'Pos
-                                              (KartenwegeDatentypen.Straßenende_Links_Enum),
+   type AusrichtungUmgebungArray is array (KartenwegeDatentypenNeu.Ausrichtung_Vorhanden_Enum'Range) of Positive;
+   AusrichtungUmgebung : constant AusrichtungUmgebungArray := (
+                                                               -- Alle Möglichkeiten die sich ändern.
+                                                               KartenwegeDatentypenNeu.Senkrecht_Enum            => KartenwegeDatentypenNeu.Ausrichtung_Vorhanden_Enum'Pos
+                                                                 (KartenwegeDatentypenNeu.Drei_Rechts_Enum),
+                                                               KartenwegeDatentypenNeu.Unten_Links_Enum    => KartenwegeDatentypenNeu.Ausrichtung_Vorhanden_Enum'Pos
+                                                                 (KartenwegeDatentypenNeu.Drei_Unten_Enum),
+                                                               KartenwegeDatentypenNeu.Oben_Links_Enum     => KartenwegeDatentypenNeu.Ausrichtung_Vorhanden_Enum'Pos
+                                                                 (KartenwegeDatentypenNeu.Drei_Oben_Enum),
+                                                               KartenwegeDatentypenNeu.Drei_Links_Enum  => KartenwegeDatentypenNeu.Ausrichtung_Vorhanden_Enum'Pos
+                                                                 (KartenwegeDatentypenNeu.Vier_Enum),
+                                                               KartenwegeDatentypenNeu.Ende_Rechts_Enum          => KartenwegeDatentypenNeu.Ausrichtung_Vorhanden_Enum'Pos
+                                                                 (KartenwegeDatentypenNeu.Waagrecht_Enum),
+                                                               KartenwegeDatentypenNeu.Ende_Unten_Enum           => KartenwegeDatentypenNeu.Ausrichtung_Vorhanden_Enum'Pos
+                                                                 (KartenwegeDatentypenNeu.Oben_Rechts_Enum),
+                                                               KartenwegeDatentypenNeu.Ende_Oben_Enum            => KartenwegeDatentypenNeu.Ausrichtung_Vorhanden_Enum'Pos
+                                                                 (KartenwegeDatentypenNeu.Unten_Rechts_Enum),
+                                                               KartenwegeDatentypenNeu.Einzeln_Enum              => KartenwegeDatentypenNeu.Ausrichtung_Vorhanden_Enum'Pos
+                                                                 (KartenwegeDatentypenNeu.Ende_Links_Enum),
                                             
-                                            -- Alle Möglichkeiten die gleich bleiben.
-                                            KartenwegeDatentypen.Straße_Waagrecht_Enum            => KartenwegeDatentypen.Weg_Vorhanden_Enum'Pos
-                                              (KartenwegeDatentypen.Straße_Waagrecht_Enum),
-                                            KartenwegeDatentypen.Straßenkurve_Unten_Rechts_Enum   => KartenwegeDatentypen.Weg_Vorhanden_Enum'Pos
-                                              (KartenwegeDatentypen.Straßenkurve_Unten_Rechts_Enum),
-                                            KartenwegeDatentypen.Straßenkurve_Oben_Rechts_Enum    => KartenwegeDatentypen.Weg_Vorhanden_Enum'Pos
-                                              (KartenwegeDatentypen.Straßenkurve_Oben_Rechts_Enum),
-                                            KartenwegeDatentypen.Straßenende_Links_Enum           => KartenwegeDatentypen.Weg_Vorhanden_Enum'Pos
-                                              (KartenwegeDatentypen.Straßenende_Links_Enum),
-                                            KartenwegeDatentypen.Straßenkreuzung_Drei_Oben_Enum   => KartenwegeDatentypen.Weg_Vorhanden_Enum'Pos
-                                              (KartenwegeDatentypen.Straßenkreuzung_Drei_Oben_Enum),
-                                            KartenwegeDatentypen.Straßenkreuzung_Drei_Unten_Enum  => KartenwegeDatentypen.Weg_Vorhanden_Enum'Pos
-                                              (KartenwegeDatentypen.Straßenkreuzung_Drei_Unten_Enum),
-                                            KartenwegeDatentypen.Straßenkreuzung_Drei_Rechts_Enum => KartenwegeDatentypen.Weg_Vorhanden_Enum'Pos
-                                              (KartenwegeDatentypen.Straßenkreuzung_Drei_Rechts_Enum),
-                                            KartenwegeDatentypen.Straßenkreuzung_Vier_Enum        => KartenwegeDatentypen.Weg_Vorhanden_Enum'Pos
-                                              (KartenwegeDatentypen.Straßenkreuzung_Vier_Enum)
-                                           );
+                                                               -- Alle Möglichkeiten die gleich bleiben.
+                                                               KartenwegeDatentypenNeu.Waagrecht_Enum            => KartenwegeDatentypenNeu.Ausrichtung_Vorhanden_Enum'Pos
+                                                                 (KartenwegeDatentypenNeu.Waagrecht_Enum),
+                                                               KartenwegeDatentypenNeu.Unten_Rechts_Enum   => KartenwegeDatentypenNeu.Ausrichtung_Vorhanden_Enum'Pos
+                                                                 (KartenwegeDatentypenNeu.Unten_Rechts_Enum),
+                                                               KartenwegeDatentypenNeu.Oben_Rechts_Enum    => KartenwegeDatentypenNeu.Ausrichtung_Vorhanden_Enum'Pos
+                                                                 (KartenwegeDatentypenNeu.Oben_Rechts_Enum),
+                                                               KartenwegeDatentypenNeu.Ende_Links_Enum           => KartenwegeDatentypenNeu.Ausrichtung_Vorhanden_Enum'Pos
+                                                                 (KartenwegeDatentypenNeu.Ende_Links_Enum),
+                                                               KartenwegeDatentypenNeu.Drei_Oben_Enum   => KartenwegeDatentypenNeu.Ausrichtung_Vorhanden_Enum'Pos
+                                                                 (KartenwegeDatentypenNeu.Drei_Oben_Enum),
+                                                               KartenwegeDatentypenNeu.Drei_Unten_Enum  => KartenwegeDatentypenNeu.Ausrichtung_Vorhanden_Enum'Pos
+                                                                 (KartenwegeDatentypenNeu.Drei_Unten_Enum),
+                                                               KartenwegeDatentypenNeu.Drei_Rechts_Enum => KartenwegeDatentypenNeu.Ausrichtung_Vorhanden_Enum'Pos
+                                                                 (KartenwegeDatentypenNeu.Drei_Rechts_Enum),
+                                                               KartenwegeDatentypenNeu.Vier_Enum        => KartenwegeDatentypenNeu.Ausrichtung_Vorhanden_Enum'Pos
+                                                                 (KartenwegeDatentypenNeu.Vier_Enum)
+                                                              );
    
-   WegeRechts : constant WegeSeitenArray := (
-                                             -- Alle Möglichkeiten die sich ändern.
-                                             KartenwegeDatentypen.Straße_Senkrecht_Enum            => KartenwegeDatentypen.Weg_Vorhanden_Enum'Pos
-                                               (KartenwegeDatentypen.Straßenkreuzung_Drei_Links_Enum),
-                                             KartenwegeDatentypen.Straßenkurve_Unten_Rechts_Enum   => KartenwegeDatentypen.Weg_Vorhanden_Enum'Pos
-                                               (KartenwegeDatentypen.Straßenkreuzung_Drei_Unten_Enum),
-                                             KartenwegeDatentypen.Straßenkurve_Oben_Rechts_Enum    => KartenwegeDatentypen.Weg_Vorhanden_Enum'Pos
-                                               (KartenwegeDatentypen.Straßenkreuzung_Drei_Oben_Enum),
-                                             KartenwegeDatentypen.Straßenkreuzung_Drei_Rechts_Enum => KartenwegeDatentypen.Weg_Vorhanden_Enum'Pos
-                                               (KartenwegeDatentypen.Straßenkreuzung_Vier_Enum),
-                                             KartenwegeDatentypen.Straßenende_Links_Enum           => KartenwegeDatentypen.Weg_Vorhanden_Enum'Pos
-                                               (KartenwegeDatentypen.Straße_Waagrecht_Enum),
-                                             KartenwegeDatentypen.Straßenende_Unten_Enum           => KartenwegeDatentypen.Weg_Vorhanden_Enum'Pos
-                                               (KartenwegeDatentypen.Straßenkurve_Oben_Links_Enum),
-                                             KartenwegeDatentypen.Straßenende_Oben_Enum            => KartenwegeDatentypen.Weg_Vorhanden_Enum'Pos
-                                               (KartenwegeDatentypen.Straßenkurve_Unten_Links_Enum),
-                                             KartenwegeDatentypen.Straße_Einzeln_Enum              => KartenwegeDatentypen.Weg_Vorhanden_Enum'Pos
-                                               (KartenwegeDatentypen.Straßenende_Rechts_Enum),
+   WegeRechts : constant AusrichtungUmgebungArray := (
+                                                      -- Alle Möglichkeiten die sich ändern.
+                                                      KartenwegeDatentypenNeu.Senkrecht_Enum            => KartenwegeDatentypenNeu.Ausrichtung_Vorhanden_Enum'Pos
+                                                        (KartenwegeDatentypenNeu.Drei_Links_Enum),
+                                                      KartenwegeDatentypenNeu.Unten_Rechts_Enum   => KartenwegeDatentypenNeu.Ausrichtung_Vorhanden_Enum'Pos
+                                                        (KartenwegeDatentypenNeu.Drei_Unten_Enum),
+                                                      KartenwegeDatentypenNeu.Oben_Rechts_Enum    => KartenwegeDatentypenNeu.Ausrichtung_Vorhanden_Enum'Pos
+                                                        (KartenwegeDatentypenNeu.Drei_Oben_Enum),
+                                                      KartenwegeDatentypenNeu.Drei_Rechts_Enum => KartenwegeDatentypenNeu.Ausrichtung_Vorhanden_Enum'Pos
+                                                        (KartenwegeDatentypenNeu.Vier_Enum),
+                                                      KartenwegeDatentypenNeu.Ende_Links_Enum           => KartenwegeDatentypenNeu.Ausrichtung_Vorhanden_Enum'Pos
+                                                        (KartenwegeDatentypenNeu.Waagrecht_Enum),
+                                                      KartenwegeDatentypenNeu.Ende_Unten_Enum           => KartenwegeDatentypenNeu.Ausrichtung_Vorhanden_Enum'Pos
+                                                        (KartenwegeDatentypenNeu.Oben_Links_Enum),
+                                                      KartenwegeDatentypenNeu.Ende_Oben_Enum            => KartenwegeDatentypenNeu.Ausrichtung_Vorhanden_Enum'Pos
+                                                        (KartenwegeDatentypenNeu.Unten_Links_Enum),
+                                                      KartenwegeDatentypenNeu.Einzeln_Enum              => KartenwegeDatentypenNeu.Ausrichtung_Vorhanden_Enum'Pos
+                                                        (KartenwegeDatentypenNeu.Ende_Rechts_Enum),
                                              
-                                             -- Alle Möglichkeiten die gleich bleiben.
-                                             KartenwegeDatentypen.Straße_Waagrecht_Enum            => KartenwegeDatentypen.Weg_Vorhanden_Enum'Pos
-                                               (KartenwegeDatentypen.Straße_Waagrecht_Enum),
-                                             KartenwegeDatentypen.Straßenkurve_Unten_Links_Enum    => KartenwegeDatentypen.Weg_Vorhanden_Enum'Pos
-                                               (KartenwegeDatentypen.Straßenkurve_Unten_Links_Enum),
-                                             KartenwegeDatentypen.Straßenkreuzung_Drei_Links_Enum  => KartenwegeDatentypen.Weg_Vorhanden_Enum'Pos
-                                               (KartenwegeDatentypen.Straßenkreuzung_Drei_Links_Enum),
-                                             KartenwegeDatentypen.Straßenende_Rechts_Enum          => KartenwegeDatentypen.Weg_Vorhanden_Enum'Pos
-                                               (KartenwegeDatentypen.Straßenende_Rechts_Enum),
-                                             KartenwegeDatentypen.Straßenkurve_Oben_Links_Enum     => KartenwegeDatentypen.Weg_Vorhanden_Enum'Pos
-                                               (KartenwegeDatentypen.Straßenkurve_Oben_Links_Enum),
-                                             KartenwegeDatentypen.Straßenkreuzung_Drei_Oben_Enum   => KartenwegeDatentypen.Weg_Vorhanden_Enum'Pos
-                                               (KartenwegeDatentypen.Straßenkreuzung_Drei_Oben_Enum),
-                                             KartenwegeDatentypen.Straßenkreuzung_Drei_Unten_Enum  => KartenwegeDatentypen.Weg_Vorhanden_Enum'Pos
-                                               (KartenwegeDatentypen.Straßenkreuzung_Drei_Unten_Enum),
-                                             KartenwegeDatentypen.Straßenkreuzung_Vier_Enum        => KartenwegeDatentypen.Weg_Vorhanden_Enum'Pos
-                                               (KartenwegeDatentypen.Straßenkreuzung_Vier_Enum)
-                                            );
+                                                      -- Alle Möglichkeiten die gleich bleiben.
+                                                      KartenwegeDatentypenNeu.Waagrecht_Enum            => KartenwegeDatentypenNeu.Ausrichtung_Vorhanden_Enum'Pos
+                                                        (KartenwegeDatentypenNeu.Waagrecht_Enum),
+                                                      KartenwegeDatentypenNeu.Unten_Links_Enum    => KartenwegeDatentypenNeu.Ausrichtung_Vorhanden_Enum'Pos
+                                                        (KartenwegeDatentypenNeu.Unten_Links_Enum),
+                                                      KartenwegeDatentypenNeu.Drei_Links_Enum  => KartenwegeDatentypenNeu.Ausrichtung_Vorhanden_Enum'Pos
+                                                        (KartenwegeDatentypenNeu.Drei_Links_Enum),
+                                                      KartenwegeDatentypenNeu.Ende_Rechts_Enum          => KartenwegeDatentypenNeu.Ausrichtung_Vorhanden_Enum'Pos
+                                                        (KartenwegeDatentypenNeu.Ende_Rechts_Enum),
+                                                      KartenwegeDatentypenNeu.Oben_Links_Enum     => KartenwegeDatentypenNeu.Ausrichtung_Vorhanden_Enum'Pos
+                                                        (KartenwegeDatentypenNeu.Oben_Links_Enum),
+                                                      KartenwegeDatentypenNeu.Drei_Oben_Enum   => KartenwegeDatentypenNeu.Ausrichtung_Vorhanden_Enum'Pos
+                                                        (KartenwegeDatentypenNeu.Drei_Oben_Enum),
+                                                      KartenwegeDatentypenNeu.Drei_Unten_Enum  => KartenwegeDatentypenNeu.Ausrichtung_Vorhanden_Enum'Pos
+                                                        (KartenwegeDatentypenNeu.Drei_Unten_Enum),
+                                                      KartenwegeDatentypenNeu.Vier_Enum        => KartenwegeDatentypenNeu.Ausrichtung_Vorhanden_Enum'Pos
+                                                        (KartenwegeDatentypenNeu.Vier_Enum)
+                                                     );
    
-   WegeOben : constant WegeSeitenArray := (
-                                           -- Alle Möglichkeiten die sich ändern.
-                                           KartenwegeDatentypen.Straße_Waagrecht_Enum            => KartenwegeDatentypen.Weg_Vorhanden_Enum'Pos
-                                             (KartenwegeDatentypen.Straßenkreuzung_Drei_Unten_Enum),
-                                           KartenwegeDatentypen.Straßenkurve_Oben_Rechts_Enum    => KartenwegeDatentypen.Weg_Vorhanden_Enum'Pos
-                                             (KartenwegeDatentypen.Straßenkreuzung_Drei_Rechts_Enum),
-                                           KartenwegeDatentypen.Straßenkurve_Oben_Links_Enum     => KartenwegeDatentypen.Weg_Vorhanden_Enum'Pos
-                                             (KartenwegeDatentypen.Straßenkreuzung_Drei_Links_Enum),
-                                           KartenwegeDatentypen.Straßenkreuzung_Drei_Oben_Enum   => KartenwegeDatentypen.Weg_Vorhanden_Enum'Pos
-                                             (KartenwegeDatentypen.Straßenkreuzung_Vier_Enum),
-                                           KartenwegeDatentypen.Straßenende_Links_Enum           => KartenwegeDatentypen.Weg_Vorhanden_Enum'Pos
-                                             (KartenwegeDatentypen.Straßenkurve_Unten_Rechts_Enum),
-                                           KartenwegeDatentypen.Straßenende_Rechts_Enum          => KartenwegeDatentypen.Weg_Vorhanden_Enum'Pos
-                                             (KartenwegeDatentypen.Straßenkurve_Unten_Links_Enum),
-                                           KartenwegeDatentypen.Straßenende_Unten_Enum           => KartenwegeDatentypen.Weg_Vorhanden_Enum'Pos
-                                             (KartenwegeDatentypen.Straße_Senkrecht_Enum),
-                                           KartenwegeDatentypen.Straße_Einzeln_Enum              => KartenwegeDatentypen.Weg_Vorhanden_Enum'Pos
-                                             (KartenwegeDatentypen.Straßenende_Oben_Enum),
+   WegeOben : constant AusrichtungUmgebungArray := (
+                                                    -- Alle Möglichkeiten die sich ändern.
+                                                    KartenwegeDatentypenNeu.Waagrecht_Enum            => KartenwegeDatentypenNeu.Ausrichtung_Vorhanden_Enum'Pos
+                                                      (KartenwegeDatentypenNeu.Drei_Unten_Enum),
+                                                    KartenwegeDatentypenNeu.Oben_Rechts_Enum    => KartenwegeDatentypenNeu.Ausrichtung_Vorhanden_Enum'Pos
+                                                      (KartenwegeDatentypenNeu.Drei_Rechts_Enum),
+                                                    KartenwegeDatentypenNeu.Oben_Links_Enum     => KartenwegeDatentypenNeu.Ausrichtung_Vorhanden_Enum'Pos
+                                                      (KartenwegeDatentypenNeu.Drei_Links_Enum),
+                                                    KartenwegeDatentypenNeu.Drei_Oben_Enum   => KartenwegeDatentypenNeu.Ausrichtung_Vorhanden_Enum'Pos
+                                                      (KartenwegeDatentypenNeu.Vier_Enum),
+                                                    KartenwegeDatentypenNeu.Ende_Links_Enum           => KartenwegeDatentypenNeu.Ausrichtung_Vorhanden_Enum'Pos
+                                                      (KartenwegeDatentypenNeu.Unten_Rechts_Enum),
+                                                    KartenwegeDatentypenNeu.Ende_Rechts_Enum          => KartenwegeDatentypenNeu.Ausrichtung_Vorhanden_Enum'Pos
+                                                      (KartenwegeDatentypenNeu.Unten_Links_Enum),
+                                                    KartenwegeDatentypenNeu.Ende_Unten_Enum           => KartenwegeDatentypenNeu.Ausrichtung_Vorhanden_Enum'Pos
+                                                      (KartenwegeDatentypenNeu.Senkrecht_Enum),
+                                                    KartenwegeDatentypenNeu.Einzeln_Enum              => KartenwegeDatentypenNeu.Ausrichtung_Vorhanden_Enum'Pos
+                                                      (KartenwegeDatentypenNeu.Ende_Oben_Enum),
                                             
-                                           -- Alle Möglichkeiten die gleich bleiben.
-                                           KartenwegeDatentypen.Straße_Senkrecht_Enum            => KartenwegeDatentypen.Weg_Vorhanden_Enum'Pos
-                                             (KartenwegeDatentypen.Straße_Senkrecht_Enum),
-                                           KartenwegeDatentypen.Straßenkurve_Unten_Rechts_Enum   => KartenwegeDatentypen.Weg_Vorhanden_Enum'Pos
-                                             (KartenwegeDatentypen.Straßenkurve_Unten_Rechts_Enum),
-                                           KartenwegeDatentypen.Straßenkurve_Unten_Links_Enum    => KartenwegeDatentypen.Weg_Vorhanden_Enum'Pos
-                                             (KartenwegeDatentypen.Straßenkurve_Unten_Links_Enum),
-                                           KartenwegeDatentypen.Straßenkreuzung_Drei_Unten_Enum  => KartenwegeDatentypen.Weg_Vorhanden_Enum'Pos
-                                             (KartenwegeDatentypen.Straßenkreuzung_Drei_Unten_Enum),
-                                           KartenwegeDatentypen.Straßenkreuzung_Drei_Rechts_Enum => KartenwegeDatentypen.Weg_Vorhanden_Enum'Pos
-                                             (KartenwegeDatentypen.Straßenkreuzung_Drei_Rechts_Enum),
-                                           KartenwegeDatentypen.Straßenkreuzung_Drei_Links_Enum  => KartenwegeDatentypen.Weg_Vorhanden_Enum'Pos
-                                             (KartenwegeDatentypen.Straßenkreuzung_Drei_Links_Enum),
-                                           KartenwegeDatentypen.Straßenende_Oben_Enum            => KartenwegeDatentypen.Weg_Vorhanden_Enum'Pos
-                                             (KartenwegeDatentypen.Straßenende_Oben_Enum),
-                                           KartenwegeDatentypen.Straßenkreuzung_Vier_Enum        => KartenwegeDatentypen.Weg_Vorhanden_Enum'Pos
-                                             (KartenwegeDatentypen.Straßenkreuzung_Vier_Enum)
-                                          );
+                                                    -- Alle Möglichkeiten die gleich bleiben.
+                                                    KartenwegeDatentypenNeu.Senkrecht_Enum            => KartenwegeDatentypenNeu.Ausrichtung_Vorhanden_Enum'Pos
+                                                      (KartenwegeDatentypenNeu.Senkrecht_Enum),
+                                                    KartenwegeDatentypenNeu.Unten_Rechts_Enum   => KartenwegeDatentypenNeu.Ausrichtung_Vorhanden_Enum'Pos
+                                                      (KartenwegeDatentypenNeu.Unten_Rechts_Enum),
+                                                    KartenwegeDatentypenNeu.Unten_Links_Enum    => KartenwegeDatentypenNeu.Ausrichtung_Vorhanden_Enum'Pos
+                                                      (KartenwegeDatentypenNeu.Unten_Links_Enum),
+                                                    KartenwegeDatentypenNeu.Drei_Unten_Enum  => KartenwegeDatentypenNeu.Ausrichtung_Vorhanden_Enum'Pos
+                                                      (KartenwegeDatentypenNeu.Drei_Unten_Enum),
+                                                    KartenwegeDatentypenNeu.Drei_Rechts_Enum => KartenwegeDatentypenNeu.Ausrichtung_Vorhanden_Enum'Pos
+                                                      (KartenwegeDatentypenNeu.Drei_Rechts_Enum),
+                                                    KartenwegeDatentypenNeu.Drei_Links_Enum  => KartenwegeDatentypenNeu.Ausrichtung_Vorhanden_Enum'Pos
+                                                      (KartenwegeDatentypenNeu.Drei_Links_Enum),
+                                                    KartenwegeDatentypenNeu.Ende_Oben_Enum            => KartenwegeDatentypenNeu.Ausrichtung_Vorhanden_Enum'Pos
+                                                      (KartenwegeDatentypenNeu.Ende_Oben_Enum),
+                                                    KartenwegeDatentypenNeu.Vier_Enum        => KartenwegeDatentypenNeu.Ausrichtung_Vorhanden_Enum'Pos
+                                                      (KartenwegeDatentypenNeu.Vier_Enum)
+                                                   );
    
-   WegeUnten : constant WegeSeitenArray := (
-                                            -- Alle Möglichkeiten die sich ändern.
-                                            KartenwegeDatentypen.Straße_Waagrecht_Enum            => KartenwegeDatentypen.Weg_Vorhanden_Enum'Pos
-                                              (KartenwegeDatentypen.Straßenkreuzung_Drei_Oben_Enum),
-                                            KartenwegeDatentypen.Straßenkurve_Unten_Rechts_Enum   => KartenwegeDatentypen.Weg_Vorhanden_Enum'Pos
-                                              (KartenwegeDatentypen.Straßenkreuzung_Drei_Rechts_Enum),
-                                            KartenwegeDatentypen.Straßenkurve_Unten_Links_Enum    => KartenwegeDatentypen.Weg_Vorhanden_Enum'Pos
-                                              (KartenwegeDatentypen.Straßenkreuzung_Drei_Links_Enum),
-                                            KartenwegeDatentypen.Straßenkreuzung_Drei_Unten_Enum  => KartenwegeDatentypen.Weg_Vorhanden_Enum'Pos
-                                              (KartenwegeDatentypen.Straßenkreuzung_Vier_Enum),
-                                            KartenwegeDatentypen.Straßenende_Links_Enum           => KartenwegeDatentypen.Weg_Vorhanden_Enum'Pos
-                                              (KartenwegeDatentypen.Straßenkurve_Oben_Rechts_Enum),
-                                            KartenwegeDatentypen.Straßenende_Rechts_Enum          => KartenwegeDatentypen.Weg_Vorhanden_Enum'Pos
-                                              (KartenwegeDatentypen.Straßenkurve_Oben_Links_Enum),
-                                            KartenwegeDatentypen.Straßenende_Oben_Enum            => KartenwegeDatentypen.Weg_Vorhanden_Enum'Pos
-                                              (KartenwegeDatentypen.Straße_Senkrecht_Enum),
-                                            KartenwegeDatentypen.Straße_Einzeln_Enum              => KartenwegeDatentypen.Weg_Vorhanden_Enum'Pos
-                                              (KartenwegeDatentypen.Straßenende_Unten_Enum),
+   WegeUnten : constant AusrichtungUmgebungArray := (
+                                                     -- Alle Möglichkeiten die sich ändern.
+                                                     KartenwegeDatentypenNeu.Waagrecht_Enum            => KartenwegeDatentypenNeu.Ausrichtung_Vorhanden_Enum'Pos
+                                                       (KartenwegeDatentypenNeu.Drei_Oben_Enum),
+                                                     KartenwegeDatentypenNeu.Unten_Rechts_Enum   => KartenwegeDatentypenNeu.Ausrichtung_Vorhanden_Enum'Pos
+                                                       (KartenwegeDatentypenNeu.Drei_Rechts_Enum),
+                                                     KartenwegeDatentypenNeu.Unten_Links_Enum    => KartenwegeDatentypenNeu.Ausrichtung_Vorhanden_Enum'Pos
+                                                       (KartenwegeDatentypenNeu.Drei_Links_Enum),
+                                                     KartenwegeDatentypenNeu.Drei_Unten_Enum  => KartenwegeDatentypenNeu.Ausrichtung_Vorhanden_Enum'Pos
+                                                       (KartenwegeDatentypenNeu.Vier_Enum),
+                                                     KartenwegeDatentypenNeu.Ende_Links_Enum           => KartenwegeDatentypenNeu.Ausrichtung_Vorhanden_Enum'Pos
+                                                       (KartenwegeDatentypenNeu.Oben_Rechts_Enum),
+                                                     KartenwegeDatentypenNeu.Ende_Rechts_Enum          => KartenwegeDatentypenNeu.Ausrichtung_Vorhanden_Enum'Pos
+                                                       (KartenwegeDatentypenNeu.Oben_Links_Enum),
+                                                     KartenwegeDatentypenNeu.Ende_Oben_Enum            => KartenwegeDatentypenNeu.Ausrichtung_Vorhanden_Enum'Pos
+                                                       (KartenwegeDatentypenNeu.Senkrecht_Enum),
+                                                     KartenwegeDatentypenNeu.Einzeln_Enum              => KartenwegeDatentypenNeu.Ausrichtung_Vorhanden_Enum'Pos
+                                                       (KartenwegeDatentypenNeu.Ende_Unten_Enum),
                                             
-                                            -- Alle Möglichkeiten die gleich bleiben.
-                                            KartenwegeDatentypen.Straße_Senkrecht_Enum            => KartenwegeDatentypen.Weg_Vorhanden_Enum'Pos
-                                              (KartenwegeDatentypen.Straße_Senkrecht_Enum),
-                                            KartenwegeDatentypen.Straßenkurve_Oben_Rechts_Enum    => KartenwegeDatentypen.Weg_Vorhanden_Enum'Pos
-                                              (KartenwegeDatentypen.Straßenkurve_Oben_Rechts_Enum),
-                                            KartenwegeDatentypen.Straßenkurve_Oben_Links_Enum     => KartenwegeDatentypen.Weg_Vorhanden_Enum'Pos
-                                              (KartenwegeDatentypen.Straßenkurve_Oben_Links_Enum),
-                                            KartenwegeDatentypen.Straßenkreuzung_Drei_Oben_Enum   => KartenwegeDatentypen.Weg_Vorhanden_Enum'Pos
-                                              (KartenwegeDatentypen.Straßenkreuzung_Drei_Oben_Enum),
-                                            KartenwegeDatentypen.Straßenkreuzung_Drei_Rechts_Enum => KartenwegeDatentypen.Weg_Vorhanden_Enum'Pos
-                                              (KartenwegeDatentypen.Straßenkreuzung_Drei_Rechts_Enum),
-                                            KartenwegeDatentypen.Straßenkreuzung_Drei_Links_Enum  => KartenwegeDatentypen.Weg_Vorhanden_Enum'Pos
-                                              (KartenwegeDatentypen.Straßenkreuzung_Drei_Links_Enum),
-                                            KartenwegeDatentypen.Straßenende_Unten_Enum           => KartenwegeDatentypen.Weg_Vorhanden_Enum'Pos
-                                              (KartenwegeDatentypen.Straßenende_Unten_Enum),
-                                            KartenwegeDatentypen.Straßenkreuzung_Vier_Enum        => KartenwegeDatentypen.Weg_Vorhanden_Enum'Pos
-                                              (KartenwegeDatentypen.Straßenkreuzung_Vier_Enum)
-                                           );
+                                                     -- Alle Möglichkeiten die gleich bleiben.
+                                                     KartenwegeDatentypenNeu.Senkrecht_Enum            => KartenwegeDatentypenNeu.Ausrichtung_Vorhanden_Enum'Pos
+                                                       (KartenwegeDatentypenNeu.Senkrecht_Enum),
+                                                     KartenwegeDatentypenNeu.Oben_Rechts_Enum    => KartenwegeDatentypenNeu.Ausrichtung_Vorhanden_Enum'Pos
+                                                       (KartenwegeDatentypenNeu.Oben_Rechts_Enum),
+                                                     KartenwegeDatentypenNeu.Oben_Links_Enum     => KartenwegeDatentypenNeu.Ausrichtung_Vorhanden_Enum'Pos
+                                                       (KartenwegeDatentypenNeu.Oben_Links_Enum),
+                                                     KartenwegeDatentypenNeu.Drei_Oben_Enum   => KartenwegeDatentypenNeu.Ausrichtung_Vorhanden_Enum'Pos
+                                                       (KartenwegeDatentypenNeu.Drei_Oben_Enum),
+                                                     KartenwegeDatentypenNeu.Drei_Rechts_Enum => KartenwegeDatentypenNeu.Ausrichtung_Vorhanden_Enum'Pos
+                                                       (KartenwegeDatentypenNeu.Drei_Rechts_Enum),
+                                                     KartenwegeDatentypenNeu.Drei_Links_Enum  => KartenwegeDatentypenNeu.Ausrichtung_Vorhanden_Enum'Pos
+                                                       (KartenwegeDatentypenNeu.Drei_Links_Enum),
+                                                     KartenwegeDatentypenNeu.Ende_Unten_Enum           => KartenwegeDatentypenNeu.Ausrichtung_Vorhanden_Enum'Pos
+                                                       (KartenwegeDatentypenNeu.Ende_Unten_Enum),
+                                                     KartenwegeDatentypenNeu.Vier_Enum        => KartenwegeDatentypenNeu.Ausrichtung_Vorhanden_Enum'Pos
+                                                       (KartenwegeDatentypenNeu.Vier_Enum)
+                                                    );
    
    
    

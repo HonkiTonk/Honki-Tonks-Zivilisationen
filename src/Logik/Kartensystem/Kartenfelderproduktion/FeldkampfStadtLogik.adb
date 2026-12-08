@@ -46,7 +46,7 @@ package body FeldkampfStadtLogik is
                                                                                                                                    KampfartExtern  => KampfartExtern));
             
             Gesamtwert (TaskExtern) := Kampfgrenzen.KampfwertKampfbonus (KampfwertExtern  => Gesamtwert (TaskExtern),
-                                                                         KampfbonusExtern => LeseVerbesserungenDatenbank.KampfWeg (WegExtern      => LeseWeltkarte.Weg (KoordinatenExtern => KoordinatenExtern),
+                                                                         KampfbonusExtern => LeseVerbesserungenDatenbank.KampfWeg (WegartExtern   => LeseWeltkarte.Wegart (KoordinatenExtern => KoordinatenExtern),
                                                                                                                                    SpeziesExtern  => SpeziesExtern,
                                                                                                                                    KampfartExtern => KampfartExtern));
             

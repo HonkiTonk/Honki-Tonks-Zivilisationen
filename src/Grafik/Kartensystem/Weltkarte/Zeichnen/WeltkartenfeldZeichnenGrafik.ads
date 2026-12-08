@@ -7,7 +7,6 @@ with KartenDatentypen;
 private with KartenfluesseDatentypen;
 private with KartenzusatzgrundDatentypen;
 private with KartenArrays;
-private with KartenwegeDatentypen;
 
 with LeseWeltkarteneinstellungen;
 
@@ -122,7 +121,7 @@ private
          
    KartenfeldFluss : KartenfluesseDatentypen.Fluss_Enum;
    
-   Wegfeld : KartenwegeDatentypen.Weg_Enum;
+   Wegfeld : KartenRecords.WegRecord;
    
    Rohstoffposition : Sf.System.Vector2.sfVector2f;
    Verbesserungsposition : Sf.System.Vector2.sfVector2f;

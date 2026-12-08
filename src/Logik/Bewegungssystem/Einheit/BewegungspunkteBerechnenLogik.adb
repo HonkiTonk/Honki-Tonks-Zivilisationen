@@ -94,7 +94,7 @@ package body BewegungspunkteBerechnenLogik is
                                                                                    SpeziesExtern => EinheitSpeziesNummerExtern.Spezies))
         + Natural (LeseKartenDatenbanken.BewegungZusatzgrund (GrundExtern   => Gesamtgrund.Zusatzgrund,
                                                               SpeziesExtern => EinheitSpeziesNummerExtern.Spezies))
-        + Integer (LeseVerbesserungenDatenbank.BewegungWeg (WegExtern     => LeseWeltkarte.Weg (KoordinatenExtern => NeueKoordinatenExtern),
+        + Integer (LeseVerbesserungenDatenbank.BewegungWeg (WegartExtern     => LeseWeltkarte.Wegart (KoordinatenExtern => NeueKoordinatenExtern),
                                                             SpeziesExtern => EinheitSpeziesNummerExtern.Spezies));
       
       if

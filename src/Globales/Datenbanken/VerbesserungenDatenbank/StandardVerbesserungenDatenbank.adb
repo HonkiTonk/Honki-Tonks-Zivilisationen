@@ -1,6 +1,6 @@
 with KartenverbesserungDatentypen;
 with VerbesserungenDatenbank;
-with KartenwegeDatentypen;
+with KartenwegeDatentypenNeu;
 
 with WegeStandard;
 with VerbesserungenStandard;
@@ -33,20 +33,9 @@ package body StandardVerbesserungenDatenbank is
    is begin
       
       WegeSchleife:
-      for WegeSchleifenwert in KartenwegeDatentypen.Weg_Vorhanden_Enum'Range loop
+      for WegeSchleifenwert in KartenwegeDatentypenNeu.Wegart_Vorhanden_Enum'Range loop
          
-         case
-           WegeSchleifenwert
-         is
-            when WegeStandard.WegelisteArray'Range =>
-               VerbesserungenDatenbank.Wegeliste (WegeSchleifenwert) := WegeStandard.Wegeliste (WegeSchleifenwert);
-               
-            when WegeStandard.SchienenlisteArray'Range =>
-               VerbesserungenDatenbank.Wegeliste (WegeSchleifenwert) := WegeStandard.Schienenliste (WegeSchleifenwert);
-               
-            when WegeStandard.TunnellisteArray'Range =>
-               VerbesserungenDatenbank.Wegeliste (WegeSchleifenwert) := WegeStandard.Tunnelliste (WegeSchleifenwert);
-         end case;
+         VerbesserungenDatenbank.Wegeliste (WegeSchleifenwert) := WegeStandard.Wegeliste (WegeSchleifenwert);
          
       end loop WegeSchleife;
       

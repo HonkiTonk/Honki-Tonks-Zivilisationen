@@ -1,21 +1,25 @@
 package KartenwegeDatentypenNeu is
    pragma Pure;
 
-   type Weg_Enum is (
-                     Leer_Enum,
+   type Wegart_Enum is (
+                        Leer_Wegart_Enum,
                  
-                     Straße_Enum, Schiene_Enum, Tunnel_Enum
-                    );
+                        Straße_Enum, Schiene_Enum, Tunnel_Enum
+                       );
    
-   subtype Weg_Vorhanden_Enum is Weg_Enum range Weg_Enum'Succ (Weg_Enum'First) .. Weg_Enum'Last;
+   subtype Wegart_Vorhanden_Enum is Wegart_Enum range Wegart_Enum'Succ (Wegart_Enum'First) .. Wegart_Enum'Last;
    
    
    
    type Ausrichtung_Enum is (
+                             Leer_Ausrichtung_Enum,
+                             
                              Einzeln_Enum, Senkrecht_Enum, Waagrecht_Enum,
                              Oben_Rechts_Enum, Oben_Links_Enum, Unten_Rechts_Enum, Unten_Links_Enum,
                              Drei_Oben_Enum, Drei_Rechts_Enum, Drei_Unten_Enum, Drei_Links_Enum, Vier_Enum,
                              Ende_Oben_Enum, Ende_Rechts_Enum, Ende_Unten_Enum, Ende_Links_Enum
                             );
+   
+   subtype Ausrichtung_Vorhanden_Enum is Ausrichtung_Enum range Ausrichtung_Enum'Succ (Ausrichtung_Enum'First) .. Ausrichtung_Enum'Last;
 
 end KartenwegeDatentypenNeu;

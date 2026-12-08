@@ -223,22 +223,73 @@ package body SchreibeWeltkarte is
    
    
    
-   procedure Weg
+   procedure Wegart
      (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
-      WegExtern : in KartenwegeDatentypen.Weg_Enum)
+      WegartExtern : in KartenwegeDatentypenNeu.Wegart_Enum)
+   is
+      use type KartenwegeDatentypenNeu.Wegart_Enum;
+   begin
+      
+      case
+        KoordinatenExtern.Ebene
+      is
+         when KartenKonstanten.LeerEbene =>
+            MeldungssystemHTSEB.Logik (MeldungExtern => "SchreibeWeltkarte.Wegart: " & FehlermeldungssystemZusatzinformationen.Koordinaten (KoordinatenExtern => KoordinatenExtern));
+            
+         when others =>
+            Weltkarte.Karte (KoordinatenExtern.Ebene, KoordinatenExtern.Senkrechte, KoordinatenExtern.Waagerechte).Weg.Wegart := WegartExtern;
+            
+            if
+              WegartExtern = KartenwegeDatentypenNeu.Leer_Wegart_Enum
+            then
+               Wegausrichtung (KoordinatenExtern => KoordinatenExtern,
+                               AusrichtungExtern => KartenwegeDatentypenNeu.Leer_Ausrichtung_Enum);
+               
+            else
+               null;
+            end if;
+      end case;
+      
+   end Wegart;
+   
+   
+   
+   -- Hier keine Prüfung einbauen ob die Ausrichtung leer ist, sondern beim Leeren eines Weges imm Wegart oder ganzen Weg aufrufen!
+   procedure Wegausrichtung
+     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+      AusrichtungExtern : in KartenwegeDatentypenNeu.Ausrichtung_Enum)
    is begin
       
       case
         KoordinatenExtern.Ebene
       is
          when KartenKonstanten.LeerEbene =>
-            MeldungssystemHTSEB.Logik (MeldungExtern => "SchreibeWeltkarte.Weg: " & FehlermeldungssystemZusatzinformationen.Koordinaten (KoordinatenExtern => KoordinatenExtern));
-            
+            MeldungssystemHTSEB.Logik (MeldungExtern => "SchreibeWeltkarte.Wegausrichtung: " & FehlermeldungssystemZusatzinformationen.Koordinaten (KoordinatenExtern => KoordinatenExtern));
+         
+         when others =>
+            Weltkarte.Karte (KoordinatenExtern.Ebene, KoordinatenExtern.Senkrechte, KoordinatenExtern.Waagerechte).Weg.Ausrichtung := AusrichtungExtern;
+      end case;
+      
+   end Wegausrichtung;
+
+
+
+   procedure Gesamtweg
+     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+      WegExtern : in KartenRecords.WegRecord)
+   is begin
+      
+      case
+        KoordinatenExtern.Ebene
+      is
+         when KartenKonstanten.LeerEbene =>
+            MeldungssystemHTSEB.Logik (MeldungExtern => "SchreibeWeltkarte.Gesamtweg: " & FehlermeldungssystemZusatzinformationen.Koordinaten (KoordinatenExtern => KoordinatenExtern));
+         
          when others =>
             Weltkarte.Karte (KoordinatenExtern.Ebene, KoordinatenExtern.Senkrechte, KoordinatenExtern.Waagerechte).Weg := WegExtern;
       end case;
       
-   end Weg;
+   end Gesamtweg;
    
    
    
