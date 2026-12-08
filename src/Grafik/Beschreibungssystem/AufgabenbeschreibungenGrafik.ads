@@ -1,7 +1,7 @@
 with Ada.Strings.Wide_Wide_Unbounded; use Ada.Strings.Wide_Wide_Unbounded;
 
 with KartenverbesserungDatentypen;
-with KartenwegeDatentypenNeu;
+with KartenerweiterungenDatentypen;
 
 package AufgabenbeschreibungenGrafik is
    pragma Elaborate_Body;
@@ -23,7 +23,7 @@ package AufgabenbeschreibungenGrafik is
                );
 
    function KurzbeschreibungWeg
-     (KartenWegExtern : in KartenwegeDatentypenNeu.Wegart_Vorhanden_Enum)
+     (KartenWegExtern : in KartenerweiterungenDatentypen.Wegart_Vorhanden_Enum)
       return Unbounded_Wide_Wide_String
      with
        Post => (
@@ -31,7 +31,7 @@ package AufgabenbeschreibungenGrafik is
                );
 
    function LangbeschreibungWeg
-     (KartenWegExtern : in KartenwegeDatentypenNeu.Wegart_Vorhanden_Enum)
+     (KartenWegExtern : in KartenerweiterungenDatentypen.Wegart_Vorhanden_Enum)
       return Unbounded_Wide_Wide_String
      with
        Post => (

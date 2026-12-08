@@ -59,7 +59,7 @@ package body KartengeneratorKernrohstoffeLogik is
             return;
             
          when others =>
-            VorhandenerFluss := LeseWeltkarte.Fluss (KoordinatenExtern => UmwandlungenRecords.KartenfeldVorhandenNatural (KoordinatenExtern => KoordinatenExtern));
+            VorhandenerFluss := LeseWeltkarte.Flussart (KoordinatenExtern => UmwandlungenRecords.KartenfeldVorhandenNatural (KoordinatenExtern => KoordinatenExtern));
       end case;
       
       RohstoffeSchleife:

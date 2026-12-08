@@ -2,7 +2,7 @@ with GrafikKonstanten;
 with KartenrohstoffeDatentypen;
 with KartenverbesserungDatentypen;
 with KarteneffekteDatentypen;
-with KartenwegeDatentypenNeu;
+with KartenerweiterungenDatentypen;
 
 with LeseWeltkarte;
 
@@ -58,12 +58,12 @@ package body WeltkartenfeldZeichnenGrafik is
       PositionExtern : in Sf.System.Vector2.sfVector2f)
    is begin
       
-      KartenfeldFluss := LeseWeltkarte.Fluss (KoordinatenExtern => KoordinatenExtern);
+      KartenfeldFluss := LeseWeltkarte.Gesamtfluss (KoordinatenExtern => KoordinatenExtern);
       
       case
-        KartenfeldFluss
+        KartenfeldFluss.Flussart
       is
-         when KartenfluesseDatentypen.Leer_Fluss_Enum =>
+         when KartenerweiterungenDatentypen.Leer_Flussart_Enum =>
             null;
             
          when others =>
@@ -195,7 +195,7 @@ package body WeltkartenfeldZeichnenGrafik is
       case
         Wegfeld.Wegart
       is
-         when KartenwegeDatentypenNeu.Leer_Wegart_Enum =>
+         when KartenerweiterungenDatentypen.Leer_Wegart_Enum =>
             null;
             
          when others =>

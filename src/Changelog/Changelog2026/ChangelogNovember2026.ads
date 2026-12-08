@@ -183,17 +183,20 @@ package ChangelogNovember2026 is
    
    
 
-   -- Version 0.06. => 0.06. (04.11.2026):
+   -- Version 0.06.7565 => 0.06. (04.11.2026):
    
    -- 
    -- Kleinigkeiten korrigiert.
    
    
 
-   -- Version 0.06.7505 => 0.06. (03.11.2026):
+   -- Version 0.06.7505 => 0.06.7565 (03.11.2026):
    
-   -- 
-   -- Kleinigkeiten korrigiert.
+   -- Das neue Wegeplatzierungssystem fertig gestellt.
+   -- Die Art des Flusses und seine Ausrichtung separiert.
+   -- Die Texte an die neue Separierung angepasst.
+   -- Angefangen das Flussplatzierungssystem zu überarbeiten.
+   -- Contracts, Kommentare und Kleinigkeiten korrigiert/überarbeitet.
    
    
 

@@ -6,7 +6,6 @@ with KartenRecords;
 with KartenDatentypen;
 
 private with KartenzusatzgrundDatentypen;
-private with KartenfluesseDatentypen;
 private with KartenverbesserungDatentypen;
 private with StadtRecords;
 private with KartenArrays;
@@ -45,7 +44,7 @@ private
    type ZusatzgrundArray is array (SystemDatentypenHTSEB.AchtElemente'Range) of KartenzusatzgrundDatentypen.Zusatzgrund_Enum;
    Zusatzgrund : ZusatzgrundArray;
    
-   type FlussArray is array (ZusatzgrundArray'Range) of KartenfluesseDatentypen.Fluss_Enum;
+   type FlussArray is array (ZusatzgrundArray'Range) of KartenRecords.FlussRecord;
    Fluss : FlussArray;
    
    type WegArray is array (ZusatzgrundArray'Range) of KartenRecords.WegRecord;

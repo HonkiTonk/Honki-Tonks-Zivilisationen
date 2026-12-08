@@ -1,16 +1,6 @@
-package KartenwegeDatentypenNeu is
+package KartenausrichtungDatentypen is
    pragma Pure;
 
-   type Wegart_Enum is (
-                        Leer_Wegart_Enum,
-                 
-                        Straße_Enum, Schiene_Enum, Tunnel_Enum
-                       );
-   
-   subtype Wegart_Vorhanden_Enum is Wegart_Enum range Wegart_Enum'Succ (Wegart_Enum'First) .. Wegart_Enum'Last;
-   
-   
-   
    type Ausrichtung_Enum is (
                              Leer_Ausrichtung_Enum,
                              
@@ -22,4 +12,4 @@ package KartenwegeDatentypenNeu is
    
    subtype Ausrichtung_Vorhanden_Enum is Ausrichtung_Enum range Ausrichtung_Enum'Succ (Ausrichtung_Enum'First) .. Ausrichtung_Enum'Last;
 
-end KartenwegeDatentypenNeu;
+end KartenausrichtungDatentypen;

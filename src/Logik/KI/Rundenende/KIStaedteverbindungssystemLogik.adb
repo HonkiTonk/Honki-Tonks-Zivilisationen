@@ -345,7 +345,7 @@ package body KIStaedteverbindungssystemLogik is
      (SpeziesExtern : in SpeziesDatentypen.Spezies_Vorhanden_Enum)
       return Boolean
    is
-      use type KartenwegeDatentypenNeu.Wegart_Enum;
+      use type KartenerweiterungenDatentypen.Wegart_Enum;
    begin
       
       TechnologieVorhanden := ForschungstestsLogik.TechnologieVorhanden (SpeziesExtern     => SpeziesExtern,
@@ -376,12 +376,12 @@ package body KIStaedteverbindungssystemLogik is
                                                                                                           AbschnittExtern => VerbindungSchleifenwert));
             
             if
-              VorhandenerWeg = KartenwegeDatentypenNeu.Leer_Wegart_Enum
+              VorhandenerWeg = KartenerweiterungenDatentypen.Leer_Wegart_Enum
             then
                null;
          
             elsif
-              VorhandenerWeg = KartenwegeDatentypenNeu.Straße_Enum
+              VorhandenerWeg = KartenerweiterungenDatentypen.Straße_Enum
               and
                 TechnologieVorhanden
             then

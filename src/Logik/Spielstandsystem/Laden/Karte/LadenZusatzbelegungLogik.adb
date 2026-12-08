@@ -191,8 +191,8 @@ package body LadenZusatzbelegungLogik is
                if
                  VorhandeneFeldelemente >= 2**(FlussSchleifenwert - 1)
                then
-                  KartenfluesseDatentypen.Fluss_Vorhanden_Enum'Read (Stream (File => DateiLadenExtern),
-                                                                     Fluss);
+                  KartenRecords.FlussRecord'Read (Stream (File => DateiLadenExtern),
+                                                  Fluss);
             
                   VorhandeneFeldelemente := VorhandeneFeldelemente - 2**(FlussSchleifenwert - 1);
             
@@ -200,8 +200,8 @@ package body LadenZusatzbelegungLogik is
                     LadenPrüfenExtern
                   is
                      when True =>
-                        SchreibeWeltkarte.Fluss (KoordinatenExtern => KoordinatenExtern (FlussSchleifenwert),
-                                                 FlussExtern       => Fluss);
+                        SchreibeWeltkarte.Gesamtfluss (KoordinatenExtern => KoordinatenExtern (FlussSchleifenwert),
+                                                       FlussExtern       => Fluss);
             
                      when False =>
                         null;

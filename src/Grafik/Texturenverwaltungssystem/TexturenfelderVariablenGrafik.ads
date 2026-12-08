@@ -2,7 +2,7 @@ with Sf.Graphics.Rect;
 with Sf.System.Vector2;
 
 with KartenzusatzgrundDatentypen;
-with KartenfluesseDatentypen;
+with KartenerweiterungenDatentypen;
 with KartenverbesserungDatentypen;
 with SpeziesDatentypen;
 with EinheitenDatentypen;
@@ -13,7 +13,6 @@ with BefehleDatentypen;
 with KartenrohstoffeDatentypen;
 with KarteneffekteDatentypen;
 with KartenbasisgrundDatentypen;
-with KartenwegeDatentypenNeu;
 with KartenRecords;
 
 -- Auch mal Lese/Schreibeteile einbauen? äöü
@@ -27,7 +26,7 @@ package TexturenfelderVariablenGrafik is
    type ZusatzgrundArray is array (KartenzusatzgrundDatentypen.Zusatzgrund_Vorhanden_Enum'Range) of Sf.Graphics.Rect.sfIntRect;
    Zusatzgrund : ZusatzgrundArray;
    
-   type FlüsseArray is array (KartenfluesseDatentypen.Fluss_Vorhanden_Enum'Range) of Sf.Graphics.Rect.sfIntRect;
+   type FlüsseArray is array (KartenerweiterungenDatentypen.Flussart_Vorhanden_Enum'Range, KartenerweiterungenDatentypen.Ausrichtung_Vorhanden_Enum'Range) of Sf.Graphics.Rect.sfIntRect;
    Flüsse : FlüsseArray;
    
    type RohstoffeArray is array (KartenrohstoffeDatentypen.Rohstoffe_Vorhanden_Enum'Range) of Sf.Graphics.Rect.sfIntRect;
@@ -36,7 +35,7 @@ package TexturenfelderVariablenGrafik is
    type VerbesserungenArray is array (KartenverbesserungDatentypen.Verbesserungen_Vorhanden_Enum'Range) of Sf.Graphics.Rect.sfIntRect;
    Verbesserungen : VerbesserungenArray;
    
-   type WegeArray is array (KartenwegeDatentypenNeu.Wegart_Vorhanden_Enum'Range, KartenwegeDatentypenNeu.Ausrichtung_Vorhanden_Enum'Range) of Sf.Graphics.Rect.sfIntRect;
+   type WegeArray is array (KartenerweiterungenDatentypen.Wegart_Vorhanden_Enum'Range, KartenerweiterungenDatentypen.Ausrichtung_Vorhanden_Enum'Range) of Sf.Graphics.Rect.sfIntRect;
    Wege : WegeArray;
    
    type FeldeffekteArray is array (KarteneffekteDatentypen.Effekt_Vorhanden_Enum'Range) of Sf.Graphics.Rect.sfIntRect;
@@ -122,7 +121,7 @@ package TexturenfelderVariablenGrafik is
                );
    
    function FlussRechteck
-     (FlussExtern : in KartenfluesseDatentypen.Fluss_Vorhanden_Enum)
+     (FlussExtern : in KartenRecords.FlussRecord)
       return Sf.Graphics.Rect.sfIntRect
      with
        Post => (
@@ -136,7 +135,7 @@ package TexturenfelderVariablenGrafik is
                );
    
    function FlussVektor
-     (FlussExtern : in KartenfluesseDatentypen.Fluss_Vorhanden_Enum)
+     (FlussExtern : in KartenRecords.FlussRecord)
       return Sf.System.Vector2.sfVector2f
      with
        Post => (

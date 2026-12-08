@@ -4,7 +4,7 @@ with KartenzusatzgrundDatentypen;
 with ProduktionDatentypen;
 with KampfDatentypen;
 with ZufallsgeneratorenDatentypenHTSEB;
-with KartenfluesseDatentypen;
+with KartenerweiterungenDatentypen;
 with KartenrohstoffeDatentypen;
 with KartenbasisgrundDatentypen;
 
@@ -56,7 +56,7 @@ package LeseKartenDatenbanken is
               );
    
    function BewertungFluss
-     (FlussExtern : in KartenfluesseDatentypen.Fluss_Enum;
+     (FlussartExtern : in KartenerweiterungenDatentypen.Flussart_Enum;
       SpeziesExtern : in SpeziesDatentypen.Spezies_Vorhanden_Enum)
       return Boolean
      with
@@ -94,7 +94,7 @@ package LeseKartenDatenbanken is
               );
    
    function ProduktionFluss
-     (FlussExtern : in KartenfluesseDatentypen.Fluss_Enum;
+     (FlussartExtern : in KartenerweiterungenDatentypen.Flussart_Enum;
       SpeziesExtern : in SpeziesDatentypen.Spezies_Vorhanden_Enum;
       ProduktionsartExtern : in ProduktionDatentypen.Produktion_Enum)
       return ProduktionDatentypen.Produktionsbonus
@@ -134,7 +134,7 @@ package LeseKartenDatenbanken is
               );
    
    function KampfFluss
-     (FlussExtern : in KartenfluesseDatentypen.Fluss_Enum;
+     (FlussartExtern : in KartenerweiterungenDatentypen.Flussart_Enum;
       SpeziesExtern : in SpeziesDatentypen.Spezies_Vorhanden_Enum;
       KampfartExtern : in KampfDatentypen.Kampf_Enum)
       return KampfDatentypen.Kampfbonus

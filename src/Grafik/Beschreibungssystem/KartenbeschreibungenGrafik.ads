@@ -4,7 +4,7 @@ with KartenzusatzgrundDatentypen;
 with KartenrohstoffeDatentypen;
 with KarteneffekteDatentypen;
 with KartenbasisgrundDatentypen;
-with KartenfluesseDatentypen;
+with KartenRecords;
 
 private with Kartentexte;
 
@@ -44,7 +44,7 @@ package KartenbeschreibungenGrafik is
                );
 
    function KurzbeschreibungFluss
-     (KartenFlussExtern : in KartenfluesseDatentypen.Fluss_Vorhanden_Enum)
+     (KartenFlussExtern : in KartenRecords.FlussRecord)
       return Unbounded_Wide_Wide_String
      with
        Post => (
@@ -52,7 +52,7 @@ package KartenbeschreibungenGrafik is
                );
 
    function LangbeschreibungFluss
-     (KartenFlussExtern : in KartenfluesseDatentypen.Fluss_Vorhanden_Enum)
+     (KartenFlussExtern : in KartenRecords.FlussRecord)
       return Unbounded_Wide_Wide_String
      with
        Post => (

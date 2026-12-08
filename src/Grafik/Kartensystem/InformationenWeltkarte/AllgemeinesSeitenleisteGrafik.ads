@@ -10,9 +10,8 @@ with SpeziesKonstanten;
 private with KartenRecords;
 private with KartenverbesserungDatentypen;
 private with TextaccessVariablen;
-private with KartenfluesseDatentypen;
+private with KartenerweiterungenDatentypen;
 private with KartenbasisgrundDatentypen;
-private with KartenwegeDatentypenNeu;
 private with KartenArrays;
 
 with LeseSpeziesbelegung;
@@ -78,11 +77,11 @@ private
       return Unbounded_Wide_Wide_String;
    
    function Wegart
-     (WegartExtern : in KartenwegeDatentypenNeu.Wegart_Enum)
+     (WegartExtern : in KartenerweiterungenDatentypen.Wegart_Enum)
       return Unbounded_Wide_Wide_String;
    
    function Fluss
-     (FlussExtern : in KartenfluesseDatentypen.Fluss_Enum)
+     (FlussExtern : in KartenRecords.FlussRecord)
       return Unbounded_Wide_Wide_String;
    
    function Feldeffekte

@@ -110,26 +110,29 @@ package body TexturenfelderBerechnenGrafik is
       Feldgröße := (Texturengröße.x / FelderanzahlFlüsse.x, Texturengröße.y / FelderanzahlFlüsse.y);
       
       AktuelleFeldposition := (1, 1);
+      
+      FlussartSchleife:
+      for FlussartSchleifenwert in TexturenfelderVariablenGrafik.FlüsseArray'Range (1) loop
+         AusrichtungSchleife:
+         for AusrichtungSchleifenwert in TexturenfelderVariablenGrafik.FlüsseArray'Range (2) loop
+         
+            TexturenfelderVariablenGrafik.Flüsse (FlussartSchleifenwert, AusrichtungSchleifenwert) := (Integer (AktuelleFeldposition.x * Feldgröße.x - Feldgröße.x),
+                                                                                                        Integer (AktuelleFeldposition.y * Feldgröße.y - Feldgröße.y),
+                                                                                                        Integer (Feldgröße.x),
+                                                                                                        Integer (Feldgröße.y));
+         
+            if
+              AktuelleFeldposition.x < FelderanzahlFlüsse.x
+            then
+               AktuelleFeldposition.x := AktuelleFeldposition.x + 1;
             
-      FlüsseSchleife:
-      for FlüsseSchleifenwert in TexturenfelderVariablenGrafik.FlüsseArray'Range loop
+            else
+               AktuelleFeldposition.x := 1;
+               AktuelleFeldposition.y := AktuelleFeldposition.y + 1;
+            end if;
          
-         TexturenfelderVariablenGrafik.Flüsse (FlüsseSchleifenwert) := (Integer (AktuelleFeldposition.x * Feldgröße.x - Feldgröße.x),
-                                                                          Integer (AktuelleFeldposition.y * Feldgröße.y - Feldgröße.y),
-                                                                          Integer (Feldgröße.x),
-                                                                          Integer (Feldgröße.y));
-         
-         if
-           AktuelleFeldposition.x < FelderanzahlFlüsse.x
-         then
-            AktuelleFeldposition.x := AktuelleFeldposition.x + 1;
-            
-         else
-            AktuelleFeldposition.x := 1;
-            AktuelleFeldposition.y := AktuelleFeldposition.y + 1;
-         end if;
-         
-      end loop FlüsseSchleife;
+         end loop AusrichtungSchleife;
+      end loop FlussartSchleife;
       
    end FlüsseBerechnen;
    
@@ -217,9 +220,9 @@ package body TexturenfelderBerechnenGrafik is
       AktuelleFeldposition := (1, 1);
       
       WegartSchleife:
-      for WegartSchleifenwert in TexturenfelderVariablenGrafik.Wege'Range (1) loop
+      for WegartSchleifenwert in TexturenfelderVariablenGrafik.WegeArray'Range (1) loop
          AusrichtungSchleife:
-         for AusrichtungSchleifenwert in TexturenfelderVariablenGrafik.Wege'Range (2) loop
+         for AusrichtungSchleifenwert in TexturenfelderVariablenGrafik.WegeArray'Range (2) loop
          
             TexturenfelderVariablenGrafik.Wege (WegartSchleifenwert, AusrichtungSchleifenwert) := (Integer (AktuelleFeldposition.x * Feldgröße.x - Feldgröße.x),
                                                                                                    Integer (AktuelleFeldposition.y * Feldgröße.y - Feldgröße.y),

@@ -5,15 +5,15 @@ with ProduktionDatentypen;
 with KampfDatentypen;
 with SpeziesDatentypen;
 with KampfKonstanten;
-with KartenwegeDatentypenNeu;
+with KartenerweiterungenDatentypen;
 
 package WegeStandard is
    pragma Pure;
    use type EinheitenDatentypen.BewegungspunkteBasis;
 
-   type WegelisteArray is array (KartenwegeDatentypenNeu.Wegart_Vorhanden_Enum'Range) of KartendatenbankRecord.WegelisteRecord;
+   type WegelisteArray is array (KartenerweiterungenDatentypen.Wegart_Vorhanden_Enum'Range) of KartendatenbankRecord.WegelisteRecord;
    Wegeliste : constant WegelisteArray := (
-                                           KartenwegeDatentypenNeu.Straße_Enum =>
+                                           KartenerweiterungenDatentypen.Straße_Enum =>
                                              (
                                               Passierbarkeit =>
                                                 (
@@ -184,7 +184,7 @@ package WegeStandard is
                                                 )
                                              ),
                                            
-                                           KartenwegeDatentypenNeu.Schiene_Enum =>
+                                           KartenerweiterungenDatentypen.Schiene_Enum =>
                                              (
                                               Passierbarkeit =>
                                                 (
@@ -355,7 +355,7 @@ package WegeStandard is
                                                 )
                                              ),
                                                
-                                           KartenwegeDatentypenNeu.Tunnel_Enum =>
+                                           KartenerweiterungenDatentypen.Tunnel_Enum =>
                                              (
                                               Passierbarkeit =>
                                                 (

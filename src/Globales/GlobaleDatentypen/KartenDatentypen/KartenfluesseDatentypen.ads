@@ -1,4 +1,4 @@
-package KartenfluesseDatentypen is
+package KartenRecordKonstantenKartenfluesseDatentypen is
    pragma Pure;
    
    -- Eingefrorene Flüsse hinzufügen. äöü

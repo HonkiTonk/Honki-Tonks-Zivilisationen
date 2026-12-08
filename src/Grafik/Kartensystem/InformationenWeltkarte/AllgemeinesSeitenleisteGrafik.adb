@@ -37,7 +37,7 @@ package body AllgemeinesSeitenleisteGrafik is
             AnzuzeigenderText (2) := Rohstoffe (RohstoffeExtern => LeseWeltkarte.AlleRohstoffe (KoordinatenExtern => AktuelleKoordinaten));
             AnzuzeigenderText (3) := Verbesserung (VerbesserungExtern => LeseWeltkarte.Verbesserung (KoordinatenExtern => AktuelleKoordinaten));
             AnzuzeigenderText (4) := Wegart (WegartExtern => LeseWeltkarte.Wegart (KoordinatenExtern => AktuelleKoordinaten));
-            AnzuzeigenderText (5) := Fluss (FlussExtern => LeseWeltkarte.Fluss (KoordinatenExtern => AktuelleKoordinaten));
+            AnzuzeigenderText (5) := Fluss (FlussExtern => LeseWeltkarte.Gesamtfluss (KoordinatenExtern => AktuelleKoordinaten));
             AnzuzeigenderText (6) := Feldeffekte (KoordinatenExtern => AktuelleKoordinaten);
       
             TextSchleife:
@@ -154,14 +154,14 @@ package body AllgemeinesSeitenleisteGrafik is
    
    
    function Wegart
-     (WegartExtern : in KartenwegeDatentypenNeu.Wegart_Enum)
+     (WegartExtern : in KartenerweiterungenDatentypen.Wegart_Enum)
       return Unbounded_Wide_Wide_String
    is begin
       
       case
         WegartExtern
       is
-         when KartenwegeDatentypenNeu.Leer_Wegart_Enum =>
+         when KartenerweiterungenDatentypen.Leer_Wegart_Enum =>
             return TextKonstantenHTSEB.LeerUnboundedString;
             
          when others =>
@@ -173,14 +173,14 @@ package body AllgemeinesSeitenleisteGrafik is
    
    
    function Fluss
-     (FlussExtern : in KartenfluesseDatentypen.Fluss_Enum)
+     (FlussExtern : in KartenRecords.FlussRecord)
       return Unbounded_Wide_Wide_String
    is begin
       
       case
-        FlussExtern
+        FlussExtern.Flussart
       is
-         when KartenfluesseDatentypen.Leer_Fluss_Enum =>
+         when KartenerweiterungenDatentypen.Leer_Flussart_Enum =>
             return TextKonstantenHTSEB.LeerUnboundedString;
             
          when others =>

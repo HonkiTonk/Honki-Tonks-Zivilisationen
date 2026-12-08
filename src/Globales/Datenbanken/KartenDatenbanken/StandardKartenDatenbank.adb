@@ -11,7 +11,7 @@ with BasisgrundUnterflaeche;
 with BasisgrundOrbit;
 with ZusatzgrundOberflaeche;
 with ZusatzgrundUnterflaeche;
-with KartenfluesseDatentypen;
+with KartenerweiterungenDatentypen;
 with KartengrundFluss;
 -- with Landrohstoffe;
 -- with Wasserrohstoffe;
@@ -78,20 +78,9 @@ package body StandardKartenDatenbank is
    is begin
       
       KartenflussSchleife:
-      for KartenflussSchleifenwert in KartenfluesseDatentypen.Fluss_Vorhanden_Enum'Range loop
+      for KartenflussSchleifenwert in KartenerweiterungenDatentypen.Flussart_Vorhanden_Enum'Range loop
          
-         case
-           KartenflussSchleifenwert
-         is
-            when KartengrundFluss.KartenflusslisteOberflächeArray'Range =>
-               KartenDatenbank.Kartenflussliste (KartenflussSchleifenwert) := KartengrundFluss.KartenflusslisteOberfläche (KartenflussSchleifenwert);
-               
-            when KartengrundFluss.KartenflusslisteUnterflächeArray'Range =>
-               KartenDatenbank.Kartenflussliste (KartenflussSchleifenwert) := KartengrundFluss.KartenflusslisteUnterfläche (KartenflussSchleifenwert);
-               
-            when KartengrundFluss.KartenflusslisteKernArray'Range =>
-               KartenDatenbank.Kartenflussliste (KartenflussSchleifenwert) := KartengrundFluss.KartenflusslisteKern (KartenflussSchleifenwert);
-         end case;
+         KartenDatenbank.Kartenflussliste (KartenflussSchleifenwert) := KartengrundFluss.KartenflusslisteOberfläche (KartenflussSchleifenwert);
          
       end loop KartenflussSchleife;
       

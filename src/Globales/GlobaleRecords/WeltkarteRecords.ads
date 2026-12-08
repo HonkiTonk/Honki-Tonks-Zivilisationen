@@ -5,7 +5,6 @@ with KartenRecordKonstanten;
 with EinheitenRecords;
 with EinheitenKonstanten;
 with StadtRecords;
-with KartenfluesseDatentypen;
 with KartenArrays;
 with KartenbasisgrundDatentypen;
 with KartenrohstoffeDatentypen;
@@ -21,7 +20,8 @@ package WeltkarteRecords is
       
       Effekte : KartenArrays.FeldeffektArray;
       
-      Fluss : KartenfluesseDatentypen.Fluss_Enum;
+      Fluss : KartenRecords.FlussRecord;
+      
       Rohstoffe : KartenArrays.RohstoffeArray;
       
       Weg : KartenRecords.WegRecord;
@@ -39,7 +39,7 @@ package WeltkarteRecords is
                                                 Zusatzgrund    => KartenzusatzgrundDatentypen.Leer_Zusatzgrund_Enum,
                                                 Sichtbar       => KartenRecordKonstanten.LeerSichtbarkeit,
                                                 Effekte        => KartenRecordKonstanten.LeerEffekte,
-                                                Fluss          => KartenfluesseDatentypen.Leer_Fluss_Enum,
+                                                Fluss          => KartenRecordKonstanten.LeerFluss,
                                                 Rohstoffe      => (others => KartenrohstoffeDatentypen.Leer_Rohstoffe_Enum),
                                                 Weg            => KartenRecordKonstanten.LeerWeg,
                                                 Verbesserungen => (others => KartenverbesserungDatentypen.Leer_Verbesserungen_Enum),
@@ -52,7 +52,7 @@ package WeltkarteRecords is
                                                 Zusatzgrund    => KartenzusatzgrundDatentypen.Leer_Zusatzgrund_Enum,
                                                 Sichtbar       => KartenRecordKonstanten.LeerSichtbarkeit,
                                                 Effekte        => KartenRecordKonstanten.LeerEffekte,
-                                                Fluss          => KartenfluesseDatentypen.Leer_Fluss_Enum,
+                                                Fluss          => KartenRecordKonstanten.LeerFluss,
                                                 Rohstoffe      => (others => KartenrohstoffeDatentypen.Leer_Rohstoffe_Enum),
                                                 Weg            => KartenRecordKonstanten.LeerWeg,
                                                 Verbesserungen => (others => KartenverbesserungDatentypen.Leer_Verbesserungen_Enum),
@@ -65,7 +65,7 @@ package WeltkarteRecords is
                                                 Zusatzgrund    => KartenzusatzgrundDatentypen.Leer_Zusatzgrund_Enum,
                                                 Sichtbar       => KartenRecordKonstanten.LeerSichtbarkeit,
                                                 Effekte        => KartenRecordKonstanten.LeerEffekte,
-                                                Fluss          => KartenfluesseDatentypen.Leer_Fluss_Enum,
+                                                Fluss          => KartenRecordKonstanten.LeerFluss,
                                                 Rohstoffe      => (others => KartenrohstoffeDatentypen.Leer_Rohstoffe_Enum),
                                                 Weg            => KartenRecordKonstanten.LeerWeg,
                                                 Verbesserungen => (others => KartenverbesserungDatentypen.Leer_Verbesserungen_Enum),

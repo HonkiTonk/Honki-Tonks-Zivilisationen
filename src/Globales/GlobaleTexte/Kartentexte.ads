@@ -3,11 +3,10 @@ with TextKonstantenHTSEB;
 
 with KartenzusatzgrundDatentypen;
 with KartenverbesserungDatentypen;
-with KartenfluesseDatentypen;
+with KartenerweiterungenDatentypen;
 with KartenrohstoffeDatentypen;
 with KarteneffekteDatentypen;
 with KartenbasisgrundDatentypen;
-with KartenwegeDatentypenNeu;
 
 package Kartentexte is
    pragma Elaborate_Body;
@@ -19,14 +18,14 @@ package Kartentexte is
    Zusatzgrund : ArraysHTSEB.AllgemeinesTextArray (1 .. NameBeschreibungMultiplikator * KartenzusatzgrundDatentypen.Zusatzgrund_Enum'Pos (KartenzusatzgrundDatentypen.Zusatzgrund_Enum'Last))
      := (others => TextKonstantenHTSEB.FehlenderText);
    
-   Flüsse : ArraysHTSEB.AllgemeinesTextArray (1 .. NameBeschreibungMultiplikator * KartenfluesseDatentypen.Fluss_Enum'Pos (KartenfluesseDatentypen.Fluss_Enum'Last))
+   Flüsse : ArraysHTSEB.AllgemeinesTextArray (1 .. NameBeschreibungMultiplikator * KartenerweiterungenDatentypen.Flussart_Enum'Pos (KartenerweiterungenDatentypen.Flussart_Enum'Last))
      := (others => TextKonstantenHTSEB.FehlenderText);
    Feldeffekte : ArraysHTSEB.AllgemeinesTextArray (1 .. NameBeschreibungMultiplikator * KarteneffekteDatentypen.Effekt_Kartenfeld_Vorhanden_Enum'Pos (KarteneffekteDatentypen.Effekt_Kartenfeld_Vorhanden_Enum'Last))
      := (others => TextKonstantenHTSEB.FehlenderText);
    
    Verbesserungen : ArraysHTSEB.AllgemeinesTextArray (1 .. NameBeschreibungMultiplikator * KartenverbesserungDatentypen.Verbesserungen_Enum'Pos (KartenverbesserungDatentypen.Verbesserungen_Enum'Last))
      := (others => TextKonstantenHTSEB.FehlenderText);
-   Wege : ArraysHTSEB.AllgemeinesTextArray (1 .. NameBeschreibungMultiplikator * KartenwegeDatentypenNeu.Wegart_Enum'Pos (KartenwegeDatentypenNeu.Wegart_Enum'Last))
+   Wege : ArraysHTSEB.AllgemeinesTextArray (1 .. NameBeschreibungMultiplikator * KartenerweiterungenDatentypen.Wegart_Enum'Pos (KartenerweiterungenDatentypen.Wegart_Enum'Last))
      := (others => TextKonstantenHTSEB.FehlenderText);
    
    

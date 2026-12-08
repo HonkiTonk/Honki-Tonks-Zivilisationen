@@ -5,7 +5,7 @@ with UmwandlungssystemHTSEB;
 
 with KartenRecordKonstanten;
 with StadtKonstanten;
-with KartenwegeDatentypenNeu;
+with KartenerweiterungenDatentypen;
 
 with LeseWeltkarte;
 
@@ -16,7 +16,7 @@ package body SpeichernZusatzbelegungLogik is
       
       Zusatzgrund := (others => KartenzusatzgrundDatentypen.Leer_Zusatzgrund_Enum);
       Feldeffekte := (others => KartenRecordKonstanten.LeerEffekte);
-      Fluss := (others => KartenfluesseDatentypen.Leer_Fluss_Enum);
+      Fluss := (others => KartenRecordKonstanten.LeerFluss);
       Weg := (others => KartenRecordKonstanten.LeerWeg);
       Verbesserung := (others => KartenverbesserungDatentypen.Leer_Verbesserungen_Enum);
       Stadt := (others => StadtKonstanten.LeerStadt);
@@ -31,7 +31,7 @@ package body SpeichernZusatzbelegungLogik is
    is begin
       
       Zusatzgrund (FelderanzahlExtern) := LeseWeltkarte.Zusatzgrund (KoordinatenExtern => KoordinatenExtern);
-      Fluss (FelderanzahlExtern) := LeseWeltkarte.Fluss (KoordinatenExtern => KoordinatenExtern);
+      Fluss (FelderanzahlExtern) := LeseWeltkarte.Gesamtfluss (KoordinatenExtern => KoordinatenExtern);
       Weg (FelderanzahlExtern) := LeseWeltkarte.Gesamtweg (KoordinatenExtern => KoordinatenExtern);
       Verbesserung (FelderanzahlExtern) := LeseWeltkarte.Verbesserung (KoordinatenExtern => KoordinatenExtern);
                   
@@ -181,9 +181,9 @@ package body SpeichernZusatzbelegungLogik is
       for FlussSchleifenwert in FlussExtern'Range loop
          
          case
-           FlussExtern (FlussSchleifenwert)
+           FlussExtern (FlussSchleifenwert).Flussart
          is
-            when KartenfluesseDatentypen.Leer_Fluss_Enum =>
+            when KartenerweiterungenDatentypen.Leer_Flussart_Enum =>
                null;
                
             when others =>
@@ -211,14 +211,14 @@ package body SpeichernZusatzbelegungLogik is
       for FlussSpeichernSchleifenwert in reverse FlussExtern'Range loop
          
          case
-           FlussExtern (FlussSpeichernSchleifenwert)
+           FlussExtern (FlussSpeichernSchleifenwert).Flussart
          is
-            when KartenfluesseDatentypen.Leer_Fluss_Enum =>
+            when KartenerweiterungenDatentypen.Leer_Flussart_Enum =>
                null;
                
             when others =>
-               KartenfluesseDatentypen.Fluss_Vorhanden_Enum'Write (Stream (File => DateiSpeichernExtern),
-                                                                   FlussExtern (FlussSpeichernSchleifenwert));
+               KartenRecords.FlussRecord'Write (Stream (File => DateiSpeichernExtern),
+                                                FlussExtern (FlussSpeichernSchleifenwert));
          end case;
          
       end loop FlussSpeichernSchleife;
@@ -252,7 +252,7 @@ package body SpeichernZusatzbelegungLogik is
          case
            WegExtern (WegSchleifenwert).Wegart
          is
-            when KartenwegeDatentypenNeu.Leer_Wegart_Enum =>
+            when KartenerweiterungenDatentypen.Leer_Wegart_Enum =>
                null;
                
             when others =>
@@ -282,7 +282,7 @@ package body SpeichernZusatzbelegungLogik is
          case
            WegExtern (WegSpeichernSchleifenwert).Wegart
          is
-            when KartenwegeDatentypenNeu.Leer_Wegart_Enum =>
+            when KartenerweiterungenDatentypen.Leer_Wegart_Enum =>
                null;
                
             when others =>

@@ -1,7 +1,7 @@
 with KartenbasisgrundDatentypen;
 with KartenrohstoffeDatentypen;
 with KartenzusatzgrundDatentypen;
-with KartenfluesseDatentypen;
+with KartenerweiterungenDatentypen;
 
 package RohstoffKonstanten is
    pragma Pure;
@@ -280,9 +280,9 @@ package RohstoffKonstanten is
                                                                  others => (others => False)
                                                                 );
 
-   type FlussRohstoffeArray is array (KartenfluesseDatentypen.Fluss_Enum'Range, KartenrohstoffeDatentypen.Rohstoffe_Vorhanden_Enum'Range) of Boolean;
+   type FlussRohstoffeArray is array (KartenerweiterungenDatentypen.Flussart_Enum'Range, KartenrohstoffeDatentypen.Rohstoffe_Vorhanden_Enum'Range) of Boolean;
    FlussRohstoffe : constant FlussRohstoffeArray := (
-                                                     KartenfluesseDatentypen.Fluss_Oberfläche_Enum'Range =>
+                                                     KartenerweiterungenDatentypen.Fluss_Enum =>
                                                        (
                                                         KartenrohstoffeDatentypen.Fische_Enum                   => True,
                                                         KartenrohstoffeDatentypen.Rohstoffe_Holzfrei_Enum'Range => True,
@@ -291,7 +291,7 @@ package RohstoffKonstanten is
                                                         others                                                  => False
                                                        ),
                                                      
-                                                     KartenfluesseDatentypen.Fluss_Unterfläche_Enum'Range =>
+                                                     KartenerweiterungenDatentypen.Unterirdischer_Fluss_Enum =>
                                                        (
                                                         KartenrohstoffeDatentypen.Fische_Enum                   => True,
                                                         KartenrohstoffeDatentypen.Rohstoffe_Holzfrei_Enum'Range => True,

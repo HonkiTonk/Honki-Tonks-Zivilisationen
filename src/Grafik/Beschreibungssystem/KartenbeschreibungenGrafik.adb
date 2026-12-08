@@ -1,3 +1,5 @@
+with KartenerweiterungenDatentypen;
+
 -- Später die Beschreibungen noch um SpeziesExtern erweitern damit jede Spezies ihren eigenen Text haben kann? äöü
 -- Gilt auch für alle anderen Beschreibungen die noch nicht Speziesspezifisch sind. äöü
 -- Eventuell mehr als nur eine Zeile für alle Beschreibungen einbauen und nicht nur bei den Rohstoffen? äöü
@@ -48,22 +50,38 @@ package body KartenbeschreibungenGrafik is
    
    
    function KurzbeschreibungFluss
-     (KartenFlussExtern : in KartenfluesseDatentypen.Fluss_Vorhanden_Enum)
+     (KartenFlussExtern : in KartenRecords.FlussRecord)
       return Unbounded_Wide_Wide_String
    is begin
       
-      return Kartentexte.Flüsse (2 * KartenfluesseDatentypen.Fluss_Vorhanden_Enum'Pos (KartenFlussExtern) - 1);
+      case
+        KartenFlussExtern.Ausrichtung
+      is
+         when KartenerweiterungenDatentypen.Einzeln_Enum =>
+            return Kartentexte.Flüsse (2 * KartenerweiterungenDatentypen.Flussart_Vorhanden_Enum'Pos (KartenFlussExtern.Flussart) - 1);
+            
+         when others =>
+            return Kartentexte.Flüsse (2 * KartenerweiterungenDatentypen.Flussart_Vorhanden_Enum'Pos (KartenFlussExtern.Flussart) - 1);
+      end case;
       
    end KurzbeschreibungFluss;
    
    
    
    function LangbeschreibungFluss
-     (KartenFlussExtern : in KartenfluesseDatentypen.Fluss_Vorhanden_Enum)
+     (KartenFlussExtern : in KartenRecords.FlussRecord)
       return Unbounded_Wide_Wide_String
    is begin
       
-      return Kartentexte.Flüsse (2 * KartenfluesseDatentypen.Fluss_Vorhanden_Enum'Pos (KartenFlussExtern));
+      case
+        KartenFlussExtern.Ausrichtung
+      is
+         when KartenerweiterungenDatentypen.Einzeln_Enum =>
+            return Kartentexte.Flüsse (2 * KartenerweiterungenDatentypen.Flussart_Vorhanden_Enum'Pos (KartenFlussExtern.Flussart));
+            
+         when others =>
+            return Kartentexte.Flüsse (2 * KartenerweiterungenDatentypen.Flussart_Vorhanden_Enum'Pos (KartenFlussExtern.Flussart));
+      end case;
       
    end LangbeschreibungFluss;
    

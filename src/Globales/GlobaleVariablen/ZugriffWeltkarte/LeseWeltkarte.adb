@@ -144,60 +144,60 @@ package body LeseWeltkarte is
    
    
    
-   function Fluss
+   function Flussart
      (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
-      return KartenfluesseDatentypen.Fluss_Enum
+      return KartenerweiterungenDatentypen.Flussart_Enum
    is begin
-      
+            
       case
         KoordinatenExtern.Ebene
       is
          when KartenKonstanten.LeerEbene =>
-            return KartenfluesseDatentypen.Leer_Fluss_Enum;
+            return KartenerweiterungenDatentypen.Leer_Flussart_Enum;
+            
+         when others =>
+            return Weltkarte.Karte (KoordinatenExtern.Ebene, KoordinatenExtern.Senkrechte, KoordinatenExtern.Waagerechte).Fluss.Flussart;
+      end case;
+      
+   end Flussart;
+   
+   
+   
+   function Gesamtfluss
+     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+      return KartenRecords.FlussRecord
+   is begin
+            
+      case
+        KoordinatenExtern.Ebene
+      is
+         when KartenKonstanten.LeerEbene =>
+            return KartenRecordKonstanten.LeerFluss;
             
          when others =>
             return Weltkarte.Karte (KoordinatenExtern.Ebene, KoordinatenExtern.Senkrechte, KoordinatenExtern.Waagerechte).Fluss;
       end case;
       
-   end Fluss;
+   end Gesamtfluss;
    
    
    
    function Wegart
      (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
-      return KartenwegeDatentypenNeu.Wegart_Enum
+      return KartenerweiterungenDatentypen.Wegart_Enum
    is begin
             
       case
         KoordinatenExtern.Ebene
       is
          when KartenKonstanten.LeerEbene =>
-            return KartenwegeDatentypenNeu.Leer_Wegart_Enum;
+            return KartenerweiterungenDatentypen.Leer_Wegart_Enum;
             
          when others =>
             return Weltkarte.Karte (KoordinatenExtern.Ebene, KoordinatenExtern.Senkrechte, KoordinatenExtern.Waagerechte).Weg.Wegart;
       end case;
       
    end Wegart;
-   
-   
-   
-   function Wegausrichtung
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
-      return KartenwegeDatentypenNeu.Ausrichtung_Enum
-   is begin
-            
-      case
-        KoordinatenExtern.Ebene
-      is
-         when KartenKonstanten.LeerEbene =>
-            return KartenwegeDatentypenNeu.Leer_Ausrichtung_Enum;
-            
-         when others =>
-            return Weltkarte.Karte (KoordinatenExtern.Ebene, KoordinatenExtern.Senkrechte, KoordinatenExtern.Waagerechte).Weg.Ausrichtung;
-      end case;
-      
-   end Wegausrichtung;
    
    
    

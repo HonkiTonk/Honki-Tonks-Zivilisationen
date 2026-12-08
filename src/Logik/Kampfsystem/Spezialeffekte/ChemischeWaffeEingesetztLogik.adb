@@ -1,10 +1,10 @@
 with KartenKonstanten;
-with KartenfluesseDatentypen;
 with DiplomatieDatentypen;
 with SpeziesKonstanten;
 with SystemDatentypen;
 with KarteneffekteDatentypen;
 with KartenbasisgrundDatentypen;
+with KartenerweiterungenDatentypen;
 
 with LeseEinheitenDatenbank;
 with LeseEinheitenGebaut;
@@ -129,14 +129,14 @@ package body ChemischeWaffeEingesetztLogik is
      (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
    is
       use type KartenDatentypen.EbeneBasis;
-      use type KartenfluesseDatentypen.Fluss_Enum;
+      use type KartenerweiterungenDatentypen.Flussart_Enum;
       use type KartenbasisgrundDatentypen.Basisgrund_Enum;
    begin
       
       case
-        LeseWeltkarte.Fluss (KoordinatenExtern => KoordinatenExtern)
+        LeseWeltkarte.Flussart (KoordinatenExtern => KoordinatenExtern)
       is
-         when KartenfluesseDatentypen.Leer_Fluss_Enum | KartenfluesseDatentypen.Fluss_Kernfläche_Enum'Range =>
+         when KartenerweiterungenDatentypen.Leer_Flussart_Enum | KartenerweiterungenDatentypen.Lavafluss_Enum =>
             return;
             
          when others =>
@@ -163,7 +163,7 @@ package body ChemischeWaffeEingesetztLogik is
                null;
                
             elsif
-              LeseWeltkarte.Fluss (KoordinatenExtern => KartenwertFluss) = KartenfluesseDatentypen.Leer_Fluss_Enum
+              LeseWeltkarte.Flussart (KoordinatenExtern => KartenwertFluss) = KartenerweiterungenDatentypen.Leer_Flussart_Enum
             then
                null;
                

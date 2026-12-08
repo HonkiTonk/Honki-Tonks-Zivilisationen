@@ -56,7 +56,7 @@ package body FeldkampfEinheitLogik is
                                                                                                                       KampfartExtern     => KampfartExtern));
             
             Gesamtwert (TaskExtern) := Kampfgrenzen.KampfwertKampfbonus (KampfwertExtern  => Gesamtwert (TaskExtern),
-                                                                         KampfbonusExtern => LeseKartenDatenbanken.KampfFluss (FlussExtern    => LeseWeltkarte.Fluss (KoordinatenExtern => KoordinatenExtern),
+                                                                         KampfbonusExtern => LeseKartenDatenbanken.KampfFluss (FlussartExtern => LeseWeltkarte.Flussart (KoordinatenExtern => KoordinatenExtern),
                                                                                                                                SpeziesExtern  => SpeziesExtern,
                                                                                                                                KampfartExtern => KampfartExtern));
       end case;

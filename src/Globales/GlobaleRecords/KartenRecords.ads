@@ -5,7 +5,7 @@ with KartenartDatentypen;
 with KarteneffekteDatentypen;
 with KartenbasisgrundDatentypen;
 with KartenrohstoffeDatentypen;
-with KartenwegeDatentypenNeu;
+with KartenerweiterungenDatentypen;
 
 package KartenRecords is
    pragma Pure;
@@ -330,9 +330,19 @@ package KartenRecords is
    
    type WegRecord is record
       
-      Wegart : KartenwegeDatentypenNeu.Wegart_Enum;
+      Wegart : KartenerweiterungenDatentypen.Wegart_Enum;
       
-      Ausrichtung : KartenwegeDatentypenNeu.Ausrichtung_Enum;
+      Ausrichtung : KartenerweiterungenDatentypen.Ausrichtung_Enum;
+      
+   end record;
+   
+   
+   
+   type FlussRecord is record
+      
+      Flussart : KartenerweiterungenDatentypen.Flussart_Enum;
+      
+      Ausrichtung : KartenerweiterungenDatentypen.Ausrichtung_Enum;
       
    end record;
    

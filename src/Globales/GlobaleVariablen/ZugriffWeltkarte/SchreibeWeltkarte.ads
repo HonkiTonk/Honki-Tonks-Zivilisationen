@@ -6,12 +6,11 @@ with KartenRecords;
 with EinheitenRecords;
 with StadtRecords;
 with WeltkarteRecords;
-with KartenfluesseDatentypen;
 with KartenArrays;
 with KartenrohstoffeDatentypen;
 with KarteneffekteDatentypen;
 with KartenbasisgrundDatentypen;
-with KartenwegeDatentypenNeu;
+with KartenerweiterungenDatentypen;
 
 with LeseWeltkarteneinstellungen;
 with LeseSpeziesbelegung;
@@ -94,10 +93,20 @@ package SchreibeWeltkarte is
                and
                  KoordinatenExtern.Waagerechte <= LeseWeltkarteneinstellungen.Waagerechte
               );
-
-   procedure Fluss
+   
+   procedure Flussausrichtung
      (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
-      FlussExtern : in KartenfluesseDatentypen.Fluss_Enum)
+      AusrichtungExtern : in KartenerweiterungenDatentypen.Ausrichtung_Enum)
+     with
+       Pre => (
+                 KoordinatenExtern.Senkrechte <= LeseWeltkarteneinstellungen.Senkrechte
+               and
+                 KoordinatenExtern.Waagerechte <= LeseWeltkarteneinstellungen.Waagerechte
+              );
+   
+   procedure Gesamtfluss
+     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+      FlussExtern : in KartenRecords.FlussRecord)
      with
        Pre => (
                  KoordinatenExtern.Senkrechte <= LeseWeltkarteneinstellungen.Senkrechte
@@ -136,19 +145,9 @@ package SchreibeWeltkarte is
                  KoordinatenExtern.Waagerechte <= LeseWeltkarteneinstellungen.Waagerechte
               );
 
-   procedure Wegart
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
-      WegartExtern : in KartenwegeDatentypenNeu.Wegart_Enum)
-     with
-       Pre => (
-                 KoordinatenExtern.Senkrechte <= LeseWeltkarteneinstellungen.Senkrechte
-               and
-                 KoordinatenExtern.Waagerechte <= LeseWeltkarteneinstellungen.Waagerechte
-              );
-
    procedure Wegausrichtung
      (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
-      AusrichtungExtern : in KartenwegeDatentypenNeu.Ausrichtung_Enum)
+      AusrichtungExtern : in KartenerweiterungenDatentypen.Ausrichtung_Enum)
      with
        Pre => (
                  KoordinatenExtern.Senkrechte <= LeseWeltkarteneinstellungen.Senkrechte

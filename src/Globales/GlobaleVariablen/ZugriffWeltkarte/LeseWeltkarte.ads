@@ -7,13 +7,12 @@ with StadtRecords;
 with EinheitenRecords;
 with WeltkarteRecords;
 with StadtKonstanten;
-with KartenfluesseDatentypen;
 with StadtDatentypen;
 with KartenArrays;
 with KartenrohstoffeDatentypen;
 with KarteneffekteDatentypen;
 with KartenbasisgrundDatentypen;
-with KartenwegeDatentypenNeu;
+with KartenerweiterungenDatentypen;
 
 with LeseWeltkarteneinstellungen;
 with LeseGrenzen;
@@ -99,9 +98,19 @@ package LeseWeltkarte is
                  KoordinatenExtern.Waagerechte <= LeseWeltkarteneinstellungen.Waagerechte
               );
 
-   function Fluss
+   function Flussart
      (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
-      return KartenfluesseDatentypen.Fluss_Enum
+      return KartenerweiterungenDatentypen.Flussart_Enum
+     with
+       Pre => (
+                 KoordinatenExtern.Senkrechte <= LeseWeltkarteneinstellungen.Senkrechte
+               and
+                 KoordinatenExtern.Waagerechte <= LeseWeltkarteneinstellungen.Waagerechte
+              );
+   
+   function Gesamtfluss
+     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+      return KartenRecords.FlussRecord
      with
        Pre => (
                  KoordinatenExtern.Senkrechte <= LeseWeltkarteneinstellungen.Senkrechte
@@ -111,17 +120,7 @@ package LeseWeltkarte is
 
    function Wegart
      (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
-      return KartenwegeDatentypenNeu.Wegart_Enum
-     with
-       Pre => (
-                 KoordinatenExtern.Senkrechte <= LeseWeltkarteneinstellungen.Senkrechte
-               and
-                 KoordinatenExtern.Waagerechte <= LeseWeltkarteneinstellungen.Waagerechte
-              );
-   
-   function Wegausrichtung
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
-      return KartenwegeDatentypenNeu.Ausrichtung_Enum
+      return KartenerweiterungenDatentypen.Wegart_Enum
      with
        Pre => (
                  KoordinatenExtern.Senkrechte <= LeseWeltkarteneinstellungen.Senkrechte

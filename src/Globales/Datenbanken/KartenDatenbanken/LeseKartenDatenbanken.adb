@@ -111,19 +111,19 @@ package body LeseKartenDatenbanken is
       
    
    function BewertungFluss
-     (FlussExtern : in KartenfluesseDatentypen.Fluss_Enum;
+     (FlussartExtern : in KartenerweiterungenDatentypen.Flussart_Enum;
       SpeziesExtern : in SpeziesDatentypen.Spezies_Vorhanden_Enum)
       return Boolean
    is begin
       
       case
-        FlussExtern
+        FlussartExtern
       is
-         when KartenfluesseDatentypen.Leer_Fluss_Enum =>
+         when KartenerweiterungenDatentypen.Leer_Flussart_Enum =>
             return False;
             
          when others =>
-            return KartenDatenbank.Kartenflussliste (FlussExtern).Bewertung (SpeziesExtern);
+            return KartenDatenbank.Kartenflussliste (FlussartExtern).Bewertung (SpeziesExtern);
       end case;
       
    end BewertungFluss;
@@ -194,20 +194,20 @@ package body LeseKartenDatenbanken is
    
    
    function ProduktionFluss
-     (FlussExtern : in KartenfluesseDatentypen.Fluss_Enum;
+     (FlussartExtern : in KartenerweiterungenDatentypen.Flussart_Enum;
       SpeziesExtern : in SpeziesDatentypen.Spezies_Vorhanden_Enum;
       ProduktionsartExtern : in ProduktionDatentypen.Produktion_Enum)
       return ProduktionDatentypen.Produktionsbonus
    is begin
       
       case
-        FlussExtern
+        FlussartExtern
       is
-         when KartenfluesseDatentypen.Leer_Fluss_Enum =>
+         when KartenerweiterungenDatentypen.Leer_Flussart_Enum =>
             return ProduktionKonstanten.LeerBonus;
             
          when others =>
-            return KartenDatenbank.Kartenflussliste (FlussExtern).Wirtschaft (ProduktionsartExtern, SpeziesExtern);
+            return KartenDatenbank.Kartenflussliste (FlussartExtern).Wirtschaft (ProduktionsartExtern, SpeziesExtern);
       end case;
       
    end ProduktionFluss;
@@ -287,20 +287,20 @@ package body LeseKartenDatenbanken is
    
    
    function KampfFluss
-     (FlussExtern : in KartenfluesseDatentypen.Fluss_Enum;
+     (FlussartExtern : in KartenerweiterungenDatentypen.Flussart_Enum;
       SpeziesExtern : in SpeziesDatentypen.Spezies_Vorhanden_Enum;
       KampfartExtern : in KampfDatentypen.Kampf_Enum)
       return KampfDatentypen.Kampfbonus
    is begin
       
       case
-        FlussExtern
+        FlussartExtern
       is
-         when KartenfluesseDatentypen.Leer_Fluss_Enum =>
+         when KartenerweiterungenDatentypen.Leer_Flussart_Enum =>
             return KampfKonstanten.LeerBonus;
             
          when others =>
-            return KartenDatenbank.Kartenflussliste (FlussExtern).Kampf (KampfartExtern, SpeziesExtern);
+            return KartenDatenbank.Kartenflussliste (FlussartExtern).Kampf (KampfartExtern, SpeziesExtern);
       end case;
       
    end KampfFluss;

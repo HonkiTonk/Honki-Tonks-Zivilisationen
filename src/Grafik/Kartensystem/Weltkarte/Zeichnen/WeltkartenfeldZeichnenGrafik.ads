@@ -4,7 +4,6 @@ with Sf;
 with KartenRecords;
 with KartenDatentypen;
 
-private with KartenfluesseDatentypen;
 private with KartenzusatzgrundDatentypen;
 private with KartenArrays;
 
@@ -119,7 +118,7 @@ private
    
    Zusatzgrund : KartenzusatzgrundDatentypen.Zusatzgrund_Enum;
          
-   KartenfeldFluss : KartenfluesseDatentypen.Fluss_Enum;
+   KartenfeldFluss : KartenRecords.FlussRecord;
    
    Wegfeld : KartenRecords.WegRecord;
    

@@ -2,7 +2,7 @@ with SystemDatentypenHTSEB;
 
 private with KartenRecords;
 private with KartenrohstoffeDatentypen;
-private with KartenfluesseDatentypen;
+private with KartenerweiterungenDatentypen;
 
 with Contracts;
 
@@ -20,7 +20,7 @@ private
 
    Rohstoff : KartenrohstoffeDatentypen.Rohstoffe_Vorhanden_Enum;
 
-   VorhandenerFluss : KartenfluesseDatentypen.Fluss_Enum;
+   VorhandenerFluss : KartenerweiterungenDatentypen.Flussart_Enum;
 
    VorhandenerGrund : KartenRecords.KartengrundRecord;
 

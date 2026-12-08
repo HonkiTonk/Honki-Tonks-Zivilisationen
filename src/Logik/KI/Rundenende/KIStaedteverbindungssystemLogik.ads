@@ -5,7 +5,7 @@ private with KartenRecords;
 private with KartenDatentypen;
 private with StadtDatentypen;
 private with KartenbasisgrundDatentypen;
-private with KartenwegeDatentypenNeu;
+private with KartenerweiterungenDatentypen;
 
 with LeseSpeziesbelegung;
 
@@ -37,7 +37,7 @@ private
    Leerwert : Boolean;
    TechnologieVorhanden : Boolean;
       
-   VorhandenerWeg : KartenwegeDatentypenNeu.Wegart_Enum;
+   VorhandenerWeg : KartenerweiterungenDatentypen.Wegart_Enum;
 
    Startgrund : KartenbasisgrundDatentypen.Basisgrund_Vorhanden_Enum;
    Zielgrund : KartenbasisgrundDatentypen.Basisgrund_Vorhanden_Enum;

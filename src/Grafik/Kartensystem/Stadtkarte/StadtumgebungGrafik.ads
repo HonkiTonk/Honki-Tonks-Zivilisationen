@@ -10,7 +10,6 @@ with StadtGrafikRecords;
 private with KartenverbesserungDatentypen;
 private with KartenRecords;
 private with KartenKonstanten;
-private with KartenfluesseDatentypen;
 private with GrafikRecordKonstanten;
 private with StadtRecords;
 private with KartenArrays;
@@ -38,7 +37,7 @@ private
    
    FeldBewirtschaftet : Boolean;
    
-   KartenfeldFluss : KartenfluesseDatentypen.Fluss_Enum;
+   Flussfeld : KartenRecords.FlussRecord;
    
    Wegfeld : KartenRecords.WegRecord;
 

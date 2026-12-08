@@ -45,22 +45,22 @@ package body TexturenfelderVariablenGrafik is
    
    
    function FlussRechteck
-     (FlussExtern : in KartenfluesseDatentypen.Fluss_Vorhanden_Enum)
+     (FlussExtern : in KartenRecords.FlussRecord)
       return Sf.Graphics.Rect.sfIntRect
    is begin
       
-      return Flüsse (FlussExtern);
+      return Flüsse (FlussExtern.Flussart, FlussExtern.Ausrichtung);
       
    end FlussRechteck;
    
    
    
    function FlussVektor
-     (FlussExtern : in KartenfluesseDatentypen.Fluss_Vorhanden_Enum)
+     (FlussExtern : in KartenRecords.FlussRecord)
       return Sf.System.Vector2.sfVector2f
    is begin
       
-      return (Float (Flüsse (FlussExtern).width), Float (Flüsse (FlussExtern).height));
+      return (Float (Flüsse (FlussExtern.Flussart, FlussExtern.Ausrichtung).width), Float (Flüsse (FlussExtern.Flussart, FlussExtern.Ausrichtung).height));
       
    end FlussVektor;
    

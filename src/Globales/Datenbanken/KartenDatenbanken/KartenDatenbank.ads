@@ -1,6 +1,6 @@
 with KartenzusatzgrundDatentypen;
 with KartendatenbankRecord;
-with KartenfluesseDatentypen;
+with KartenerweiterungenDatentypen;
 with KartenrohstoffeDatentypen;
 with KartenbasisgrundDatentypen;
 
@@ -14,7 +14,7 @@ package KartenDatenbank is
    Zusatzgrundliste : ZusatzgrundlisteArray;
    
    -- Hier mal überall Karten entfernen? äöü
-   type KartenflusslisteArray is array (KartenfluesseDatentypen.Fluss_Vorhanden_Enum'Range) of KartendatenbankRecord.KartenextraslisteRecord;
+   type KartenflusslisteArray is array (KartenerweiterungenDatentypen.Flussart_Vorhanden_Enum'Range) of KartendatenbankRecord.KartenextraslisteRecord;
    Kartenflussliste : KartenflusslisteArray;
    
    type KartenrohstoffelisteArray is array (KartenrohstoffeDatentypen.Rohstoffe_Vorhanden_Enum'Range) of KartendatenbankRecord.KartenextraslisteRecord;

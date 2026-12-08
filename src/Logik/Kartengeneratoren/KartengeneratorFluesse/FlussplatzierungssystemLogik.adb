@@ -75,7 +75,7 @@ package body FlussplatzierungssystemLogik is
          end loop SenkrechteSchleife;
 
          SchreibeWeltkarte.Fluss (KoordinatenExtern => KoordinatenExtern,
-                                  FlussExtern       => KartenfluesseDatentypen.Fluss_Enum'Val (Flusswert (Flussseite) + Flusstyp (KoordinatenExtern.Ebene)));
+                                  FlussExtern       => KartenerweiterungenDatentypen.Fluss_Enum'Val (Flusswert (Flussseite) + Flusstyp (KoordinatenExtern.Ebene)));
       
       end ErweitertePlatzierung;
    
@@ -91,13 +91,13 @@ package body FlussplatzierungssystemLogik is
          case
            WelcherFluss
          is
-            when KartenfluesseDatentypen.Leer_Fluss_Enum =>
+            when KartenerweiterungenDatentypen.Leer_Fluss_Enum =>
                return KeinGebiet;
             
             when others =>
-               WelcherFluss := KartenfluesseDatentypen.Fluss_Oberfläche_Enum'Val (KartenfluesseDatentypen.Fluss_Oberfläche_Enum'Pos (WelcherFluss) - Flusstyp (KoordinatenExtern.Ebene));
+               WelcherFluss := KartenerweiterungenDatentypen.Fluss_Oberfläche_Enum'Val (KartenerweiterungenDatentypen.Fluss_Oberfläche_Enum'Pos (WelcherFluss) - Flusstyp (KoordinatenExtern.Ebene));
                SchreibeWeltkarte.Fluss (KoordinatenExtern => KoordinatenExtern,
-                                        FlussExtern       => KartenfluesseDatentypen.Fluss_Enum'Val (FlüsseLinks (WelcherFluss) + Flusstyp (KoordinatenExtern.Ebene)));
+                                        FlussExtern       => KartenerweiterungenDatentypen.Fluss_Enum'Val (FlüsseLinks (WelcherFluss) + Flusstyp (KoordinatenExtern.Ebene)));
                return GebietLinks;
          end case;
             
@@ -115,13 +115,13 @@ package body FlussplatzierungssystemLogik is
          case
            WelcherFluss
          is
-            when KartenfluesseDatentypen.Leer_Fluss_Enum =>
+            when KartenerweiterungenDatentypen.Leer_Fluss_Enum =>
                return KeinGebiet;
             
             when others =>
-               WelcherFluss := KartenfluesseDatentypen.Fluss_Oberfläche_Enum'Val (KartenfluesseDatentypen.Fluss_Oberfläche_Enum'Pos (WelcherFluss) - Flusstyp (KoordinatenExtern.Ebene));
+               WelcherFluss := KartenerweiterungenDatentypen.Fluss_Oberfläche_Enum'Val (KartenerweiterungenDatentypen.Fluss_Oberfläche_Enum'Pos (WelcherFluss) - Flusstyp (KoordinatenExtern.Ebene));
                SchreibeWeltkarte.Fluss (KoordinatenExtern => KoordinatenExtern,
-                                        FlussExtern       => KartenfluesseDatentypen.Fluss_Enum'Val (FlüsseRechts (WelcherFluss) + Flusstyp (KoordinatenExtern.Ebene)));
+                                        FlussExtern       => KartenerweiterungenDatentypen.Fluss_Enum'Val (FlüsseRechts (WelcherFluss) + Flusstyp (KoordinatenExtern.Ebene)));
                return GebietRechts;
          end case;
       
@@ -139,13 +139,13 @@ package body FlussplatzierungssystemLogik is
          case
            WelcherFluss
          is
-            when KartenfluesseDatentypen.Leer_Fluss_Enum =>
+            when KartenerweiterungenDatentypen.Leer_Fluss_Enum =>
                return KeinGebiet;
             
             when others =>
-               WelcherFluss := KartenfluesseDatentypen.Fluss_Oberfläche_Enum'Val (KartenfluesseDatentypen.Fluss_Oberfläche_Enum'Pos (WelcherFluss) - Flusstyp (KoordinatenExtern.Ebene));
+               WelcherFluss := KartenerweiterungenDatentypen.Fluss_Oberfläche_Enum'Val (KartenerweiterungenDatentypen.Fluss_Oberfläche_Enum'Pos (WelcherFluss) - Flusstyp (KoordinatenExtern.Ebene));
                SchreibeWeltkarte.Fluss (KoordinatenExtern => KoordinatenExtern,
-                                        FlussExtern       => KartenfluesseDatentypen.Fluss_Enum'Val (FlüsseOben (WelcherFluss) + Flusstyp (KoordinatenExtern.Ebene)));
+                                        FlussExtern       => KartenerweiterungenDatentypen.Fluss_Enum'Val (FlüsseOben (WelcherFluss) + Flusstyp (KoordinatenExtern.Ebene)));
                return GebietOben;
          end case;
             
@@ -163,13 +163,13 @@ package body FlussplatzierungssystemLogik is
          case
            WelcherFluss
          is
-            when KartenfluesseDatentypen.Leer_Fluss_Enum =>
+            when KartenerweiterungenDatentypen.Leer_Fluss_Enum =>
                return KeinGebiet;
             
             when others =>
-               WelcherFluss:= KartenfluesseDatentypen.Fluss_Oberfläche_Enum'Val (KartenfluesseDatentypen.Fluss_Oberfläche_Enum'Pos (WelcherFluss) - Flusstyp (KoordinatenExtern.Ebene));
+               WelcherFluss:= KartenerweiterungenDatentypen.Fluss_Oberfläche_Enum'Val (KartenerweiterungenDatentypen.Fluss_Oberfläche_Enum'Pos (WelcherFluss) - Flusstyp (KoordinatenExtern.Ebene));
                SchreibeWeltkarte.Fluss (KoordinatenExtern => KoordinatenExtern,
-                                        FlussExtern       => KartenfluesseDatentypen.Fluss_Enum'Val (FlüsseUnten (WelcherFluss) + Flusstyp (KoordinatenExtern.Ebene)));
+                                        FlussExtern       => KartenerweiterungenDatentypen.Fluss_Enum'Val (FlüsseUnten (WelcherFluss) + Flusstyp (KoordinatenExtern.Ebene)));
                return GebietUnten;
          end case;
       

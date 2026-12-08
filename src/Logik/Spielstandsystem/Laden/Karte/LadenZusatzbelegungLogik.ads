@@ -8,7 +8,6 @@ private with KartenverbesserungDatentypen;
 private with EinheitenRecords;
 private with StadtRecords;
 private with KartenzusatzgrundDatentypen;
-private with KartenfluesseDatentypen;
 private with KartenArrays;
 
 package LadenZusatzbelegungLogik is
@@ -40,7 +39,7 @@ private
    
    Feldeffekte : KartenArrays.FeldeffektArray;
    
-   Fluss : KartenfluesseDatentypen.Fluss_Vorhanden_Enum;
+   Fluss : KartenRecords.FlussRecord;
    
    Weg : KartenRecords.WegRecord;
    

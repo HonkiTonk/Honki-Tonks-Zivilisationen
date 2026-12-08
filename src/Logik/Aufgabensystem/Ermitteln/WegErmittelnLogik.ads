@@ -9,7 +9,7 @@ with EinheitenKonstanten;
 private with AufgabenDatentypen;
 private with ProduktionDatentypen;
 private with KartenbasisgrundDatentypen;
-private with KartenwegeDatentypenNeu;
+private with KartenerweiterungenDatentypen;
 
 with LeseWeltkarteneinstellungen;
 with LeseGrenzen;
@@ -40,7 +40,7 @@ package WegErmittelnLogik is
 private
    use type KartenbasisgrundDatentypen.Basisgrund_Enum;
 
-   WegVorhanden : KartenwegeDatentypenNeu.Wegart_Enum;
+   WegVorhanden : KartenerweiterungenDatentypen.Wegart_Enum;
 
    WelcherWeg : AufgabenDatentypen.Einheiten_Aufgaben_Enum;
    WelcheArbeit : AufgabenDatentypen.Einheiten_Aufgaben_Enum;
@@ -54,19 +54,19 @@ private
    -- Benutze ich das mehrmals und wenn ja, kann ich es zusammenführen? äöü
    -- Bräuchte ich hier aber in verschiedenen Ausführungen. Vermutlich sinnvoll die alle anzulegen aber wahrscheinlich nicht sie auszulagern. äöü
    -- Benutze aber eine kleine Version davon im Wegeplatzierungssystem, eventuell ist da eine Zusammenführung sinnvoll? äöü
-   type WelcheWegartArray is array (KartenwegeDatentypenNeu.Wegart_Enum'Range) of AufgabenDatentypen.Einheitenbefehle_Wege_Enum;
+   type WelcheWegartArray is array (KartenerweiterungenDatentypen.Wegart_Enum'Range) of AufgabenDatentypen.Einheitenbefehle_Wege_Enum;
    WelcheWegart : constant WelcheWegartArray := (
-                                                 KartenwegeDatentypenNeu.Leer_Wegart_Enum => AufgabenDatentypen.Straße_Bauen_Enum,
-                                                 KartenwegeDatentypenNeu.Straße_Enum      => AufgabenDatentypen.Schiene_Bauen_Enum,
-                                                 KartenwegeDatentypenNeu.Schiene_Enum     => AufgabenDatentypen.Schiene_Bauen_Enum,
-                                                 KartenwegeDatentypenNeu.Tunnel_Enum      => AufgabenDatentypen.Tunnel_Bauen_Enum
+                                                 KartenerweiterungenDatentypen.Leer_Wegart_Enum => AufgabenDatentypen.Straße_Bauen_Enum,
+                                                 KartenerweiterungenDatentypen.Straße_Enum      => AufgabenDatentypen.Schiene_Bauen_Enum,
+                                                 KartenerweiterungenDatentypen.Schiene_Enum     => AufgabenDatentypen.Schiene_Bauen_Enum,
+                                                 KartenerweiterungenDatentypen.Tunnel_Enum      => AufgabenDatentypen.Tunnel_Bauen_Enum
                                                 );
 
 
 
    function OberflächeLand
      (SpeziesExtern : in SpeziesDatentypen.Spezies_Vorhanden_Enum;
-      WegartExtern : in KartenwegeDatentypenNeu.Wegart_Enum;
+      WegartExtern : in KartenerweiterungenDatentypen.Wegart_Enum;
       GrundExtern : in KartenRecords.KartengrundRecord)
       return EinheitenRecords.ArbeitRecord
      with
@@ -80,7 +80,7 @@ private
 
    function OberflächeWasser
      (SpeziesExtern : in SpeziesDatentypen.Spezies_Vorhanden_Enum;
-      WegartExtern : in KartenwegeDatentypenNeu.Wegart_Enum;
+      WegartExtern : in KartenerweiterungenDatentypen.Wegart_Enum;
       GrundExtern : in KartenRecords.KartengrundRecord)
       return EinheitenRecords.ArbeitRecord
      with
@@ -92,7 +92,7 @@ private
 
    function UnterflächeLand
      (SpeziesExtern : in SpeziesDatentypen.Spezies_Vorhanden_Enum;
-      WegartExtern : in KartenwegeDatentypenNeu.Wegart_Enum;
+      WegartExtern : in KartenerweiterungenDatentypen.Wegart_Enum;
       GrundExtern : in KartenRecords.KartengrundRecord)
       return EinheitenRecords.ArbeitRecord
      with
@@ -106,7 +106,7 @@ private
 
    function UnterflächeWasser
      (SpeziesExtern : in SpeziesDatentypen.Spezies_Vorhanden_Enum;
-      WegartExtern : in KartenwegeDatentypenNeu.Wegart_Enum;
+      WegartExtern : in KartenerweiterungenDatentypen.Wegart_Enum;
       GrundExtern : in KartenRecords.KartengrundRecord)
       return EinheitenRecords.ArbeitRecord
      with

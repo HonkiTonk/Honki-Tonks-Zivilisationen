@@ -6,10 +6,9 @@ with ForschungenDatentypen;
 with ProduktionDatentypen;
 with KampfDatentypen;
 with KartenverbesserungDatentypen;
-with KartenfluesseDatentypen;
+with KartenerweiterungenDatentypen;
 with KartenrohstoffeDatentypen;
 with KartenbasisgrundDatentypen;
-with KartenwegeDatentypenNeu;
 
 with LeseSpeziesbelegung;
 
@@ -97,7 +96,7 @@ package LeseGebaeudeDatenbank is
    function FlussBenötigt
      (SpeziesExtern : in SpeziesDatentypen.Spezies_Vorhanden_Enum;
       IDExtern : in StadtDatentypen.GebäudeIDBasis;
-      FlussartExtern : in KartenfluesseDatentypen.Fluss_Vorhanden_Enum)
+      FlussartExtern : in KartenerweiterungenDatentypen.Flussart_Vorhanden_Enum)
       return Boolean
      with
        Pre => (
@@ -127,7 +126,7 @@ package LeseGebaeudeDatenbank is
    function WegBenötigt
      (SpeziesExtern : in SpeziesDatentypen.Spezies_Vorhanden_Enum;
       IDExtern : in StadtDatentypen.GebäudeIDBasis;
-      WegartExtern : in KartenwegeDatentypenNeu.Wegart_Vorhanden_Enum)
+      WegartExtern : in KartenerweiterungenDatentypen.Wegart_Vorhanden_Enum)
       return Boolean
      with
        Pre => (

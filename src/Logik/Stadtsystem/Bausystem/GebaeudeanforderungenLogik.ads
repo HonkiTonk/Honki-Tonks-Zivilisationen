@@ -7,10 +7,9 @@ private with KartenRecords;
 private with KartenzusatzgrundDatentypen;
 private with KartenverbesserungDatentypen;
 private with KartenDatentypen;
-private with KartenfluesseDatentypen;
+private with KartenerweiterungenDatentypen;
 private with KartenrohstoffeDatentypen;
 private with KartenbasisgrundDatentypen;
-private with KartenwegeDatentypenNeu;
 
 with LeseGrenzen;
 with LeseSpeziesbelegung;
@@ -33,10 +32,10 @@ package GebaeudeanforderungenLogik is
 private
    use type KartenbasisgrundDatentypen.Basisgrund_Enum;
    use type KartenzusatzgrundDatentypen.Zusatzgrund_Enum;
-   use type KartenfluesseDatentypen.Fluss_Enum;
+   use type KartenerweiterungenDatentypen.Flussart_Enum;
    use type KartenrohstoffeDatentypen.Rohstoffe_Enum;
    use type KartenverbesserungDatentypen.Verbesserungen_Enum;
-   use type KartenwegeDatentypenNeu.Wegart_Enum;
+   use type KartenerweiterungenDatentypen.Wegart_Enum;
    
    Stadtumgebung : KartenRecords.UmgebungDreiRecord;
    
@@ -48,20 +47,20 @@ private
       
       Basisgrund : KartenbasisgrundDatentypen.Basisgrund_Enum;
       Zusatzgrund : KartenzusatzgrundDatentypen.Zusatzgrund_Enum;
-      Fluss : KartenfluesseDatentypen.Fluss_Enum;
+      Flussart : KartenerweiterungenDatentypen.Flussart_Enum;
       Rohstoffe : KartenrohstoffeDatentypen.Rohstoffe_Enum;
       Verbesserung : KartenverbesserungDatentypen.Verbesserungen_Enum;
-      Wegart : KartenwegeDatentypenNeu.Wegart_Enum;
+      Wegart : KartenerweiterungenDatentypen.Wegart_Enum;
       
    end record;
    
    LeerUmgebung : constant UmgebungRecord := (
                                               Basisgrund   => KartenbasisgrundDatentypen.Leer_Basisgrund_Enum,
                                               Zusatzgrund  => KartenzusatzgrundDatentypen.Leer_Zusatzgrund_Enum,
-                                              Fluss        => KartenfluesseDatentypen.Leer_Fluss_Enum,
+                                              Flussart     => KartenerweiterungenDatentypen.Leer_Flussart_Enum,
                                               Rohstoffe    => KartenrohstoffeDatentypen.Leer_Rohstoffe_Enum,
                                               Verbesserung => KartenverbesserungDatentypen.Leer_Verbesserungen_Enum,
-                                              Wegart       => KartenwegeDatentypenNeu.Leer_Wegart_Enum
+                                              Wegart       => KartenerweiterungenDatentypen.Leer_Wegart_Enum
                                              );
    
    type UmgebungArray is array (KartenDatentypen.SenkrechteUmgebungDrei'Range, KartenDatentypen.WaagerechteUmgebungDrei'Range) of UmgebungRecord;
@@ -92,10 +91,10 @@ private
    function UmgebungVorhanden
      (BasisgrundExtern : in KartenbasisgrundDatentypen.Basisgrund_Enum;
       ZusatzgrundExtern : in KartenzusatzgrundDatentypen.Zusatzgrund_Enum;
-      FlussExtern : in KartenfluesseDatentypen.Fluss_Enum;
+      FlussartExtern : in KartenerweiterungenDatentypen.Flussart_Enum;
       RohstoffeExtern : in KartenrohstoffeDatentypen.Rohstoffe_Enum;
       VerbesserungExtern : in KartenverbesserungDatentypen.Verbesserungen_Enum;
-      WegartExtern : in KartenwegeDatentypenNeu.Wegart_Enum)
+      WegartExtern : in KartenerweiterungenDatentypen.Wegart_Enum)
       return Boolean
      with
        Pre => (
@@ -103,13 +102,13 @@ private
                or
                  ZusatzgrundExtern /= KartenzusatzgrundDatentypen.Leer_Zusatzgrund_Enum
                or
-                 FlussExtern /= KartenfluesseDatentypen.Leer_Fluss_Enum
+                 FlussartExtern /= KartenerweiterungenDatentypen.Leer_Flussart_Enum
                or
                  RohstoffeExtern /= KartenrohstoffeDatentypen.Leer_Rohstoffe_Enum
                or
                  VerbesserungExtern /= KartenverbesserungDatentypen.Leer_Verbesserungen_Enum
                or
-                 WegartExtern /= KartenwegeDatentypenNeu.Leer_Wegart_Enum
+                 WegartExtern /= KartenerweiterungenDatentypen.Leer_Wegart_Enum
               );
    
    function NotwendigeUmgebung

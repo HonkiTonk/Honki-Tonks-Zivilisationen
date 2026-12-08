@@ -146,22 +146,41 @@ package body SchreibeWeltkarte is
    
    
    
-   procedure Fluss
+   procedure Flussausrichtung
      (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
-      FlussExtern : in KartenfluesseDatentypen.Fluss_Enum)
+      AusrichtungExtern : in KartenerweiterungenDatentypen.Ausrichtung_Enum)
    is begin
       
       case
         KoordinatenExtern.Ebene
       is
          when KartenKonstanten.LeerEbene =>
-            MeldungssystemHTSEB.Logik (MeldungExtern => "SchreibeWeltkarte.Fluss: " & FehlermeldungssystemZusatzinformationen.Koordinaten (KoordinatenExtern => KoordinatenExtern));
-            
+            MeldungssystemHTSEB.Logik (MeldungExtern => "SchreibeWeltkarte.Flussausrichtung: " & FehlermeldungssystemZusatzinformationen.Koordinaten (KoordinatenExtern => KoordinatenExtern));
+         
+         when others =>
+            Weltkarte.Karte (KoordinatenExtern.Ebene, KoordinatenExtern.Senkrechte, KoordinatenExtern.Waagerechte).Fluss.Ausrichtung := AusrichtungExtern;
+      end case;
+      
+   end Flussausrichtung;
+
+
+
+   procedure Gesamtfluss
+     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+      FlussExtern : in KartenRecords.FlussRecord)
+   is begin
+      
+      case
+        KoordinatenExtern.Ebene
+      is
+         when KartenKonstanten.LeerEbene =>
+            MeldungssystemHTSEB.Logik (MeldungExtern => "SchreibeWeltkarte.Gesamtfluss: " & FehlermeldungssystemZusatzinformationen.Koordinaten (KoordinatenExtern => KoordinatenExtern));
+         
          when others =>
             Weltkarte.Karte (KoordinatenExtern.Ebene, KoordinatenExtern.Senkrechte, KoordinatenExtern.Waagerechte).Fluss := FlussExtern;
       end case;
       
-   end Fluss;
+   end Gesamtfluss;
    
    
    
@@ -223,41 +242,9 @@ package body SchreibeWeltkarte is
    
    
    
-   procedure Wegart
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
-      WegartExtern : in KartenwegeDatentypenNeu.Wegart_Enum)
-   is
-      use type KartenwegeDatentypenNeu.Wegart_Enum;
-   begin
-      
-      case
-        KoordinatenExtern.Ebene
-      is
-         when KartenKonstanten.LeerEbene =>
-            MeldungssystemHTSEB.Logik (MeldungExtern => "SchreibeWeltkarte.Wegart: " & FehlermeldungssystemZusatzinformationen.Koordinaten (KoordinatenExtern => KoordinatenExtern));
-            
-         when others =>
-            Weltkarte.Karte (KoordinatenExtern.Ebene, KoordinatenExtern.Senkrechte, KoordinatenExtern.Waagerechte).Weg.Wegart := WegartExtern;
-            
-            if
-              WegartExtern = KartenwegeDatentypenNeu.Leer_Wegart_Enum
-            then
-               Wegausrichtung (KoordinatenExtern => KoordinatenExtern,
-                               AusrichtungExtern => KartenwegeDatentypenNeu.Leer_Ausrichtung_Enum);
-               
-            else
-               null;
-            end if;
-      end case;
-      
-   end Wegart;
-   
-   
-   
-   -- Hier keine Prüfung einbauen ob die Ausrichtung leer ist, sondern beim Leeren eines Weges imm Wegart oder ganzen Weg aufrufen!
    procedure Wegausrichtung
      (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
-      AusrichtungExtern : in KartenwegeDatentypenNeu.Ausrichtung_Enum)
+      AusrichtungExtern : in KartenerweiterungenDatentypen.Ausrichtung_Enum)
    is begin
       
       case

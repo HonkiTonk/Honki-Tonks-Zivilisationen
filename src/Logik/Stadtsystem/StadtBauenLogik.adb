@@ -2,7 +2,7 @@ with KartenDatentypen;
 with Speziestexte;
 with TextnummernKonstanten;
 with KartenbasisgrundDatentypen;
-with KartenwegeDatentypenNeu;
+with KartenerweiterungenDatentypen;
 
 with SchreibeStadtGebaut;
 with SchreibeWichtiges;
@@ -226,7 +226,7 @@ package body StadtBauenLogik is
       case
         LeseWeltkarte.Wegart (KoordinatenExtern => KoordinatenExtern)
       is
-         when KartenwegeDatentypenNeu.Leer_Wegart_Enum =>
+         when KartenerweiterungenDatentypen.Leer_Wegart_Enum =>
             null;
             
          when others =>
