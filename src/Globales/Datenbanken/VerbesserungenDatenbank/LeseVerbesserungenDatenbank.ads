@@ -5,11 +5,10 @@ with ProduktionDatentypen;
 with KampfDatentypen;
 with KartenerweiterungenDatentypen;
 
-with LeseSpeziesbelegung;
+with Contracts;
 
 package LeseVerbesserungenDatenbank is
    pragma Elaborate_Body;
-   use type SpeziesDatentypen.Spieler_Enum;
    
    function PassierbarkeitWeg
      (WegartExtern : in KartenerweiterungenDatentypen.Wegart_Enum;
@@ -22,7 +21,7 @@ package LeseVerbesserungenDatenbank is
       return EinheitenDatentypen.BewegungspunkteBasis
      with
        Pre => (
-                 LeseSpeziesbelegung.Belegung (SpeziesExtern => SpeziesExtern) /= SpeziesDatentypen.Leer_Spieler_Enum
+                 Contracts.SpeziesBelegt (SpeziesExtern => SpeziesExtern) = True
               );
    
    function ProduktionVerbesserung
@@ -32,7 +31,7 @@ package LeseVerbesserungenDatenbank is
       return ProduktionDatentypen.Produktionsbonus
      with
        Pre => (
-                 LeseSpeziesbelegung.Belegung (SpeziesExtern => SpeziesExtern) /= SpeziesDatentypen.Leer_Spieler_Enum
+                 Contracts.SpeziesBelegt (SpeziesExtern => SpeziesExtern) = True
               );
    
    function ProduktionWeg
@@ -42,7 +41,7 @@ package LeseVerbesserungenDatenbank is
       return ProduktionDatentypen.Produktionsbonus
      with
        Pre => (
-                 LeseSpeziesbelegung.Belegung (SpeziesExtern => SpeziesExtern) /= SpeziesDatentypen.Leer_Spieler_Enum
+                 Contracts.SpeziesBelegt (SpeziesExtern => SpeziesExtern) = True
               );
    
    function KampfVerbesserung
@@ -52,7 +51,7 @@ package LeseVerbesserungenDatenbank is
       return KampfDatentypen.Kampfbonus
      with
        Pre => (
-                 LeseSpeziesbelegung.Belegung (SpeziesExtern => SpeziesExtern) /= SpeziesDatentypen.Leer_Spieler_Enum
+                 Contracts.SpeziesBelegt (SpeziesExtern => SpeziesExtern) = True
               );
    
    function KampfWeg
@@ -62,7 +61,7 @@ package LeseVerbesserungenDatenbank is
       return KampfDatentypen.Kampfbonus
      with
        Pre => (
-                 LeseSpeziesbelegung.Belegung (SpeziesExtern => SpeziesExtern) /= SpeziesDatentypen.Leer_Spieler_Enum
+                 Contracts.SpeziesBelegt (SpeziesExtern => SpeziesExtern) = True
               );
 
 end LeseVerbesserungenDatenbank;

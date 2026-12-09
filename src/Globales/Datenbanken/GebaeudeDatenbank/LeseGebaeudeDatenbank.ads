@@ -10,11 +10,10 @@ with KartenerweiterungenDatentypen;
 with KartenrohstoffeDatentypen;
 with KartenbasisgrundDatentypen;
 
-with LeseSpeziesbelegung;
+with Contracts;
 
 package LeseGebaeudeDatenbank is
    pragma Elaborate_Body;
-   use type SpeziesDatentypen.Spieler_Enum;
 
    function PreisGeld
      (SpeziesExtern : in SpeziesDatentypen.Spezies_Vorhanden_Enum;
@@ -22,7 +21,7 @@ package LeseGebaeudeDatenbank is
       return ProduktionDatentypen.Produktion
      with
        Pre => (
-                 LeseSpeziesbelegung.Belegung (SpeziesExtern => SpeziesExtern) /= SpeziesDatentypen.Leer_Spieler_Enum
+                 Contracts.SpeziesBelegt (SpeziesExtern => SpeziesExtern) = True
               );
    
    function Produktionskosten
@@ -31,7 +30,7 @@ package LeseGebaeudeDatenbank is
       return ProduktionDatentypen.Produktion
      with
        Pre => (
-                 LeseSpeziesbelegung.Belegung (SpeziesExtern => SpeziesExtern) /= SpeziesDatentypen.Leer_Spieler_Enum
+                 Contracts.SpeziesBelegt (SpeziesExtern => SpeziesExtern) = True
               );
    
    function PermanenteKosten
@@ -41,7 +40,7 @@ package LeseGebaeudeDatenbank is
       return ProduktionDatentypen.Stadtproduktion
      with
        Pre => (
-                 LeseSpeziesbelegung.Belegung (SpeziesExtern => SpeziesExtern) /= SpeziesDatentypen.Leer_Spieler_Enum
+                 Contracts.SpeziesBelegt (SpeziesExtern => SpeziesExtern) = True
               );
       
    function Anforderungen
@@ -50,7 +49,7 @@ package LeseGebaeudeDatenbank is
       return ForschungenDatentypen.ForschungIDUnmöglich
      with
        Pre => (
-                 LeseSpeziesbelegung.Belegung (SpeziesExtern => SpeziesExtern) /= SpeziesDatentypen.Leer_Spieler_Enum
+                 Contracts.SpeziesBelegt (SpeziesExtern => SpeziesExtern) = True
               );
    
    function Produktionsbonus
@@ -60,7 +59,7 @@ package LeseGebaeudeDatenbank is
       return ProduktionDatentypen.Feldproduktion
      with
        Pre => (
-                 LeseSpeziesbelegung.Belegung (SpeziesExtern => SpeziesExtern) /= SpeziesDatentypen.Leer_Spieler_Enum
+                 Contracts.SpeziesBelegt (SpeziesExtern => SpeziesExtern) = True
               );
          
    function KampfBonus
@@ -70,7 +69,7 @@ package LeseGebaeudeDatenbank is
       return KampfDatentypen.Kampfbonus
      with
        Pre => (
-                 LeseSpeziesbelegung.Belegung (SpeziesExtern => SpeziesExtern) /= SpeziesDatentypen.Leer_Spieler_Enum
+                 Contracts.SpeziesBelegt (SpeziesExtern => SpeziesExtern) = True
               );
       
    function BasisgrundBenötigt
@@ -80,7 +79,7 @@ package LeseGebaeudeDatenbank is
       return Boolean
      with
        Pre => (
-                 LeseSpeziesbelegung.Belegung (SpeziesExtern => SpeziesExtern) /= SpeziesDatentypen.Leer_Spieler_Enum
+                 Contracts.SpeziesBelegt (SpeziesExtern => SpeziesExtern) = True
               );
       
    function ZusatzgrundBenötigt
@@ -90,7 +89,7 @@ package LeseGebaeudeDatenbank is
       return Boolean
      with
        Pre => (
-                 LeseSpeziesbelegung.Belegung (SpeziesExtern => SpeziesExtern) /= SpeziesDatentypen.Leer_Spieler_Enum
+                 Contracts.SpeziesBelegt (SpeziesExtern => SpeziesExtern) = True
               );
       
    function FlussBenötigt
@@ -100,7 +99,7 @@ package LeseGebaeudeDatenbank is
       return Boolean
      with
        Pre => (
-                 LeseSpeziesbelegung.Belegung (SpeziesExtern => SpeziesExtern) /= SpeziesDatentypen.Leer_Spieler_Enum
+                 Contracts.SpeziesBelegt (SpeziesExtern => SpeziesExtern) = True
               );
       
    function RohstoffBenötigt
@@ -110,7 +109,7 @@ package LeseGebaeudeDatenbank is
       return Boolean
      with
        Pre => (
-                 LeseSpeziesbelegung.Belegung (SpeziesExtern => SpeziesExtern) /= SpeziesDatentypen.Leer_Spieler_Enum
+                 Contracts.SpeziesBelegt (SpeziesExtern => SpeziesExtern) = True
               );
    
    function VerbesserungBenötigt
@@ -120,7 +119,7 @@ package LeseGebaeudeDatenbank is
       return Boolean
      with
        Pre => (
-                 LeseSpeziesbelegung.Belegung (SpeziesExtern => SpeziesExtern) /= SpeziesDatentypen.Leer_Spieler_Enum
+                 Contracts.SpeziesBelegt (SpeziesExtern => SpeziesExtern) = True
               );
    
    function WegBenötigt
@@ -130,7 +129,7 @@ package LeseGebaeudeDatenbank is
       return Boolean
      with
        Pre => (
-                 LeseSpeziesbelegung.Belegung (SpeziesExtern => SpeziesExtern) /= SpeziesDatentypen.Leer_Spieler_Enum
+                 Contracts.SpeziesBelegt (SpeziesExtern => SpeziesExtern) = True
               );
    
    function GebäudeBenötigt
@@ -140,7 +139,7 @@ package LeseGebaeudeDatenbank is
       return Boolean
      with
        Pre => (
-                 LeseSpeziesbelegung.Belegung (SpeziesExtern => SpeziesExtern) /= SpeziesDatentypen.Leer_Spieler_Enum
+                 Contracts.SpeziesBelegt (SpeziesExtern => SpeziesExtern) = True
               );
    
    function FalscheEbene
@@ -150,7 +149,7 @@ package LeseGebaeudeDatenbank is
       return Boolean
      with
        Pre => (
-                 LeseSpeziesbelegung.Belegung (SpeziesExtern => SpeziesExtern) /= SpeziesDatentypen.Leer_Spieler_Enum
+                 Contracts.SpeziesBelegt (SpeziesExtern => SpeziesExtern) = True
               );
    
    function GebäudeSpezielleEigenschaft
@@ -159,7 +158,7 @@ package LeseGebaeudeDatenbank is
       return StadtDatentypen.Gebäude_Spezielle_Eigenschaften_Enum
      with
        Pre => (
-                 LeseSpeziesbelegung.Belegung (SpeziesExtern => SpeziesExtern) /= SpeziesDatentypen.Leer_Spieler_Enum
+                 Contracts.SpeziesBelegt (SpeziesExtern => SpeziesExtern) = True
               );
 
 end LeseGebaeudeDatenbank;

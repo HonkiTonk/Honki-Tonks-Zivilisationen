@@ -3,11 +3,11 @@ with KartenRecords;
 with KartenDatentypen;
 
 with LeseWeltkarteneinstellungen;
-with LeseSpeziesbelegung;
+
+with Contracts;
 
 package LeseZeiger is
    pragma Elaborate_Body;
-   use type SpeziesDatentypen.Spieler_Enum;
    use type KartenDatentypen.SenkrechteBasis;
    use type KartenDatentypen.WaagerechteBasis;
 
@@ -16,13 +16,11 @@ package LeseZeiger is
       return KartenRecords.KartenfeldNaturalRecord
      with
        Pre => (
-                 LeseSpeziesbelegung.Belegung (SpeziesExtern => SpeziesExtern) /= SpeziesDatentypen.Leer_Spieler_Enum
+                 Contracts.SpeziesBelegt (SpeziesExtern => SpeziesExtern) = True
               ),
          
        Post => (
-                  KoordinatenAktuell'Result.Senkrechte <= LeseWeltkarteneinstellungen.Senkrechte
-                and
-                  KoordinatenAktuell'Result.Waagerechte <= LeseWeltkarteneinstellungen.Waagerechte
+                  Contracts.Koordinatenprüfung (KoordinatenExtern => KoordinatenAktuell'Result) = True
                );
    pragma Inline (KoordinatenAktuell);
    
@@ -31,7 +29,7 @@ package LeseZeiger is
       return KartenDatentypen.EbeneBasis
      with
        Pre => (
-                 LeseSpeziesbelegung.Belegung (SpeziesExtern => SpeziesExtern) /= SpeziesDatentypen.Leer_Spieler_Enum
+                 Contracts.SpeziesBelegt (SpeziesExtern => SpeziesExtern) = True
               );
    pragma Inline (EbeneAktuell);
 
@@ -40,13 +38,11 @@ package LeseZeiger is
       return KartenRecords.KartenfeldNaturalRecord
      with
        Pre => (
-                 LeseSpeziesbelegung.Belegung (SpeziesExtern => SpeziesExtern) /= SpeziesDatentypen.Leer_Spieler_Enum
+                 Contracts.SpeziesBelegt (SpeziesExtern => SpeziesExtern) = True
               ),
          
        Post => (
-                  KoordinatenAlt'Result.Senkrechte <= LeseWeltkarteneinstellungen.Senkrechte
-                and
-                  KoordinatenAlt'Result.Waagerechte <= LeseWeltkarteneinstellungen.Waagerechte
+                  Contracts.Koordinatenprüfung (KoordinatenExtern => KoordinatenAlt'Result) = True
                );
    pragma Inline (KoordinatenAlt);
    
@@ -55,7 +51,7 @@ package LeseZeiger is
       return KartenDatentypen.SenkrechtePositiv
      with
        Pre => (
-                 LeseSpeziesbelegung.Belegung (SpeziesExtern => SpeziesExtern) /= SpeziesDatentypen.Leer_Spieler_Enum
+                 Contracts.SpeziesBelegt (SpeziesExtern => SpeziesExtern) = True
               ),
          
        Post => (
@@ -68,7 +64,7 @@ package LeseZeiger is
       return KartenDatentypen.WaagerechtePositiv
      with
        Pre => (
-                 LeseSpeziesbelegung.Belegung (SpeziesExtern => SpeziesExtern) /= SpeziesDatentypen.Leer_Spieler_Enum
+                 Contracts.SpeziesBelegt (SpeziesExtern => SpeziesExtern) = True
               ),
          
        Post => (
@@ -81,17 +77,13 @@ package LeseZeiger is
       return KartenRecords.ZeigerRecord
      with
        Pre => (
-                 LeseSpeziesbelegung.Belegung (SpeziesExtern => SpeziesExtern) /= SpeziesDatentypen.Leer_Spieler_Enum
+                 Contracts.SpeziesBelegt (SpeziesExtern => SpeziesExtern) = True
               ),
          
        Post => (
-                  GanzerEintrag'Result.KoordinatenAktuell.Senkrechte <= LeseWeltkarteneinstellungen.Senkrechte
+                  Contracts.Koordinatenprüfung (KoordinatenExtern => GanzerEintrag'Result.KoordinatenAktuell) = True
                 and
-                  GanzerEintrag'Result.KoordinatenAktuell.Waagerechte <= LeseWeltkarteneinstellungen.Waagerechte
-                and
-                  GanzerEintrag'Result.KoordinatenAlt.Senkrechte <= LeseWeltkarteneinstellungen.Senkrechte
-                and
-                  GanzerEintrag'Result.KoordinatenAlt.Waagerechte <= LeseWeltkarteneinstellungen.Waagerechte
+                  Contracts.Koordinatenprüfung (KoordinatenExtern => GanzerEintrag'Result.KoordinatenAlt) = True
                );
    pragma Inline (GanzerEintrag);
 

@@ -92,6 +92,25 @@ package body Contracts is
       end case;
       
    end SpeziesSpieler;
+   
+   
+   
+   function SpeziesKI
+     (SpeziesExtern : in SpeziesDatentypen.Spezies_Vorhanden_Enum)
+      return Boolean
+   is begin
+      
+      case
+        LeseSpeziesbelegung.Belegung (SpeziesExtern => SpeziesExtern)
+      is
+         when SpeziesDatentypen.KI_Spieler_Enum =>
+            return True;
+            
+         when others =>
+            return False;
+      end case;
+      
+   end SpeziesKI;
      
    
    

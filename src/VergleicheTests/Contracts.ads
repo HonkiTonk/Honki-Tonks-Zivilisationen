@@ -26,6 +26,11 @@ package Contracts is
       return Boolean;
    pragma Inline (SpeziesSpieler);
 
+   function SpeziesKI
+     (SpeziesExtern : in SpeziesDatentypen.Spezies_Vorhanden_Enum)
+      return Boolean;
+   pragma Inline (SpeziesKI);
+
    function SpeziesBelegt
      (SpeziesExtern : in SpeziesDatentypen.Spezies_Vorhanden_Enum)
       return Boolean;

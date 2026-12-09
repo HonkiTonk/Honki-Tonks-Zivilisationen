@@ -6,11 +6,11 @@ with ProduktionDatentypen;
 with SpielRecords;
 
 with LeseGrenzen;
-with LeseSpeziesbelegung;
+
+with Contracts;
 
 package LeseWichtiges is
    pragma Elaborate_Body;
-   use type SpeziesDatentypen.Spieler_Enum;
    use type StadtDatentypen.StädtebereichBasis;
    use type EinheitenDatentypen.EinheitenbereichBasis;
 
@@ -19,7 +19,7 @@ package LeseWichtiges is
       return Integer
      with
        Pre => (
-                 LeseSpeziesbelegung.Belegung (SpeziesExtern => SpeziesExtern) /= SpeziesDatentypen.Leer_Spieler_Enum
+                 Contracts.SpeziesBelegt (SpeziesExtern => SpeziesExtern) = True
               );
    pragma Inline (Geldmenge);
    
@@ -28,7 +28,7 @@ package LeseWichtiges is
       return ProduktionDatentypen.Produktion
      with
        Pre => (
-                 LeseSpeziesbelegung.Belegung (SpeziesExtern => SpeziesExtern) /= SpeziesDatentypen.Leer_Spieler_Enum
+                 Contracts.SpeziesBelegt (SpeziesExtern => SpeziesExtern) = True
               );
    pragma Inline (GeldRundengewinn);
 
@@ -37,7 +37,7 @@ package LeseWichtiges is
       return ProduktionDatentypen.Lagermenge
      with
        Pre => (
-                 LeseSpeziesbelegung.Belegung (SpeziesExtern => SpeziesExtern) /= SpeziesDatentypen.Leer_Spieler_Enum
+                 Contracts.SpeziesBelegt (SpeziesExtern => SpeziesExtern) = True
               );
    pragma Inline (GesamteForschungsrate);
    
@@ -46,7 +46,7 @@ package LeseWichtiges is
       return ProduktionDatentypen.Lagermenge
      with
        Pre => (
-                 LeseSpeziesbelegung.Belegung (SpeziesExtern => SpeziesExtern) /= SpeziesDatentypen.Leer_Spieler_Enum
+                 Contracts.SpeziesBelegt (SpeziesExtern => SpeziesExtern) = True
               );
    pragma Inline (Forschungsmenge);
    
@@ -55,7 +55,7 @@ package LeseWichtiges is
       return ProduktionDatentypen.Lagermenge
      with
        Pre => (
-                 LeseSpeziesbelegung.Belegung (SpeziesExtern => SpeziesExtern) /= SpeziesDatentypen.Leer_Spieler_Enum
+                 Contracts.SpeziesBelegt (SpeziesExtern => SpeziesExtern) = True
               );
    pragma Inline (VerbleibendeForschungszeit);
    
@@ -64,7 +64,7 @@ package LeseWichtiges is
       return ForschungenDatentypen.ForschungIDMöglich
      with
        Pre => (
-                 LeseSpeziesbelegung.Belegung (SpeziesExtern => SpeziesExtern) /= SpeziesDatentypen.Leer_Spieler_Enum
+                 Contracts.SpeziesBelegt (SpeziesExtern => SpeziesExtern) = True
               );
    pragma Inline (Forschungsprojekt);
 
@@ -74,7 +74,7 @@ package LeseWichtiges is
       return Boolean
      with
        Pre => (
-                 LeseSpeziesbelegung.Belegung (SpeziesExtern => SpeziesExtern) /= SpeziesDatentypen.Leer_Spieler_Enum
+                 Contracts.SpeziesBelegt (SpeziesExtern => SpeziesExtern) = True
               );
    pragma Inline (Erforscht);
    
@@ -83,7 +83,7 @@ package LeseWichtiges is
       return StadtDatentypen.StädtebereichBasis
      with
        Pre => (
-                 LeseSpeziesbelegung.Belegung (SpeziesExtern => SpeziesExtern) /= SpeziesDatentypen.Leer_Spieler_Enum
+                 Contracts.SpeziesBelegt (SpeziesExtern => SpeziesExtern) = True
               ),
    
        Post => (
@@ -96,7 +96,7 @@ package LeseWichtiges is
       return EinheitenDatentypen.EinheitenbereichBasis
      with
        Pre => (
-                 LeseSpeziesbelegung.Belegung (SpeziesExtern => SpeziesExtern) /= SpeziesDatentypen.Leer_Spieler_Enum
+                 Contracts.SpeziesBelegt (SpeziesExtern => SpeziesExtern) = True
               ),
    
        Post => (
@@ -109,7 +109,7 @@ package LeseWichtiges is
       return EinheitenDatentypen.EinheitenbereichBasis
      with
        Pre => (
-                 LeseSpeziesbelegung.Belegung (SpeziesExtern => SpeziesExtern) /= SpeziesDatentypen.Leer_Spieler_Enum
+                 Contracts.SpeziesBelegt (SpeziesExtern => SpeziesExtern) = True
               ),
    
        Post => (
@@ -122,7 +122,7 @@ package LeseWichtiges is
       return EinheitenDatentypen.EinheitenbereichBasis
      with
        Pre => (
-                 LeseSpeziesbelegung.Belegung (SpeziesExtern => SpeziesExtern) /= SpeziesDatentypen.Leer_Spieler_Enum
+                 Contracts.SpeziesBelegt (SpeziesExtern => SpeziesExtern) = True
               ),
    
        Post => (
@@ -135,7 +135,7 @@ package LeseWichtiges is
       return EinheitenDatentypen.EinheitenbereichBasis
      with
        Pre => (
-                 LeseSpeziesbelegung.Belegung (SpeziesExtern => SpeziesExtern) /= SpeziesDatentypen.Leer_Spieler_Enum
+                 Contracts.SpeziesBelegt (SpeziesExtern => SpeziesExtern) = True
               ),
    
        Post => (
@@ -148,7 +148,7 @@ package LeseWichtiges is
       return SpielRecords.WichtigesRecord
      with
        Pre => (
-                 LeseSpeziesbelegung.Belegung (SpeziesExtern => SpeziesExtern) /= SpeziesDatentypen.Leer_Spieler_Enum
+                 Contracts.SpeziesBelegt (SpeziesExtern => SpeziesExtern) = True
               );
    pragma Inline (GanzerEintrag);
 

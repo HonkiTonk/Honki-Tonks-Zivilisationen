@@ -3,11 +3,10 @@ with ProduktionDatentypen;
 with KampfDatentypen;
 with KarteneffekteDatentypen;
 
-with LeseSpeziesbelegung;
+with Contracts;
 
 package LeseEffekteDatenbank is
    pragma Elaborate_Body;
-   use type SpeziesDatentypen.Spieler_Enum;
 
    function Produktion
      (EffektExtern : in KarteneffekteDatentypen.Effekt_Kartenfeld_Enum;
@@ -16,7 +15,7 @@ package LeseEffekteDatenbank is
       return ProduktionDatentypen.Produktionsbonus
      with
        Pre => (
-                 LeseSpeziesbelegung.Belegung (SpeziesExtern => SpeziesExtern) /= SpeziesDatentypen.Leer_Spieler_Enum
+                 Contracts.SpeziesBelegt (SpeziesExtern => SpeziesExtern) = True
               );
    
    function Kampf
@@ -26,7 +25,7 @@ package LeseEffekteDatenbank is
       return KampfDatentypen.Kampfbonus
      with
        Pre => (
-                 LeseSpeziesbelegung.Belegung (SpeziesExtern => SpeziesExtern) /= SpeziesDatentypen.Leer_Spieler_Enum
+                 Contracts.SpeziesBelegt (SpeziesExtern => SpeziesExtern) = True
               );
 
 end LeseEffekteDatenbank;

@@ -3,6 +3,7 @@ with EinheitenKonstanten;
 with KartenKonstanten;
 with Weltkarte;
 with SpeziesKonstanten;
+with KartenDatentypen;
 
 with LeseWeltkarte;
 

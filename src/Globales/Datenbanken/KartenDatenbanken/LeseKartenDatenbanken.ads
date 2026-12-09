@@ -8,11 +8,10 @@ with KartenerweiterungenDatentypen;
 with KartenrohstoffeDatentypen;
 with KartenbasisgrundDatentypen;
 
-with LeseSpeziesbelegung;
+with Contracts;
 
 package LeseKartenDatenbanken is
    pragma Elaborate_Body;
-   use type SpeziesDatentypen.Spieler_Enum;
 
    function PassierbarkeitBasisgrund
      (GrundExtern : in KartenbasisgrundDatentypen.Basisgrund_Enum;
@@ -25,7 +24,7 @@ package LeseKartenDatenbanken is
       return ZufallsgeneratorenDatentypenHTSEB.Bewertung_Enum
      with
        Pre => (
-                 LeseSpeziesbelegung.Belegung (SpeziesExtern => SpeziesExtern) = SpeziesDatentypen.KI_Spieler_Enum
+                 Contracts.SpeziesKI (SpeziesExtern => SpeziesExtern) = True
               );
    
    function BewertungZusatzgrund
@@ -34,7 +33,7 @@ package LeseKartenDatenbanken is
       return ZufallsgeneratorenDatentypenHTSEB.Bewertung_Enum
      with
        Pre => (
-                 LeseSpeziesbelegung.Belegung (SpeziesExtern => SpeziesExtern) = SpeziesDatentypen.KI_Spieler_Enum
+                 Contracts.SpeziesKI (SpeziesExtern => SpeziesExtern) = True
               );
    
    function BewegungBasisgrund
@@ -43,7 +42,7 @@ package LeseKartenDatenbanken is
       return EinheitenDatentypen.BewegungspunkteVorhanden
      with
        Pre => (
-                 LeseSpeziesbelegung.Belegung (SpeziesExtern => SpeziesExtern) /= SpeziesDatentypen.Leer_Spieler_Enum
+                 Contracts.SpeziesBelegt (SpeziesExtern => SpeziesExtern) = True
               );
      
    function BewegungZusatzgrund
@@ -52,7 +51,7 @@ package LeseKartenDatenbanken is
       return EinheitenDatentypen.BewegungspunkteVorhanden
      with
        Pre => (
-                 LeseSpeziesbelegung.Belegung (SpeziesExtern => SpeziesExtern) /= SpeziesDatentypen.Leer_Spieler_Enum
+                 Contracts.SpeziesBelegt (SpeziesExtern => SpeziesExtern) = True
               );
    
    function BewertungFluss
@@ -61,7 +60,7 @@ package LeseKartenDatenbanken is
       return Boolean
      with
        Pre => (
-                 LeseSpeziesbelegung.Belegung (SpeziesExtern => SpeziesExtern) /= SpeziesDatentypen.Leer_Spieler_Enum
+                 Contracts.SpeziesBelegt (SpeziesExtern => SpeziesExtern) = True
               );
    
    function BewertungRohstoff
@@ -70,7 +69,7 @@ package LeseKartenDatenbanken is
       return Boolean
      with
        Pre => (
-                 LeseSpeziesbelegung.Belegung (SpeziesExtern => SpeziesExtern) /= SpeziesDatentypen.Leer_Spieler_Enum
+                 Contracts.SpeziesBelegt (SpeziesExtern => SpeziesExtern) = True
               );
    
    function ProduktionBasisgrund
@@ -80,7 +79,7 @@ package LeseKartenDatenbanken is
       return ProduktionDatentypen.Einzelproduktion
      with
        Pre => (
-                 LeseSpeziesbelegung.Belegung (SpeziesExtern => SpeziesExtern) /= SpeziesDatentypen.Leer_Spieler_Enum
+                 Contracts.SpeziesBelegt (SpeziesExtern => SpeziesExtern) = True
               );
    
    function ProduktionZusatzgrund
@@ -90,7 +89,7 @@ package LeseKartenDatenbanken is
       return ProduktionDatentypen.Einzelproduktion
      with
        Pre => (
-                 LeseSpeziesbelegung.Belegung (SpeziesExtern => SpeziesExtern) /= SpeziesDatentypen.Leer_Spieler_Enum
+                 Contracts.SpeziesBelegt (SpeziesExtern => SpeziesExtern) = True
               );
    
    function ProduktionFluss
@@ -100,7 +99,7 @@ package LeseKartenDatenbanken is
       return ProduktionDatentypen.Produktionsbonus
      with
        Pre => (
-                 LeseSpeziesbelegung.Belegung (SpeziesExtern => SpeziesExtern) /= SpeziesDatentypen.Leer_Spieler_Enum
+                 Contracts.SpeziesBelegt (SpeziesExtern => SpeziesExtern) = True
               );
    
    function ProduktionRohstoffe
@@ -110,7 +109,7 @@ package LeseKartenDatenbanken is
       return ProduktionDatentypen.Produktionsbonus
      with
        Pre => (
-                 LeseSpeziesbelegung.Belegung (SpeziesExtern => SpeziesExtern) /= SpeziesDatentypen.Leer_Spieler_Enum
+                 Contracts.SpeziesBelegt (SpeziesExtern => SpeziesExtern) = True
               );
    
    function KampfBasisgrund
@@ -120,7 +119,7 @@ package LeseKartenDatenbanken is
       return KampfDatentypen.Kampfbonus
      with
        Pre => (
-                 LeseSpeziesbelegung.Belegung (SpeziesExtern => SpeziesExtern) /= SpeziesDatentypen.Leer_Spieler_Enum
+                 Contracts.SpeziesBelegt (SpeziesExtern => SpeziesExtern) = True
               );
    
    function KampfZusatzgrund
@@ -130,7 +129,7 @@ package LeseKartenDatenbanken is
       return KampfDatentypen.Kampfbonus
      with
        Pre => (
-                 LeseSpeziesbelegung.Belegung (SpeziesExtern => SpeziesExtern) /= SpeziesDatentypen.Leer_Spieler_Enum
+                 Contracts.SpeziesBelegt (SpeziesExtern => SpeziesExtern) = True
               );
    
    function KampfFluss
@@ -140,7 +139,7 @@ package LeseKartenDatenbanken is
       return KampfDatentypen.Kampfbonus
      with
        Pre => (
-                 LeseSpeziesbelegung.Belegung (SpeziesExtern => SpeziesExtern) /= SpeziesDatentypen.Leer_Spieler_Enum
+                 Contracts.SpeziesBelegt (SpeziesExtern => SpeziesExtern) = True
               );
    
    function KampfRohstoff
@@ -150,7 +149,7 @@ package LeseKartenDatenbanken is
       return KampfDatentypen.Kampfbonus
      with
        Pre => (
-                 LeseSpeziesbelegung.Belegung (SpeziesExtern => SpeziesExtern) /= SpeziesDatentypen.Leer_Spieler_Enum
+                 Contracts.SpeziesBelegt (SpeziesExtern => SpeziesExtern) = True
               );
 
 end LeseKartenDatenbanken;

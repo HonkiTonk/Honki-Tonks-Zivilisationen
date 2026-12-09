@@ -6,6 +6,8 @@ with ForschungKonstanten;
 with KampfKonstanten;
 with KartenRecordKonstanten;
 
+with LeseSpeziesbelegung;
+
 package body LeseEinheitenDatenbank is
 
    function Einheitenart
@@ -14,6 +16,7 @@ package body LeseEinheitenDatenbank is
       return EinheitenDatentypen.Einheitart_Enum
    is
       use type EinheitenDatentypen.EinheitenIDBasis;
+      use type SpeziesDatentypen.Spieler_Enum;
    begin
       
       if

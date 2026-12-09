@@ -169,17 +169,17 @@ package ChangelogNovember2026 is
    
    
 
-   -- Version 0.06. => 0.06. (06.11.2026):
+   -- Version 0.06.7645 => 0.06. (06.11.2026):
    
    -- 
    -- Kleinigkeiten korrigiert.
    
    
 
-   -- Version 0.06.7620 => 0.06. (05.11.2026):
+   -- Version 0.06.7620 => 0.06.7645 (05.11.2026):
    
-   -- 
-   -- Kleinigkeiten korrigiert.
+   -- Angefangen die Contracts großflächiger Umzubauen.
+   -- Contracts und Kleinigkeiten korrigiert.
    
    
 
@@ -187,7 +187,7 @@ package ChangelogNovember2026 is
    
    -- Das neue Flussplatzierungssystem fertig gestellt.
    -- Code Zusammengeführt.
-   -- Unnötig gewordenen Code geklöscht.
+   -- Unnötig gewordenen Code gelöscht.
    -- Die Flussgrafiken an das neue System angepasst.
    -- Kommentare und Kleinigkeiten korrigiert.
    

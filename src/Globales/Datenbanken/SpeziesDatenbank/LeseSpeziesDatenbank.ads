@@ -1,17 +1,16 @@
 with SpeziesDatentypen;
 
-with LeseSpeziesbelegung;
+with Contracts;
 
 package LeseSpeziesDatenbank is
    pragma Elaborate_Body;
-   use type SpeziesDatentypen.Spieler_Enum;
 
    function SpeziesAggressivität
      (SpeziesExtern : in SpeziesDatentypen.Spezies_Vorhanden_Enum)
       return SpeziesDatentypen.Speziesverhalten
      with
        Pre => (
-                 LeseSpeziesbelegung.Belegung (SpeziesExtern => SpeziesExtern) /= SpeziesDatentypen.Leer_Spieler_Enum
+                 Contracts.SpeziesBelegt (SpeziesExtern => SpeziesExtern) = True
               );
    pragma Inline (SpeziesAggressivität);
    
@@ -20,7 +19,7 @@ package LeseSpeziesDatenbank is
       return SpeziesDatentypen.Speziesverhalten
      with
        Pre => (
-                 LeseSpeziesbelegung.Belegung (SpeziesExtern => SpeziesExtern) /= SpeziesDatentypen.Leer_Spieler_Enum
+                 Contracts.SpeziesBelegt (SpeziesExtern => SpeziesExtern) = True
               );
    pragma Inline (SpeziesExpansion);
    
@@ -29,7 +28,7 @@ package LeseSpeziesDatenbank is
       return SpeziesDatentypen.Speziesverhalten
      with
        Pre => (
-                 LeseSpeziesbelegung.Belegung (SpeziesExtern => SpeziesExtern) /= SpeziesDatentypen.Leer_Spieler_Enum
+                 Contracts.SpeziesBelegt (SpeziesExtern => SpeziesExtern) = True
               );
    pragma Inline (SpeziesWissenschaft);
    
@@ -38,7 +37,7 @@ package LeseSpeziesDatenbank is
       return SpeziesDatentypen.Speziesverhalten
      with
        Pre => (
-                 LeseSpeziesbelegung.Belegung (SpeziesExtern => SpeziesExtern) /= SpeziesDatentypen.Leer_Spieler_Enum
+                 Contracts.SpeziesBelegt (SpeziesExtern => SpeziesExtern) = True
               );
    pragma Inline (SpeziesProduktion);
    
@@ -47,7 +46,7 @@ package LeseSpeziesDatenbank is
       return SpeziesDatentypen.Speziesverhalten
      with
        Pre => (
-                 LeseSpeziesbelegung.Belegung (SpeziesExtern => SpeziesExtern) /= SpeziesDatentypen.Leer_Spieler_Enum
+                 Contracts.SpeziesBelegt (SpeziesExtern => SpeziesExtern) = True
               );
    pragma Inline (SpeziesWirtschaft);
    
@@ -56,7 +55,7 @@ package LeseSpeziesDatenbank is
       return SpeziesDatentypen.Speziesverhalten
      with
        Pre => (
-                 LeseSpeziesbelegung.Belegung (SpeziesExtern => SpeziesExtern) /= SpeziesDatentypen.Leer_Spieler_Enum
+                 Contracts.SpeziesBelegt (SpeziesExtern => SpeziesExtern) = True
               );
    pragma Inline (SpeziesBewirtschaftung);
    
@@ -66,7 +65,7 @@ package LeseSpeziesDatenbank is
       return Boolean
      with
        Pre => (
-                 LeseSpeziesbelegung.Belegung (SpeziesExtern => SpeziesExtern) /= SpeziesDatentypen.Leer_Spieler_Enum
+                 Contracts.SpeziesBelegt (SpeziesExtern => SpeziesExtern) = True
               );
 
 end LeseSpeziesDatenbank;

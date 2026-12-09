@@ -1,5 +1,6 @@
 with KartenKonstanten;
 with GrafikRecordKonstanten;
+with KartenDatentypen;
 
 with LeseZeiger;
 
@@ -14,6 +15,8 @@ package body UmwandlungenGrafik is
       return Sf.System.Vector2.sfVector2f
    is
       use type KartenRecords.KartenfeldNaturalRecord;
+      use type KartenDatentypen.SenkrechteBasis;
+      use type KartenDatentypen.WaagerechteBasis;
    begin
       
       Sichtbereich := SichtweitenGrafik.SichtbereichLesen;

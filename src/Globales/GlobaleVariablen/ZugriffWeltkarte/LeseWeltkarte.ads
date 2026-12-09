@@ -1,5 +1,4 @@
 with SpeziesDatentypen;
-with KartenDatentypen;
 with KartenRecords;
 with KartenzusatzgrundDatentypen;
 with KartenverbesserungDatentypen;
@@ -14,15 +13,14 @@ with KarteneffekteDatentypen;
 with KartenbasisgrundDatentypen;
 with KartenerweiterungenDatentypen;
 
-with LeseWeltkarteneinstellungen;
 with LeseGrenzen;
 with LeseSpeziesbelegung;
+
+with Contracts;
 
 package LeseWeltkarte is
    pragma Elaborate_Body;
    use type SpeziesDatentypen.Spieler_Enum;
-   use type KartenDatentypen.SenkrechteBasis;
-   use type KartenDatentypen.WaagerechteBasis;
    use type SpeziesDatentypen.Spezies_Enum;
    use type StadtDatentypen.StädtebereichBasis;
    
@@ -31,9 +29,7 @@ package LeseWeltkarte is
       return KartenbasisgrundDatentypen.Basisgrund_Enum
      with
        Pre => (
-                 KoordinatenExtern.Senkrechte <= LeseWeltkarteneinstellungen.Senkrechte
-               and
-                 KoordinatenExtern.Waagerechte <= LeseWeltkarteneinstellungen.Waagerechte
+                 Contracts.Koordinatenprüfung (KoordinatenExtern => KoordinatenExtern) = True
               );
 
    function Zusatzgrund
@@ -41,9 +37,7 @@ package LeseWeltkarte is
       return KartenzusatzgrundDatentypen.Zusatzgrund_Enum
      with
        Pre => (
-                 KoordinatenExtern.Senkrechte <= LeseWeltkarteneinstellungen.Senkrechte
-               and
-                 KoordinatenExtern.Waagerechte <= LeseWeltkarteneinstellungen.Waagerechte
+                 Contracts.Koordinatenprüfung (KoordinatenExtern => KoordinatenExtern) = True
               );
    
    function Gesamtgrund
@@ -51,9 +45,7 @@ package LeseWeltkarte is
       return KartenRecords.KartengrundRecord
      with
        Pre => (
-                 KoordinatenExtern.Senkrechte <= LeseWeltkarteneinstellungen.Senkrechte
-               and
-                 KoordinatenExtern.Waagerechte <= LeseWeltkarteneinstellungen.Waagerechte
+                 Contracts.Koordinatenprüfung (KoordinatenExtern => KoordinatenExtern) = True
               );
    
    function Effekt
@@ -62,9 +54,7 @@ package LeseWeltkarte is
       return Boolean
      with
        Pre => (
-                 KoordinatenExtern.Senkrechte <= LeseWeltkarteneinstellungen.Senkrechte
-               and
-                 KoordinatenExtern.Waagerechte <= LeseWeltkarteneinstellungen.Waagerechte
+                 Contracts.Koordinatenprüfung (KoordinatenExtern => KoordinatenExtern) = True
               );
    
    function Feldeffekte
@@ -72,9 +62,7 @@ package LeseWeltkarte is
       return KartenArrays.FeldeffektArray
      with
        Pre => (
-                 KoordinatenExtern.Senkrechte <= LeseWeltkarteneinstellungen.Senkrechte
-               and
-                 KoordinatenExtern.Waagerechte <= LeseWeltkarteneinstellungen.Waagerechte
+                 Contracts.Koordinatenprüfung (KoordinatenExtern => KoordinatenExtern) = True
               );
    
    function Sichtbar
@@ -83,9 +71,7 @@ package LeseWeltkarte is
       return Boolean
      with
        Pre => (
-                 KoordinatenExtern.Senkrechte <= LeseWeltkarteneinstellungen.Senkrechte
-               and
-                 KoordinatenExtern.Waagerechte <= LeseWeltkarteneinstellungen.Waagerechte
+                 Contracts.Koordinatenprüfung (KoordinatenExtern => KoordinatenExtern) = True
               );
    
    function GesamteSichtbarkeit
@@ -93,9 +79,7 @@ package LeseWeltkarte is
       return KartenRecords.SichtbarkeitArray
      with
        Pre => (
-                 KoordinatenExtern.Senkrechte <= LeseWeltkarteneinstellungen.Senkrechte
-               and
-                 KoordinatenExtern.Waagerechte <= LeseWeltkarteneinstellungen.Waagerechte
+                 Contracts.Koordinatenprüfung (KoordinatenExtern => KoordinatenExtern) = True
               );
 
    function Flussart
@@ -103,9 +87,7 @@ package LeseWeltkarte is
       return KartenerweiterungenDatentypen.Flussart_Enum
      with
        Pre => (
-                 KoordinatenExtern.Senkrechte <= LeseWeltkarteneinstellungen.Senkrechte
-               and
-                 KoordinatenExtern.Waagerechte <= LeseWeltkarteneinstellungen.Waagerechte
+                Contracts.Koordinatenprüfung (KoordinatenExtern => KoordinatenExtern) = True
               );
    
    function Gesamtfluss
@@ -113,9 +95,7 @@ package LeseWeltkarte is
       return KartenRecords.FlussRecord
      with
        Pre => (
-                 KoordinatenExtern.Senkrechte <= LeseWeltkarteneinstellungen.Senkrechte
-               and
-                 KoordinatenExtern.Waagerechte <= LeseWeltkarteneinstellungen.Waagerechte
+                Contracts.Koordinatenprüfung (KoordinatenExtern => KoordinatenExtern) = True
               );
 
    function Wegart
@@ -123,9 +103,7 @@ package LeseWeltkarte is
       return KartenerweiterungenDatentypen.Wegart_Enum
      with
        Pre => (
-                 KoordinatenExtern.Senkrechte <= LeseWeltkarteneinstellungen.Senkrechte
-               and
-                 KoordinatenExtern.Waagerechte <= LeseWeltkarteneinstellungen.Waagerechte
+                 Contracts.Koordinatenprüfung (KoordinatenExtern => KoordinatenExtern) = True
               );
    
    function Gesamtweg
@@ -133,9 +111,7 @@ package LeseWeltkarte is
       return KartenRecords.WegRecord
      with
        Pre => (
-                 KoordinatenExtern.Senkrechte <= LeseWeltkarteneinstellungen.Senkrechte
-               and
-                 KoordinatenExtern.Waagerechte <= LeseWeltkarteneinstellungen.Waagerechte
+                 Contracts.Koordinatenprüfung (KoordinatenExtern => KoordinatenExtern) = True
               );
 
    function Verbesserung
@@ -143,9 +119,7 @@ package LeseWeltkarte is
       return KartenverbesserungDatentypen.Verbesserungen_Enum
      with
        Pre => (
-                 KoordinatenExtern.Senkrechte <= LeseWeltkarteneinstellungen.Senkrechte
-               and
-                 KoordinatenExtern.Waagerechte <= LeseWeltkarteneinstellungen.Waagerechte
+                 Contracts.Koordinatenprüfung (KoordinatenExtern => KoordinatenExtern) = True
               );
    
    function Verbesserungen
@@ -154,9 +128,7 @@ package LeseWeltkarte is
       return KartenverbesserungDatentypen.Verbesserungen_Enum
      with
        Pre => (
-                 KoordinatenExtern.Senkrechte <= LeseWeltkarteneinstellungen.Senkrechte
-               and
-                 KoordinatenExtern.Waagerechte <= LeseWeltkarteneinstellungen.Waagerechte
+                 Contracts.Koordinatenprüfung (KoordinatenExtern => KoordinatenExtern) = True
               );
    
    function AlleVerbesserungen
@@ -164,9 +136,7 @@ package LeseWeltkarte is
       return KartenArrays.VerbesserungenArray
      with
        Pre => (
-                 KoordinatenExtern.Senkrechte <= LeseWeltkarteneinstellungen.Senkrechte
-               and
-                 KoordinatenExtern.Waagerechte <= LeseWeltkarteneinstellungen.Waagerechte
+                 Contracts.Koordinatenprüfung (KoordinatenExtern => KoordinatenExtern) = True
               );
 
    function Rohstoff
@@ -174,9 +144,7 @@ package LeseWeltkarte is
       return KartenrohstoffeDatentypen.Rohstoffe_Enum
      with
        Pre => (
-                 KoordinatenExtern.Senkrechte <= LeseWeltkarteneinstellungen.Senkrechte
-               and
-                 KoordinatenExtern.Waagerechte <= LeseWeltkarteneinstellungen.Waagerechte
+                 Contracts.Koordinatenprüfung (KoordinatenExtern => KoordinatenExtern) = True
               );
    
    function Rohstoffe
@@ -185,9 +153,7 @@ package LeseWeltkarte is
       return KartenrohstoffeDatentypen.Rohstoffe_Enum
      with
        Pre => (
-                 KoordinatenExtern.Senkrechte <= LeseWeltkarteneinstellungen.Senkrechte
-               and
-                 KoordinatenExtern.Waagerechte <= LeseWeltkarteneinstellungen.Waagerechte
+                 Contracts.Koordinatenprüfung (KoordinatenExtern => KoordinatenExtern) = True
               );
    
    function AlleRohstoffe
@@ -195,9 +161,7 @@ package LeseWeltkarte is
       return KartenArrays.RohstoffeArray
      with
        Pre => (
-                 KoordinatenExtern.Senkrechte <= LeseWeltkarteneinstellungen.Senkrechte
-               and
-                 KoordinatenExtern.Waagerechte <= LeseWeltkarteneinstellungen.Waagerechte
+                 Contracts.Koordinatenprüfung (KoordinatenExtern => KoordinatenExtern) = True
               );
 
    function BelegterGrund
@@ -206,11 +170,9 @@ package LeseWeltkarte is
       return Boolean
      with
        Pre => (
-                 LeseSpeziesbelegung.Belegung (SpeziesExtern => SpeziesExtern) /= SpeziesDatentypen.Leer_Spieler_Enum
+                 Contracts.SpeziesBelegt (SpeziesExtern => SpeziesExtern) = True
                and
-                 KoordinatenExtern.Senkrechte <= LeseWeltkarteneinstellungen.Senkrechte
-               and
-                 KoordinatenExtern.Waagerechte <= LeseWeltkarteneinstellungen.Waagerechte
+                 Contracts.Koordinatenprüfung (KoordinatenExtern => KoordinatenExtern) = True
               );
    
    function UnbelegterGrund
@@ -218,9 +180,7 @@ package LeseWeltkarte is
       return Boolean
      with
        Pre => (
-                 KoordinatenExtern.Senkrechte <= LeseWeltkarteneinstellungen.Senkrechte
-               and
-                 KoordinatenExtern.Waagerechte <= LeseWeltkarteneinstellungen.Waagerechte
+                 Contracts.Koordinatenprüfung (KoordinatenExtern => KoordinatenExtern) = True
               );
    
    function StadtbelegungGrund
@@ -228,9 +188,7 @@ package LeseWeltkarte is
       return StadtRecords.SpeziesStadtnummerRecord
      with
        Pre => (
-                 KoordinatenExtern.Senkrechte <= LeseWeltkarteneinstellungen.Senkrechte
-               and
-                 KoordinatenExtern.Waagerechte <= LeseWeltkarteneinstellungen.Waagerechte
+                 Contracts.Koordinatenprüfung (KoordinatenExtern => KoordinatenExtern) = True
               ),
          
        Post => (
@@ -250,9 +208,7 @@ package LeseWeltkarte is
                and
                  LeseSpeziesbelegung.Belegung (SpeziesExtern => StadtSpeziesNummerExtern.Spezies) /= SpeziesDatentypen.Leer_Spieler_Enum
                and
-                 KoordinatenExtern.Senkrechte <= LeseWeltkarteneinstellungen.Senkrechte
-               and
-                 KoordinatenExtern.Waagerechte <= LeseWeltkarteneinstellungen.Waagerechte
+                 Contracts.Koordinatenprüfung (KoordinatenExtern => KoordinatenExtern) = True
               );
    
    function SpeziesBelegtGrund
@@ -260,9 +216,7 @@ package LeseWeltkarte is
       return SpeziesDatentypen.Spezies_Enum
      with
        Pre => (
-                 KoordinatenExtern.Senkrechte <= LeseWeltkarteneinstellungen.Senkrechte
-               and
-                 KoordinatenExtern.Waagerechte <= LeseWeltkarteneinstellungen.Waagerechte
+                 Contracts.Koordinatenprüfung (KoordinatenExtern => KoordinatenExtern) = True
               );
    
    function EinheitenbelegungGrund
@@ -270,9 +224,7 @@ package LeseWeltkarte is
       return EinheitenRecords.SpeziesEinheitnummerRecord
      with
        Pre => (
-                 KoordinatenExtern.Senkrechte <= LeseWeltkarteneinstellungen.Senkrechte
-               and
-                 KoordinatenExtern.Waagerechte <= LeseWeltkarteneinstellungen.Waagerechte
+                 Contracts.Koordinatenprüfung (KoordinatenExtern => KoordinatenExtern) = True
               );
       
    function GanzerEintrag
@@ -280,9 +232,7 @@ package LeseWeltkarte is
       return WeltkarteRecords.WeltkarteRecord
      with
        Pre => (
-                 KoordinatenExtern.Senkrechte <= LeseWeltkarteneinstellungen.Senkrechte
-               and
-                 KoordinatenExtern.Waagerechte <= LeseWeltkarteneinstellungen.Waagerechte
+                 Contracts.VorhandeneKoordinatenprüfung (KoordinatenExtern => KoordinatenExtern) = True
               );
    pragma Inline (GanzerEintrag);
 

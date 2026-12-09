@@ -6,11 +6,10 @@ with ProduktionDatentypen;
 with AufgabenDatentypen;
 with BefehleDatentypen;
 
-with LeseSpeziesbelegung;
+with Contracts;
 
 package LeseForschungenDatenbank is
    pragma Elaborate_Body;
-   use type SpeziesDatentypen.Spieler_Enum;
 
    function Kosten
      (SpeziesExtern : in SpeziesDatentypen.Spezies_Vorhanden_Enum;
@@ -18,7 +17,7 @@ package LeseForschungenDatenbank is
       return ProduktionDatentypen.Lagermenge
      with
        Pre => (
-                 LeseSpeziesbelegung.Belegung (SpeziesExtern => SpeziesExtern) /= SpeziesDatentypen.Leer_Spieler_Enum
+                 Contracts.SpeziesBelegt (SpeziesExtern => SpeziesExtern) = True
               );
 
    function AnforderungForschung
@@ -28,7 +27,7 @@ package LeseForschungenDatenbank is
       return ForschungenDatentypen.ForschungIDUnmöglich
      with
        Pre => (
-                 LeseSpeziesbelegung.Belegung (SpeziesExtern => SpeziesExtern) /= SpeziesDatentypen.Leer_Spieler_Enum
+                 Contracts.SpeziesBelegt (SpeziesExtern => SpeziesExtern) = True
               );
 
    function Verbesserungen
@@ -37,7 +36,7 @@ package LeseForschungenDatenbank is
       return ForschungenDatentypen.ForschungIDUnmöglich
      with
        Pre => (
-                 LeseSpeziesbelegung.Belegung (SpeziesExtern => SpeziesExtern) /= SpeziesDatentypen.Leer_Spieler_Enum
+                 Contracts.SpeziesBelegt (SpeziesExtern => SpeziesExtern) = True
               );
 
    function Wege
@@ -46,7 +45,7 @@ package LeseForschungenDatenbank is
       return ForschungenDatentypen.ForschungIDUnmöglich
      with
        Pre => (
-                 LeseSpeziesbelegung.Belegung (SpeziesExtern => SpeziesExtern) /= SpeziesDatentypen.Leer_Spieler_Enum
+                 Contracts.SpeziesBelegt (SpeziesExtern => SpeziesExtern) = True
               );
 
    function Umgebung
@@ -55,7 +54,7 @@ package LeseForschungenDatenbank is
       return ForschungenDatentypen.ForschungIDUnmöglich
      with
        Pre => (
-                 LeseSpeziesbelegung.Belegung (SpeziesExtern => SpeziesExtern) /= SpeziesDatentypen.Leer_Spieler_Enum
+                 Contracts.SpeziesBelegt (SpeziesExtern => SpeziesExtern) = True
               );
 
 end LeseForschungenDatenbank;

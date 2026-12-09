@@ -2,21 +2,17 @@ with SpeziesDatentypen;
 with KartenRecords;
 with KartenDatentypen;
 
-with LeseWeltkarteneinstellungen;
+with Contracts;
 
 package SchreibeZeiger is
    pragma Elaborate_Body;
-   use type KartenDatentypen.SenkrechteBasis;
-   use type KartenDatentypen.WaagerechteBasis;
 
    procedure KoordinatenAktuell
      (SpeziesExtern : in SpeziesDatentypen.Spezies_Vorhanden_Enum;
       KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
      with
        Pre => (
-                 KoordinatenExtern.Senkrechte <= LeseWeltkarteneinstellungen.Senkrechte
-               and
-                 KoordinatenExtern.Waagerechte <= LeseWeltkarteneinstellungen.Waagerechte
+                 Contracts.Koordinatenprüfung (KoordinatenExtern => KoordinatenExtern) = True
               );
    pragma Inline (KoordinatenAktuell);
    
@@ -30,9 +26,7 @@ package SchreibeZeiger is
       KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
      with
        Pre => (
-                 KoordinatenExtern.Senkrechte <= LeseWeltkarteneinstellungen.Senkrechte
-               and
-                 KoordinatenExtern.Waagerechte <= LeseWeltkarteneinstellungen.Waagerechte
+                 Contracts.Koordinatenprüfung (KoordinatenExtern => KoordinatenExtern) = True
               );
    pragma Inline (KoordinatenAlt);
    
@@ -49,13 +43,9 @@ package SchreibeZeiger is
       EintragExtern : in KartenRecords.ZeigerRecord)
      with
        Pre => (
-                 EintragExtern.KoordinatenAktuell.Senkrechte <= LeseWeltkarteneinstellungen.Senkrechte
+                 Contracts.Koordinatenprüfung (KoordinatenExtern => EintragExtern.KoordinatenAktuell) = True
                and
-                 EintragExtern.KoordinatenAktuell.Waagerechte <= LeseWeltkarteneinstellungen.Waagerechte
-               and
-                 EintragExtern.KoordinatenAlt.Senkrechte <= LeseWeltkarteneinstellungen.Senkrechte
-               and
-                 EintragExtern.KoordinatenAlt.Waagerechte <= LeseWeltkarteneinstellungen.Waagerechte
+                 Contracts.Koordinatenprüfung (KoordinatenExtern => EintragExtern.KoordinatenAlt) = True
               );
    pragma Inline (GanzerEintrag);
 

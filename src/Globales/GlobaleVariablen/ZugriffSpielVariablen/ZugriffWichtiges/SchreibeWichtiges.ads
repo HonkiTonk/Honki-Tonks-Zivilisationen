@@ -5,11 +5,10 @@ with ForschungenDatentypen;
 with ProduktionDatentypen;
 with SpielRecords;
 
-with LeseSpeziesbelegung;
+with Contracts;
 
 package SchreibeWichtiges is
    pragma Elaborate_Body;
-   use type SpeziesDatentypen.Spieler_Enum;
 
    procedure Geldmenge
      (SpeziesExtern : in SpeziesDatentypen.Spezies_Vorhanden_Enum;
@@ -17,7 +16,7 @@ package SchreibeWichtiges is
       RechnenSetzenExtern : in Boolean)
      with
        Pre => (
-                 LeseSpeziesbelegung.Belegung (SpeziesExtern => SpeziesExtern) /= SpeziesDatentypen.Leer_Spieler_Enum
+                 Contracts.SpeziesBelegt (SpeziesExtern => SpeziesExtern) = True
               );
    
    procedure GeldRundengewinn
@@ -26,7 +25,7 @@ package SchreibeWichtiges is
       RechnenSetzenExtern : in Boolean)
      with
        Pre => (
-                 LeseSpeziesbelegung.Belegung (SpeziesExtern => SpeziesExtern) /= SpeziesDatentypen.Leer_Spieler_Enum
+                 Contracts.SpeziesBelegt (SpeziesExtern => SpeziesExtern) = True
               );
    
    procedure GesamteForschungsrate
@@ -35,7 +34,7 @@ package SchreibeWichtiges is
       RechnenSetzenExtern : in Boolean)
      with
        Pre => (
-                 LeseSpeziesbelegung.Belegung (SpeziesExtern => SpeziesExtern) /= SpeziesDatentypen.Leer_Spieler_Enum
+                 Contracts.SpeziesBelegt (SpeziesExtern => SpeziesExtern) = True
               );
    
    procedure Forschungsmenge
@@ -44,14 +43,14 @@ package SchreibeWichtiges is
       RechnenSetzenExtern : in Boolean)
      with
        Pre => (
-                 LeseSpeziesbelegung.Belegung (SpeziesExtern => SpeziesExtern) /= SpeziesDatentypen.Leer_Spieler_Enum
+                 Contracts.SpeziesBelegt (SpeziesExtern => SpeziesExtern) = True
               );
    
    procedure VerbleibendeForschungszeit
      (SpeziesExtern : in SpeziesDatentypen.Spezies_Vorhanden_Enum)
      with
        Pre => (
-                 LeseSpeziesbelegung.Belegung (SpeziesExtern => SpeziesExtern) /= SpeziesDatentypen.Leer_Spieler_Enum
+                 Contracts.SpeziesBelegt (SpeziesExtern => SpeziesExtern) = True
               );
    
    procedure Forschungsprojekt
@@ -59,21 +58,21 @@ package SchreibeWichtiges is
       ForschungIDExtern : in ForschungenDatentypen.ForschungIDMöglich)
      with
        Pre => (
-                 LeseSpeziesbelegung.Belegung (SpeziesExtern => SpeziesExtern) /= SpeziesDatentypen.Leer_Spieler_Enum
+                 Contracts.SpeziesBelegt (SpeziesExtern => SpeziesExtern) = True
               );
 
    procedure Erforscht
      (SpeziesExtern : in SpeziesDatentypen.Spezies_Vorhanden_Enum)
      with
        Pre => (
-                 LeseSpeziesbelegung.Belegung (SpeziesExtern => SpeziesExtern) /= SpeziesDatentypen.Leer_Spieler_Enum
+                 Contracts.SpeziesBelegt (SpeziesExtern => SpeziesExtern) = True
               );
    
    procedure ErforschtDebug
      (SpeziesExtern : in SpeziesDatentypen.Spezies_Vorhanden_Enum)
      with
        Pre => (
-                 LeseSpeziesbelegung.Belegung (SpeziesExtern => SpeziesExtern) /= SpeziesDatentypen.Leer_Spieler_Enum
+                 Contracts.SpeziesBelegt (SpeziesExtern => SpeziesExtern) = True
               );
    
    procedure AnzahlStädte
@@ -81,7 +80,7 @@ package SchreibeWichtiges is
       PlusMinusExtern : in Boolean)
      with
        Pre => (
-                 LeseSpeziesbelegung.Belegung (SpeziesExtern => SpeziesExtern) /= SpeziesDatentypen.Leer_Spieler_Enum
+                 Contracts.SpeziesBelegt (SpeziesExtern => SpeziesExtern) = True
               );
      
    procedure AnzahlArbeiter
@@ -89,7 +88,7 @@ package SchreibeWichtiges is
       PlusMinusExtern : in Boolean)
      with
        Pre => (
-                 LeseSpeziesbelegung.Belegung (SpeziesExtern => SpeziesExtern) /= SpeziesDatentypen.Leer_Spieler_Enum
+                 Contracts.SpeziesBelegt (SpeziesExtern => SpeziesExtern) = True
               );
      
    procedure AnzahlKämpfer
@@ -97,7 +96,7 @@ package SchreibeWichtiges is
       PlusMinusExtern : in Boolean)
      with
        Pre => (
-                 LeseSpeziesbelegung.Belegung (SpeziesExtern => SpeziesExtern) /= SpeziesDatentypen.Leer_Spieler_Enum
+                 Contracts.SpeziesBelegt (SpeziesExtern => SpeziesExtern) = True
               );
      
    procedure AnzahlSonstiges
@@ -105,7 +104,7 @@ package SchreibeWichtiges is
       PlusMinusExtern : in Boolean)
      with
        Pre => (
-                 LeseSpeziesbelegung.Belegung (SpeziesExtern => SpeziesExtern) /= SpeziesDatentypen.Leer_Spieler_Enum
+                 Contracts.SpeziesBelegt (SpeziesExtern => SpeziesExtern) = True
               );
    
    procedure Standardeinstellungen;
@@ -115,7 +114,7 @@ package SchreibeWichtiges is
      (SpeziesExtern : in SpeziesDatentypen.Spezies_Vorhanden_Enum)
      with
        Pre => (
-                 LeseSpeziesbelegung.Belegung (SpeziesExtern => SpeziesExtern) /= SpeziesDatentypen.Leer_Spieler_Enum
+                 Contracts.SpeziesBelegt (SpeziesExtern => SpeziesExtern) = True
               );
    pragma Inline (LeerEintrag);
    

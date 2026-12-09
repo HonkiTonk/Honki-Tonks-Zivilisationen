@@ -7,11 +7,10 @@ with KartenRecords;
 with StadtDatentypen;
 with KarteneffekteDatentypen;
 
-with LeseSpeziesbelegung;
+with Contracts;
 
 package LeseEinheitenDatenbank is
    pragma Elaborate_Body;
-   use type SpeziesDatentypen.Spieler_Enum;
 
    function Einheitenart
      (SpeziesExtern : in SpeziesDatentypen.Spezies_Vorhanden_Enum;
@@ -19,7 +18,7 @@ package LeseEinheitenDatenbank is
       return EinheitenDatentypen.Einheitart_Enum;
    -- with
    --   Pre => (
-   --             LeseSpeziesbelegung.Belegung (SpeziesExtern => SpeziesExtern) /= SpeziesDatentypen.Leer_Spieler_Enum
+   --             Contracts.SpeziesBelegt (SpeziesExtern => SpeziesExtern) = True
    --         );
    
    function PreisGeld
@@ -28,7 +27,7 @@ package LeseEinheitenDatenbank is
       return ProduktionDatentypen.Produktion
      with
        Pre => (
-                 LeseSpeziesbelegung.Belegung (SpeziesExtern => SpeziesExtern) /= SpeziesDatentypen.Leer_Spieler_Enum
+                 Contracts.SpeziesBelegt (SpeziesExtern => SpeziesExtern) = True
               );
    
    function Produktionskosten
@@ -37,7 +36,7 @@ package LeseEinheitenDatenbank is
       return ProduktionDatentypen.Produktion
      with
        Pre => (
-                 LeseSpeziesbelegung.Belegung (SpeziesExtern => SpeziesExtern) /= SpeziesDatentypen.Leer_Spieler_Enum
+                 Contracts.SpeziesBelegt (SpeziesExtern => SpeziesExtern) = True
               );
    
    function PermanenteKosten
@@ -47,7 +46,7 @@ package LeseEinheitenDatenbank is
       return ProduktionDatentypen.Stadtproduktion
      with
        Pre => (
-                 LeseSpeziesbelegung.Belegung (SpeziesExtern => SpeziesExtern) /= SpeziesDatentypen.Leer_Spieler_Enum
+                 Contracts.SpeziesBelegt (SpeziesExtern => SpeziesExtern) = True
               );
    
    function Anforderungen
@@ -56,7 +55,7 @@ package LeseEinheitenDatenbank is
       return ForschungenDatentypen.ForschungIDUnmöglich
      with
        Pre => (
-                 LeseSpeziesbelegung.Belegung (SpeziesExtern => SpeziesExtern) /= SpeziesDatentypen.Leer_Spieler_Enum
+                 Contracts.SpeziesBelegt (SpeziesExtern => SpeziesExtern) = True
               );
    
    function GebäudeBenötigt
@@ -66,7 +65,7 @@ package LeseEinheitenDatenbank is
       return Boolean
      with
        Pre => (
-                 LeseSpeziesbelegung.Belegung (SpeziesExtern => SpeziesExtern) /= SpeziesDatentypen.Leer_Spieler_Enum
+                 Contracts.SpeziesBelegt (SpeziesExtern => SpeziesExtern) = True
               );
 
    function Passierbarkeit
@@ -76,7 +75,7 @@ package LeseEinheitenDatenbank is
       return Boolean
      with
        Pre => (
-                 LeseSpeziesbelegung.Belegung (SpeziesExtern => SpeziesExtern) /= SpeziesDatentypen.Leer_Spieler_Enum
+                 Contracts.SpeziesBelegt (SpeziesExtern => SpeziesExtern) = True
               );
       
    function MaximaleLebenspunkte
@@ -85,7 +84,7 @@ package LeseEinheitenDatenbank is
       return KampfDatentypen.LebenspunkteVorhanden
      with
        Pre => (
-                 LeseSpeziesbelegung.Belegung (SpeziesExtern => SpeziesExtern) /= SpeziesDatentypen.Leer_Spieler_Enum
+                 Contracts.SpeziesBelegt (SpeziesExtern => SpeziesExtern) = True
               );
    
    function MaximaleBewegungspunkte
@@ -94,7 +93,7 @@ package LeseEinheitenDatenbank is
       return EinheitenDatentypen.BewegungspunkteVorhanden
      with
        Pre => (
-                 LeseSpeziesbelegung.Belegung (SpeziesExtern => SpeziesExtern) /= SpeziesDatentypen.Leer_Spieler_Enum
+                 Contracts.SpeziesBelegt (SpeziesExtern => SpeziesExtern) = True
               );
    
    function VerbesserungZu
@@ -103,7 +102,7 @@ package LeseEinheitenDatenbank is
       return EinheitenDatentypen.EinheitenIDBasis
      with
        Pre => (
-                 LeseSpeziesbelegung.Belegung (SpeziesExtern => SpeziesExtern) /= SpeziesDatentypen.Leer_Spieler_Enum
+                 Contracts.SpeziesBelegt (SpeziesExtern => SpeziesExtern) = True
               );
 
    function Beförderungsgrenze
@@ -112,7 +111,7 @@ package LeseEinheitenDatenbank is
       return KampfDatentypen.ErfahrungspunkteBasis
      with
        Pre => (
-                 LeseSpeziesbelegung.Belegung (SpeziesExtern => SpeziesExtern) /= SpeziesDatentypen.Leer_Spieler_Enum
+                 Contracts.SpeziesBelegt (SpeziesExtern => SpeziesExtern) = True
               );
    
    function MaximalerRang
@@ -121,7 +120,7 @@ package LeseEinheitenDatenbank is
       return KampfDatentypen.Rang
      with
        Pre => (
-                 LeseSpeziesbelegung.Belegung (SpeziesExtern => SpeziesExtern) /= SpeziesDatentypen.Leer_Spieler_Enum
+                 Contracts.SpeziesBelegt (SpeziesExtern => SpeziesExtern) = True
               );
    
    function Reichweite
@@ -130,7 +129,7 @@ package LeseEinheitenDatenbank is
       return KampfDatentypen.ReichweiteBasis
      with
        Pre => (
-                 LeseSpeziesbelegung.Belegung (SpeziesExtern => SpeziesExtern) /= SpeziesDatentypen.Leer_Spieler_Enum
+                 Contracts.SpeziesBelegt (SpeziesExtern => SpeziesExtern) = True
               );
    
    function Angriff
@@ -139,7 +138,7 @@ package LeseEinheitenDatenbank is
       return KampfDatentypen.KampfwerteEinheiten
      with
        Pre => (
-                 LeseSpeziesbelegung.Belegung (SpeziesExtern => SpeziesExtern) /= SpeziesDatentypen.Leer_Spieler_Enum
+                 Contracts.SpeziesBelegt (SpeziesExtern => SpeziesExtern) = True
               );
    
    function Verteidigung
@@ -148,7 +147,7 @@ package LeseEinheitenDatenbank is
       return KampfDatentypen.KampfwerteEinheiten
      with
        Pre => (
-                 LeseSpeziesbelegung.Belegung (SpeziesExtern => SpeziesExtern) /= SpeziesDatentypen.Leer_Spieler_Enum
+                 Contracts.SpeziesBelegt (SpeziesExtern => SpeziesExtern) = True
               );
 
    function KannTransportieren
@@ -158,7 +157,7 @@ package LeseEinheitenDatenbank is
    -- Kann wegen LadenEinheitenLogik nicht verwendet werden.
    -- with
    --   Pre => (
-   --             LeseSpeziesbelegung.Belegung (SpeziesExtern => SpeziesExtern) /= SpeziesDatentypen.Leer_Spieler_Enum
+   --            Contracts.SpeziesBelegt (SpeziesExtern => SpeziesExtern) = True
    --          );
    
    function KannTransportiertWerden
@@ -168,7 +167,7 @@ package LeseEinheitenDatenbank is
    -- Kann wegen LadenEinheitenLogik nicht verwendet werden.
    -- with
    --   Pre => (
-   --             LeseSpeziesbelegung.Belegung (SpeziesExtern => SpeziesExtern) /= SpeziesDatentypen.Leer_Spieler_Enum
+   --             Contracts.SpeziesBelegt (SpeziesExtern => SpeziesExtern) = True
    --          );
    
    function Transportkapazität
@@ -177,7 +176,7 @@ package LeseEinheitenDatenbank is
       return EinheitenDatentypen.TransportplätzeBasis
      with
        Pre => (
-                 LeseSpeziesbelegung.Belegung (SpeziesExtern => SpeziesExtern) /= SpeziesDatentypen.Leer_Spieler_Enum
+                 Contracts.SpeziesBelegt (SpeziesExtern => SpeziesExtern) = True
               );
    
    function Zusatzeffekt
@@ -187,7 +186,7 @@ package LeseEinheitenDatenbank is
       return Boolean
      with
        Pre => (
-                 LeseSpeziesbelegung.Belegung (SpeziesExtern => SpeziesExtern) /= SpeziesDatentypen.Leer_Spieler_Enum
+                 Contracts.SpeziesBelegt (SpeziesExtern => SpeziesExtern) = True
               );
      
    function Effektreichweite
@@ -197,7 +196,7 @@ package LeseEinheitenDatenbank is
       return KartenRecords.EffektbereichRecord
      with
        Pre => (
-                 LeseSpeziesbelegung.Belegung (SpeziesExtern => SpeziesExtern) /= SpeziesDatentypen.Leer_Spieler_Enum
+                 Contracts.SpeziesBelegt (SpeziesExtern => SpeziesExtern) = True
               );
 
 end LeseEinheitenDatenbank;

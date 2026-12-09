@@ -56,24 +56,32 @@ private
      (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
       return Natural
      with
-       Pre => (Contracts.Koordinatenprüfung (KoordinatenExtern => KoordinatenExtern) = True);
+       Pre => (
+                 Contracts.Koordinatenprüfung (KoordinatenExtern => KoordinatenExtern) = True
+              );
    
    function BerechnungRechts
      (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
       return Natural
      with
-       Pre => (Contracts.Koordinatenprüfung (KoordinatenExtern => KoordinatenExtern) = True);
+       Pre => (
+                 Contracts.Koordinatenprüfung (KoordinatenExtern => KoordinatenExtern) = True
+              );
    
    function BerechnungUnten
      (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
       return Natural
      with
-       Pre => (Contracts.Koordinatenprüfung (KoordinatenExtern => KoordinatenExtern) = True);
+       Pre => (
+                 Contracts.Koordinatenprüfung (KoordinatenExtern => KoordinatenExtern) = True
+              );
    
    function BerechnungLinks
      (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
       return Natural
      with
-       Pre => (Contracts.Koordinatenprüfung (KoordinatenExtern => KoordinatenExtern) = True);
+       Pre => (
+                 Contracts.Koordinatenprüfung (KoordinatenExtern => KoordinatenExtern) = True
+              );
    
 end WegeplatzierungssystemLogik;

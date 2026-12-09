@@ -12,7 +12,9 @@ package FlussplatzierungssystemLogik is
    procedure Flussplatzierung
      (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
      with
-       Pre => (Contracts.Koordinatenprüfung (KoordinatenExtern => KoordinatenExtern) = True);
+       Pre => (
+                 Contracts.Koordinatenprüfung (KoordinatenExtern => KoordinatenExtern) = True
+              );
    
 private
    
@@ -42,7 +44,9 @@ private
       procedure ErweitertePlatzierung
         (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
         with
-          Pre => (Contracts.Koordinatenprüfung (KoordinatenExtern => KoordinatenExtern) = True);
+          Pre => (
+                    Contracts.Koordinatenprüfung (KoordinatenExtern => KoordinatenExtern) = True
+                 );
       
    private
    
@@ -50,25 +54,33 @@ private
         (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
          return Natural
         with
-          Pre => (Contracts.Koordinatenprüfung (KoordinatenExtern => KoordinatenExtern) = True);
+          Pre => (
+                    Contracts.Koordinatenprüfung (KoordinatenExtern => KoordinatenExtern) = True
+                 );
    
       function BerechnungRechts
         (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
          return Natural
         with
-          Pre => (Contracts.Koordinatenprüfung (KoordinatenExtern => KoordinatenExtern) = True);
+          Pre => (
+                    Contracts.Koordinatenprüfung (KoordinatenExtern => KoordinatenExtern) = True
+                 );
    
       function BerechnungOben
         (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
          return Natural
         with
-          Pre => (Contracts.Koordinatenprüfung (KoordinatenExtern => KoordinatenExtern) = True);
+          Pre => (
+                    Contracts.Koordinatenprüfung (KoordinatenExtern => KoordinatenExtern) = True
+                 );
    
       function BerechnungUnten
         (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
          return Natural
         with
-          Pre => (Contracts.Koordinatenprüfung (KoordinatenExtern => KoordinatenExtern) = True);
+          Pre => (
+                    Contracts.Koordinatenprüfung (KoordinatenExtern => KoordinatenExtern) = True
+                 );
       
    end Platzierung;
    

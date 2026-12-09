@@ -1,17 +1,12 @@
 with Sf.System.Vector2;
 
 with SpeziesDatentypen;
-with KartenDatentypen;
 with KartenRecords;
 
-with LeseWeltkarteneinstellungen;
-with LeseSpeziesbelegung;
+with Contracts;
 
 package UmwandlungenGrafik is
    pragma Elaborate_Body;
-   use type SpeziesDatentypen.Spieler_Enum;
-   use type KartenDatentypen.SenkrechteBasis;
-   use type KartenDatentypen.WaagerechteBasis;
 
    function KoordinatenKartenposition
      (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
@@ -19,11 +14,9 @@ package UmwandlungenGrafik is
       return Sf.System.Vector2.sfVector2f
      with
        Pre => (
-                 LeseSpeziesbelegung.Belegung (SpeziesExtern => SpeziesExtern) = SpeziesDatentypen.Mensch_Spieler_Enum
+                 Contracts.SpeziesSpieler (SpeziesExtern => SpeziesExtern) = True
                and
-                 KoordinatenExtern.Senkrechte <= LeseWeltkarteneinstellungen.Senkrechte
-               and
-                 KoordinatenExtern.Waagerechte <= LeseWeltkarteneinstellungen.Waagerechte
+                 Contracts.Koordinatenprüfung (KoordinatenExtern => KoordinatenExtern) = True
               ),
          
        Post => (

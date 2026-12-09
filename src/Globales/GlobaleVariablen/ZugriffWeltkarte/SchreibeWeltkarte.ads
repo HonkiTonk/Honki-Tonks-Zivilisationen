@@ -1,4 +1,3 @@
-with KartenDatentypen;
 with SpeziesDatentypen;
 with KartenverbesserungDatentypen;
 with KartenzusatzgrundDatentypen;
@@ -12,23 +11,17 @@ with KarteneffekteDatentypen;
 with KartenbasisgrundDatentypen;
 with KartenerweiterungenDatentypen;
 
-with LeseWeltkarteneinstellungen;
-with LeseSpeziesbelegung;
+with Contracts;
 
 package SchreibeWeltkarte is
    pragma Elaborate_Body;
-   use type SpeziesDatentypen.Spieler_Enum;
-   use type KartenDatentypen.SenkrechteBasis;
-   use type KartenDatentypen.WaagerechteBasis;
    
    procedure Basisgrund
      (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
       GrundExtern : in KartenbasisgrundDatentypen.Basisgrund_Vorhanden_Enum)
      with
        Pre => (
-                 KoordinatenExtern.Senkrechte <= LeseWeltkarteneinstellungen.Senkrechte
-               and
-                 KoordinatenExtern.Waagerechte <= LeseWeltkarteneinstellungen.Waagerechte
+                 Contracts.Koordinatenprüfung (KoordinatenExtern => KoordinatenExtern) = True
               );
 
    procedure Zusatzgrund
@@ -36,9 +29,7 @@ package SchreibeWeltkarte is
       GrundExtern : in KartenzusatzgrundDatentypen.Zusatzgrund_Enum)
      with
        Pre => (
-                 KoordinatenExtern.Senkrechte <= LeseWeltkarteneinstellungen.Senkrechte
-               and
-                 KoordinatenExtern.Waagerechte <= LeseWeltkarteneinstellungen.Waagerechte
+                 Contracts.Koordinatenprüfung (KoordinatenExtern => KoordinatenExtern) = True
               );
    
    procedure Gesamtgrund
@@ -46,9 +37,7 @@ package SchreibeWeltkarte is
       GrundExtern : in KartenRecords.KartengrundRecord)
      with
        Pre => (
-                 KoordinatenExtern.Senkrechte <= LeseWeltkarteneinstellungen.Senkrechte
-               and
-                 KoordinatenExtern.Waagerechte <= LeseWeltkarteneinstellungen.Waagerechte
+                 Contracts.Koordinatenprüfung (KoordinatenExtern => KoordinatenExtern) = True
               );
    
    procedure Feldeffekt
@@ -56,9 +45,7 @@ package SchreibeWeltkarte is
       FeldeffektExtern : in KarteneffekteDatentypen.Effekt_Kartenfeld_Vorhanden_Enum)
      with
        Pre => (
-                 KoordinatenExtern.Senkrechte <= LeseWeltkarteneinstellungen.Senkrechte
-               and
-                 KoordinatenExtern.Waagerechte <= LeseWeltkarteneinstellungen.Waagerechte
+                 Contracts.Koordinatenprüfung (KoordinatenExtern => KoordinatenExtern) = True
               );
    
    procedure AlleFeldeffekte
@@ -66,9 +53,7 @@ package SchreibeWeltkarte is
       FeldeffekteExtern : in KartenArrays.FeldeffektArray)
      with
        Pre => (
-                 KoordinatenExtern.Senkrechte <= LeseWeltkarteneinstellungen.Senkrechte
-               and
-                 KoordinatenExtern.Waagerechte <= LeseWeltkarteneinstellungen.Waagerechte
+                 Contracts.Koordinatenprüfung (KoordinatenExtern => KoordinatenExtern) = True
               );
    
    procedure Sichtbar
@@ -77,11 +62,9 @@ package SchreibeWeltkarte is
       SichtbarExtern : in Boolean)
      with
        Pre => (
-                 LeseSpeziesbelegung.Belegung (SpeziesExtern => SpeziesExtern) /= SpeziesDatentypen.Leer_Spieler_Enum
+                 Contracts.SpeziesBelegt (SpeziesExtern => SpeziesExtern) = True
                and
-                 KoordinatenExtern.Senkrechte <= LeseWeltkarteneinstellungen.Senkrechte
-               and
-                 KoordinatenExtern.Waagerechte <= LeseWeltkarteneinstellungen.Waagerechte
+                 Contracts.Koordinatenprüfung (KoordinatenExtern => KoordinatenExtern) = True
               );
    
    procedure GesamteSichtbarkeit
@@ -89,9 +72,7 @@ package SchreibeWeltkarte is
       SichtbarkeitExtern : in KartenRecords.SichtbarkeitArray)
      with
        Pre => (
-                 KoordinatenExtern.Senkrechte <= LeseWeltkarteneinstellungen.Senkrechte
-               and
-                 KoordinatenExtern.Waagerechte <= LeseWeltkarteneinstellungen.Waagerechte
+                 Contracts.Koordinatenprüfung (KoordinatenExtern => KoordinatenExtern) = True
               );
    
    procedure Flussausrichtung
@@ -99,9 +80,7 @@ package SchreibeWeltkarte is
       AusrichtungExtern : in KartenerweiterungenDatentypen.Ausrichtung_Enum)
      with
        Pre => (
-                 KoordinatenExtern.Senkrechte <= LeseWeltkarteneinstellungen.Senkrechte
-               and
-                 KoordinatenExtern.Waagerechte <= LeseWeltkarteneinstellungen.Waagerechte
+                 Contracts.Koordinatenprüfung (KoordinatenExtern => KoordinatenExtern) = True
               );
    
    procedure Gesamtfluss
@@ -109,9 +88,7 @@ package SchreibeWeltkarte is
       FlussExtern : in KartenRecords.FlussRecord)
      with
        Pre => (
-                 KoordinatenExtern.Senkrechte <= LeseWeltkarteneinstellungen.Senkrechte
-               and
-                 KoordinatenExtern.Waagerechte <= LeseWeltkarteneinstellungen.Waagerechte
+                 Contracts.Koordinatenprüfung (KoordinatenExtern => KoordinatenExtern) = True
               );
 
    procedure Rohstoff
@@ -119,9 +96,7 @@ package SchreibeWeltkarte is
       RohstoffeExtern : in KartenrohstoffeDatentypen.Rohstoffe_Enum)
      with
        Pre => (
-                 KoordinatenExtern.Senkrechte <= LeseWeltkarteneinstellungen.Senkrechte
-               and
-                 KoordinatenExtern.Waagerechte <= LeseWeltkarteneinstellungen.Waagerechte
+                 Contracts.Koordinatenprüfung (KoordinatenExtern => KoordinatenExtern) = True
               );
    
    procedure Rohstoffe
@@ -130,9 +105,7 @@ package SchreibeWeltkarte is
       RohstoffExtern : in KartenrohstoffeDatentypen.Rohstoffe_Enum)
      with
        Pre => (
-                 KoordinatenExtern.Senkrechte <= LeseWeltkarteneinstellungen.Senkrechte
-               and
-                 KoordinatenExtern.Waagerechte <= LeseWeltkarteneinstellungen.Waagerechte
+                 Contracts.Koordinatenprüfung (KoordinatenExtern => KoordinatenExtern) = True
               );
    
    procedure AlleRohstoffe
@@ -140,9 +113,7 @@ package SchreibeWeltkarte is
       RohstoffeExtern : in KartenArrays.RohstoffeArray)
      with
        Pre => (
-                 KoordinatenExtern.Senkrechte <= LeseWeltkarteneinstellungen.Senkrechte
-               and
-                 KoordinatenExtern.Waagerechte <= LeseWeltkarteneinstellungen.Waagerechte
+                 Contracts.Koordinatenprüfung (KoordinatenExtern => KoordinatenExtern) = True
               );
 
    procedure Wegausrichtung
@@ -150,9 +121,7 @@ package SchreibeWeltkarte is
       AusrichtungExtern : in KartenerweiterungenDatentypen.Ausrichtung_Enum)
      with
        Pre => (
-                 KoordinatenExtern.Senkrechte <= LeseWeltkarteneinstellungen.Senkrechte
-               and
-                 KoordinatenExtern.Waagerechte <= LeseWeltkarteneinstellungen.Waagerechte
+                 Contracts.Koordinatenprüfung (KoordinatenExtern => KoordinatenExtern) = True
               );
 
    procedure Gesamtweg
@@ -160,9 +129,7 @@ package SchreibeWeltkarte is
       WegExtern : in KartenRecords.WegRecord)
      with
        Pre => (
-                 KoordinatenExtern.Senkrechte <= LeseWeltkarteneinstellungen.Senkrechte
-               and
-                 KoordinatenExtern.Waagerechte <= LeseWeltkarteneinstellungen.Waagerechte
+                 Contracts.Koordinatenprüfung (KoordinatenExtern => KoordinatenExtern) = True
               );
 
    procedure Verbesserung
@@ -170,9 +137,7 @@ package SchreibeWeltkarte is
       VerbesserungExtern : in KartenverbesserungDatentypen.Verbesserungen_Enum)
      with
        Pre => (
-                 KoordinatenExtern.Senkrechte <= LeseWeltkarteneinstellungen.Senkrechte
-               and
-                 KoordinatenExtern.Waagerechte <= LeseWeltkarteneinstellungen.Waagerechte
+                 Contracts.Koordinatenprüfung (KoordinatenExtern => KoordinatenExtern) = True
               );
    
    procedure Verbesserungen
@@ -181,9 +146,7 @@ package SchreibeWeltkarte is
       VerbesserungExtern : in KartenverbesserungDatentypen.Verbesserungen_Enum)
      with
        Pre => (
-                 KoordinatenExtern.Senkrechte <= LeseWeltkarteneinstellungen.Senkrechte
-               and
-                 KoordinatenExtern.Waagerechte <= LeseWeltkarteneinstellungen.Waagerechte
+                 Contracts.Koordinatenprüfung (KoordinatenExtern => KoordinatenExtern) = True
               );
    
    procedure AlleVerbesserungen
@@ -191,9 +154,7 @@ package SchreibeWeltkarte is
       VerbesserungenExtern : in KartenArrays.VerbesserungenArray)
      with
        Pre => (
-                 KoordinatenExtern.Senkrechte <= LeseWeltkarteneinstellungen.Senkrechte
-               and
-                 KoordinatenExtern.Waagerechte <= LeseWeltkarteneinstellungen.Waagerechte
+                 Contracts.Koordinatenprüfung (KoordinatenExtern => KoordinatenExtern) = True
               );
 
    procedure BelegterGrund
@@ -201,9 +162,7 @@ package SchreibeWeltkarte is
       BelegterGrundExtern : in StadtRecords.SpeziesStadtnummerRecord)
      with
        Pre => (
-                 KoordinatenExtern.Senkrechte <= LeseWeltkarteneinstellungen.Senkrechte
-               and
-                 KoordinatenExtern.Waagerechte <= LeseWeltkarteneinstellungen.Waagerechte
+                 Contracts.Koordinatenprüfung (KoordinatenExtern => KoordinatenExtern) = True
               );
    
    procedure EinheitSchreiben
@@ -212,9 +171,7 @@ package SchreibeWeltkarte is
       EinheitentauschExtern : in Boolean)
      with
        Pre => (
-                 KoordinatenExtern.Senkrechte <= LeseWeltkarteneinstellungen.Senkrechte
-               and
-                 KoordinatenExtern.Waagerechte <= LeseWeltkarteneinstellungen.Waagerechte
+                 Contracts.Koordinatenprüfung (KoordinatenExtern => KoordinatenExtern) = True
               );
    
    procedure EinheitEntfernen
@@ -222,9 +179,7 @@ package SchreibeWeltkarte is
       EinheitSpeziesNummerExtern : in EinheitenRecords.SpeziesEinheitnummerRecord)
      with
        Pre => (
-                 KoordinatenExtern.Senkrechte <= LeseWeltkarteneinstellungen.Senkrechte
-               and
-                 KoordinatenExtern.Waagerechte <= LeseWeltkarteneinstellungen.Waagerechte
+                 Contracts.Koordinatenprüfung (KoordinatenExtern => KoordinatenExtern) = True
               );
    
    procedure GanzerEintrag
@@ -232,9 +187,7 @@ package SchreibeWeltkarte is
       KoordinatenExtern : in KartenRecords.KartenfeldVorhandenRecord)
      with
        Pre => (
-                 KoordinatenExtern.Senkrechte <= LeseWeltkarteneinstellungen.Senkrechte
-               and
-                 KoordinatenExtern.Waagerechte <= LeseWeltkarteneinstellungen.Waagerechte
+                 Contracts.VorhandeneKoordinatenprüfung (KoordinatenExtern => KoordinatenExtern) = True
               );
    pragma Inline (GanzerEintrag);
    
