@@ -1,3 +1,5 @@
+with KartenArraysKonstanten;
+
 with LeseWeltkarte;
 with SchreibeWeltkarte;
 
@@ -74,58 +76,10 @@ package body FlussplatzierungssystemLogik is
             end loop WaagerechteSchleife;
          end loop SenkrechteSchleife;
 
-         SchreibeWeltkarte.Fluss (KoordinatenExtern => KoordinatenExtern,
-                                  FlussExtern       => KartenerweiterungenDatentypen.Fluss_Enum'Val (Flusswert (Flussseite) + Flusstyp (KoordinatenExtern.Ebene)));
+         SchreibeWeltkarte.Gesamtfluss (KoordinatenExtern => KoordinatenExtern,
+                                        FlussExtern       => (StandardFluss (KoordinatenExtern.Ebene), KartenArraysKonstanten.Ausrichtung (Flussseite)));
       
       end ErweitertePlatzierung;
-   
-   
-   
-      function BerechnungLinks
-        (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
-         return Natural
-      is begin
-      
-         WelcherFluss := LeseWeltkarte.Fluss (KoordinatenExtern => KoordinatenExtern);
-      
-         case
-           WelcherFluss
-         is
-            when KartenerweiterungenDatentypen.Leer_Fluss_Enum =>
-               return KeinGebiet;
-            
-            when others =>
-               WelcherFluss := KartenerweiterungenDatentypen.Fluss_Oberfläche_Enum'Val (KartenerweiterungenDatentypen.Fluss_Oberfläche_Enum'Pos (WelcherFluss) - Flusstyp (KoordinatenExtern.Ebene));
-               SchreibeWeltkarte.Fluss (KoordinatenExtern => KoordinatenExtern,
-                                        FlussExtern       => KartenerweiterungenDatentypen.Fluss_Enum'Val (FlüsseLinks (WelcherFluss) + Flusstyp (KoordinatenExtern.Ebene)));
-               return GebietLinks;
-         end case;
-            
-      end BerechnungLinks;
-   
-   
-   
-      function BerechnungRechts
-        (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
-         return Natural
-      is begin
-      
-         WelcherFluss := LeseWeltkarte.Fluss (KoordinatenExtern => KoordinatenExtern);
-      
-         case
-           WelcherFluss
-         is
-            when KartenerweiterungenDatentypen.Leer_Fluss_Enum =>
-               return KeinGebiet;
-            
-            when others =>
-               WelcherFluss := KartenerweiterungenDatentypen.Fluss_Oberfläche_Enum'Val (KartenerweiterungenDatentypen.Fluss_Oberfläche_Enum'Pos (WelcherFluss) - Flusstyp (KoordinatenExtern.Ebene));
-               SchreibeWeltkarte.Fluss (KoordinatenExtern => KoordinatenExtern,
-                                        FlussExtern       => KartenerweiterungenDatentypen.Fluss_Enum'Val (FlüsseRechts (WelcherFluss) + Flusstyp (KoordinatenExtern.Ebene)));
-               return GebietRechts;
-         end case;
-      
-      end BerechnungRechts;
    
    
    
@@ -134,22 +88,46 @@ package body FlussplatzierungssystemLogik is
          return Natural
       is begin
       
-         WelcherFluss := LeseWeltkarte.Fluss (KoordinatenExtern => KoordinatenExtern);
+         WelcherFluss := LeseWeltkarte.Gesamtfluss (KoordinatenExtern => KoordinatenExtern);
       
          case
-           WelcherFluss
+           WelcherFluss.Flussart
          is
-            when KartenerweiterungenDatentypen.Leer_Fluss_Enum =>
+            when KartenerweiterungenDatentypen.Leer_Flussart_Enum =>
                return KeinGebiet;
             
             when others =>
-               WelcherFluss := KartenerweiterungenDatentypen.Fluss_Oberfläche_Enum'Val (KartenerweiterungenDatentypen.Fluss_Oberfläche_Enum'Pos (WelcherFluss) - Flusstyp (KoordinatenExtern.Ebene));
-               SchreibeWeltkarte.Fluss (KoordinatenExtern => KoordinatenExtern,
-                                        FlussExtern       => KartenerweiterungenDatentypen.Fluss_Enum'Val (FlüsseOben (WelcherFluss) + Flusstyp (KoordinatenExtern.Ebene)));
+               SchreibeWeltkarte.Flussausrichtung (KoordinatenExtern => KoordinatenExtern,
+                                                   AusrichtungExtern => KartenArraysKonstanten.Nordausrichtung (WelcherFluss.Ausrichtung));
+               
                return GebietOben;
          end case;
             
       end BerechnungOben;
+   
+   
+   
+      function BerechnungRechts
+        (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+         return Natural
+      is begin
+      
+         WelcherFluss := LeseWeltkarte.Gesamtfluss (KoordinatenExtern => KoordinatenExtern);
+      
+         case
+           WelcherFluss.Flussart
+         is
+            when KartenerweiterungenDatentypen.Leer_Flussart_Enum =>
+               return KeinGebiet;
+            
+            when others =>
+               SchreibeWeltkarte.Flussausrichtung (KoordinatenExtern => KoordinatenExtern,
+                                                   AusrichtungExtern => KartenArraysKonstanten.Ostausrichtung (WelcherFluss.Ausrichtung));
+               
+               return GebietRechts;
+         end case;
+      
+      end BerechnungRechts;
    
    
    
@@ -158,22 +136,46 @@ package body FlussplatzierungssystemLogik is
          return Natural
       is begin
       
-         WelcherFluss := LeseWeltkarte.Fluss (KoordinatenExtern => KoordinatenExtern);
+         WelcherFluss := LeseWeltkarte.Gesamtfluss (KoordinatenExtern => KoordinatenExtern);
       
          case
-           WelcherFluss
+           WelcherFluss.Flussart
          is
-            when KartenerweiterungenDatentypen.Leer_Fluss_Enum =>
+            when KartenerweiterungenDatentypen.Leer_Flussart_Enum =>
                return KeinGebiet;
             
             when others =>
-               WelcherFluss:= KartenerweiterungenDatentypen.Fluss_Oberfläche_Enum'Val (KartenerweiterungenDatentypen.Fluss_Oberfläche_Enum'Pos (WelcherFluss) - Flusstyp (KoordinatenExtern.Ebene));
-               SchreibeWeltkarte.Fluss (KoordinatenExtern => KoordinatenExtern,
-                                        FlussExtern       => KartenerweiterungenDatentypen.Fluss_Enum'Val (FlüsseUnten (WelcherFluss) + Flusstyp (KoordinatenExtern.Ebene)));
+               SchreibeWeltkarte.Flussausrichtung (KoordinatenExtern => KoordinatenExtern,
+                                                   AusrichtungExtern => KartenArraysKonstanten.Südausrichtung (WelcherFluss.Ausrichtung));
+               
                return GebietUnten;
          end case;
       
       end BerechnungUnten;
+      
+   
+   
+      function BerechnungLinks
+        (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+         return Natural
+      is begin
+      
+         WelcherFluss := LeseWeltkarte.Gesamtfluss (KoordinatenExtern => KoordinatenExtern);
+      
+         case
+           WelcherFluss.Flussart
+         is
+            when KartenerweiterungenDatentypen.Leer_Flussart_Enum =>
+               return KeinGebiet;
+            
+            when others =>
+               SchreibeWeltkarte.Flussausrichtung (KoordinatenExtern => KoordinatenExtern,
+                                                   AusrichtungExtern => KartenArraysKonstanten.Westausrichtung (WelcherFluss.Ausrichtung));
+               
+               return GebietLinks;
+         end case;
+            
+      end BerechnungLinks;
       
    end Platzierung;
 

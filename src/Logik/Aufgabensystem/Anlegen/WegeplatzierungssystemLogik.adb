@@ -1,6 +1,7 @@
 with KartenKonstanten;
 with KartenDatentypen;
 with KartenRecordKonstanten;
+with KartenArraysKonstanten;
 
 with LeseWeltkarte;
 with SchreibeWeltkarte;
@@ -122,7 +123,7 @@ package body WegeplatzierungssystemLogik is
       end loop SenkrechteSchleife;
       
       SchreibeWeltkarte.Gesamtweg (KoordinatenExtern => KoordinatenExtern,
-                                   WegExtern         => (AufgabeWeg (WegartExtern), Ausrichtung (Wegumgebung)));
+                                   WegExtern         => (AufgabeWeg (WegartExtern), KartenArraysKonstanten.Ausrichtung (Wegumgebung)));
       
    end Wegplatzierung;
    
@@ -143,7 +144,7 @@ package body WegeplatzierungssystemLogik is
             
          when others =>
             SchreibeWeltkarte.Wegausrichtung (KoordinatenExtern => KoordinatenExtern,
-                                              AusrichtungExtern => WegeOben (WelcherWeg.Ausrichtung));
+                                              AusrichtungExtern => KartenArraysKonstanten.Nordausrichtung (WelcherWeg.Ausrichtung));
             
             return GebietOben;
       end case;
@@ -167,7 +168,7 @@ package body WegeplatzierungssystemLogik is
             
          when others =>
             SchreibeWeltkarte.Wegausrichtung (KoordinatenExtern => KoordinatenExtern,
-                                              AusrichtungExtern => WegeRechts (WelcherWeg.Ausrichtung));
+                                              AusrichtungExtern => KartenArraysKonstanten.Ostausrichtung (WelcherWeg.Ausrichtung));
             
             return GebietRechts;
       end case;
@@ -191,7 +192,7 @@ package body WegeplatzierungssystemLogik is
             
          when others =>
             SchreibeWeltkarte.Wegausrichtung (KoordinatenExtern => KoordinatenExtern,
-                                              AusrichtungExtern => WegeUnten (WelcherWeg.Ausrichtung));
+                                              AusrichtungExtern => KartenArraysKonstanten.Südausrichtung (WelcherWeg.Ausrichtung));
             
             return GebietUnten;
       end case;
@@ -216,7 +217,7 @@ package body WegeplatzierungssystemLogik is
             
          when others =>
             SchreibeWeltkarte.Wegausrichtung (KoordinatenExtern => KoordinatenExtern,
-                                              AusrichtungExtern => WegeLinks (WelcherWeg.Ausrichtung));
+                                              AusrichtungExtern => KartenArraysKonstanten.Westausrichtung (WelcherWeg.Ausrichtung));
             
             return GebietLinks;
       end case;
