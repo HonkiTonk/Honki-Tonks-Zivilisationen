@@ -162,16 +162,16 @@ package ChangelogNovember2026 is
    
    
 
-   -- Version 0.06. => 0.06. (07.11.2026):
+   -- Version 0.06.7670 => 0.06. (07.11.2026):
    
    -- 
    -- Kleinigkeiten korrigiert.
    
    
 
-   -- Version 0.06.7645 => 0.06. (06.11.2026):
+   -- Version 0.06.7645 => 0.06.7670 (06.11.2026):
    
-   -- 
+   -- Gesamte, lokale Ada Struktur von Version 2026.0.0-2+b1 auf 2026.0.0-2+b2 aktualisiert.
    -- Kleinigkeiten korrigiert.
    
    
