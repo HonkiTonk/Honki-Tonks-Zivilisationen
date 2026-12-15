@@ -2,7 +2,6 @@ with Sf.Graphics.Text;
 
 with KartenDatentypen;
 with Views;
-with KartenzusatzgrundDatentypen;
 with ViewKonstanten;
 with TextaccessVariablen;
 with Spieltexte;
@@ -13,6 +12,7 @@ with ProduktionDatentypen;
 with KarteneffekteDatentypen;
 with KartenrohstoffeDatentypen;
 with KartenerweiterungenDatentypen;
+with KartenzusatzgrundDatentypen;
 
 with LeseWeltkarte;
 
@@ -268,9 +268,9 @@ package body StadtumgebungGrafik is
                                                                 PositionExtern      => PositionExtern);
         
       case
-        Gesamtgrund.Zusatzgrund
+        Gesamtgrund.Zusatzgrund.Zusatzgrundart
       is
-         when KartenzusatzgrundDatentypen.Leer_Zusatzgrund_Enum =>
+         when KartenzusatzgrundDatentypen.Leer_Zusatzgrundart_Enum =>
             null;
             
          when others =>

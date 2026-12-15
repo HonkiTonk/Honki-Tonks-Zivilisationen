@@ -28,7 +28,7 @@ package KartenbeschreibungenGrafik is
                );
 
    function KurzbeschreibungZusatzgrund
-     (KartenGrundExtern : in KartenzusatzgrundDatentypen.Zusatzgrund_Vorhanden_Enum)
+     (KartenGrundExtern : in KartenzusatzgrundDatentypen.Zusatzgrundart_Vorhanden_Enum)
       return Unbounded_Wide_Wide_String
      with
        Post => (
@@ -36,7 +36,7 @@ package KartenbeschreibungenGrafik is
                );
 
    function LangbeschreibungZusatzgrund
-     (KartenGrundExtern : in KartenzusatzgrundDatentypen.Zusatzgrund_Vorhanden_Enum)
+     (KartenGrundExtern : in KartenzusatzgrundDatentypen.Zusatzgrundart_Vorhanden_Enum)
       return Unbounded_Wide_Wide_String
      with
        Post => (

@@ -85,7 +85,7 @@ package LeseGebaeudeDatenbank is
    function ZusatzgrundBenötigt
      (SpeziesExtern : in SpeziesDatentypen.Spezies_Vorhanden_Enum;
       IDExtern : in StadtDatentypen.GebäudeIDBasis;
-      GrundExtern : in KartenzusatzgrundDatentypen.Zusatzgrund_Vorhanden_Enum)
+      GrundExtern : in KartenzusatzgrundDatentypen.Zusatzgrundart_Vorhanden_Enum)
       return Boolean
      with
        Pre => (

@@ -56,7 +56,7 @@ package body StandardKartenDatenbank is
    is begin
       
       ZusatzgrundSchleife:
-      for ZusatzgrundSchleifenwert in KartenzusatzgrundDatentypen.Zusatzgrund_Vorhanden_Enum'Range loop
+      for ZusatzgrundSchleifenwert in KartenzusatzgrundDatentypen.Zusatzgrundart_Vorhanden_Enum'Range loop
          
          case
            ZusatzgrundSchleifenwert

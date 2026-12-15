@@ -23,22 +23,22 @@ package body TexturenfelderVariablenGrafik is
    
    
    function ZusatzgrundRechteck
-     (ZusatzgrundExtern : in KartenzusatzgrundDatentypen.Zusatzgrund_Vorhanden_Enum)
+     (ZusatzgrundExtern : in KartenRecords.ZusatzgrundRecord)
       return Sf.Graphics.Rect.sfIntRect
    is begin
       
-      return Zusatzgrund (ZusatzgrundExtern);
+      return Zusatzgrund (ZusatzgrundExtern.Zusatzgrundart, ZusatzgrundExtern.Ausrichtung);
       
    end ZusatzgrundRechteck;
    
    
    
    function ZusatzgrundVektor
-     (ZusatzgrundExtern : in KartenzusatzgrundDatentypen.Zusatzgrund_Vorhanden_Enum)
+     (ZusatzgrundExtern : in KartenRecords.ZusatzgrundRecord)
       return Sf.System.Vector2.sfVector2f
    is begin
       
-      return (Float (Zusatzgrund (ZusatzgrundExtern).width), Float (Zusatzgrund (ZusatzgrundExtern).height));
+      return (Float (Zusatzgrund (ZusatzgrundExtern.Zusatzgrundart, ZusatzgrundExtern.Ausrichtung).width), Float (Zusatzgrund (ZusatzgrundExtern.Zusatzgrundart, ZusatzgrundExtern.Ausrichtung).height));
       
    end ZusatzgrundVektor;
    

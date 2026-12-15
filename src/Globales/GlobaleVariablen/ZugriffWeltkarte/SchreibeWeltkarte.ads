@@ -1,6 +1,5 @@
 with SpeziesDatentypen;
 with KartenverbesserungDatentypen;
-with KartenzusatzgrundDatentypen;
 with KartenRecords;
 with EinheitenRecords;
 with StadtRecords;
@@ -23,10 +22,18 @@ package SchreibeWeltkarte is
        Pre => (
                  Contracts.Koordinatenprüfung (KoordinatenExtern => KoordinatenExtern) = True
               );
-
-   procedure Zusatzgrund
+   
+   procedure Zusatzgrundausrichtung
      (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
-      GrundExtern : in KartenzusatzgrundDatentypen.Zusatzgrund_Enum)
+      AusrichtungExtern : in KartenerweiterungenDatentypen.Ausrichtung_Enum)
+     with
+       Pre => (
+                 Contracts.Koordinatenprüfung (KoordinatenExtern => KoordinatenExtern) = True
+              );
+
+   procedure Gesamtzusatzgrund
+     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+      GrundExtern : in KartenRecords.ZusatzgrundRecord)
      with
        Pre => (
                  Contracts.Koordinatenprüfung (KoordinatenExtern => KoordinatenExtern) = True

@@ -155,17 +155,19 @@ package ChangelogNovember2026 is
    
    
 
-   -- Version 0.06. => 0.06. (08.11.2026):
+   -- Version 0.06.7720 => 0.06. (08.11.2026):
    
    -- 
    -- Kleinigkeiten korrigiert.
    
    
 
-   -- Version 0.06.7670 => 0.06. (07.11.2026):
+   -- Version 0.06.7670 => 0.06.7720 (07.11.2026):
    
-   -- 
-   -- Kleinigkeiten korrigiert.
+   -- Es wird jetzt wieder korrekt zwischen See und Fluss unterschieden.
+   -- Angefangen die Zusatzgrundgrafiken neu zu erstellen.
+   -- Angefangen den Zusatzgrund und seine Ausrichtung aufzuteilen.
+   -- Contracts, Kommentare und Kleinigkeiten korrigiert/angepasst.
    
    
 

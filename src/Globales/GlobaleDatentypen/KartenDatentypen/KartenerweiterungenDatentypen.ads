@@ -30,7 +30,6 @@ package KartenerweiterungenDatentypen is
                               
                           Fluss_Enum, Unterirdischer_Fluss_Enum, Lavafluss_Enum
                          );
-   -- pragma Ordered (Flussart_Enum);
                               
    subtype Flussart_Vorhanden_Enum is Flussart_Enum range Flussart_Enum'Succ (Flussart_Enum'First) .. Flussart_Enum'Last;
 

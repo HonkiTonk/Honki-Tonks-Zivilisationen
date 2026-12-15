@@ -78,7 +78,7 @@ package body AllgemeinesSeitenleisteGrafik is
       case
         GesamtgrundExtern.Zusatzgrund
       is
-         when KartenzusatzgrundDatentypen.Leer_Zusatzgrund_Enum =>
+         when KartenzusatzgrundDatentypen.Leer_Zusatzgrundart_Enum =>
             return KartenbeschreibungenGrafik.KurzbeschreibungBasisgrund (KartenGrundExtern => GesamtgrundExtern.Basisgrund);
          
          when others =>

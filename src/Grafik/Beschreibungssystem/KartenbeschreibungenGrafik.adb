@@ -3,6 +3,7 @@ with KartenerweiterungenDatentypen;
 -- Später die Beschreibungen noch um SpeziesExtern erweitern damit jede Spezies ihren eigenen Text haben kann? äöü
 -- Gilt auch für alle anderen Beschreibungen die noch nicht Speziesspezifisch sind. äöü
 -- Eventuell mehr als nur eine Zeile für alle Beschreibungen einbauen und nicht nur bei den Rohstoffen? äöü
+-- Auch mal die Zahlen in Konstante packen. äöü
 package body KartenbeschreibungenGrafik is
 
    function KurzbeschreibungBasisgrund
@@ -28,22 +29,22 @@ package body KartenbeschreibungenGrafik is
 
 
    function KurzbeschreibungZusatzgrund
-     (KartenGrundExtern : in KartenzusatzgrundDatentypen.Zusatzgrund_Vorhanden_Enum)
+     (KartenGrundExtern : in KartenzusatzgrundDatentypen.Zusatzgrundart_Vorhanden_Enum)
       return Unbounded_Wide_Wide_String
    is begin
    
-      return Kartentexte.Zusatzgrund (2 * KartenzusatzgrundDatentypen.Zusatzgrund_Vorhanden_Enum'Pos (KartenGrundExtern) - 1);
+      return Kartentexte.Zusatzgrund (2 * KartenzusatzgrundDatentypen.Zusatzgrundart_Vorhanden_Enum'Pos (KartenGrundExtern) - 1);
       
    end KurzbeschreibungZusatzgrund;
    
 
 
    function LangbeschreibungZusatzgrund
-     (KartenGrundExtern : in KartenzusatzgrundDatentypen.Zusatzgrund_Vorhanden_Enum)
+     (KartenGrundExtern : in KartenzusatzgrundDatentypen.Zusatzgrundart_Vorhanden_Enum)
       return Unbounded_Wide_Wide_String
    is begin
    
-      return Kartentexte.Zusatzgrund (2 * KartenzusatzgrundDatentypen.Zusatzgrund_Vorhanden_Enum'Pos (KartenGrundExtern));
+      return Kartentexte.Zusatzgrund (2 * KartenzusatzgrundDatentypen.Zusatzgrundart_Vorhanden_Enum'Pos (KartenGrundExtern));
       
    end LangbeschreibungZusatzgrund;
    
@@ -58,10 +59,10 @@ package body KartenbeschreibungenGrafik is
         KartenFlussExtern.Ausrichtung
       is
          when KartenerweiterungenDatentypen.Einzeln_Enum =>
-            return Kartentexte.Flüsse (2 * KartenerweiterungenDatentypen.Flussart_Vorhanden_Enum'Pos (KartenFlussExtern.Flussart) - 1);
-            
+            return Kartentexte.Flüsse (4 * KartenerweiterungenDatentypen.Flussart_Vorhanden_Enum'Pos (KartenFlussExtern.Flussart) - 3);
+                        
          when others =>
-            return Kartentexte.Flüsse (2 * KartenerweiterungenDatentypen.Flussart_Vorhanden_Enum'Pos (KartenFlussExtern.Flussart) - 1);
+            return Kartentexte.Flüsse (4 * KartenerweiterungenDatentypen.Flussart_Vorhanden_Enum'Pos (KartenFlussExtern.Flussart) - 1);
       end case;
       
    end KurzbeschreibungFluss;
@@ -77,10 +78,10 @@ package body KartenbeschreibungenGrafik is
         KartenFlussExtern.Ausrichtung
       is
          when KartenerweiterungenDatentypen.Einzeln_Enum =>
-            return Kartentexte.Flüsse (2 * KartenerweiterungenDatentypen.Flussart_Vorhanden_Enum'Pos (KartenFlussExtern.Flussart));
+            return Kartentexte.Flüsse (4 * KartenerweiterungenDatentypen.Flussart_Vorhanden_Enum'Pos (KartenFlussExtern.Flussart) - 2);
             
          when others =>
-            return Kartentexte.Flüsse (2 * KartenerweiterungenDatentypen.Flussart_Vorhanden_Enum'Pos (KartenFlussExtern.Flussart));
+            return Kartentexte.Flüsse (4 * KartenerweiterungenDatentypen.Flussart_Vorhanden_Enum'Pos (KartenFlussExtern.Flussart));
       end case;
       
    end LangbeschreibungFluss;

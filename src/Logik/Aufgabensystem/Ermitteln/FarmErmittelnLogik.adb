@@ -100,14 +100,14 @@ package body FarmErmittelnLogik is
       KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
       return EinheitenRecords.ArbeitVorleistungRecord
    is
-      use type KartenzusatzgrundDatentypen.Zusatzgrund_Enum;
+      use type KartenzusatzgrundDatentypen.Zusatzgrundart_Enum;
    begin
       
       Arbeitszeit := ArbeitszeitPrüfen (GrundwertExtern  => ProduktionKonstanten.MinimaleArbeitszeit,
                                          ZusatzwertExtern => ArbeitszeitFarmLogik.Basiszeit (EinheitSpeziesNummerExtern.Spezies, GrundExtern.Basisgrund));
       
       if
-        GrundExtern.Zusatzgrund = KartenzusatzgrundDatentypen.Leer_Zusatzgrund_Enum
+        GrundExtern.Zusatzgrund.Zusatzgrundart = KartenzusatzgrundDatentypen.Leer_Zusatzgrundart_Enum
       then
          VorarbeitNötig := False;
          
@@ -117,7 +117,7 @@ package body FarmErmittelnLogik is
                                                    KoordinatenExtern          => KoordinatenExtern)
       then
          Arbeitszeit := ArbeitszeitPrüfen (GrundwertExtern  => Arbeitszeit,
-                                            ZusatzwertExtern => ArbeitszeitFarmLogik.Zusatzzeit (EinheitSpeziesNummerExtern.Spezies, GrundExtern.Zusatzgrund));
+                                            ZusatzwertExtern => ArbeitszeitFarmLogik.Zusatzzeit (EinheitSpeziesNummerExtern.Spezies, GrundExtern.Zusatzgrund.Zusatzgrundart));
          VorarbeitNötig := True;
          
       else
@@ -139,20 +139,20 @@ package body FarmErmittelnLogik is
       GrundExtern : in KartenRecords.KartengrundRecord)
       return EinheitenRecords.ArbeitVorleistungRecord
    is
-      use type KartenzusatzgrundDatentypen.Zusatzgrund_Enum;
+      use type KartenzusatzgrundDatentypen.Zusatzgrundart_Enum;
    begin
       
       Arbeitszeit := ArbeitszeitPrüfen (GrundwertExtern  => ProduktionKonstanten.MinimaleArbeitszeit,
                                          ZusatzwertExtern => ArbeitszeitFarmLogik.Basiszeit (EinheitSpeziesNummerExtern.Spezies, GrundExtern.Basisgrund));
       
       if
-        GrundExtern.Zusatzgrund = KartenzusatzgrundDatentypen.Leer_Zusatzgrund_Enum
+        GrundExtern.Zusatzgrund.Zusatzgrundart = KartenzusatzgrundDatentypen.Leer_Zusatzgrundart_Enum
       then
          VorarbeitNötig := False;
          
       else
          Arbeitszeit := ArbeitszeitPrüfen (GrundwertExtern  => Arbeitszeit,
-                                            ZusatzwertExtern => ArbeitszeitFarmLogik.Zusatzzeit (EinheitSpeziesNummerExtern.Spezies, GrundExtern.Zusatzgrund));
+                                            ZusatzwertExtern => ArbeitszeitFarmLogik.Zusatzzeit (EinheitSpeziesNummerExtern.Spezies, GrundExtern.Zusatzgrund.Zusatzgrundart));
          VorarbeitNötig := False;
       end if;
       
@@ -173,14 +173,14 @@ package body FarmErmittelnLogik is
       KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
       return EinheitenRecords.ArbeitVorleistungRecord
    is
-      use type KartenzusatzgrundDatentypen.Zusatzgrund_Enum;
+      use type KartenzusatzgrundDatentypen.Zusatzgrundart_Enum;
    begin
       
       Arbeitszeit := ArbeitszeitPrüfen (GrundwertExtern  => ProduktionKonstanten.MinimaleArbeitszeit,
                                          ZusatzwertExtern => ArbeitszeitFarmLogik.Basiszeit (EinheitSpeziesNummerExtern.Spezies, GrundExtern.Basisgrund));
       
       if
-        GrundExtern.Zusatzgrund = KartenzusatzgrundDatentypen.Leer_Zusatzgrund_Enum
+        GrundExtern.Zusatzgrund.Zusatzgrundart = KartenzusatzgrundDatentypen.Leer_Zusatzgrundart_Enum
       then
          VorarbeitNötig := False;
          
@@ -190,7 +190,7 @@ package body FarmErmittelnLogik is
                                                    KoordinatenExtern          => KoordinatenExtern)
       then
          Arbeitszeit := ArbeitszeitPrüfen (GrundwertExtern  => Arbeitszeit,
-                                            ZusatzwertExtern => ArbeitszeitFarmLogik.Zusatzzeit (EinheitSpeziesNummerExtern.Spezies, GrundExtern.Zusatzgrund));
+                                            ZusatzwertExtern => ArbeitszeitFarmLogik.Zusatzzeit (EinheitSpeziesNummerExtern.Spezies, GrundExtern.Zusatzgrund.Zusatzgrundart));
          VorarbeitNötig := True;
          
       else

@@ -23,7 +23,7 @@ package TexturenfelderVariablenGrafik is
    type BasisgrundArray is array (KartenbasisgrundDatentypen.Basisgrund_Vorhanden_Enum'Range) of Sf.Graphics.Rect.sfIntRect;
    Basisgrund : BasisgrundArray;
    
-   type ZusatzgrundArray is array (KartenzusatzgrundDatentypen.Zusatzgrund_Vorhanden_Enum'Range) of Sf.Graphics.Rect.sfIntRect;
+   type ZusatzgrundArray is array (KartenzusatzgrundDatentypen.Zusatzgrundart_Vorhanden_Enum'Range, KartenerweiterungenDatentypen.Ausrichtung_Vorhanden_Enum'Range) of Sf.Graphics.Rect.sfIntRect;
    Zusatzgrund : ZusatzgrundArray;
    
    type FlüsseArray is array (KartenerweiterungenDatentypen.Flussart_Vorhanden_Enum'Range, KartenerweiterungenDatentypen.Ausrichtung_Vorhanden_Enum'Range) of Sf.Graphics.Rect.sfIntRect;
@@ -97,7 +97,7 @@ package TexturenfelderVariablenGrafik is
                );
    
    function ZusatzgrundRechteck
-     (ZusatzgrundExtern : in KartenzusatzgrundDatentypen.Zusatzgrund_Vorhanden_Enum)
+     (ZusatzgrundExtern : in KartenRecords.ZusatzgrundRecord)
       return Sf.Graphics.Rect.sfIntRect
      with
        Post => (
@@ -111,7 +111,7 @@ package TexturenfelderVariablenGrafik is
                );
    
    function ZusatzgrundVektor
-     (ZusatzgrundExtern : in KartenzusatzgrundDatentypen.Zusatzgrund_Vorhanden_Enum)
+     (ZusatzgrundExtern : in KartenRecords.ZusatzgrundRecord)
       return Sf.System.Vector2.sfVector2f
      with
        Post => (

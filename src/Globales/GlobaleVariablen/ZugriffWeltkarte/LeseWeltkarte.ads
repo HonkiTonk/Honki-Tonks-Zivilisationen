@@ -32,9 +32,17 @@ package LeseWeltkarte is
                  Contracts.Koordinatenprüfung (KoordinatenExtern => KoordinatenExtern) = True
               );
 
-   function Zusatzgrund
+   function Zusatzgrundart
      (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
-      return KartenzusatzgrundDatentypen.Zusatzgrund_Enum
+      return KartenzusatzgrundDatentypen.Zusatzgrundart_Enum
+     with
+       Pre => (
+                Contracts.Koordinatenprüfung (KoordinatenExtern => KoordinatenExtern) = True
+              );
+
+   function Gesamtzusatzgrund
+     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+      return KartenRecords.ZusatzgrundRecord
      with
        Pre => (
                  Contracts.Koordinatenprüfung (KoordinatenExtern => KoordinatenExtern) = True

@@ -22,7 +22,7 @@ private
       
    Basisgrund : KartenbasisgrundDatentypen.Basisgrund_Oberfläche_Enum;
    
-   Zusatzgrund : KartenzusatzgrundDatentypen.Zusatzgrund_Enum;
+   Zusatzgrund : KartenzusatzgrundDatentypen.Zusatzgrundart_Enum;
    
    GezogeneZahl : SystemDatentypenHTSEB.NullBisHundert;
    
@@ -36,7 +36,7 @@ private
                                                                               Riffe_Enum => (85, SystemDatentypenHTSEB.NullBisHundert'Last)
                                                                              );
    
-   type WasserumwandlungArray is array (Riffe_Enum .. WassergrundwahrscheinlichkeitenArray'Last) of KartenzusatzgrundDatentypen.Zusatzgrund_Oberfläche_Enum;
+   type WasserumwandlungArray is array (Riffe_Enum .. WassergrundwahrscheinlichkeitenArray'Last) of KartenzusatzgrundDatentypen.Zusatzgrundart_Oberfläche_Enum;
    Wasserumwandlung : constant WasserumwandlungArray := (
                                                          Riffe_Enum => KartenzusatzgrundDatentypen.Riffe_Enum
                                                         );
@@ -92,7 +92,7 @@ private
                                                                             )
                                                                          );
    
-   type LandumwandlungArray is array (Wald_Enum .. LandgrundwahrscheinlichkeitenArray'Last (2)) of KartenzusatzgrundDatentypen.Zusatzgrund_Oberfläche_Enum;
+   type LandumwandlungArray is array (Wald_Enum .. LandgrundwahrscheinlichkeitenArray'Last (2)) of KartenzusatzgrundDatentypen.Zusatzgrundart_Oberfläche_Enum;
    Landumwandlung : constant LandumwandlungArray := (
                                                      Wald_Enum      => KartenzusatzgrundDatentypen.Wald_Enum,
                                                      Dschungel_Enum => KartenzusatzgrundDatentypen.Dschungel_Enum,
@@ -102,27 +102,27 @@ private
    
    
    function Wasserbestimmung
-     return KartenzusatzgrundDatentypen.Zusatzgrund_Enum;
+     return KartenzusatzgrundDatentypen.Zusatzgrundart_Enum;
    
    function Landbestimmung
      (TemperaturExtern : in KartenartDatentypen.Kartentemperatur_Enum;
       BasisgrundExtern : in KartenbasisgrundDatentypen.Basisgrund_Oberfläche_Enum)
-      return KartenzusatzgrundDatentypen.Zusatzgrund_Enum;
+      return KartenzusatzgrundDatentypen.Zusatzgrundart_Enum;
    
    function Zusatzberechnungen
      (GesamtgrundExtern : in KartenRecords.KartengrundRecord)
-      return KartenzusatzgrundDatentypen.Zusatzgrund_Enum;
+      return KartenzusatzgrundDatentypen.Zusatzgrundart_Enum;
    
    function ZusatzberechnungWald
      (GesamtgrundExtern : in KartenRecords.KartengrundRecord)
-      return KartenzusatzgrundDatentypen.Zusatzgrund_Enum;
+      return KartenzusatzgrundDatentypen.Zusatzgrundart_Enum;
    
    function ZusatzberechnungDschungel
      (GesamtgrundExtern : in KartenRecords.KartengrundRecord)
-      return KartenzusatzgrundDatentypen.Zusatzgrund_Enum;
+      return KartenzusatzgrundDatentypen.Zusatzgrundart_Enum;
    
    function ZusatzberechnungSumpf
      (GesamtgrundExtern : in KartenRecords.KartengrundRecord)
-      return KartenzusatzgrundDatentypen.Zusatzgrund_Enum;
+      return KartenzusatzgrundDatentypen.Zusatzgrundart_Enum;
 
 end KartengeneratorZusatzlandschaftLogik;

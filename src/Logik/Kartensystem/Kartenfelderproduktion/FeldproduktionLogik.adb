@@ -37,7 +37,7 @@ package body FeldproduktionLogik is
             Gesamtwert := LeseKartenDatenbanken.ProduktionBasisgrund (GrundExtern          => Basisgrund,
                                                                       SpeziesExtern        => SpeziesExtern,
                                                                       ProduktionsartExtern => ProduktionsartExtern)
-              + LeseKartenDatenbanken.ProduktionZusatzgrund (GrundExtern          => LeseWeltkarte.Zusatzgrund (KoordinatenExtern => KoordinatenExtern),
+              + LeseKartenDatenbanken.ProduktionZusatzgrund (GrundExtern          => LeseWeltkarte.Zusatzgrundart (KoordinatenExtern => KoordinatenExtern),
                                                              SpeziesExtern        => SpeziesExtern,
                                                              ProduktionsartExtern => ProduktionsartExtern);
       end case;

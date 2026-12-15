@@ -13,15 +13,15 @@ package Zusatzgrundplatzierungssystem is
 
    procedure Zusatzgrundplatzierung
      (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
-      ZusatzgrundExtern : in KartenzusatzgrundDatentypen.Zusatzgrund_Vorhanden_Enum)
+      ZusatzgrundExtern : in KartenzusatzgrundDatentypen.Zusatzgrundart_Vorhanden_Enum)
         with
           Pre => (Contracts.Koordinatenprüfung (KoordinatenExtern => KoordinatenExtern) = True);
 
 private
 
-   WelcherGrund : KartenzusatzgrundDatentypen.Zusatzgrund_Enum;
-   AktuellerGrund : KartenzusatzgrundDatentypen.Zusatzgrund_Enum;
-   NebenfeldGrund : KartenzusatzgrundDatentypen.Zusatzgrund_Enum;
+   WelcherGrund : KartenzusatzgrundDatentypen.Zusatzgrundart_Enum;
+   AktuellerGrund : KartenzusatzgrundDatentypen.Zusatzgrundart_Enum;
+   NebenfeldGrund : KartenzusatzgrundDatentypen.Zusatzgrundart_Enum;
 
    Grundnummer : Positive;
    AndersfeldigeGrundnummer : Positive;
@@ -37,209 +37,209 @@ private
    Kartenwert : KartenRecords.KartenfeldNaturalRecord;
    Entfernungskartenwert : KartenRecords.KartenfeldNaturalRecord;
 
-   type GrundZuNummerArray is array (KartenzusatzgrundDatentypen.Zusatzgrund_Vorhanden_Enum'Range) of Positive;
+   type GrundZuNummerArray is array (KartenzusatzgrundDatentypen.Zusatzgrundart_Vorhanden_Enum'Range) of Positive;
    GrundZuNummer : constant GrundZuNummerArray := (
-                                                   KartenzusatzgrundDatentypen.Zusatzgrund_Wald_Enum'Range      => 1,
-                                                   KartenzusatzgrundDatentypen.Zusatzgrund_Dschungel_Enum'Range => 2,
-                                                   KartenzusatzgrundDatentypen.Zusatzgrund_Sumpf_Enum'Range     => 3,
+                                                   KartenzusatzgrundDatentypen.Wald_Enum      => 1,
+                                                   KartenzusatzgrundDatentypen.Dschungel_Enum => 2,
+                                                   KartenzusatzgrundDatentypen.Sumpf_Enum     => 3,
 
                                                    KartenzusatzgrundDatentypen.Riffe_Enum                       => 4,
 
-                                                   KartenzusatzgrundDatentypen.Zusatzgrund_Korallen_Enum'Range  => 5,
-                                                   KartenzusatzgrundDatentypen.Zusatzgrund_Unterwald_Enum'Range => 6
+                                                   KartenzusatzgrundDatentypen.Korallen_Enum  => 5,
+                                                   KartenzusatzgrundDatentypen.Unterwald_Enum => 6
                                                   );
 
    type ZusatzgrundtypArray is array (GrundZuNummer (GrundZuNummer'First) .. GrundZuNummer (GrundZuNummer'Last)) of Natural;
    Zusatzgrundtyp : constant ZusatzgrundtypArray := (
                                                      1 => 0,
                                                      2 =>
-                                                       KartenzusatzgrundDatentypen.Zusatzgrund_Dschungel_Enum'Pos (KartenzusatzgrundDatentypen.Dschungelkreuzung_Vier_Enum)
-                                                     - KartenzusatzgrundDatentypen.Zusatzgrund_Wald_Enum'Pos (KartenzusatzgrundDatentypen.Waldkreuzung_Vier_Enum),
+                                                       KartenzusatzgrundDatentypen.Dschungel_Enum'Pos (KartenzusatzgrundDatentypen.Dschungelkreuzung_Vier_Enum)
+                                                     - KartenzusatzgrundDatentypen.Wald_Enum'Pos (KartenzusatzgrundDatentypen.Waldkreuzung_Vier_Enum),
                                                      3 =>
-                                                       KartenzusatzgrundDatentypen.Zusatzgrund_Sumpf_Enum'Pos (KartenzusatzgrundDatentypen.Sumpfkreuzung_Vier_Enum)
-                                                     - KartenzusatzgrundDatentypen.Zusatzgrund_Wald_Enum'Pos (KartenzusatzgrundDatentypen.Waldkreuzung_Vier_Enum),
+                                                       KartenzusatzgrundDatentypen.Sumpf_Enum'Pos (KartenzusatzgrundDatentypen.Sumpfkreuzung_Vier_Enum)
+                                                     - KartenzusatzgrundDatentypen.Wald_Enum'Pos (KartenzusatzgrundDatentypen.Waldkreuzung_Vier_Enum),
 
-                                                     4 => KartenzusatzgrundDatentypen.Zusatzgrund_Vorhanden_Enum'Pos (KartenzusatzgrundDatentypen.Riffe_Enum),
+                                                     4 => KartenzusatzgrundDatentypen.Zusatzgrundart_Vorhanden_Enum'Pos (KartenzusatzgrundDatentypen.Riffe_Enum),
 
                                                      5 =>
-                                                       KartenzusatzgrundDatentypen.Zusatzgrund_Korallen_Enum'Pos (KartenzusatzgrundDatentypen.Korallenkreuzung_Vier_Enum)
-                                                     - KartenzusatzgrundDatentypen.Zusatzgrund_Wald_Enum'Pos (KartenzusatzgrundDatentypen.Waldkreuzung_Vier_Enum),
+                                                       KartenzusatzgrundDatentypen.Korallen_Enum'Pos (KartenzusatzgrundDatentypen.Korallenkreuzung_Vier_Enum)
+                                                     - KartenzusatzgrundDatentypen.Wald_Enum'Pos (KartenzusatzgrundDatentypen.Waldkreuzung_Vier_Enum),
                                                      6 =>
-                                                       KartenzusatzgrundDatentypen.Zusatzgrund_Unterwald_Enum'Pos (KartenzusatzgrundDatentypen.Unterwaldkreuzung_Vier_Enum)
-                                                     - KartenzusatzgrundDatentypen.Zusatzgrund_Wald_Enum'Pos (KartenzusatzgrundDatentypen.Waldkreuzung_Vier_Enum)
+                                                       KartenzusatzgrundDatentypen.Unterwald_Enum'Pos (KartenzusatzgrundDatentypen.Unterwaldkreuzung_Vier_Enum)
+                                                     - KartenzusatzgrundDatentypen.Wald_Enum'Pos (KartenzusatzgrundDatentypen.Waldkreuzung_Vier_Enum)
                                                     );
 
    type ZusatzgrundwertArray is array (0 .. 15) of Positive;
    Zusatzgrundwert : constant ZusatzgrundwertArray := (
-                                                       0   => KartenzusatzgrundDatentypen.Zusatzgrund_Wald_Enum'Pos (KartenzusatzgrundDatentypen.Wald_Enum),
-                                                       1   => KartenzusatzgrundDatentypen.Zusatzgrund_Wald_Enum'Pos (KartenzusatzgrundDatentypen.Waldende_Oben_Enum),
-                                                       2   => KartenzusatzgrundDatentypen.Zusatzgrund_Wald_Enum'Pos (KartenzusatzgrundDatentypen.Waldende_Unten_Enum),
-                                                       3   => KartenzusatzgrundDatentypen.Zusatzgrund_Wald_Enum'Pos (KartenzusatzgrundDatentypen.Wald_Senkrecht_Enum),
-                                                       4   => KartenzusatzgrundDatentypen.Zusatzgrund_Wald_Enum'Pos (KartenzusatzgrundDatentypen.Waldende_Links_Enum),
-                                                       5   => KartenzusatzgrundDatentypen.Zusatzgrund_Wald_Enum'Pos (KartenzusatzgrundDatentypen.Waldkurve_Unten_Rechts_Enum),
-                                                       6   => KartenzusatzgrundDatentypen.Zusatzgrund_Wald_Enum'Pos (KartenzusatzgrundDatentypen.Waldkurve_Oben_Rechts_Enum),
-                                                       7   => KartenzusatzgrundDatentypen.Zusatzgrund_Wald_Enum'Pos (KartenzusatzgrundDatentypen.Waldkreuzung_Drei_Rechts_Enum),
-                                                       8   => KartenzusatzgrundDatentypen.Zusatzgrund_Wald_Enum'Pos (KartenzusatzgrundDatentypen.Waldende_Rechts_Enum),
-                                                       9   => KartenzusatzgrundDatentypen.Zusatzgrund_Wald_Enum'Pos (KartenzusatzgrundDatentypen.Waldkurve_Unten_Links_Enum),
-                                                       10  => KartenzusatzgrundDatentypen.Zusatzgrund_Wald_Enum'Pos (KartenzusatzgrundDatentypen.Waldkurve_Oben_Links_Enum),
-                                                       11  => KartenzusatzgrundDatentypen.Zusatzgrund_Wald_Enum'Pos (KartenzusatzgrundDatentypen.Waldkreuzung_Drei_Links_Enum),
-                                                       12  => KartenzusatzgrundDatentypen.Zusatzgrund_Wald_Enum'Pos (KartenzusatzgrundDatentypen.Wald_Waagrecht_Enum),
-                                                       13  => KartenzusatzgrundDatentypen.Zusatzgrund_Wald_Enum'Pos (KartenzusatzgrundDatentypen.Waldkreuzung_Drei_Unten_Enum),
-                                                       14  => KartenzusatzgrundDatentypen.Zusatzgrund_Wald_Enum'Pos (KartenzusatzgrundDatentypen.Waldkreuzung_Drei_Oben_Enum),
-                                                       15  => KartenzusatzgrundDatentypen.Zusatzgrund_Wald_Enum'Pos (KartenzusatzgrundDatentypen.Waldkreuzung_Vier_Enum)
+                                                       0   => KartenzusatzgrundDatentypen.Wald_Enum'Pos (KartenzusatzgrundDatentypen.Wald_Enum),
+                                                       1   => KartenzusatzgrundDatentypen.Wald_Enum'Pos (KartenzusatzgrundDatentypen.Waldende_Oben_Enum),
+                                                       2   => KartenzusatzgrundDatentypen.Wald_Enum'Pos (KartenzusatzgrundDatentypen.Waldende_Unten_Enum),
+                                                       3   => KartenzusatzgrundDatentypen.Wald_Enum'Pos (KartenzusatzgrundDatentypen.Wald_Senkrecht_Enum),
+                                                       4   => KartenzusatzgrundDatentypen.Wald_Enum'Pos (KartenzusatzgrundDatentypen.Waldende_Links_Enum),
+                                                       5   => KartenzusatzgrundDatentypen.Wald_Enum'Pos (KartenzusatzgrundDatentypen.Waldkurve_Unten_Rechts_Enum),
+                                                       6   => KartenzusatzgrundDatentypen.Wald_Enum'Pos (KartenzusatzgrundDatentypen.Waldkurve_Oben_Rechts_Enum),
+                                                       7   => KartenzusatzgrundDatentypen.Wald_Enum'Pos (KartenzusatzgrundDatentypen.Waldkreuzung_Drei_Rechts_Enum),
+                                                       8   => KartenzusatzgrundDatentypen.Wald_Enum'Pos (KartenzusatzgrundDatentypen.Waldende_Rechts_Enum),
+                                                       9   => KartenzusatzgrundDatentypen.Wald_Enum'Pos (KartenzusatzgrundDatentypen.Waldkurve_Unten_Links_Enum),
+                                                       10  => KartenzusatzgrundDatentypen.Wald_Enum'Pos (KartenzusatzgrundDatentypen.Waldkurve_Oben_Links_Enum),
+                                                       11  => KartenzusatzgrundDatentypen.Wald_Enum'Pos (KartenzusatzgrundDatentypen.Waldkreuzung_Drei_Links_Enum),
+                                                       12  => KartenzusatzgrundDatentypen.Wald_Enum'Pos (KartenzusatzgrundDatentypen.Wald_Waagrecht_Enum),
+                                                       13  => KartenzusatzgrundDatentypen.Wald_Enum'Pos (KartenzusatzgrundDatentypen.Waldkreuzung_Drei_Unten_Enum),
+                                                       14  => KartenzusatzgrundDatentypen.Wald_Enum'Pos (KartenzusatzgrundDatentypen.Waldkreuzung_Drei_Oben_Enum),
+                                                       15  => KartenzusatzgrundDatentypen.Wald_Enum'Pos (KartenzusatzgrundDatentypen.Waldkreuzung_Vier_Enum)
                                                       );
 
-   type ZusatzgrundSeitenArray is array (KartenzusatzgrundDatentypen.Zusatzgrund_Wald_Enum'Range) of Positive;
+   type ZusatzgrundSeitenArray is array (KartenzusatzgrundDatentypen.Wald_Enum) of Positive;
    ZusatzgrundLinks : constant ZusatzgrundSeitenArray := (
                                                           -- Alle Möglichkeiten die sich ändern.
                                                           KartenzusatzgrundDatentypen.Wald_Senkrecht_Enum
-                                                          => KartenzusatzgrundDatentypen.Zusatzgrund_Wald_Enum'Pos (KartenzusatzgrundDatentypen.Waldkreuzung_Drei_Rechts_Enum),
+                                                          => KartenzusatzgrundDatentypen.Wald_Enum'Pos (KartenzusatzgrundDatentypen.Waldkreuzung_Drei_Rechts_Enum),
                                                           KartenzusatzgrundDatentypen.Waldkurve_Unten_Links_Enum
-                                                          => KartenzusatzgrundDatentypen.Zusatzgrund_Wald_Enum'Pos (KartenzusatzgrundDatentypen.Waldkreuzung_Drei_Unten_Enum),
+                                                          => KartenzusatzgrundDatentypen.Wald_Enum'Pos (KartenzusatzgrundDatentypen.Waldkreuzung_Drei_Unten_Enum),
                                                           KartenzusatzgrundDatentypen.Waldkurve_Oben_Links_Enum
-                                                          => KartenzusatzgrundDatentypen.Zusatzgrund_Wald_Enum'Pos (KartenzusatzgrundDatentypen.Waldkreuzung_Drei_Oben_Enum),
+                                                          => KartenzusatzgrundDatentypen.Wald_Enum'Pos (KartenzusatzgrundDatentypen.Waldkreuzung_Drei_Oben_Enum),
                                                           KartenzusatzgrundDatentypen.Waldkreuzung_Drei_Links_Enum
-                                                          => KartenzusatzgrundDatentypen.Zusatzgrund_Wald_Enum'Pos (KartenzusatzgrundDatentypen.Waldkreuzung_Vier_Enum),
+                                                          => KartenzusatzgrundDatentypen.Wald_Enum'Pos (KartenzusatzgrundDatentypen.Waldkreuzung_Vier_Enum),
                                                           KartenzusatzgrundDatentypen.Waldende_Rechts_Enum
-                                                          => KartenzusatzgrundDatentypen.Zusatzgrund_Wald_Enum'Pos (KartenzusatzgrundDatentypen.Wald_Waagrecht_Enum),
+                                                          => KartenzusatzgrundDatentypen.Wald_Enum'Pos (KartenzusatzgrundDatentypen.Wald_Waagrecht_Enum),
                                                           KartenzusatzgrundDatentypen.Waldende_Unten_Enum
-                                                          => KartenzusatzgrundDatentypen.Zusatzgrund_Wald_Enum'Pos (KartenzusatzgrundDatentypen.Waldkurve_Oben_Rechts_Enum),
+                                                          => KartenzusatzgrundDatentypen.Wald_Enum'Pos (KartenzusatzgrundDatentypen.Waldkurve_Oben_Rechts_Enum),
                                                           KartenzusatzgrundDatentypen.Waldende_Oben_Enum
-                                                          => KartenzusatzgrundDatentypen.Zusatzgrund_Wald_Enum'Pos (KartenzusatzgrundDatentypen.Waldkurve_Unten_Rechts_Enum),
+                                                          => KartenzusatzgrundDatentypen.Wald_Enum'Pos (KartenzusatzgrundDatentypen.Waldkurve_Unten_Rechts_Enum),
                                                           KartenzusatzgrundDatentypen.Wald_Enum
-                                                          => KartenzusatzgrundDatentypen.Zusatzgrund_Wald_Enum'Pos (KartenzusatzgrundDatentypen.Waldende_Links_Enum),
+                                                          => KartenzusatzgrundDatentypen.Wald_Enum'Pos (KartenzusatzgrundDatentypen.Waldende_Links_Enum),
 
                                                           -- Alle Möglichkeiten die gleich bleiben.
                                                           KartenzusatzgrundDatentypen.Wald_Waagrecht_Enum
-                                                          => KartenzusatzgrundDatentypen.Zusatzgrund_Wald_Enum'Pos (KartenzusatzgrundDatentypen.Wald_Waagrecht_Enum),
+                                                          => KartenzusatzgrundDatentypen.Wald_Enum'Pos (KartenzusatzgrundDatentypen.Wald_Waagrecht_Enum),
                                                           KartenzusatzgrundDatentypen.Waldkurve_Unten_Rechts_Enum
-                                                          => KartenzusatzgrundDatentypen.Zusatzgrund_Wald_Enum'Pos (KartenzusatzgrundDatentypen.Waldkurve_Unten_Rechts_Enum),
+                                                          => KartenzusatzgrundDatentypen.Wald_Enum'Pos (KartenzusatzgrundDatentypen.Waldkurve_Unten_Rechts_Enum),
                                                           KartenzusatzgrundDatentypen.Waldkurve_Oben_Rechts_Enum
-                                                          => KartenzusatzgrundDatentypen.Zusatzgrund_Wald_Enum'Pos (KartenzusatzgrundDatentypen.Waldkurve_Oben_Rechts_Enum),
+                                                          => KartenzusatzgrundDatentypen.Wald_Enum'Pos (KartenzusatzgrundDatentypen.Waldkurve_Oben_Rechts_Enum),
                                                           KartenzusatzgrundDatentypen.Waldende_Links_Enum
-                                                          => KartenzusatzgrundDatentypen.Zusatzgrund_Wald_Enum'Pos (KartenzusatzgrundDatentypen.Waldende_Links_Enum),
+                                                          => KartenzusatzgrundDatentypen.Wald_Enum'Pos (KartenzusatzgrundDatentypen.Waldende_Links_Enum),
                                                           KartenzusatzgrundDatentypen.Waldkreuzung_Drei_Oben_Enum
-                                                          => KartenzusatzgrundDatentypen.Zusatzgrund_Wald_Enum'Pos (KartenzusatzgrundDatentypen.Waldkreuzung_Drei_Oben_Enum),
+                                                          => KartenzusatzgrundDatentypen.Wald_Enum'Pos (KartenzusatzgrundDatentypen.Waldkreuzung_Drei_Oben_Enum),
                                                           KartenzusatzgrundDatentypen.Waldkreuzung_Drei_Unten_Enum
-                                                          => KartenzusatzgrundDatentypen.Zusatzgrund_Wald_Enum'Pos (KartenzusatzgrundDatentypen.Waldkreuzung_Drei_Unten_Enum),
+                                                          => KartenzusatzgrundDatentypen.Wald_Enum'Pos (KartenzusatzgrundDatentypen.Waldkreuzung_Drei_Unten_Enum),
                                                           KartenzusatzgrundDatentypen.Waldkreuzung_Drei_Rechts_Enum
-                                                          => KartenzusatzgrundDatentypen.Zusatzgrund_Wald_Enum'Pos (KartenzusatzgrundDatentypen.Waldkreuzung_Drei_Rechts_Enum),
+                                                          => KartenzusatzgrundDatentypen.Wald_Enum'Pos (KartenzusatzgrundDatentypen.Waldkreuzung_Drei_Rechts_Enum),
                                                           KartenzusatzgrundDatentypen.Waldkreuzung_Vier_Enum
-                                                          => KartenzusatzgrundDatentypen.Zusatzgrund_Wald_Enum'Pos (KartenzusatzgrundDatentypen.Waldkreuzung_Vier_Enum)
+                                                          => KartenzusatzgrundDatentypen.Wald_Enum'Pos (KartenzusatzgrundDatentypen.Waldkreuzung_Vier_Enum)
                                                          );
 
    ZusatzgrundRechts : constant ZusatzgrundSeitenArray := (
                                                            -- Alle Möglichkeiten die sich ändern.
                                                            KartenzusatzgrundDatentypen.Wald_Senkrecht_Enum
-                                                           => KartenzusatzgrundDatentypen.Zusatzgrund_Wald_Enum'Pos (KartenzusatzgrundDatentypen.Waldkreuzung_Drei_Links_Enum),
+                                                           => KartenzusatzgrundDatentypen.Wald_Enum'Pos (KartenzusatzgrundDatentypen.Waldkreuzung_Drei_Links_Enum),
                                                            KartenzusatzgrundDatentypen.Waldkurve_Unten_Rechts_Enum
-                                                           => KartenzusatzgrundDatentypen.Zusatzgrund_Wald_Enum'Pos (KartenzusatzgrundDatentypen.Waldkreuzung_Drei_Unten_Enum),
+                                                           => KartenzusatzgrundDatentypen.Wald_Enum'Pos (KartenzusatzgrundDatentypen.Waldkreuzung_Drei_Unten_Enum),
                                                            KartenzusatzgrundDatentypen.Waldkurve_Oben_Rechts_Enum
-                                                           => KartenzusatzgrundDatentypen.Zusatzgrund_Wald_Enum'Pos (KartenzusatzgrundDatentypen.Waldkreuzung_Drei_Oben_Enum),
+                                                           => KartenzusatzgrundDatentypen.Wald_Enum'Pos (KartenzusatzgrundDatentypen.Waldkreuzung_Drei_Oben_Enum),
                                                            KartenzusatzgrundDatentypen.Waldkreuzung_Drei_Rechts_Enum
-                                                           => KartenzusatzgrundDatentypen.Zusatzgrund_Wald_Enum'Pos (KartenzusatzgrundDatentypen.Waldkreuzung_Vier_Enum),
+                                                           => KartenzusatzgrundDatentypen.Wald_Enum'Pos (KartenzusatzgrundDatentypen.Waldkreuzung_Vier_Enum),
                                                            KartenzusatzgrundDatentypen.Waldende_Links_Enum
-                                                           => KartenzusatzgrundDatentypen.Zusatzgrund_Wald_Enum'Pos (KartenzusatzgrundDatentypen.Wald_Waagrecht_Enum),
+                                                           => KartenzusatzgrundDatentypen.Wald_Enum'Pos (KartenzusatzgrundDatentypen.Wald_Waagrecht_Enum),
                                                            KartenzusatzgrundDatentypen.Waldende_Unten_Enum
-                                                           => KartenzusatzgrundDatentypen.Zusatzgrund_Wald_Enum'Pos (KartenzusatzgrundDatentypen.Waldkurve_Oben_Links_Enum),
+                                                           => KartenzusatzgrundDatentypen.Wald_Enum'Pos (KartenzusatzgrundDatentypen.Waldkurve_Oben_Links_Enum),
                                                            KartenzusatzgrundDatentypen.Waldende_Oben_Enum
-                                                           => KartenzusatzgrundDatentypen.Zusatzgrund_Wald_Enum'Pos (KartenzusatzgrundDatentypen.Waldkurve_Unten_Links_Enum),
+                                                           => KartenzusatzgrundDatentypen.Wald_Enum'Pos (KartenzusatzgrundDatentypen.Waldkurve_Unten_Links_Enum),
                                                            KartenzusatzgrundDatentypen.Wald_Enum
-                                                           => KartenzusatzgrundDatentypen.Zusatzgrund_Wald_Enum'Pos (KartenzusatzgrundDatentypen.Waldende_Rechts_Enum),
+                                                           => KartenzusatzgrundDatentypen.Wald_Enum'Pos (KartenzusatzgrundDatentypen.Waldende_Rechts_Enum),
 
                                                            -- Alle Möglichkeiten die gleich bleiben.
                                                            KartenzusatzgrundDatentypen.Wald_Waagrecht_Enum
-                                                           => KartenzusatzgrundDatentypen.Zusatzgrund_Wald_Enum'Pos (KartenzusatzgrundDatentypen.Wald_Waagrecht_Enum),
+                                                           => KartenzusatzgrundDatentypen.Wald_Enum'Pos (KartenzusatzgrundDatentypen.Wald_Waagrecht_Enum),
                                                            KartenzusatzgrundDatentypen.Waldkurve_Unten_Links_Enum
-                                                           => KartenzusatzgrundDatentypen.Zusatzgrund_Wald_Enum'Pos (KartenzusatzgrundDatentypen.Waldkurve_Unten_Links_Enum),
+                                                           => KartenzusatzgrundDatentypen.Wald_Enum'Pos (KartenzusatzgrundDatentypen.Waldkurve_Unten_Links_Enum),
                                                            KartenzusatzgrundDatentypen.Waldkreuzung_Drei_Links_Enum
-                                                           => KartenzusatzgrundDatentypen.Zusatzgrund_Wald_Enum'Pos (KartenzusatzgrundDatentypen.Waldkreuzung_Drei_Links_Enum),
+                                                           => KartenzusatzgrundDatentypen.Wald_Enum'Pos (KartenzusatzgrundDatentypen.Waldkreuzung_Drei_Links_Enum),
                                                            KartenzusatzgrundDatentypen.Waldende_Rechts_Enum
-                                                           => KartenzusatzgrundDatentypen.Zusatzgrund_Wald_Enum'Pos (KartenzusatzgrundDatentypen.Waldende_Rechts_Enum),
+                                                           => KartenzusatzgrundDatentypen.Wald_Enum'Pos (KartenzusatzgrundDatentypen.Waldende_Rechts_Enum),
                                                            KartenzusatzgrundDatentypen.Waldkurve_Oben_Links_Enum
-                                                           => KartenzusatzgrundDatentypen.Zusatzgrund_Wald_Enum'Pos (KartenzusatzgrundDatentypen.Waldkurve_Oben_Links_Enum),
+                                                           => KartenzusatzgrundDatentypen.Wald_Enum'Pos (KartenzusatzgrundDatentypen.Waldkurve_Oben_Links_Enum),
                                                            KartenzusatzgrundDatentypen.Waldkreuzung_Drei_Oben_Enum
-                                                           => KartenzusatzgrundDatentypen.Zusatzgrund_Wald_Enum'Pos (KartenzusatzgrundDatentypen.Waldkreuzung_Drei_Oben_Enum),
+                                                           => KartenzusatzgrundDatentypen.Wald_Enum'Pos (KartenzusatzgrundDatentypen.Waldkreuzung_Drei_Oben_Enum),
                                                            KartenzusatzgrundDatentypen.Waldkreuzung_Drei_Unten_Enum
-                                                           => KartenzusatzgrundDatentypen.Zusatzgrund_Wald_Enum'Pos (KartenzusatzgrundDatentypen.Waldkreuzung_Drei_Unten_Enum),
+                                                           => KartenzusatzgrundDatentypen.Wald_Enum'Pos (KartenzusatzgrundDatentypen.Waldkreuzung_Drei_Unten_Enum),
                                                            KartenzusatzgrundDatentypen.Waldkreuzung_Vier_Enum
-                                                           => KartenzusatzgrundDatentypen.Zusatzgrund_Wald_Enum'Pos (KartenzusatzgrundDatentypen.Waldkreuzung_Vier_Enum)
+                                                           => KartenzusatzgrundDatentypen.Wald_Enum'Pos (KartenzusatzgrundDatentypen.Waldkreuzung_Vier_Enum)
                                                           );
 
    ZusatzgrundOben : constant ZusatzgrundSeitenArray := (
                                                          -- Alle Möglichkeiten die sich ändern.
                                                          KartenzusatzgrundDatentypen.Wald_Waagrecht_Enum
-                                                         => KartenzusatzgrundDatentypen.Zusatzgrund_Wald_Enum'Pos (KartenzusatzgrundDatentypen.Waldkreuzung_Drei_Unten_Enum),
+                                                         => KartenzusatzgrundDatentypen.Wald_Enum'Pos (KartenzusatzgrundDatentypen.Waldkreuzung_Drei_Unten_Enum),
                                                          KartenzusatzgrundDatentypen.Waldkurve_Oben_Rechts_Enum
-                                                         => KartenzusatzgrundDatentypen.Zusatzgrund_Wald_Enum'Pos (KartenzusatzgrundDatentypen.Waldkreuzung_Drei_Rechts_Enum),
+                                                         => KartenzusatzgrundDatentypen.Wald_Enum'Pos (KartenzusatzgrundDatentypen.Waldkreuzung_Drei_Rechts_Enum),
                                                          KartenzusatzgrundDatentypen.Waldkurve_Oben_Links_Enum
-                                                         => KartenzusatzgrundDatentypen.Zusatzgrund_Wald_Enum'Pos (KartenzusatzgrundDatentypen.Waldkreuzung_Drei_Links_Enum),
+                                                         => KartenzusatzgrundDatentypen.Wald_Enum'Pos (KartenzusatzgrundDatentypen.Waldkreuzung_Drei_Links_Enum),
                                                          KartenzusatzgrundDatentypen.Waldkreuzung_Drei_Oben_Enum
-                                                         => KartenzusatzgrundDatentypen.Zusatzgrund_Wald_Enum'Pos (KartenzusatzgrundDatentypen.Waldkreuzung_Vier_Enum),
+                                                         => KartenzusatzgrundDatentypen.Wald_Enum'Pos (KartenzusatzgrundDatentypen.Waldkreuzung_Vier_Enum),
                                                          KartenzusatzgrundDatentypen.Waldende_Links_Enum
-                                                         => KartenzusatzgrundDatentypen.Zusatzgrund_Wald_Enum'Pos (KartenzusatzgrundDatentypen.Waldkurve_Unten_Rechts_Enum),
+                                                         => KartenzusatzgrundDatentypen.Wald_Enum'Pos (KartenzusatzgrundDatentypen.Waldkurve_Unten_Rechts_Enum),
                                                          KartenzusatzgrundDatentypen.Waldende_Rechts_Enum
-                                                         => KartenzusatzgrundDatentypen.Zusatzgrund_Wald_Enum'Pos (KartenzusatzgrundDatentypen.Waldkurve_Unten_Links_Enum),
+                                                         => KartenzusatzgrundDatentypen.Wald_Enum'Pos (KartenzusatzgrundDatentypen.Waldkurve_Unten_Links_Enum),
                                                          KartenzusatzgrundDatentypen.Waldende_Unten_Enum
-                                                         => KartenzusatzgrundDatentypen.Zusatzgrund_Wald_Enum'Pos (KartenzusatzgrundDatentypen.Wald_Senkrecht_Enum),
+                                                         => KartenzusatzgrundDatentypen.Wald_Enum'Pos (KartenzusatzgrundDatentypen.Wald_Senkrecht_Enum),
                                                          KartenzusatzgrundDatentypen.Wald_Enum
-                                                         => KartenzusatzgrundDatentypen.Zusatzgrund_Wald_Enum'Pos (KartenzusatzgrundDatentypen.Waldende_Oben_Enum),
+                                                         => KartenzusatzgrundDatentypen.Wald_Enum'Pos (KartenzusatzgrundDatentypen.Waldende_Oben_Enum),
 
                                                          -- Alle Möglichkeiten die gleich bleiben.
                                                          KartenzusatzgrundDatentypen.Wald_Senkrecht_Enum
-                                                         => KartenzusatzgrundDatentypen.Zusatzgrund_Wald_Enum'Pos (KartenzusatzgrundDatentypen.Wald_Senkrecht_Enum),
+                                                         => KartenzusatzgrundDatentypen.Wald_Enum'Pos (KartenzusatzgrundDatentypen.Wald_Senkrecht_Enum),
                                                          KartenzusatzgrundDatentypen.Waldkurve_Unten_Rechts_Enum
-                                                         => KartenzusatzgrundDatentypen.Zusatzgrund_Wald_Enum'Pos (KartenzusatzgrundDatentypen.Waldkurve_Unten_Rechts_Enum),
+                                                         => KartenzusatzgrundDatentypen.Wald_Enum'Pos (KartenzusatzgrundDatentypen.Waldkurve_Unten_Rechts_Enum),
                                                          KartenzusatzgrundDatentypen.Waldkurve_Unten_Links_Enum
-                                                         => KartenzusatzgrundDatentypen.Zusatzgrund_Wald_Enum'Pos (KartenzusatzgrundDatentypen.Waldkurve_Unten_Links_Enum),
+                                                         => KartenzusatzgrundDatentypen.Wald_Enum'Pos (KartenzusatzgrundDatentypen.Waldkurve_Unten_Links_Enum),
                                                          KartenzusatzgrundDatentypen.Waldkreuzung_Drei_Unten_Enum
-                                                         => KartenzusatzgrundDatentypen.Zusatzgrund_Wald_Enum'Pos (KartenzusatzgrundDatentypen.Waldkreuzung_Drei_Unten_Enum),
+                                                         => KartenzusatzgrundDatentypen.Wald_Enum'Pos (KartenzusatzgrundDatentypen.Waldkreuzung_Drei_Unten_Enum),
                                                          KartenzusatzgrundDatentypen.Waldkreuzung_Drei_Rechts_Enum
-                                                         => KartenzusatzgrundDatentypen.Zusatzgrund_Wald_Enum'Pos (KartenzusatzgrundDatentypen.Waldkreuzung_Drei_Rechts_Enum),
+                                                         => KartenzusatzgrundDatentypen.Wald_Enum'Pos (KartenzusatzgrundDatentypen.Waldkreuzung_Drei_Rechts_Enum),
                                                          KartenzusatzgrundDatentypen.Waldkreuzung_Drei_Links_Enum
-                                                         => KartenzusatzgrundDatentypen.Zusatzgrund_Wald_Enum'Pos (KartenzusatzgrundDatentypen.Waldkreuzung_Drei_Links_Enum),
+                                                         => KartenzusatzgrundDatentypen.Wald_Enum'Pos (KartenzusatzgrundDatentypen.Waldkreuzung_Drei_Links_Enum),
                                                          KartenzusatzgrundDatentypen.Waldende_Oben_Enum
-                                                         => KartenzusatzgrundDatentypen.Zusatzgrund_Wald_Enum'Pos (KartenzusatzgrundDatentypen.Waldende_Oben_Enum),
+                                                         => KartenzusatzgrundDatentypen.Wald_Enum'Pos (KartenzusatzgrundDatentypen.Waldende_Oben_Enum),
                                                          KartenzusatzgrundDatentypen.Waldkreuzung_Vier_Enum
-                                                         => KartenzusatzgrundDatentypen.Zusatzgrund_Wald_Enum'Pos (KartenzusatzgrundDatentypen.Waldkreuzung_Vier_Enum)
+                                                         => KartenzusatzgrundDatentypen.Wald_Enum'Pos (KartenzusatzgrundDatentypen.Waldkreuzung_Vier_Enum)
                                                         );
 
    ZusatzgrundUnten : constant ZusatzgrundSeitenArray := (
                                                           -- Alle Möglichkeiten die sich ändern.
                                                           KartenzusatzgrundDatentypen.Wald_Waagrecht_Enum
-                                                          => KartenzusatzgrundDatentypen.Zusatzgrund_Wald_Enum'Pos (KartenzusatzgrundDatentypen.Waldkreuzung_Drei_Oben_Enum),
+                                                          => KartenzusatzgrundDatentypen.Wald_Enum'Pos (KartenzusatzgrundDatentypen.Waldkreuzung_Drei_Oben_Enum),
                                                           KartenzusatzgrundDatentypen.Waldkurve_Unten_Rechts_Enum
-                                                          => KartenzusatzgrundDatentypen.Zusatzgrund_Wald_Enum'Pos (KartenzusatzgrundDatentypen.Waldkreuzung_Drei_Rechts_Enum),
+                                                          => KartenzusatzgrundDatentypen.Wald_Enum'Pos (KartenzusatzgrundDatentypen.Waldkreuzung_Drei_Rechts_Enum),
                                                           KartenzusatzgrundDatentypen.Waldkurve_Unten_Links_Enum
-                                                          => KartenzusatzgrundDatentypen.Zusatzgrund_Wald_Enum'Pos (KartenzusatzgrundDatentypen.Waldkreuzung_Drei_Links_Enum),
+                                                          => KartenzusatzgrundDatentypen.Wald_Enum'Pos (KartenzusatzgrundDatentypen.Waldkreuzung_Drei_Links_Enum),
                                                           KartenzusatzgrundDatentypen.Waldkreuzung_Drei_Unten_Enum
-                                                          => KartenzusatzgrundDatentypen.Zusatzgrund_Wald_Enum'Pos (KartenzusatzgrundDatentypen.Waldkreuzung_Vier_Enum),
+                                                          => KartenzusatzgrundDatentypen.Wald_Enum'Pos (KartenzusatzgrundDatentypen.Waldkreuzung_Vier_Enum),
                                                           KartenzusatzgrundDatentypen.Waldende_Links_Enum
-                                                          => KartenzusatzgrundDatentypen.Zusatzgrund_Wald_Enum'Pos (KartenzusatzgrundDatentypen.Waldkurve_Oben_Rechts_Enum),
+                                                          => KartenzusatzgrundDatentypen.Wald_Enum'Pos (KartenzusatzgrundDatentypen.Waldkurve_Oben_Rechts_Enum),
                                                           KartenzusatzgrundDatentypen.Waldende_Rechts_Enum
-                                                          => KartenzusatzgrundDatentypen.Zusatzgrund_Wald_Enum'Pos (KartenzusatzgrundDatentypen.Waldkurve_Oben_Links_Enum),
+                                                          => KartenzusatzgrundDatentypen.Wald_Enum'Pos (KartenzusatzgrundDatentypen.Waldkurve_Oben_Links_Enum),
                                                           KartenzusatzgrundDatentypen.Waldende_Oben_Enum
-                                                          => KartenzusatzgrundDatentypen.Zusatzgrund_Wald_Enum'Pos (KartenzusatzgrundDatentypen.Wald_Senkrecht_Enum),
+                                                          => KartenzusatzgrundDatentypen.Wald_Enum'Pos (KartenzusatzgrundDatentypen.Wald_Senkrecht_Enum),
                                                           KartenzusatzgrundDatentypen.Wald_Enum
-                                                          => KartenzusatzgrundDatentypen.Zusatzgrund_Wald_Enum'Pos (KartenzusatzgrundDatentypen.Waldende_Unten_Enum),
+                                                          => KartenzusatzgrundDatentypen.Wald_Enum'Pos (KartenzusatzgrundDatentypen.Waldende_Unten_Enum),
 
                                                           -- Alle Möglichkeiten die gleich bleiben.
                                                           KartenzusatzgrundDatentypen.Wald_Senkrecht_Enum
-                                                          => KartenzusatzgrundDatentypen.Zusatzgrund_Wald_Enum'Pos (KartenzusatzgrundDatentypen.Wald_Senkrecht_Enum),
+                                                          => KartenzusatzgrundDatentypen.Wald_Enum'Pos (KartenzusatzgrundDatentypen.Wald_Senkrecht_Enum),
                                                           KartenzusatzgrundDatentypen.Waldkurve_Oben_Rechts_Enum
-                                                          => KartenzusatzgrundDatentypen.Zusatzgrund_Wald_Enum'Pos (KartenzusatzgrundDatentypen.Waldkurve_Oben_Rechts_Enum),
+                                                          => KartenzusatzgrundDatentypen.Wald_Enum'Pos (KartenzusatzgrundDatentypen.Waldkurve_Oben_Rechts_Enum),
                                                           KartenzusatzgrundDatentypen.Waldkurve_Oben_Links_Enum
-                                                          => KartenzusatzgrundDatentypen.Zusatzgrund_Wald_Enum'Pos (KartenzusatzgrundDatentypen.Waldkurve_Oben_Links_Enum),
+                                                          => KartenzusatzgrundDatentypen.Wald_Enum'Pos (KartenzusatzgrundDatentypen.Waldkurve_Oben_Links_Enum),
                                                           KartenzusatzgrundDatentypen.Waldkreuzung_Drei_Oben_Enum
-                                                          => KartenzusatzgrundDatentypen.Zusatzgrund_Wald_Enum'Pos (KartenzusatzgrundDatentypen.Waldkreuzung_Drei_Oben_Enum),
+                                                          => KartenzusatzgrundDatentypen.Wald_Enum'Pos (KartenzusatzgrundDatentypen.Waldkreuzung_Drei_Oben_Enum),
                                                           KartenzusatzgrundDatentypen.Waldkreuzung_Drei_Rechts_Enum
-                                                          => KartenzusatzgrundDatentypen.Zusatzgrund_Wald_Enum'Pos (KartenzusatzgrundDatentypen.Waldkreuzung_Drei_Rechts_Enum),
+                                                          => KartenzusatzgrundDatentypen.Wald_Enum'Pos (KartenzusatzgrundDatentypen.Waldkreuzung_Drei_Rechts_Enum),
                                                           KartenzusatzgrundDatentypen.Waldkreuzung_Drei_Links_Enum
-                                                          => KartenzusatzgrundDatentypen.Zusatzgrund_Wald_Enum'Pos (KartenzusatzgrundDatentypen.Waldkreuzung_Drei_Links_Enum),
+                                                          => KartenzusatzgrundDatentypen.Wald_Enum'Pos (KartenzusatzgrundDatentypen.Waldkreuzung_Drei_Links_Enum),
                                                           KartenzusatzgrundDatentypen.Waldende_Unten_Enum
-                                                          => KartenzusatzgrundDatentypen.Zusatzgrund_Wald_Enum'Pos (KartenzusatzgrundDatentypen.Waldende_Unten_Enum),
+                                                          => KartenzusatzgrundDatentypen.Wald_Enum'Pos (KartenzusatzgrundDatentypen.Waldende_Unten_Enum),
                                                           KartenzusatzgrundDatentypen.Waldkreuzung_Vier_Enum
-                                                          => KartenzusatzgrundDatentypen.Zusatzgrund_Wald_Enum'Pos (KartenzusatzgrundDatentypen.Waldkreuzung_Vier_Enum)
+                                                          => KartenzusatzgrundDatentypen.Wald_Enum'Pos (KartenzusatzgrundDatentypen.Waldkreuzung_Vier_Enum)
                                                          );
 
 
@@ -248,7 +248,7 @@ private
 
       procedure ErweitertePlatzierung
         (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
-         ZusatzgrundExtern : in KartenzusatzgrundDatentypen.Zusatzgrund_Vorhanden_Enum)
+         ZusatzgrundExtern : in KartenzusatzgrundDatentypen.Zusatzgrundart_Vorhanden_Enum)
         with
           Pre => (Contracts.Koordinatenprüfung (KoordinatenExtern => KoordinatenExtern) = True);
 

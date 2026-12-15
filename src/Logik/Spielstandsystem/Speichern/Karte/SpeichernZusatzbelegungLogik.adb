@@ -6,6 +6,7 @@ with UmwandlungssystemHTSEB;
 with KartenRecordKonstanten;
 with StadtKonstanten;
 with KartenerweiterungenDatentypen;
+with KartenzusatzgrundDatentypen;
 
 with LeseWeltkarte;
 
@@ -14,7 +15,7 @@ package body SpeichernZusatzbelegungLogik is
    procedure Leersetzung
    is begin
       
-      Zusatzgrund := (others => KartenzusatzgrundDatentypen.Leer_Zusatzgrund_Enum);
+      Zusatzgrund := (others => KartenRecordKonstanten.LeerZusatzgrund);
       Feldeffekte := (others => KartenRecordKonstanten.LeerEffekte);
       Fluss := (others => KartenRecordKonstanten.LeerFluss);
       Weg := (others => KartenRecordKonstanten.LeerWeg);
@@ -30,7 +31,7 @@ package body SpeichernZusatzbelegungLogik is
       FelderanzahlExtern : in Positive)
    is begin
       
-      Zusatzgrund (FelderanzahlExtern) := LeseWeltkarte.Zusatzgrund (KoordinatenExtern => KoordinatenExtern);
+      Zusatzgrund (FelderanzahlExtern) := LeseWeltkarte.Gesamtzusatzgrund (KoordinatenExtern => KoordinatenExtern);
       Fluss (FelderanzahlExtern) := LeseWeltkarte.Gesamtfluss (KoordinatenExtern => KoordinatenExtern);
       Weg (FelderanzahlExtern) := LeseWeltkarte.Gesamtweg (KoordinatenExtern => KoordinatenExtern);
       Verbesserung (FelderanzahlExtern) := LeseWeltkarte.Verbesserung (KoordinatenExtern => KoordinatenExtern);
@@ -112,9 +113,9 @@ package body SpeichernZusatzbelegungLogik is
       for ZusatzgrundSchleifenwert in ZusatzgrundExtern'Range loop
          
          case
-           ZusatzgrundExtern (ZusatzgrundSchleifenwert)
+           ZusatzgrundExtern (ZusatzgrundSchleifenwert).Zusatzgrundart
          is
-            when KartenzusatzgrundDatentypen.Leer_Zusatzgrund_Enum =>
+            when KartenzusatzgrundDatentypen.Leer_Zusatzgrundart_Enum =>
                null;
                
             when others =>
@@ -142,14 +143,14 @@ package body SpeichernZusatzbelegungLogik is
       for ZusatzgrundSpeichernSchleifenwert in reverse ZusatzgrundExtern'Range loop
          
          case
-           ZusatzgrundExtern (ZusatzgrundSpeichernSchleifenwert)
+           ZusatzgrundExtern (ZusatzgrundSpeichernSchleifenwert).Zusatzgrundart
          is
-            when KartenzusatzgrundDatentypen.Leer_Zusatzgrund_Enum =>
+            when KartenzusatzgrundDatentypen.Leer_Zusatzgrundart_Enum =>
                null;
                
             when others =>
-               KartenzusatzgrundDatentypen.Zusatzgrund_Vorhanden_Enum'Write (Stream (File => DateiSpeichernExtern),
-                                                                             ZusatzgrundExtern (ZusatzgrundSpeichernSchleifenwert));
+               KartenRecords.ZusatzgrundRecord'Write (Stream (File => DateiSpeichernExtern),
+                                                      ZusatzgrundExtern (ZusatzgrundSpeichernSchleifenwert));
          end case;
          
       end loop ZusatzgrundSpeichernSchleife;

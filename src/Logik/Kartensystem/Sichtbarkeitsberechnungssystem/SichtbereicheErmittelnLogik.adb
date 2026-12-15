@@ -15,7 +15,7 @@ package body SichtbereicheErmittelnLogik is
    is
       use type KartenDatentypen.EbeneBasis;
       use type KartenbasisgrundDatentypen.Basisgrund_Enum;
-      use type KartenzusatzgrundDatentypen.Zusatzgrund_Enum;
+      use type KartenzusatzgrundDatentypen.Zusatzgrundart_Enum;
    begin
       
       KoordinatenEinheit := LeseEinheitenGebaut.Koordinaten (EinheitSpeziesNummerExtern => EinheitSpeziesNummerExtern);
@@ -74,7 +74,7 @@ package body SichtbereicheErmittelnLogik is
       use type KartenDatentypen.SenkrechteBasis;
       use type KartenDatentypen.WaagerechteBasis;
       use type KartenbasisgrundDatentypen.Basisgrund_Enum;
-      use type KartenzusatzgrundDatentypen.Zusatzgrund_Enum;
+      use type KartenzusatzgrundDatentypen.Zusatzgrundart_Enum;
    begin
       
       KartenBlockadeWert := KartenkoordinatenberechnungssystemLogik.Koordinatenberechnung (KoordinatenExtern => KoordinatenExtern,

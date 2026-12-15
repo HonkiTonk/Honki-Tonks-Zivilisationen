@@ -164,15 +164,6 @@ package KartenRecords is
    for SichtbarkeitArray'Alignment use 1;
    
    
-   
-   type KartengrundRecord is record
-      
-      Basisgrund : KartenbasisgrundDatentypen.Basisgrund_Enum;
-      Zusatzgrund : KartenzusatzgrundDatentypen.Zusatzgrund_Enum;
-      
-   end record;
-   
-   
       
    type ImmerVorhandenRecord is record
       
@@ -343,6 +334,25 @@ package KartenRecords is
       Flussart : KartenerweiterungenDatentypen.Flussart_Enum;
       
       Ausrichtung : KartenerweiterungenDatentypen.Ausrichtung_Enum;
+      
+   end record;
+   
+   
+   
+   type ZusatzgrundRecord is record
+      
+      Zusatzgrundart : KartenzusatzgrundDatentypen.Zusatzgrundart_Enum;
+      
+      Ausrichtung : KartenerweiterungenDatentypen.Ausrichtung_Enum;
+      
+   end record;
+   
+   
+   
+   type KartengrundRecord is record
+      
+      Basisgrund : KartenbasisgrundDatentypen.Basisgrund_Enum;
+      Zusatzgrund : ZusatzgrundRecord;
       
    end record;
    

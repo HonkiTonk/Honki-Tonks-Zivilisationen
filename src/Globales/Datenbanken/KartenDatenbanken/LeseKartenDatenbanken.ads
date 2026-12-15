@@ -28,7 +28,7 @@ package LeseKartenDatenbanken is
               );
    
    function BewertungZusatzgrund
-     (GrundExtern : in KartenzusatzgrundDatentypen.Zusatzgrund_Enum;
+     (GrundExtern : in KartenzusatzgrundDatentypen.Zusatzgrundart_Enum;
       SpeziesExtern : in SpeziesDatentypen.Spezies_Vorhanden_Enum)
       return ZufallsgeneratorenDatentypenHTSEB.Bewertung_Enum
      with
@@ -46,7 +46,7 @@ package LeseKartenDatenbanken is
               );
      
    function BewegungZusatzgrund
-     (GrundExtern : in KartenzusatzgrundDatentypen.Zusatzgrund_Enum;
+     (GrundExtern : in KartenzusatzgrundDatentypen.Zusatzgrundart_Enum;
       SpeziesExtern : in SpeziesDatentypen.Spezies_Vorhanden_Enum)
       return EinheitenDatentypen.BewegungspunkteVorhanden
      with
@@ -83,7 +83,7 @@ package LeseKartenDatenbanken is
               );
    
    function ProduktionZusatzgrund
-     (GrundExtern : in KartenzusatzgrundDatentypen.Zusatzgrund_Enum;
+     (GrundExtern : in KartenzusatzgrundDatentypen.Zusatzgrundart_Enum;
       SpeziesExtern : in SpeziesDatentypen.Spezies_Vorhanden_Enum;
       ProduktionsartExtern : in ProduktionDatentypen.Produktion_Enum)
       return ProduktionDatentypen.Einzelproduktion
@@ -123,7 +123,7 @@ package LeseKartenDatenbanken is
               );
    
    function KampfZusatzgrund
-     (GrundExtern : in KartenzusatzgrundDatentypen.Zusatzgrund_Enum;
+     (GrundExtern : in KartenzusatzgrundDatentypen.Zusatzgrundart_Enum;
       SpeziesExtern : in SpeziesDatentypen.Spezies_Vorhanden_Enum;
       KampfartExtern : in KampfDatentypen.Kampf_Enum)
       return KampfDatentypen.Kampfbonus

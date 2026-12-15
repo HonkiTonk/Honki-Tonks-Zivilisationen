@@ -28,22 +28,41 @@ package body LeseWeltkarte is
    
    
    
-   function Zusatzgrund
+   function Zusatzgrundart
      (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
-      return KartenzusatzgrundDatentypen.Zusatzgrund_Enum
+      return KartenzusatzgrundDatentypen.Zusatzgrundart_Enum
    is begin
       
       case
         KoordinatenExtern.Ebene
       is
          when KartenKonstanten.LeerEbene =>
-            return KartenzusatzgrundDatentypen.Leer_Zusatzgrund_Enum;
+            return KartenzusatzgrundDatentypen.Leer_Zusatzgrundart_Enum;
+            
+         when others =>
+            return Weltkarte.Karte (KoordinatenExtern.Ebene, KoordinatenExtern.Senkrechte, KoordinatenExtern.Waagerechte).Zusatzgrund.Zusatzgrundart;
+      end case;
+      
+   end Zusatzgrundart;
+   
+   
+   
+   function Gesamtzusatzgrund
+     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+      return KartenRecords.ZusatzgrundRecord
+   is begin
+      
+      case
+        KoordinatenExtern.Ebene
+      is
+         when KartenKonstanten.LeerEbene =>
+            return KartenRecordKonstanten.LeerZusatzgrund;
             
          when others =>
             return Weltkarte.Karte (KoordinatenExtern.Ebene, KoordinatenExtern.Senkrechte, KoordinatenExtern.Waagerechte).Zusatzgrund;
       end case;
       
-   end Zusatzgrund;
+   end Gesamtzusatzgrund;
    
    
    
@@ -56,10 +75,10 @@ package body LeseWeltkarte is
         KoordinatenExtern.Ebene
       is
          when KartenKonstanten.LeerEbene =>
-            return (KartenbasisgrundDatentypen.Leer_Basisgrund_Enum, KartenzusatzgrundDatentypen.Leer_Zusatzgrund_Enum);
+            return (KartenbasisgrundDatentypen.Leer_Basisgrund_Enum, KartenRecordKonstanten.LeerZusatzgrund);
             
          when others =>
-            return (Basisgrund (KoordinatenExtern => KoordinatenExtern), Zusatzgrund (KoordinatenExtern => KoordinatenExtern));
+            return (Basisgrund (KoordinatenExtern => KoordinatenExtern), Gesamtzusatzgrund (KoordinatenExtern => KoordinatenExtern));
       end case;
       
    end Gesamtgrund;
@@ -350,7 +369,7 @@ package body LeseWeltkarte is
       is
          when KartenKonstanten.LeerEbene =>
             MeldungssystemHTSEB.Logik (MeldungExtern => "LeseWeltkarte.BelegterGrund: " & FehlermeldungssystemZusatzinformationen.Koordinaten (KoordinatenExtern => KoordinatenExtern)
-                                        & "Spezies: " & SpeziesExtern'Wide_Wide_Image);
+                                       & "Spezies: " & SpeziesExtern'Wide_Wide_Image);
             return False;
             
          when others =>
@@ -401,8 +420,8 @@ package body LeseWeltkarte is
           Weltkarte.Karte (KoordinatenExtern.Ebene, KoordinatenExtern.Senkrechte, KoordinatenExtern.Waagerechte).Stadtbelegung.Nummer = StadtKonstanten.LeerNummer
       then
          MeldungssystemHTSEB.Logik (MeldungExtern => "LeseWeltkarte.UnbelegterGrund: Werte ungültig: Spezies: "
-                                     & Weltkarte.Karte (KoordinatenExtern.Ebene, KoordinatenExtern.Senkrechte, KoordinatenExtern.Waagerechte).Stadtbelegung.Spezies'Wide_Wide_Image & " Nummer: "
-                                     & Weltkarte.Karte (KoordinatenExtern.Ebene, KoordinatenExtern.Senkrechte, KoordinatenExtern.Waagerechte).Stadtbelegung.Nummer'Wide_Wide_Image);
+                                    & Weltkarte.Karte (KoordinatenExtern.Ebene, KoordinatenExtern.Senkrechte, KoordinatenExtern.Waagerechte).Stadtbelegung.Spezies'Wide_Wide_Image & " Nummer: "
+                                    & Weltkarte.Karte (KoordinatenExtern.Ebene, KoordinatenExtern.Senkrechte, KoordinatenExtern.Waagerechte).Stadtbelegung.Nummer'Wide_Wide_Image);
          return True;
          
       else

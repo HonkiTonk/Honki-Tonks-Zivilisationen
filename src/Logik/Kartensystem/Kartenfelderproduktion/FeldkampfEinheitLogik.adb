@@ -35,7 +35,7 @@ package body FeldkampfEinheitLogik is
             
             Gesamtwert (TaskExtern)
               := Kampfgrenzen.KampfwertKampfbonus (KampfwertExtern  => Gesamtwert (TaskExtern),
-                                                   KampfbonusExtern => LeseKartenDatenbanken.KampfZusatzgrund (GrundExtern    => LeseWeltkarte.Zusatzgrund (KoordinatenExtern => KoordinatenExtern),
+                                                   KampfbonusExtern => LeseKartenDatenbanken.KampfZusatzgrund (GrundExtern    => LeseWeltkarte.Zusatzgrundart (KoordinatenExtern => KoordinatenExtern),
                                                                                                                SpeziesExtern  => SpeziesExtern,
                                                                                                                KampfartExtern => KampfartExtern));
             

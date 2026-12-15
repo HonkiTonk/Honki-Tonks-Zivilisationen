@@ -45,7 +45,7 @@ private
    EbeneEnde : KartenDatentypen.EbeneVorhanden;
 
    Basisgrund : KartenbasisgrundDatentypen.Basisgrund_Vorhanden_Enum;
-   Zusatzgrund : KartenzusatzgrundDatentypen.Zusatzgrund_Vorhanden_Enum;
+   Zusatzgrund : KartenzusatzgrundDatentypen.Zusatzgrundart_Vorhanden_Enum;
 
    FremdeStadt : StadtRecords.SpeziesStadtnummerRecord;
 

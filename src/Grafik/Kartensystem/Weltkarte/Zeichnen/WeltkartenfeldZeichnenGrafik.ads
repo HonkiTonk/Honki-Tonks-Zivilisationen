@@ -4,7 +4,6 @@ with Sf;
 with KartenRecords;
 with KartenDatentypen;
 
-private with KartenzusatzgrundDatentypen;
 private with KartenArrays;
 
 with LeseWeltkarteneinstellungen;
@@ -116,7 +115,7 @@ package WeltkartenfeldZeichnenGrafik is
    
 private
    
-   Zusatzgrund : KartenzusatzgrundDatentypen.Zusatzgrund_Enum;
+   Zusatzgrund : KartenRecords.ZusatzgrundRecord;
          
    KartenfeldFluss : KartenRecords.FlussRecord;
    

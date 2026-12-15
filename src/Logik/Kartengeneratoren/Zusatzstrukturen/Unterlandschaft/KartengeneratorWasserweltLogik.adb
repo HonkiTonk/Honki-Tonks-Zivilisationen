@@ -30,7 +30,7 @@ package body KartengeneratorWasserweltLogik is
       case
         Zusatzgrund
       is
-         when KartenzusatzgrundDatentypen.Zusatzgrund_Unterfläche_Enum'Range =>
+         when KartenzusatzgrundDatentypen.Zusatzgrundart_Unterfläche_Enum'Range =>
             Zusatzgrundplatzierungssystem.Zusatzgrundplatzierung (KoordinatenExtern => (KoordinatenExtern.Ebene, KoordinatenExtern.Senkrechte, KoordinatenExtern.Waagerechte),
                                                                   ZusatzgrundExtern => Zusatzgrund);
             
@@ -44,7 +44,7 @@ package body KartengeneratorWasserweltLogik is
    
    function Wasserbestimmung
      (TemperaturExtern : in KartenartDatentypen.Kartentemperatur_Enum)
-     return KartenzusatzgrundDatentypen.Zusatzgrund_Enum
+     return KartenzusatzgrundDatentypen.Zusatzgrundart_Enum
    is begin
       
       GezogeneZahl := ZufallsgeneratorenHTSEB.Hunderterbereich;
@@ -69,7 +69,7 @@ package body KartengeneratorWasserweltLogik is
         Wasserzusatz
       is
          when Leer_Enum =>
-            return KartenzusatzgrundDatentypen.Leer_Zusatzgrund_Enum;
+            return KartenzusatzgrundDatentypen.Leer_Zusatzgrundart_Enum;
             
          when others =>
             return Wasserumwandlung (Wasserzusatz);

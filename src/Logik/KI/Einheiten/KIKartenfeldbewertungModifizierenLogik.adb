@@ -115,7 +115,7 @@ package body KIKartenfeldbewertungModifizierenLogik is
                                                             SpeziesExtern => SpeziesExtern)
                in ZufallsgeneratorenDatentypenHTSEB.Fehlschlag
                  and
-                   LeseKartenDatenbanken.BewertungZusatzgrund (GrundExtern   => LeseWeltkarte.Zusatzgrund (KoordinatenExtern => KoordinatenExtern),
+                   LeseKartenDatenbanken.BewertungZusatzgrund (GrundExtern   => LeseWeltkarte.Zusatzgrundart (KoordinatenExtern => KoordinatenExtern),
                                                                SpeziesExtern => SpeziesExtern)
                in ZufallsgeneratorenDatentypenHTSEB.Fehlschlag
                then

@@ -1,5 +1,4 @@
 with KartenRecords;
-with KartenzusatzgrundDatentypen;
 with KartenverbesserungDatentypen;
 with KartenRecordKonstanten;
 with EinheitenRecords;
@@ -15,7 +14,9 @@ package WeltkarteRecords is
    type WeltkarteRecord is record
 
       Basisgrund : KartenbasisgrundDatentypen.Basisgrund_Enum;
-      Zusatzgrund : KartenzusatzgrundDatentypen.Zusatzgrund_Enum;
+      
+      Zusatzgrund : KartenRecords.ZusatzgrundRecord;
+      
       Sichtbar : KartenRecords.SichtbarkeitArray;
       
       Effekte : KartenArrays.FeldeffektArray;
@@ -36,7 +37,7 @@ package WeltkarteRecords is
    
    LeerWeltkarte : constant WeltkarteRecord := (
                                                 Basisgrund     => KartenbasisgrundDatentypen.Leer_Basisgrund_Enum,
-                                                Zusatzgrund    => KartenzusatzgrundDatentypen.Leer_Zusatzgrund_Enum,
+                                                Zusatzgrund    => KartenRecordKonstanten.LeerZusatzgrund,
                                                 Sichtbar       => KartenRecordKonstanten.LeerSichtbarkeit,
                                                 Effekte        => KartenRecordKonstanten.LeerEffekte,
                                                 Fluss          => KartenRecordKonstanten.LeerFluss,
@@ -48,29 +49,29 @@ package WeltkarteRecords is
                                                );
    
    LeerHimmelkarte : constant WeltkarteRecord := (
-                                                Basisgrund     => KartenbasisgrundDatentypen.Wolken_Enum,
-                                                Zusatzgrund    => KartenzusatzgrundDatentypen.Leer_Zusatzgrund_Enum,
-                                                Sichtbar       => KartenRecordKonstanten.LeerSichtbarkeit,
-                                                Effekte        => KartenRecordKonstanten.LeerEffekte,
-                                                Fluss          => KartenRecordKonstanten.LeerFluss,
-                                                Rohstoffe      => (others => KartenrohstoffeDatentypen.Leer_Rohstoffe_Enum),
-                                                Weg            => KartenRecordKonstanten.LeerWeg,
-                                                Verbesserungen => (others => KartenverbesserungDatentypen.Leer_Verbesserungen_Enum),
-                                                Einheit        => EinheitenKonstanten.LeerEinheit,
-                                                Stadtbelegung  => KartenRecordKonstanten.LeerDurchStadtBelegterGrund
-                                               );
+                                                  Basisgrund     => KartenbasisgrundDatentypen.Wolken_Enum,
+                                                  Zusatzgrund    => KartenRecordKonstanten.LeerZusatzgrund,
+                                                  Sichtbar       => KartenRecordKonstanten.LeerSichtbarkeit,
+                                                  Effekte        => KartenRecordKonstanten.LeerEffekte,
+                                                  Fluss          => KartenRecordKonstanten.LeerFluss,
+                                                  Rohstoffe      => (others => KartenrohstoffeDatentypen.Leer_Rohstoffe_Enum),
+                                                  Weg            => KartenRecordKonstanten.LeerWeg,
+                                                  Verbesserungen => (others => KartenverbesserungDatentypen.Leer_Verbesserungen_Enum),
+                                                  Einheit        => EinheitenKonstanten.LeerEinheit,
+                                                  Stadtbelegung  => KartenRecordKonstanten.LeerDurchStadtBelegterGrund
+                                                 );
    
    LeerOrbitkarte : constant WeltkarteRecord := (
-                                                Basisgrund     => KartenbasisgrundDatentypen.Orbit_Enum,
-                                                Zusatzgrund    => KartenzusatzgrundDatentypen.Leer_Zusatzgrund_Enum,
-                                                Sichtbar       => KartenRecordKonstanten.LeerSichtbarkeit,
-                                                Effekte        => KartenRecordKonstanten.LeerEffekte,
-                                                Fluss          => KartenRecordKonstanten.LeerFluss,
-                                                Rohstoffe      => (others => KartenrohstoffeDatentypen.Leer_Rohstoffe_Enum),
-                                                Weg            => KartenRecordKonstanten.LeerWeg,
-                                                Verbesserungen => (others => KartenverbesserungDatentypen.Leer_Verbesserungen_Enum),
-                                                Einheit        => EinheitenKonstanten.LeerEinheit,
-                                                Stadtbelegung  => KartenRecordKonstanten.LeerDurchStadtBelegterGrund
-                                               );
+                                                 Basisgrund     => KartenbasisgrundDatentypen.Orbit_Enum,
+                                                 Zusatzgrund    => KartenRecordKonstanten.LeerZusatzgrund,
+                                                 Sichtbar       => KartenRecordKonstanten.LeerSichtbarkeit,
+                                                 Effekte        => KartenRecordKonstanten.LeerEffekte,
+                                                 Fluss          => KartenRecordKonstanten.LeerFluss,
+                                                 Rohstoffe      => (others => KartenrohstoffeDatentypen.Leer_Rohstoffe_Enum),
+                                                 Weg            => KartenRecordKonstanten.LeerWeg,
+                                                 Verbesserungen => (others => KartenverbesserungDatentypen.Leer_Verbesserungen_Enum),
+                                                 Einheit        => EinheitenKonstanten.LeerEinheit,
+                                                 Stadtbelegung  => KartenRecordKonstanten.LeerDurchStadtBelegterGrund
+                                                );
 
 end WeltkarteRecords;

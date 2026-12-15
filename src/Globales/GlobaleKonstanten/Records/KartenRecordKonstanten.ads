@@ -9,6 +9,7 @@ with KartenArrays;
 with KartenrohstoffeDatentypen;
 with KartenverbesserungDatentypen;
 with KartenerweiterungenDatentypen;
+with KartenzusatzgrundDatentypen;
 
 package KartenRecordKonstanten is
    pragma Elaborate_Body;
@@ -34,8 +35,8 @@ package KartenRecordKonstanten is
    Südostbewegung : constant KartenRecords.KartenfeldRecord := (KartenKonstanten.LeerEbeneÄnderung, KartenKonstanten.SenkrechteSüden, KartenKonstanten.WaagerechteOsten);
    
    LeerEffektbereich : constant KartenRecords.EffektbereichRecord := (
-                                                                      SenkrechteAnfang => KartenKonstanten.LeerSenkrechte,
-                                                                      SenkrechteEnde   => KartenKonstanten.LeerSenkrechte,
+                                                                      SenkrechteAnfang  => KartenKonstanten.LeerSenkrechte,
+                                                                      SenkrechteEnde    => KartenKonstanten.LeerSenkrechte,
                                                                       WaagerechteAnfang => KartenKonstanten.LeerWaagerechte,
                                                                       WaagerechteEnde   => KartenKonstanten.LeerWaagerechte
                                                                      );
@@ -112,5 +113,11 @@ package KartenRecordKonstanten is
                                                   
                                                       Ausrichtung => KartenerweiterungenDatentypen.Leer_Ausrichtung_Enum
                                                      );
+   
+   LeerZusatzgrund : constant KartenRecords.ZusatzgrundRecord := (
+                                                                  Zusatzgrundart => KartenzusatzgrundDatentypen.Leer_Zusatzgrundart_Enum,
+                                                  
+                                                                  Ausrichtung    => KartenerweiterungenDatentypen.Leer_Ausrichtung_Enum
+                                                                 );
    
 end KartenRecordKonstanten;

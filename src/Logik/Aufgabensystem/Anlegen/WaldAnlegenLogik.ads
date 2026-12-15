@@ -21,6 +21,6 @@ package WaldAnlegenLogik is
 
 private
 
-   NeuerGrund : KartenzusatzgrundDatentypen.Zusatzgrund_Vorhanden_Enum;
+   NeuerGrund : KartenzusatzgrundDatentypen.Zusatzgrundart_Vorhanden_Enum;
 
 end WaldAnlegenLogik;

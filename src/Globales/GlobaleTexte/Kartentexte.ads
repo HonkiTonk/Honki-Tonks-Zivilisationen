@@ -12,13 +12,14 @@ package Kartentexte is
    pragma Elaborate_Body;
    
    NameBeschreibungMultiplikator : constant Positive := 2;
+   SeeFlussMultiplikator : constant Positive := 2;
    
    Basisgrund : ArraysHTSEB.AllgemeinesTextArray (1 .. NameBeschreibungMultiplikator * KartenbasisgrundDatentypen.Basisgrund_Enum'Pos (KartenbasisgrundDatentypen.Basisgrund_Enum'Last))
      := (others => TextKonstantenHTSEB.FehlenderText);
-   Zusatzgrund : ArraysHTSEB.AllgemeinesTextArray (1 .. NameBeschreibungMultiplikator * KartenzusatzgrundDatentypen.Zusatzgrund_Enum'Pos (KartenzusatzgrundDatentypen.Zusatzgrund_Enum'Last))
+   Zusatzgrund : ArraysHTSEB.AllgemeinesTextArray (1 .. NameBeschreibungMultiplikator * KartenzusatzgrundDatentypen.Zusatzgrundart_Enum'Pos (KartenzusatzgrundDatentypen.Zusatzgrundart_Enum'Last))
      := (others => TextKonstantenHTSEB.FehlenderText);
    
-   Flüsse : ArraysHTSEB.AllgemeinesTextArray (1 .. NameBeschreibungMultiplikator * KartenerweiterungenDatentypen.Flussart_Enum'Pos (KartenerweiterungenDatentypen.Flussart_Enum'Last))
+   Flüsse : ArraysHTSEB.AllgemeinesTextArray (1 .. NameBeschreibungMultiplikator * SeeFlussMultiplikator * KartenerweiterungenDatentypen.Flussart_Enum'Pos (KartenerweiterungenDatentypen.Flussart_Enum'Last))
      := (others => TextKonstantenHTSEB.FehlenderText);
    Feldeffekte : ArraysHTSEB.AllgemeinesTextArray (1 .. NameBeschreibungMultiplikator * KarteneffekteDatentypen.Effekt_Kartenfeld_Vorhanden_Enum'Pos (KarteneffekteDatentypen.Effekt_Kartenfeld_Vorhanden_Enum'Last))
      := (others => TextKonstantenHTSEB.FehlenderText);

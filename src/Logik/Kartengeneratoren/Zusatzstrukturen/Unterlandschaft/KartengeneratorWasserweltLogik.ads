@@ -29,7 +29,7 @@ private
          
    Basisgrund : KartenbasisgrundDatentypen.Basisgrund_Unterfläche_Enum;
    
-   Zusatzgrund : KartenzusatzgrundDatentypen.Zusatzgrund_Enum;
+   Zusatzgrund : KartenzusatzgrundDatentypen.Zusatzgrundart_Enum;
    
    GezogeneZahl : SystemDatentypenHTSEB.NullBisHundert;
    
@@ -79,7 +79,7 @@ private
                                                                                 )
                                                                              );
    
-   type WasserumwandlungArray is array (Korallen_Enum .. WassergrundwahrscheinlichkeitenArray'Last (2)) of KartenzusatzgrundDatentypen.Zusatzgrund_Unterfläche_Enum;
+   type WasserumwandlungArray is array (Korallen_Enum .. WassergrundwahrscheinlichkeitenArray'Last (2)) of KartenzusatzgrundDatentypen.Zusatzgrundart_Unterfläche_Enum;
    Wasserumwandlung : constant WasserumwandlungArray := (
                                                          Korallen_Enum  => KartenzusatzgrundDatentypen.Korallen_Enum,
                                                          Unterwald_Enum => KartenzusatzgrundDatentypen.Unterwald_Enum
@@ -89,6 +89,6 @@ private
         
    function Wasserbestimmung
      (TemperaturExtern : in KartenartDatentypen.Kartentemperatur_Enum)
-     return KartenzusatzgrundDatentypen.Zusatzgrund_Enum;
+     return KartenzusatzgrundDatentypen.Zusatzgrundart_Enum;
    
 end KartengeneratorWasserweltLogik;

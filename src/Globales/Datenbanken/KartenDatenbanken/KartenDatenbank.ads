@@ -10,7 +10,7 @@ package KartenDatenbank is
    type BasisgrundlisteArray is array (KartenbasisgrundDatentypen.Basisgrund_Vorhanden_Enum'Range) of KartendatenbankRecord.KartenbasisgrundlisteRecord;
    Basisgrundliste : BasisgrundlisteArray;
       
-   type ZusatzgrundlisteArray is array (KartenzusatzgrundDatentypen.Zusatzgrund_Vorhanden_Enum'Range) of KartendatenbankRecord.KartenzusatzgrundlisteRecord;
+   type ZusatzgrundlisteArray is array (KartenzusatzgrundDatentypen.Zusatzgrundart_Vorhanden_Enum'Range) of KartendatenbankRecord.KartenzusatzgrundlisteRecord;
    Zusatzgrundliste : ZusatzgrundlisteArray;
    
    -- Hier mal überall Karten entfernen? äöü

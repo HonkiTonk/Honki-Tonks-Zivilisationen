@@ -7,7 +7,6 @@ with KartenRecords;
 private with KartenverbesserungDatentypen;
 private with EinheitenRecords;
 private with StadtRecords;
-private with KartenzusatzgrundDatentypen;
 private with KartenArrays;
 
 package LadenZusatzbelegungLogik is
@@ -35,7 +34,7 @@ private
    
    Potenz : SystemDatentypenHTSEB.EigenesNatural;
    
-   Zusatzgrund : KartenzusatzgrundDatentypen.Zusatzgrund_Vorhanden_Enum;
+   Zusatzgrund : KartenRecords.ZusatzgrundRecord;
    
    Feldeffekte : KartenArrays.FeldeffektArray;
    

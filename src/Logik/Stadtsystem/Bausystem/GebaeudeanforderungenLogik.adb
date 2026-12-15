@@ -120,7 +120,7 @@ package body GebaeudeanforderungenLogik is
                
             else
                Umgebung (SenkrechteSchleifenwert, WaagerechteSchleifenwert).Basisgrund := LeseWeltkarte.Basisgrund (KoordinatenExtern => KartenWert);
-               Umgebung (SenkrechteSchleifenwert, WaagerechteSchleifenwert).Zusatzgrund := LeseWeltkarte.Zusatzgrund (KoordinatenExtern => KartenWert);
+               Umgebung (SenkrechteSchleifenwert, WaagerechteSchleifenwert).Zusatzgrundart := LeseWeltkarte.Zusatzgrundart (KoordinatenExtern => KartenWert);
                Umgebung (SenkrechteSchleifenwert, WaagerechteSchleifenwert).Flussart := LeseWeltkarte.Flussart (KoordinatenExtern => KartenWert);
                Umgebung (SenkrechteSchleifenwert, WaagerechteSchleifenwert).Rohstoffe := LeseWeltkarte.Rohstoff (KoordinatenExtern => KartenWert);
                Umgebung (SenkrechteSchleifenwert, WaagerechteSchleifenwert).Verbesserung := LeseWeltkarte.Verbesserung (KoordinatenExtern => KartenWert);
@@ -153,7 +153,7 @@ package body GebaeudeanforderungenLogik is
             
          elsif
            True = UmgebungVorhanden (BasisgrundExtern   => BasisgrundSchleifenwert,
-                                     ZusatzgrundExtern  => KartenzusatzgrundDatentypen.Leer_Zusatzgrund_Enum,
+                                     ZusatzgrundExtern  => KartenzusatzgrundDatentypen.Leer_Zusatzgrundart_Enum,
                                      FlussartExtern     => KartenerweiterungenDatentypen.Leer_Flussart_Enum,
                                      RohstoffeExtern    => KartenrohstoffeDatentypen.Leer_Rohstoffe_Enum,
                                      VerbesserungExtern => KartenverbesserungDatentypen.Leer_Verbesserungen_Enum,
@@ -168,7 +168,7 @@ package body GebaeudeanforderungenLogik is
       end loop BasisgrundSchleife;
       
       ZusatzgrundSchleife:
-      for ZusatzgrundSchleifenwert in KartenzusatzgrundDatentypen.Zusatzgrund_Vorhanden_Enum'Range loop
+      for ZusatzgrundSchleifenwert in KartenzusatzgrundDatentypen.Zusatzgrundart_Vorhanden_Enum'Range loop
          
          if
            False = LeseGebaeudeDatenbank.ZusatzgrundBenötigt (SpeziesExtern => SpeziesExtern,
@@ -205,7 +205,7 @@ package body GebaeudeanforderungenLogik is
             
          elsif
            True = UmgebungVorhanden (BasisgrundExtern   => KartenbasisgrundDatentypen.Leer_Basisgrund_Enum,
-                                     ZusatzgrundExtern  => KartenzusatzgrundDatentypen.Leer_Zusatzgrund_Enum,
+                                     ZusatzgrundExtern  => KartenzusatzgrundDatentypen.Leer_Zusatzgrundart_Enum,
                                      FlussartExtern     => FlussSchleifenwert,
                                      RohstoffeExtern    => KartenrohstoffeDatentypen.Leer_Rohstoffe_Enum,
                                      VerbesserungExtern => KartenverbesserungDatentypen.Leer_Verbesserungen_Enum,
@@ -231,7 +231,7 @@ package body GebaeudeanforderungenLogik is
             
          elsif
            True = UmgebungVorhanden (BasisgrundExtern   => KartenbasisgrundDatentypen.Leer_Basisgrund_Enum,
-                                     ZusatzgrundExtern  => KartenzusatzgrundDatentypen.Leer_Zusatzgrund_Enum,
+                                     ZusatzgrundExtern  => KartenzusatzgrundDatentypen.Leer_Zusatzgrundart_Enum,
                                      FlussartExtern     => KartenerweiterungenDatentypen.Leer_Flussart_Enum,
                                      RohstoffeExtern    => RohstoffeSchleifenwert,
                                      VerbesserungExtern => KartenverbesserungDatentypen.Leer_Verbesserungen_Enum,
@@ -257,7 +257,7 @@ package body GebaeudeanforderungenLogik is
             
          elsif
            True = UmgebungVorhanden (BasisgrundExtern   => KartenbasisgrundDatentypen.Leer_Basisgrund_Enum,
-                                     ZusatzgrundExtern  => KartenzusatzgrundDatentypen.Leer_Zusatzgrund_Enum,
+                                     ZusatzgrundExtern  => KartenzusatzgrundDatentypen.Leer_Zusatzgrundart_Enum,
                                      FlussartExtern     => KartenerweiterungenDatentypen.Leer_Flussart_Enum,
                                      RohstoffeExtern    => KartenrohstoffeDatentypen.Leer_Rohstoffe_Enum,
                                      VerbesserungExtern => VerbesserungenSchleifenwert,
@@ -283,7 +283,7 @@ package body GebaeudeanforderungenLogik is
             
          elsif
            True = UmgebungVorhanden (BasisgrundExtern   => KartenbasisgrundDatentypen.Leer_Basisgrund_Enum,
-                                     ZusatzgrundExtern  => KartenzusatzgrundDatentypen.Leer_Zusatzgrund_Enum,
+                                     ZusatzgrundExtern  => KartenzusatzgrundDatentypen.Leer_Zusatzgrundart_Enum,
                                      FlussartExtern     => KartenerweiterungenDatentypen.Leer_Flussart_Enum,
                                      RohstoffeExtern    => KartenrohstoffeDatentypen.Leer_Rohstoffe_Enum,
                                      VerbesserungExtern => KartenverbesserungDatentypen.Leer_Verbesserungen_Enum,
@@ -305,7 +305,7 @@ package body GebaeudeanforderungenLogik is
 
    function UmgebungVorhanden
      (BasisgrundExtern : in KartenbasisgrundDatentypen.Basisgrund_Enum;
-      ZusatzgrundExtern : in KartenzusatzgrundDatentypen.Zusatzgrund_Enum;
+      ZusatzgrundartExtern : in KartenzusatzgrundDatentypen.Zusatzgrundart_Enum;
       FlussartExtern : in KartenerweiterungenDatentypen.Flussart_Enum;
       RohstoffeExtern : in KartenrohstoffeDatentypen.Rohstoffe_Enum;
       VerbesserungExtern : in KartenverbesserungDatentypen.Verbesserungen_Enum;
@@ -326,9 +326,9 @@ package body GebaeudeanforderungenLogik is
                return True;
                
             elsif
-              ZusatzgrundExtern /= KartenzusatzgrundDatentypen.Leer_Zusatzgrund_Enum
+              ZusatzgrundartExtern /= KartenzusatzgrundDatentypen.Leer_Zusatzgrundart_Enum
               and then
-                Umgebung (SenkrechteSchleifenwert, WaagerechteSchleifenwert).Zusatzgrund = ZusatzgrundExtern
+                Umgebung (SenkrechteSchleifenwert, WaagerechteSchleifenwert).Zusatzgrundart = ZusatzgrundartExtern
             then
                return True;
                

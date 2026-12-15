@@ -121,8 +121,8 @@ package body LadenZusatzbelegungLogik is
                if
                  VorhandeneFeldelemente >= 2**(ZusatzgrundSchleifenwert - 1)
                then
-                  KartenzusatzgrundDatentypen.Zusatzgrund_Vorhanden_Enum'Read (Stream (File => DateiLadenExtern),
-                                                                               Zusatzgrund);
+                  KartenRecords.ZusatzgrundRecord'Read (Stream (File => DateiLadenExtern),
+                                                        Zusatzgrund);
             
                   VorhandeneFeldelemente := VorhandeneFeldelemente - 2**(ZusatzgrundSchleifenwert - 1);
             
@@ -130,8 +130,8 @@ package body LadenZusatzbelegungLogik is
                     LadenPrüfenExtern
                   is
                      when True =>
-                        SchreibeWeltkarte.Zusatzgrund (KoordinatenExtern => KoordinatenExtern (ZusatzgrundSchleifenwert),
-                                                       GrundExtern       => Zusatzgrund);
+                        SchreibeWeltkarte.Gesamtzusatzgrund (KoordinatenExtern => KoordinatenExtern (ZusatzgrundSchleifenwert),
+                                                             GrundExtern       => Zusatzgrund);
             
                      when False =>
                         null;

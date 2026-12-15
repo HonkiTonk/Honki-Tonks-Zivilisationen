@@ -11,7 +11,7 @@ package body Zusatzgrundplatzierungssystem is
    procedure Zusatzgrundentfernung
      (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
    is
-      use type KartenzusatzgrundDatentypen.Zusatzgrund_Enum;
+      use type KartenzusatzgrundDatentypen.Zusatzgrundart_Enum;
       use type KartenDatentypen.SenkrechteBasis;
       use type KartenDatentypen.WaagerechteBasis;
    begin
@@ -21,12 +21,12 @@ package body Zusatzgrundplatzierungssystem is
       case
         AktuellerGrund
       is
-         when KartenzusatzgrundDatentypen.Leer_Zusatzgrund_Enum =>
+         when KartenzusatzgrundDatentypen.Leer_Zusatzgrundart_Enum =>
             return;
             
          when others =>
             SchreibeWeltkarte.Zusatzgrund (KoordinatenExtern => KoordinatenExtern,
-                                           GrundExtern       => KartenzusatzgrundDatentypen.Leer_Zusatzgrund_Enum);
+                                           GrundExtern       => KartenzusatzgrundDatentypen.Leer_Zusatzgrundart_Enum);
       end case;
       
       SenkrechteSchleife:
@@ -54,7 +54,7 @@ package body Zusatzgrundplatzierungssystem is
                      NebenfeldGrund := LeseWeltkarte.Zusatzgrund (KoordinatenExtern => Entfernungskartenwert);
                      
                      if
-                       NebenfeldGrund = KartenzusatzgrundDatentypen.Leer_Zusatzgrund_Enum
+                       NebenfeldGrund = KartenzusatzgrundDatentypen.Leer_Zusatzgrundart_Enum
                      then
                         null;
                         
@@ -79,7 +79,7 @@ package body Zusatzgrundplatzierungssystem is
 
    procedure Zusatzgrundplatzierung
      (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
-      ZusatzgrundExtern : in KartenzusatzgrundDatentypen.Zusatzgrund_Vorhanden_Enum)
+      ZusatzgrundExtern : in KartenzusatzgrundDatentypen.Zusatzgrundart_Vorhanden_Enum)
    is begin
       
       case
@@ -102,7 +102,7 @@ package body Zusatzgrundplatzierungssystem is
    
       procedure ErweitertePlatzierung
         (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
-         ZusatzgrundExtern : in KartenzusatzgrundDatentypen.Zusatzgrund_Vorhanden_Enum)
+         ZusatzgrundExtern : in KartenzusatzgrundDatentypen.Zusatzgrundart_Vorhanden_Enum)
       is
          use type KartenDatentypen.SenkrechteBasis;
          use type KartenDatentypen.WaagerechteBasis;
@@ -164,7 +164,7 @@ package body Zusatzgrundplatzierungssystem is
          end loop SenkrechteSchleife;
       
          SchreibeWeltkarte.Zusatzgrund (KoordinatenExtern => KoordinatenExtern,
-                                        GrundExtern       => KartenzusatzgrundDatentypen.Zusatzgrund_Vorhanden_Enum'Val (Zusatzgrundwert (Grundumgebung) + Zusatzgrundtyp (Grundnummer)));
+                                        GrundExtern       => KartenzusatzgrundDatentypen.Zusatzgrundart_Vorhanden_Enum'Val (Zusatzgrundwert (Grundumgebung) + Zusatzgrundtyp (Grundnummer)));
             
       end ErweitertePlatzierung;
    
@@ -181,7 +181,7 @@ package body Zusatzgrundplatzierungssystem is
          case
            WelcherGrund
          is
-            when KartenzusatzgrundDatentypen.Leer_Zusatzgrund_Enum | KartenzusatzgrundDatentypen.Riffe_Enum =>
+            when KartenzusatzgrundDatentypen.Leer_Zusatzgrundart_Enum | KartenzusatzgrundDatentypen.Riffe_Enum =>
                return KeinGebiet;
          
             when others =>
@@ -194,9 +194,9 @@ package body Zusatzgrundplatzierungssystem is
             return KeinGebiet;
             
          else
-            WelcherGrund := KartenzusatzgrundDatentypen.Zusatzgrund_Vorhanden_Enum'Val (KartenzusatzgrundDatentypen.Zusatzgrund_Vorhanden_Enum'Pos (WelcherGrund) - Zusatzgrundtyp (AndersfeldigeGrundnummer));
+            WelcherGrund := KartenzusatzgrundDatentypen.Zusatzgrundart_Vorhanden_Enum'Val (KartenzusatzgrundDatentypen.Zusatzgrundart_Vorhanden_Enum'Pos (WelcherGrund) - Zusatzgrundtyp (AndersfeldigeGrundnummer));
             SchreibeWeltkarte.Zusatzgrund (KoordinatenExtern => KoordinatenExtern,
-                                           GrundExtern       => KartenzusatzgrundDatentypen.Zusatzgrund_Vorhanden_Enum'Val (ZusatzgrundLinks (WelcherGrund) + Zusatzgrundtyp (AndersfeldigeGrundnummer)));
+                                           GrundExtern       => KartenzusatzgrundDatentypen.Zusatzgrundart_Vorhanden_Enum'Val (ZusatzgrundLinks (WelcherGrund) + Zusatzgrundtyp (AndersfeldigeGrundnummer)));
             return GebietLinks;
          end if;
             
@@ -215,7 +215,7 @@ package body Zusatzgrundplatzierungssystem is
          case
            WelcherGrund
          is
-            when KartenzusatzgrundDatentypen.Leer_Zusatzgrund_Enum | KartenzusatzgrundDatentypen.Riffe_Enum =>
+            when KartenzusatzgrundDatentypen.Leer_Zusatzgrundart_Enum | KartenzusatzgrundDatentypen.Riffe_Enum =>
                return KeinGebiet;
          
             when others =>
@@ -228,9 +228,9 @@ package body Zusatzgrundplatzierungssystem is
             return KeinGebiet;
             
          else
-            WelcherGrund := KartenzusatzgrundDatentypen.Zusatzgrund_Vorhanden_Enum'Val (KartenzusatzgrundDatentypen.Zusatzgrund_Vorhanden_Enum'Pos (WelcherGrund) - Zusatzgrundtyp (AndersfeldigeGrundnummer));
+            WelcherGrund := KartenzusatzgrundDatentypen.Zusatzgrundart_Vorhanden_Enum'Val (KartenzusatzgrundDatentypen.Zusatzgrundart_Vorhanden_Enum'Pos (WelcherGrund) - Zusatzgrundtyp (AndersfeldigeGrundnummer));
             SchreibeWeltkarte.Zusatzgrund (KoordinatenExtern => KoordinatenExtern,
-                                           GrundExtern       => KartenzusatzgrundDatentypen.Zusatzgrund_Vorhanden_Enum'Val (ZusatzgrundRechts (WelcherGrund) + Zusatzgrundtyp (AndersfeldigeGrundnummer)));
+                                           GrundExtern       => KartenzusatzgrundDatentypen.Zusatzgrundart_Vorhanden_Enum'Val (ZusatzgrundRechts (WelcherGrund) + Zusatzgrundtyp (AndersfeldigeGrundnummer)));
             return GebietRechts;
          end if;
       
@@ -249,7 +249,7 @@ package body Zusatzgrundplatzierungssystem is
          case
            WelcherGrund
          is
-            when KartenzusatzgrundDatentypen.Leer_Zusatzgrund_Enum | KartenzusatzgrundDatentypen.Riffe_Enum =>
+            when KartenzusatzgrundDatentypen.Leer_Zusatzgrundart_Enum | KartenzusatzgrundDatentypen.Riffe_Enum =>
                return KeinGebiet;
          
             when others =>
@@ -262,9 +262,9 @@ package body Zusatzgrundplatzierungssystem is
             return KeinGebiet;
             
          else
-            WelcherGrund := KartenzusatzgrundDatentypen.Zusatzgrund_Vorhanden_Enum'Val (KartenzusatzgrundDatentypen.Zusatzgrund_Vorhanden_Enum'Pos (WelcherGrund) - Zusatzgrundtyp (AndersfeldigeGrundnummer));
+            WelcherGrund := KartenzusatzgrundDatentypen.Zusatzgrundart_Vorhanden_Enum'Val (KartenzusatzgrundDatentypen.Zusatzgrundart_Vorhanden_Enum'Pos (WelcherGrund) - Zusatzgrundtyp (AndersfeldigeGrundnummer));
             SchreibeWeltkarte.Zusatzgrund (KoordinatenExtern => KoordinatenExtern,
-                                           GrundExtern       => KartenzusatzgrundDatentypen.Zusatzgrund_Vorhanden_Enum'Val (ZusatzgrundOben (WelcherGrund) + Zusatzgrundtyp (AndersfeldigeGrundnummer)));
+                                           GrundExtern       => KartenzusatzgrundDatentypen.Zusatzgrundart_Vorhanden_Enum'Val (ZusatzgrundOben (WelcherGrund) + Zusatzgrundtyp (AndersfeldigeGrundnummer)));
             return GebietOben;
          end if;
             
@@ -283,7 +283,7 @@ package body Zusatzgrundplatzierungssystem is
          case
            WelcherGrund
          is
-            when KartenzusatzgrundDatentypen.Leer_Zusatzgrund_Enum | KartenzusatzgrundDatentypen.Riffe_Enum =>
+            when KartenzusatzgrundDatentypen.Leer_Zusatzgrundart_Enum | KartenzusatzgrundDatentypen.Riffe_Enum =>
                return KeinGebiet;
          
             when others =>
@@ -296,9 +296,9 @@ package body Zusatzgrundplatzierungssystem is
             return KeinGebiet;
             
          else
-            WelcherGrund := KartenzusatzgrundDatentypen.Zusatzgrund_Vorhanden_Enum'Val (KartenzusatzgrundDatentypen.Zusatzgrund_Vorhanden_Enum'Pos (WelcherGrund) - Zusatzgrundtyp (AndersfeldigeGrundnummer));
+            WelcherGrund := KartenzusatzgrundDatentypen.Zusatzgrundart_Vorhanden_Enum'Val (KartenzusatzgrundDatentypen.Zusatzgrundart_Vorhanden_Enum'Pos (WelcherGrund) - Zusatzgrundtyp (AndersfeldigeGrundnummer));
             SchreibeWeltkarte.Zusatzgrund (KoordinatenExtern => KoordinatenExtern,
-                                           GrundExtern       => KartenzusatzgrundDatentypen.Zusatzgrund_Vorhanden_Enum'Val (ZusatzgrundUnten (WelcherGrund) + Zusatzgrundtyp (AndersfeldigeGrundnummer)));
+                                           GrundExtern       => KartenzusatzgrundDatentypen.Zusatzgrundart_Vorhanden_Enum'Val (ZusatzgrundUnten (WelcherGrund) + Zusatzgrundtyp (AndersfeldigeGrundnummer)));
             return GebietUnten;
          end if;
       

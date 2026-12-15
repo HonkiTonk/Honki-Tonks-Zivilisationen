@@ -30,23 +30,42 @@ package body SchreibeWeltkarte is
    end Basisgrund;
    
    
-
-   procedure Zusatzgrund
+   
+   procedure Zusatzgrundausrichtung
      (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
-      GrundExtern : in KartenzusatzgrundDatentypen.Zusatzgrund_Enum)
+      AusrichtungExtern : in KartenerweiterungenDatentypen.Ausrichtung_Enum)
    is begin
       
       case
         KoordinatenExtern.Ebene
       is
          when KartenKonstanten.LeerEbene =>
-            MeldungssystemHTSEB.Logik (MeldungExtern => "SchreibeWeltkarte.Zusatzgrund: " & FehlermeldungssystemZusatzinformationen.Koordinaten (KoordinatenExtern => KoordinatenExtern));
+            MeldungssystemHTSEB.Logik (MeldungExtern => "SchreibeWeltkarte.Zusatzgrundausrichtung: " & FehlermeldungssystemZusatzinformationen.Koordinaten (KoordinatenExtern => KoordinatenExtern));
+            
+         when others =>
+            Weltkarte.Karte (KoordinatenExtern.Ebene, KoordinatenExtern.Senkrechte, KoordinatenExtern.Waagerechte).Zusatzgrund.Ausrichtung := AusrichtungExtern;
+      end case;
+      
+   end Zusatzgrundausrichtung;
+   
+   
+
+   procedure Gesamtzusatzgrund
+     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+      GrundExtern : in KartenRecords.ZusatzgrundRecord)
+   is begin
+      
+      case
+        KoordinatenExtern.Ebene
+      is
+         when KartenKonstanten.LeerEbene =>
+            MeldungssystemHTSEB.Logik (MeldungExtern => "SchreibeWeltkarte.Gesamtzusatzgrund: " & FehlermeldungssystemZusatzinformationen.Koordinaten (KoordinatenExtern => KoordinatenExtern));
             
          when others =>
             Weltkarte.Karte (KoordinatenExtern.Ebene, KoordinatenExtern.Senkrechte, KoordinatenExtern.Waagerechte).Zusatzgrund := GrundExtern;
       end case;
       
-   end Zusatzgrund;
+   end Gesamtzusatzgrund;
    
    
    
@@ -63,7 +82,7 @@ package body SchreibeWeltkarte is
             
          when others =>
             Weltkarte.Karte (KoordinatenExtern.Ebene, KoordinatenExtern.Senkrechte, KoordinatenExtern.Waagerechte).Basisgrund := GrundExtern.Basisgrund;
-            Weltkarte.Karte (KoordinatenExtern.Ebene, KoordinatenExtern.Senkrechte, KoordinatenExtern.Waagerechte).Zusatzgrund := GrundExtern.Zusatzgrund;
+           -- Weltkarte.Karte (KoordinatenExtern.Ebene, KoordinatenExtern.Senkrechte, KoordinatenExtern.Waagerechte).Zusatzgrund := GrundExtern.Zusatzgrund;
       end case;
       
    end Gesamtgrund;

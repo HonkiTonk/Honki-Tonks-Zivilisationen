@@ -17,14 +17,14 @@ package body RodenErmittelnLogik is
       KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
       return Boolean
    is
-      use type KartenzusatzgrundDatentypen.Zusatzgrund_Enum;
+      use type KartenzusatzgrundDatentypen.Zusatzgrundart_Enum;
       use type ProduktionDatentypen.ArbeitszeitBasis;
    begin
       
       Gesamtgrund := LeseWeltkarte.Gesamtgrund (KoordinatenExtern => KoordinatenExtern);
       
       if
-        Gesamtgrund.Zusatzgrund = KartenzusatzgrundDatentypen.Leer_Zusatzgrund_Enum
+        Gesamtgrund.Zusatzgrund = KartenzusatzgrundDatentypen.Leer_Zusatzgrundart_Enum
       then
          MeldungFestlegenLogik.SpielermeldungFestlegen (MeldungExtern => TextnummernKonstanten.MeldungVerbesserung,
                                                         SpeziesExtern => EinheitSpeziesNummerExtern.Spezies);

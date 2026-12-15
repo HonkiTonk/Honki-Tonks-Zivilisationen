@@ -50,7 +50,7 @@ package body LeseKartenDatenbanken is
    
    
    function BewertungZusatzgrund
-     (GrundExtern : in KartenzusatzgrundDatentypen.Zusatzgrund_Enum;
+     (GrundExtern : in KartenzusatzgrundDatentypen.Zusatzgrundart_Enum;
       SpeziesExtern : in SpeziesDatentypen.Spezies_Vorhanden_Enum)
       return ZufallsgeneratorenDatentypenHTSEB.Bewertung_Enum
    is begin
@@ -58,7 +58,7 @@ package body LeseKartenDatenbanken is
       case
         GrundExtern
       is
-         when KartenzusatzgrundDatentypen.Leer_Zusatzgrund_Enum =>
+         when KartenzusatzgrundDatentypen.Leer_Zusatzgrundart_Enum =>
             return ZufallsgeneratorenDatentypenHTSEB.Bewertung_Eins_Enum;
               
          when others =>
@@ -91,7 +91,7 @@ package body LeseKartenDatenbanken is
    
    
    function BewegungZusatzgrund
-     (GrundExtern : in KartenzusatzgrundDatentypen.Zusatzgrund_Enum;
+     (GrundExtern : in KartenzusatzgrundDatentypen.Zusatzgrundart_Enum;
       SpeziesExtern : in SpeziesDatentypen.Spezies_Vorhanden_Enum)
       return EinheitenDatentypen.BewegungspunkteVorhanden
    is begin
@@ -99,7 +99,7 @@ package body LeseKartenDatenbanken is
       case
         GrundExtern
       is
-         when KartenzusatzgrundDatentypen.Leer_Zusatzgrund_Enum =>
+         when KartenzusatzgrundDatentypen.Leer_Zusatzgrundart_Enum =>
             return EinheitenKonstanten.LeerBewegungspunkte;
               
          when others =>
@@ -173,7 +173,7 @@ package body LeseKartenDatenbanken is
    
    
    function ProduktionZusatzgrund
-     (GrundExtern : in KartenzusatzgrundDatentypen.Zusatzgrund_Enum;
+     (GrundExtern : in KartenzusatzgrundDatentypen.Zusatzgrundart_Enum;
       SpeziesExtern : in SpeziesDatentypen.Spezies_Vorhanden_Enum;
       ProduktionsartExtern : in ProduktionDatentypen.Produktion_Enum)
       return ProduktionDatentypen.Einzelproduktion
@@ -182,7 +182,7 @@ package body LeseKartenDatenbanken is
       case
         GrundExtern
       is
-         when KartenzusatzgrundDatentypen.Leer_Zusatzgrund_Enum =>
+         when KartenzusatzgrundDatentypen.Leer_Zusatzgrundart_Enum =>
             return ProduktionKonstanten.LeerProduktion;
             
          when others =>
@@ -266,7 +266,7 @@ package body LeseKartenDatenbanken is
    
    
    function KampfZusatzgrund
-     (GrundExtern : in KartenzusatzgrundDatentypen.Zusatzgrund_Enum;
+     (GrundExtern : in KartenzusatzgrundDatentypen.Zusatzgrundart_Enum;
       SpeziesExtern : in SpeziesDatentypen.Spezies_Vorhanden_Enum;
       KampfartExtern : in KampfDatentypen.Kampf_Enum)
       return KampfDatentypen.Kampfbonus
@@ -275,7 +275,7 @@ package body LeseKartenDatenbanken is
       case
         GrundExtern
       is
-         when KartenzusatzgrundDatentypen.Leer_Zusatzgrund_Enum =>
+         when KartenzusatzgrundDatentypen.Leer_Zusatzgrundart_Enum =>
             return KampfKonstanten.LeerBonus;
             
          when others =>

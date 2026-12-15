@@ -217,10 +217,10 @@ package RohstoffKonstanten is
                                                                others => (others => False)
                                                               );
    
-   type ZusatzgrundRohstoffeArray is array (KartenzusatzgrundDatentypen.Zusatzgrund_Enum'Range,
+   type ZusatzgrundRohstoffeArray is array (KartenzusatzgrundDatentypen.Zusatzgrundart_Enum'Range,
                                             KartenrohstoffeDatentypen.Rohstoffe_Vorhanden_Enum'Range) of Boolean;
    ZusatzgrundRohstoffe : constant ZusatzgrundRohstoffeArray := (
-                                                                 KartenzusatzgrundDatentypen.Zusatzgrund_Wald_Enum'Range =>
+                                                                 KartenzusatzgrundDatentypen.Wald_Enum =>
                                                                    (
                                                                     KartenrohstoffeDatentypen.Holz_Enum                      => True,
                                                                     KartenrohstoffeDatentypen.Hartholz_Enum                  => True,
@@ -234,7 +234,7 @@ package RohstoffKonstanten is
                                                                     others                                                   => False
                                                                    ),
 
-                                                                 KartenzusatzgrundDatentypen.Zusatzgrund_Dschungel_Enum'Range =>
+                                                                 KartenzusatzgrundDatentypen.Dschungel_Enum =>
                                                                    (
                                                                     KartenrohstoffeDatentypen.Dschungelholz_Enum             => True,
                                                                     KartenrohstoffeDatentypen.Hartholz_Enum                  => True,
@@ -248,7 +248,7 @@ package RohstoffKonstanten is
                                                                     others                                                   => False
                                                                    ),
 
-                                                                 KartenzusatzgrundDatentypen.Zusatzgrund_Sumpf_Enum'Range =>
+                                                                 KartenzusatzgrundDatentypen.Sumpf_Enum =>
                                                                    (
                                                                     KartenrohstoffeDatentypen.Torf_Enum                      => True,
                                                                     KartenrohstoffeDatentypen.Rohstoffe_Flugtiere_Enum'Range => True,
@@ -261,12 +261,12 @@ package RohstoffKonstanten is
                                                                     others => False
                                                                    ),
                                                                      
-                                                                 KartenzusatzgrundDatentypen.Zusatzgrund_Korallen_Enum'Range =>
+                                                                 KartenzusatzgrundDatentypen.Korallen_Enum =>
                                                                    (
                                                                     others => False
                                                                    ),
                                                                  
-                                                                 KartenzusatzgrundDatentypen.Zusatzgrund_Unterwald_Enum'Range =>
+                                                                 KartenzusatzgrundDatentypen.Unterwald_Enum =>
                                                                    (
                                                                     KartenrohstoffeDatentypen.Holz_Enum                      => True,
                                                                     KartenrohstoffeDatentypen.Hartholz_Enum                  => True,

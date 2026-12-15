@@ -76,25 +76,28 @@ package body TexturenfelderBerechnenGrafik is
       
       AktuelleFeldposition := (1, 1);
       
-      ZusatzgrundSchleife:
-      for ZusatzgrundSchleifenwert in TexturenfelderVariablenGrafik.ZusatzgrundArray'Range loop
+      ZusatzgrundartSchleife:
+      for ZusatzgrundartSchleifenwert in TexturenfelderVariablenGrafik.ZusatzgrundArray'Range (1) loop
+         AusrichtungSchleife:
+         for AusrichtungSchleifenwert in TexturenfelderVariablenGrafik.ZusatzgrundArray'Range (2) loop
          
-         TexturenfelderVariablenGrafik.Zusatzgrund (ZusatzgrundSchleifenwert) := (Integer (AktuelleFeldposition.x * Feldgröße.x - Feldgröße.x),
-                                                                                  Integer (AktuelleFeldposition.y * Feldgröße.y - Feldgröße.y),
-                                                                                  Integer (Feldgröße.x),
-                                                                                  Integer (Feldgröße.y));
+            TexturenfelderVariablenGrafik.Zusatzgrund (ZusatzgrundartSchleifenwert, AusrichtungSchleifenwert) := (Integer (AktuelleFeldposition.x * Feldgröße.x - Feldgröße.x),
+                                                                                                                  Integer (AktuelleFeldposition.y * Feldgröße.y - Feldgröße.y),
+                                                                                                                  Integer (Feldgröße.x),
+                                                                                                                  Integer (Feldgröße.y));
          
-         if
-           AktuelleFeldposition.x < FelderanzahlZusatzgrund.x
-         then
-            AktuelleFeldposition.x := AktuelleFeldposition.x + 1;
+            if
+              AktuelleFeldposition.x < FelderanzahlZusatzgrund.x
+            then
+               AktuelleFeldposition.x := AktuelleFeldposition.x + 1;
             
-         else
-            AktuelleFeldposition.x := 1;
-            AktuelleFeldposition.y := AktuelleFeldposition.y + 1;
-         end if;
+            else
+               AktuelleFeldposition.x := 1;
+               AktuelleFeldposition.y := AktuelleFeldposition.y + 1;
+            end if;
          
-      end loop ZusatzgrundSchleife;
+         end loop AusrichtungSchleife;
+      end loop ZusatzgrundartSchleife;
       
    end ZusatzgrundBerechnen;
    

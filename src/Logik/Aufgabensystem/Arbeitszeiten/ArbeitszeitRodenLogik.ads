@@ -574,182 +574,182 @@ package ArbeitszeitRodenLogik is
    Zusatzzeit : constant SpeziesArrays.ZusatzzeitArray := (
                                                            SpeziesDatentypen.Menschen_Enum =>
                                                              (
-                                                              KartenzusatzgrundDatentypen.Zusatzgrund_Wald_Enum'Range      => 3,
-                                                              KartenzusatzgrundDatentypen.Zusatzgrund_Dschungel_Enum'Range => 3,
-                                                              KartenzusatzgrundDatentypen.Zusatzgrund_Sumpf_Enum'Range     => 3,
+                                                              KartenzusatzgrundDatentypen.Wald_Enum      => 3,
+                                                              KartenzusatzgrundDatentypen.Dschungel_Enum => 3,
+                                                              KartenzusatzgrundDatentypen.Sumpf_Enum     => 3,
                                                               KartenzusatzgrundDatentypen.Riffe_Enum                       => 3,
-                                                              KartenzusatzgrundDatentypen.Zusatzgrund_Korallen_Enum'Range  => 3,
-                                                              KartenzusatzgrundDatentypen.Zusatzgrund_Unterwald_Enum'Range => 3
+                                                              KartenzusatzgrundDatentypen.Korallen_Enum  => 3,
+                                                              KartenzusatzgrundDatentypen.Unterwald_Enum => 3
                                                              ),
 
                                                            SpeziesDatentypen.Kasrodiah_Enum =>
                                                              (
-                                                              KartenzusatzgrundDatentypen.Zusatzgrund_Wald_Enum'Range      => 3,
-                                                              KartenzusatzgrundDatentypen.Zusatzgrund_Dschungel_Enum'Range => 3,
-                                                              KartenzusatzgrundDatentypen.Zusatzgrund_Sumpf_Enum'Range     => 3,
+                                                              KartenzusatzgrundDatentypen.Wald_Enum      => 3,
+                                                              KartenzusatzgrundDatentypen.Dschungel_Enum => 3,
+                                                              KartenzusatzgrundDatentypen.Sumpf_Enum     => 3,
                                                               KartenzusatzgrundDatentypen.Riffe_Enum                       => 3,
-                                                              KartenzusatzgrundDatentypen.Zusatzgrund_Korallen_Enum'Range  => 3,
-                                                              KartenzusatzgrundDatentypen.Zusatzgrund_Unterwald_Enum'Range => 3
+                                                              KartenzusatzgrundDatentypen.Korallen_Enum  => 3,
+                                                              KartenzusatzgrundDatentypen.Unterwald_Enum => 3
                                                              ),
 
                                                            SpeziesDatentypen.Lasupin_Enum =>
                                                              (
-                                                              KartenzusatzgrundDatentypen.Zusatzgrund_Wald_Enum'Range      => 3,
-                                                              KartenzusatzgrundDatentypen.Zusatzgrund_Dschungel_Enum'Range => 3,
-                                                              KartenzusatzgrundDatentypen.Zusatzgrund_Sumpf_Enum'Range     => 3,
+                                                              KartenzusatzgrundDatentypen.Wald_Enum      => 3,
+                                                              KartenzusatzgrundDatentypen.Dschungel_Enum => 3,
+                                                              KartenzusatzgrundDatentypen.Sumpf_Enum     => 3,
                                                               KartenzusatzgrundDatentypen.Riffe_Enum                       => 3,
-                                                              KartenzusatzgrundDatentypen.Zusatzgrund_Korallen_Enum'Range  => 3,
-                                                              KartenzusatzgrundDatentypen.Zusatzgrund_Unterwald_Enum'Range => 3
+                                                              KartenzusatzgrundDatentypen.Korallen_Enum  => 3,
+                                                              KartenzusatzgrundDatentypen.Unterwald_Enum => 3
                                                              ),
 
                                                            SpeziesDatentypen.Lamustra_Enum =>
                                                              (
-                                                              KartenzusatzgrundDatentypen.Zusatzgrund_Wald_Enum'Range      => 3,
-                                                              KartenzusatzgrundDatentypen.Zusatzgrund_Dschungel_Enum'Range => 3,
-                                                              KartenzusatzgrundDatentypen.Zusatzgrund_Sumpf_Enum'Range     => 3,
+                                                              KartenzusatzgrundDatentypen.Wald_Enum      => 3,
+                                                              KartenzusatzgrundDatentypen.Dschungel_Enum => 3,
+                                                              KartenzusatzgrundDatentypen.Sumpf_Enum     => 3,
                                                               KartenzusatzgrundDatentypen.Riffe_Enum                       => 3,
-                                                              KartenzusatzgrundDatentypen.Zusatzgrund_Korallen_Enum'Range  => 3,
-                                                              KartenzusatzgrundDatentypen.Zusatzgrund_Unterwald_Enum'Range => 3
+                                                              KartenzusatzgrundDatentypen.Korallen_Enum  => 3,
+                                                              KartenzusatzgrundDatentypen.Unterwald_Enum => 3
                                                              ),
 
                                                            SpeziesDatentypen.Manuky_Enum =>
                                                              (
-                                                              KartenzusatzgrundDatentypen.Zusatzgrund_Wald_Enum'Range      => 3,
-                                                              KartenzusatzgrundDatentypen.Zusatzgrund_Dschungel_Enum'Range => 3,
-                                                              KartenzusatzgrundDatentypen.Zusatzgrund_Sumpf_Enum'Range     => 3,
+                                                              KartenzusatzgrundDatentypen.Wald_Enum      => 3,
+                                                              KartenzusatzgrundDatentypen.Dschungel_Enum => 3,
+                                                              KartenzusatzgrundDatentypen.Sumpf_Enum     => 3,
                                                               KartenzusatzgrundDatentypen.Riffe_Enum                       => 3,
-                                                              KartenzusatzgrundDatentypen.Zusatzgrund_Korallen_Enum'Range  => 3,
-                                                              KartenzusatzgrundDatentypen.Zusatzgrund_Unterwald_Enum'Range => 3
+                                                              KartenzusatzgrundDatentypen.Korallen_Enum  => 3,
+                                                              KartenzusatzgrundDatentypen.Unterwald_Enum => 3
                                                              ),
 
                                                            SpeziesDatentypen.Suroka_Enum =>
                                                              (
-                                                              KartenzusatzgrundDatentypen.Zusatzgrund_Wald_Enum'Range      => 3,
-                                                              KartenzusatzgrundDatentypen.Zusatzgrund_Dschungel_Enum'Range => 3,
-                                                              KartenzusatzgrundDatentypen.Zusatzgrund_Sumpf_Enum'Range     => 3,
+                                                              KartenzusatzgrundDatentypen.Wald_Enum      => 3,
+                                                              KartenzusatzgrundDatentypen.Dschungel_Enum => 3,
+                                                              KartenzusatzgrundDatentypen.Sumpf_Enum     => 3,
                                                               KartenzusatzgrundDatentypen.Riffe_Enum                       => 3,
-                                                              KartenzusatzgrundDatentypen.Zusatzgrund_Korallen_Enum'Range  => 3,
-                                                              KartenzusatzgrundDatentypen.Zusatzgrund_Unterwald_Enum'Range => 3
+                                                              KartenzusatzgrundDatentypen.Korallen_Enum  => 3,
+                                                              KartenzusatzgrundDatentypen.Unterwald_Enum => 3
                                                              ),
 
                                                            SpeziesDatentypen.Pryolon_Enum =>
                                                              (
-                                                              KartenzusatzgrundDatentypen.Zusatzgrund_Wald_Enum'Range      => 3,
-                                                              KartenzusatzgrundDatentypen.Zusatzgrund_Dschungel_Enum'Range => 3,
-                                                              KartenzusatzgrundDatentypen.Zusatzgrund_Sumpf_Enum'Range     => 3,
+                                                              KartenzusatzgrundDatentypen.Wald_Enum      => 3,
+                                                              KartenzusatzgrundDatentypen.Dschungel_Enum => 3,
+                                                              KartenzusatzgrundDatentypen.Sumpf_Enum     => 3,
                                                               KartenzusatzgrundDatentypen.Riffe_Enum                       => 3,
-                                                              KartenzusatzgrundDatentypen.Zusatzgrund_Korallen_Enum'Range  => 3,
-                                                              KartenzusatzgrundDatentypen.Zusatzgrund_Unterwald_Enum'Range => 3
+                                                              KartenzusatzgrundDatentypen.Korallen_Enum  => 3,
+                                                              KartenzusatzgrundDatentypen.Unterwald_Enum => 3
                                                              ),
 
                                                            SpeziesDatentypen.Moru_Phisihl_Enum =>
                                                              (
-                                                              KartenzusatzgrundDatentypen.Zusatzgrund_Wald_Enum'Range      => 3,
-                                                              KartenzusatzgrundDatentypen.Zusatzgrund_Dschungel_Enum'Range => 3,
-                                                              KartenzusatzgrundDatentypen.Zusatzgrund_Sumpf_Enum'Range     => 3,
+                                                              KartenzusatzgrundDatentypen.Wald_Enum      => 3,
+                                                              KartenzusatzgrundDatentypen.Dschungel_Enum => 3,
+                                                              KartenzusatzgrundDatentypen.Sumpf_Enum     => 3,
                                                               KartenzusatzgrundDatentypen.Riffe_Enum                       => 3,
-                                                              KartenzusatzgrundDatentypen.Zusatzgrund_Korallen_Enum'Range  => 3,
-                                                              KartenzusatzgrundDatentypen.Zusatzgrund_Unterwald_Enum'Range => 3
+                                                              KartenzusatzgrundDatentypen.Korallen_Enum  => 3,
+                                                              KartenzusatzgrundDatentypen.Unterwald_Enum => 3
                                                              ),
 
                                                            SpeziesDatentypen.Larinos_Lotaris_Enum =>
                                                              (
-                                                              KartenzusatzgrundDatentypen.Zusatzgrund_Wald_Enum'Range      => 3,
-                                                              KartenzusatzgrundDatentypen.Zusatzgrund_Dschungel_Enum'Range => 3,
-                                                              KartenzusatzgrundDatentypen.Zusatzgrund_Sumpf_Enum'Range     => 3,
+                                                              KartenzusatzgrundDatentypen.Wald_Enum      => 3,
+                                                              KartenzusatzgrundDatentypen.Dschungel_Enum => 3,
+                                                              KartenzusatzgrundDatentypen.Sumpf_Enum     => 3,
                                                               KartenzusatzgrundDatentypen.Riffe_Enum                       => 3,
-                                                              KartenzusatzgrundDatentypen.Zusatzgrund_Korallen_Enum'Range  => 3,
-                                                              KartenzusatzgrundDatentypen.Zusatzgrund_Unterwald_Enum'Range => 3
+                                                              KartenzusatzgrundDatentypen.Korallen_Enum  => 3,
+                                                              KartenzusatzgrundDatentypen.Unterwald_Enum => 3
                                                              ),
 
                                                            SpeziesDatentypen.Carupex_Enum =>
                                                              (
-                                                              KartenzusatzgrundDatentypen.Zusatzgrund_Wald_Enum'Range      => 3,
-                                                              KartenzusatzgrundDatentypen.Zusatzgrund_Dschungel_Enum'Range => 3,
-                                                              KartenzusatzgrundDatentypen.Zusatzgrund_Sumpf_Enum'Range     => 3,
+                                                              KartenzusatzgrundDatentypen.Wald_Enum      => 3,
+                                                              KartenzusatzgrundDatentypen.Dschungel_Enum => 3,
+                                                              KartenzusatzgrundDatentypen.Sumpf_Enum     => 3,
                                                               KartenzusatzgrundDatentypen.Riffe_Enum                       => 3,
-                                                              KartenzusatzgrundDatentypen.Zusatzgrund_Korallen_Enum'Range  => 3,
-                                                              KartenzusatzgrundDatentypen.Zusatzgrund_Unterwald_Enum'Range => 3
+                                                              KartenzusatzgrundDatentypen.Korallen_Enum  => 3,
+                                                              KartenzusatzgrundDatentypen.Unterwald_Enum => 3
                                                              ),
 
                                                            SpeziesDatentypen.Alary_Enum =>
                                                              (
-                                                              KartenzusatzgrundDatentypen.Zusatzgrund_Wald_Enum'Range      => 3,
-                                                              KartenzusatzgrundDatentypen.Zusatzgrund_Dschungel_Enum'Range => 3,
-                                                              KartenzusatzgrundDatentypen.Zusatzgrund_Sumpf_Enum'Range     => 3,
+                                                              KartenzusatzgrundDatentypen.Wald_Enum      => 3,
+                                                              KartenzusatzgrundDatentypen.Dschungel_Enum => 3,
+                                                              KartenzusatzgrundDatentypen.Sumpf_Enum     => 3,
                                                               KartenzusatzgrundDatentypen.Riffe_Enum                       => 3,
-                                                              KartenzusatzgrundDatentypen.Zusatzgrund_Korallen_Enum'Range  => 3,
-                                                              KartenzusatzgrundDatentypen.Zusatzgrund_Unterwald_Enum'Range => 3
+                                                              KartenzusatzgrundDatentypen.Korallen_Enum  => 3,
+                                                              KartenzusatzgrundDatentypen.Unterwald_Enum => 3
                                                              ),
 
                                                            SpeziesDatentypen.Natries_Zermanis_Enum =>
                                                              (
-                                                              KartenzusatzgrundDatentypen.Zusatzgrund_Wald_Enum'Range      => 3,
-                                                              KartenzusatzgrundDatentypen.Zusatzgrund_Dschungel_Enum'Range => 3,
-                                                              KartenzusatzgrundDatentypen.Zusatzgrund_Sumpf_Enum'Range     => 3,
+                                                              KartenzusatzgrundDatentypen.Wald_Enum      => 3,
+                                                              KartenzusatzgrundDatentypen.Dschungel_Enum => 3,
+                                                              KartenzusatzgrundDatentypen.Sumpf_Enum     => 3,
                                                               KartenzusatzgrundDatentypen.Riffe_Enum                       => 3,
-                                                              KartenzusatzgrundDatentypen.Zusatzgrund_Korallen_Enum'Range  => 3,
-                                                              KartenzusatzgrundDatentypen.Zusatzgrund_Unterwald_Enum'Range => 3
+                                                              KartenzusatzgrundDatentypen.Korallen_Enum  => 3,
+                                                              KartenzusatzgrundDatentypen.Unterwald_Enum => 3
                                                              ),
 
                                                            SpeziesDatentypen.Tridatus_Enum =>
                                                              (
-                                                              KartenzusatzgrundDatentypen.Zusatzgrund_Wald_Enum'Range      => 3,
-                                                              KartenzusatzgrundDatentypen.Zusatzgrund_Dschungel_Enum'Range => 3,
-                                                              KartenzusatzgrundDatentypen.Zusatzgrund_Sumpf_Enum'Range     => 3,
+                                                              KartenzusatzgrundDatentypen.Wald_Enum      => 3,
+                                                              KartenzusatzgrundDatentypen.Dschungel_Enum => 3,
+                                                              KartenzusatzgrundDatentypen.Sumpf_Enum     => 3,
                                                               KartenzusatzgrundDatentypen.Riffe_Enum                       => 3,
-                                                              KartenzusatzgrundDatentypen.Zusatzgrund_Korallen_Enum'Range  => 3,
-                                                              KartenzusatzgrundDatentypen.Zusatzgrund_Unterwald_Enum'Range => 3
+                                                              KartenzusatzgrundDatentypen.Korallen_Enum  => 3,
+                                                              KartenzusatzgrundDatentypen.Unterwald_Enum => 3
                                                              ),
 
                                                            SpeziesDatentypen.Senelari_Enum =>
                                                              (
-                                                              KartenzusatzgrundDatentypen.Zusatzgrund_Wald_Enum'Range      => 3,
-                                                              KartenzusatzgrundDatentypen.Zusatzgrund_Dschungel_Enum'Range => 3,
-                                                              KartenzusatzgrundDatentypen.Zusatzgrund_Sumpf_Enum'Range     => 3,
+                                                              KartenzusatzgrundDatentypen.Wald_Enum      => 3,
+                                                              KartenzusatzgrundDatentypen.Dschungel_Enum => 3,
+                                                              KartenzusatzgrundDatentypen.Sumpf_Enum     => 3,
                                                               KartenzusatzgrundDatentypen.Riffe_Enum                       => 3,
-                                                              KartenzusatzgrundDatentypen.Zusatzgrund_Korallen_Enum'Range  => 3,
-                                                              KartenzusatzgrundDatentypen.Zusatzgrund_Unterwald_Enum'Range => 3
+                                                              KartenzusatzgrundDatentypen.Korallen_Enum  => 3,
+                                                              KartenzusatzgrundDatentypen.Unterwald_Enum => 3
                                                              ),
 
                                                            SpeziesDatentypen.Aspari_2_Enum =>
                                                              (
-                                                              KartenzusatzgrundDatentypen.Zusatzgrund_Wald_Enum'Range      => 3,
-                                                              KartenzusatzgrundDatentypen.Zusatzgrund_Dschungel_Enum'Range => 3,
-                                                              KartenzusatzgrundDatentypen.Zusatzgrund_Sumpf_Enum'Range     => 3,
+                                                              KartenzusatzgrundDatentypen.Wald_Enum      => 3,
+                                                              KartenzusatzgrundDatentypen.Dschungel_Enum => 3,
+                                                              KartenzusatzgrundDatentypen.Sumpf_Enum     => 3,
                                                               KartenzusatzgrundDatentypen.Riffe_Enum                       => 3,
-                                                              KartenzusatzgrundDatentypen.Zusatzgrund_Korallen_Enum'Range  => 3,
-                                                              KartenzusatzgrundDatentypen.Zusatzgrund_Unterwald_Enum'Range => 3
+                                                              KartenzusatzgrundDatentypen.Korallen_Enum  => 3,
+                                                              KartenzusatzgrundDatentypen.Unterwald_Enum => 3
                                                              ),
 
                                                            SpeziesDatentypen.Ekropa_Enum =>
                                                              (
-                                                              KartenzusatzgrundDatentypen.Zusatzgrund_Wald_Enum'Range      => 3,
-                                                              KartenzusatzgrundDatentypen.Zusatzgrund_Dschungel_Enum'Range => 3,
-                                                              KartenzusatzgrundDatentypen.Zusatzgrund_Sumpf_Enum'Range     => 3,
+                                                              KartenzusatzgrundDatentypen.Wald_Enum      => 3,
+                                                              KartenzusatzgrundDatentypen.Dschungel_Enum => 3,
+                                                              KartenzusatzgrundDatentypen.Sumpf_Enum     => 3,
                                                               KartenzusatzgrundDatentypen.Riffe_Enum                       => 3,
-                                                              KartenzusatzgrundDatentypen.Zusatzgrund_Korallen_Enum'Range  => 3,
-                                                              KartenzusatzgrundDatentypen.Zusatzgrund_Unterwald_Enum'Range => 3
+                                                              KartenzusatzgrundDatentypen.Korallen_Enum  => 3,
+                                                              KartenzusatzgrundDatentypen.Unterwald_Enum => 3
                                                              ),
 
                                                            SpeziesDatentypen.Tesorahn_Enum =>
                                                              (
-                                                              KartenzusatzgrundDatentypen.Zusatzgrund_Wald_Enum'Range      => 3,
-                                                              KartenzusatzgrundDatentypen.Zusatzgrund_Dschungel_Enum'Range => 3,
-                                                              KartenzusatzgrundDatentypen.Zusatzgrund_Sumpf_Enum'Range     => 3,
+                                                              KartenzusatzgrundDatentypen.Wald_Enum      => 3,
+                                                              KartenzusatzgrundDatentypen.Dschungel_Enum => 3,
+                                                              KartenzusatzgrundDatentypen.Sumpf_Enum     => 3,
                                                               KartenzusatzgrundDatentypen.Riffe_Enum                       => 3,
-                                                              KartenzusatzgrundDatentypen.Zusatzgrund_Korallen_Enum'Range  => 3,
-                                                              KartenzusatzgrundDatentypen.Zusatzgrund_Unterwald_Enum'Range => 3
+                                                              KartenzusatzgrundDatentypen.Korallen_Enum  => 3,
+                                                              KartenzusatzgrundDatentypen.Unterwald_Enum => 3
                                                              ),
 
                                                            SpeziesDatentypen.Talbidahr_Enum =>
                                                              (
-                                                              KartenzusatzgrundDatentypen.Zusatzgrund_Wald_Enum'Range      => 3,
-                                                              KartenzusatzgrundDatentypen.Zusatzgrund_Dschungel_Enum'Range => 3,
-                                                              KartenzusatzgrundDatentypen.Zusatzgrund_Sumpf_Enum'Range     => 3,
+                                                              KartenzusatzgrundDatentypen.Wald_Enum      => 3,
+                                                              KartenzusatzgrundDatentypen.Dschungel_Enum => 3,
+                                                              KartenzusatzgrundDatentypen.Sumpf_Enum     => 3,
                                                               KartenzusatzgrundDatentypen.Riffe_Enum                       => 3,
-                                                              KartenzusatzgrundDatentypen.Zusatzgrund_Korallen_Enum'Range  => 3,
-                                                              KartenzusatzgrundDatentypen.Zusatzgrund_Unterwald_Enum'Range => 3
+                                                              KartenzusatzgrundDatentypen.Korallen_Enum  => 3,
+                                                              KartenzusatzgrundDatentypen.Unterwald_Enum => 3
                                                              )
                                                           );
 

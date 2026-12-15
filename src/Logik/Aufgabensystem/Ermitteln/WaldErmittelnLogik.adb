@@ -112,14 +112,14 @@ package body WaldErmittelnLogik is
       KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
       return EinheitenRecords.ArbeitVorleistungRecord
    is
-      use type KartenzusatzgrundDatentypen.Zusatzgrund_Enum;
+      use type KartenzusatzgrundDatentypen.Zusatzgrundart_Enum;
    begin
       
       Arbeitszeit := ArbeitszeitPrüfen (GrundwertExtern  => ProduktionKonstanten.MinimaleArbeitszeit,
                                          ZusatzwertExtern => ArbeitszeitWaldLogik.Basiszeit (EinheitSpeziesNummerExtern.Spezies, GrundExtern.Basisgrund));
       
       if
-        GrundExtern.Zusatzgrund = KartenzusatzgrundDatentypen.Leer_Zusatzgrund_Enum
+        GrundExtern.Zusatzgrund.Zusatzgrundart = KartenzusatzgrundDatentypen.Leer_Zusatzgrundart_Enum
       then
          VorarbeitNötig := False;
          
@@ -129,7 +129,7 @@ package body WaldErmittelnLogik is
                                                    KoordinatenExtern          => KoordinatenExtern)
       then
          Arbeitszeit := ArbeitszeitPrüfen (GrundwertExtern  => Arbeitszeit,
-                                            ZusatzwertExtern => ArbeitszeitWaldLogik.Zusatzzeit (EinheitSpeziesNummerExtern.Spezies, GrundExtern.Zusatzgrund));
+                                            ZusatzwertExtern => ArbeitszeitWaldLogik.Zusatzzeit (EinheitSpeziesNummerExtern.Spezies, GrundExtern.Zusatzgrund.Zusatzgrundart));
          VorarbeitNötig := True;
          
       else
@@ -153,14 +153,14 @@ package body WaldErmittelnLogik is
       KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
       return EinheitenRecords.ArbeitVorleistungRecord
    is
-      use type KartenzusatzgrundDatentypen.Zusatzgrund_Enum;
+      use type KartenzusatzgrundDatentypen.Zusatzgrundart_Enum;
    begin
       
       Arbeitszeit := ArbeitszeitPrüfen (GrundwertExtern  => ProduktionKonstanten.MinimaleArbeitszeit,
                                          ZusatzwertExtern => ArbeitszeitWaldLogik.Basiszeit (EinheitSpeziesNummerExtern.Spezies, GrundExtern.Basisgrund));
       
       if
-        GrundExtern.Zusatzgrund = KartenzusatzgrundDatentypen.Leer_Zusatzgrund_Enum
+        GrundExtern.Zusatzgrund.Zusatzgrundart = KartenzusatzgrundDatentypen.Leer_Zusatzgrundart_Enum
       then
          VorarbeitNötig := False;
          
@@ -170,7 +170,7 @@ package body WaldErmittelnLogik is
                                                    KoordinatenExtern          => KoordinatenExtern)
       then
          Arbeitszeit := ArbeitszeitPrüfen (GrundwertExtern  => Arbeitszeit,
-                                            ZusatzwertExtern => ArbeitszeitWaldLogik.Zusatzzeit (EinheitSpeziesNummerExtern.Spezies, GrundExtern.Zusatzgrund));
+                                            ZusatzwertExtern => ArbeitszeitWaldLogik.Zusatzzeit (EinheitSpeziesNummerExtern.Spezies, GrundExtern.Zusatzgrund.Zusatzgrundart));
          VorarbeitNötig := True;
          
       else

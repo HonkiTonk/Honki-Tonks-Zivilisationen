@@ -19,8 +19,10 @@ private
    FelderanzahlBasisgrund : constant Sf.System.Vector2.sfVector2u := (Sf.sfUint32 (Float'Ceiling (Sqrt (Float (TexturenfelderVariablenGrafik.BasisgrundArray'Length)))),
                                                                       Sf.sfUint32 (Float'Ceiling (Sqrt (Float (TexturenfelderVariablenGrafik.BasisgrundArray'Length)))));
    
-   FelderanzahlZusatzgrund : constant Sf.System.Vector2.sfVector2u := (Sf.sfUint32 (Float'Ceiling (Sqrt (Float (TexturenfelderVariablenGrafik.ZusatzgrundArray'Length)))),
-                                                                       Sf.sfUint32 (Float'Ceiling (Sqrt (Float (TexturenfelderVariablenGrafik.ZusatzgrundArray'Length)))));
+   FelderanzahlZusatzgrund : constant Sf.System.Vector2.sfVector2u := (Sf.sfUint32 (Float'Ceiling (Sqrt (Float (TexturenfelderVariablenGrafik.ZusatzgrundArray'Length (1)
+                                                                       * TexturenfelderVariablenGrafik.ZusatzgrundArray'Length (2))))),
+                                                                       Sf.sfUint32 (Float'Ceiling (Sqrt (Float (TexturenfelderVariablenGrafik.ZusatzgrundArray'Length (1)
+                                                                         * TexturenfelderVariablenGrafik.ZusatzgrundArray'Length (2))))));
    
    FelderanzahlFlüsse : constant Sf.System.Vector2.sfVector2u := (Sf.sfUint32 (Float'Ceiling (Sqrt (Float (TexturenfelderVariablenGrafik.FlüsseArray'Length (1) * TexturenfelderVariablenGrafik.FlüsseArray'Length (2))))),
                                                                    Sf.sfUint32 (Float'Ceiling (Sqrt (Float (TexturenfelderVariablenGrafik.FlüsseArray'Length (1) * TexturenfelderVariablenGrafik.FlüsseArray'Length (2))))));

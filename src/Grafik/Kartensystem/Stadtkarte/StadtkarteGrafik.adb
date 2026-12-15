@@ -100,9 +100,9 @@ package body StadtkarteGrafik is
                                                       TexturbereichExtern => TexturenfelderVariablenGrafik.BasisgrundRechteck (BasisgrundExtern => GrundExtern.Basisgrund));
       
       case
-        GrundExtern.Zusatzgrund
+        GrundExtern.Zusatzgrund.Zusatzgrundart
       is
-         when KartenzusatzgrundDatentypen.Leer_Zusatzgrund_Enum =>
+         when KartenzusatzgrundDatentypen.Leer_Zusatzgrundart_Enum =>
             null;
             
          when others =>

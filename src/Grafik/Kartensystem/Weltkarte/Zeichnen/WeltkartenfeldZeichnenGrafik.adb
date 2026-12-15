@@ -3,6 +3,7 @@ with KartenrohstoffeDatentypen;
 with KartenverbesserungDatentypen;
 with KarteneffekteDatentypen;
 with KartenerweiterungenDatentypen;
+with KartenzusatzgrundDatentypen;
 
 with LeseWeltkarte;
 
@@ -34,12 +35,12 @@ package body WeltkartenfeldZeichnenGrafik is
       DurchsichtigkeitExtern : in Sf.sfUint8)
    is begin
       
-      Zusatzgrund := LeseWeltkarte.Zusatzgrund (KoordinatenExtern => KoordinatenExtern);
+      Zusatzgrund := LeseWeltkarte.Gesamtzusatzgrund (KoordinatenExtern => KoordinatenExtern);
         
       case
-        Zusatzgrund
+        Zusatzgrund.Zusatzgrundart
       is
-         when KartenzusatzgrundDatentypen.Leer_Zusatzgrund_Enum =>
+         when KartenzusatzgrundDatentypen.Leer_Zusatzgrundart_Enum =>
             null;
             
          when others =>

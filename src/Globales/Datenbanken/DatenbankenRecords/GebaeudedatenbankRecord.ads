@@ -32,7 +32,7 @@ package GebaeudedatenbankRecord is
    -- Könnte man theoretisch um das vernichtete Feld kürzen, aber ob sich das lohnt? äöü
    -- Wenn ich Leer mit reinnehme könnte ich daran prüfen ob überhaupt eines gebraucht wird und entsprechend die Prüfung verkürzen? Ist das sinnvoll? äöü
    type BasisgrundArray is array (KartenbasisgrundDatentypen.Basisgrund_Vorhanden_Enum'Range) of Boolean;
-   type ZusatzgrundArray is array (KartenzusatzgrundDatentypen.Zusatzgrund_Vorhanden_Enum'Range) of Boolean;
+   type ZusatzgrundArray is array (KartenzusatzgrundDatentypen.Zusatzgrundart_Vorhanden_Enum'Range) of Boolean;
    
    -- Das erlaubt eine Beschränung auf eine Flussart, aber nicht eine Notwendigkeit für mehrere Flussstück, später mal überarbeiten. äöü
    type FlussArray is array (KartenerweiterungenDatentypen.Flussart_Vorhanden_Enum'Range) of Boolean;

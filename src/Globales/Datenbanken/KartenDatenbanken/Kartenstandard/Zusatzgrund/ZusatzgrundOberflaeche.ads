@@ -11,9 +11,9 @@ package ZusatzgrundOberflaeche is
    
    -- Passierbarkeit: Boden, Wasser, Luft, Orbit, Unterwasser, Küstenwasser, Unterirdisch (Erde), Planeteninneres (Gestein), Lava
 
-   type ZusatzgrundlisteOberflächeArray is array (KartenzusatzgrundDatentypen.Zusatzgrund_Oberfläche_Enum'Range) of KartendatenbankRecord.KartenzusatzgrundlisteRecord;
+   type ZusatzgrundlisteOberflächeArray is array (KartenzusatzgrundDatentypen.Zusatzgrundart_Oberfläche_Enum'Range) of KartendatenbankRecord.KartenzusatzgrundlisteRecord;
    ZusatzgrundlisteOberfläche : constant ZusatzgrundlisteOberflächeArray := (
-                                                                               KartenzusatzgrundDatentypen.Zusatzgrund_Wald_Enum'Range =>
+                                                                               KartenzusatzgrundDatentypen.Wald_Enum =>
                                                                                  (
                                                                                   Bewertung =>
                                                                                     (
@@ -198,7 +198,7 @@ package ZusatzgrundOberflaeche is
                                                                                     )
                                                                                  ),
 
-                                                                               KartenzusatzgrundDatentypen.Zusatzgrund_Dschungel_Enum'Range =>
+                                                                               KartenzusatzgrundDatentypen.Dschungel_Enum =>
                                                                                  (
                                                                                   Bewertung =>
                                                                                     (
@@ -383,7 +383,7 @@ package ZusatzgrundOberflaeche is
                                                                                     )
                                                                                  ),
 
-                                                                               KartenzusatzgrundDatentypen.Zusatzgrund_Sumpf_Enum'Range =>
+                                                                               KartenzusatzgrundDatentypen.Sumpf_Enum =>
                                                                                  (
                                                                                   Bewertung =>
                                                                                     (

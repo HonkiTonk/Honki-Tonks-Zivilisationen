@@ -91,14 +91,14 @@ package body MineErmittelnLogik is
       KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
       return EinheitenRecords.ArbeitVorleistungRecord
    is
-      use type KartenzusatzgrundDatentypen.Zusatzgrund_Enum;
+      use type KartenzusatzgrundDatentypen.Zusatzgrundart_Enum;
    begin
       
       Arbeitszeit := ArbeitszeitPrüfen (GrundwertExtern  => ProduktionKonstanten.MinimaleArbeitszeit,
                                          ZusatzwertExtern => ArbeitszeitMineLogik.Basiszeit (EinheitSpeziesNummerExtern.Spezies, GrundExtern.Basisgrund));
       
       if
-        GrundExtern.Zusatzgrund = KartenzusatzgrundDatentypen.Leer_Zusatzgrund_Enum
+        GrundExtern.Zusatzgrund = KartenzusatzgrundDatentypen.Leer_Zusatzgrundart_Enum
       then
          VorarbeitNötig := False;
          
@@ -130,14 +130,14 @@ package body MineErmittelnLogik is
       GrundExtern : in KartenRecords.KartengrundRecord)
       return EinheitenRecords.ArbeitVorleistungRecord
    is
-      use type KartenzusatzgrundDatentypen.Zusatzgrund_Enum;
+      use type KartenzusatzgrundDatentypen.Zusatzgrundart_Enum;
    begin
       
       Arbeitszeit := ArbeitszeitPrüfen (GrundwertExtern  => ProduktionKonstanten.MinimaleArbeitszeit,
                                          ZusatzwertExtern => ArbeitszeitMineLogik.Basiszeit (EinheitSpeziesNummerExtern.Spezies, GrundExtern.Basisgrund));
       
       if
-        GrundExtern.Zusatzgrund = KartenzusatzgrundDatentypen.Leer_Zusatzgrund_Enum
+        GrundExtern.Zusatzgrund = KartenzusatzgrundDatentypen.Leer_Zusatzgrundart_Enum
       then
          VorarbeitNötig := False;
          
@@ -164,14 +164,14 @@ package body MineErmittelnLogik is
       KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
       return EinheitenRecords.ArbeitVorleistungRecord
    is
-      use type KartenzusatzgrundDatentypen.Zusatzgrund_Enum;
+      use type KartenzusatzgrundDatentypen.Zusatzgrundart_Enum;
    begin
       
       Arbeitszeit := ArbeitszeitPrüfen (GrundwertExtern  => ProduktionKonstanten.MinimaleArbeitszeit,
                                          ZusatzwertExtern => ArbeitszeitMineLogik.Basiszeit (EinheitSpeziesNummerExtern.Spezies, GrundExtern.Basisgrund));
       
       if
-        GrundExtern.Zusatzgrund = KartenzusatzgrundDatentypen.Leer_Zusatzgrund_Enum
+        GrundExtern.Zusatzgrund = KartenzusatzgrundDatentypen.Leer_Zusatzgrundart_Enum
       then
          VorarbeitNötig := False;
          

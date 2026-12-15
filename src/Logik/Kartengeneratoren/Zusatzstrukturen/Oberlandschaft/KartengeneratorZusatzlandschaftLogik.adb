@@ -30,7 +30,7 @@ package body KartengeneratorZusatzlandschaftLogik is
       case
         Zusatzgrund
       is
-         when KartenzusatzgrundDatentypen.Zusatzgrund_Oberfläche_Enum'Range =>
+         when KartenzusatzgrundDatentypen.Zusatzgrundart_Oberfläche_Enum'Range =>
             Zusatzgrundplatzierungssystem.Zusatzgrundplatzierung (KoordinatenExtern => (KoordinatenExtern.Ebene, KoordinatenExtern.Senkrechte, KoordinatenExtern.Waagerechte),
                                                                   ZusatzgrundExtern => Zusatzgrund);
             
@@ -43,7 +43,7 @@ package body KartengeneratorZusatzlandschaftLogik is
    
    
    function Wasserbestimmung
-     return KartenzusatzgrundDatentypen.Zusatzgrund_Enum
+     return KartenzusatzgrundDatentypen.Zusatzgrundart_Enum
    is begin
       
       GezogeneZahl := ZufallsgeneratorenHTSEB.Hunderterbereich;
@@ -67,7 +67,7 @@ package body KartengeneratorZusatzlandschaftLogik is
         Wasserzusatz
       is
          when Leer_Enum =>
-            return KartenzusatzgrundDatentypen.Leer_Zusatzgrund_Enum;
+            return KartenzusatzgrundDatentypen.Leer_Zusatzgrundart_Enum;
             
          when others =>
             return Wasserumwandlung (Wasserzusatz);
@@ -80,7 +80,7 @@ package body KartengeneratorZusatzlandschaftLogik is
    function Landbestimmung
      (TemperaturExtern : in KartenartDatentypen.Kartentemperatur_Enum;
       BasisgrundExtern : in KartenbasisgrundDatentypen.Basisgrund_Oberfläche_Enum)
-      return KartenzusatzgrundDatentypen.Zusatzgrund_Enum
+      return KartenzusatzgrundDatentypen.Zusatzgrundart_Enum
    is begin
       
       GezogeneZahl := ZufallsgeneratorenHTSEB.Hunderterbereich;
@@ -105,7 +105,7 @@ package body KartengeneratorZusatzlandschaftLogik is
         Landzusatz
       is
          when Leer_Enum =>
-            return KartenzusatzgrundDatentypen.Leer_Zusatzgrund_Enum;
+            return KartenzusatzgrundDatentypen.Leer_Zusatzgrundart_Enum;
             
          when others =>
             return Zusatzberechnungen (GesamtgrundExtern => (BasisgrundExtern, Landumwandlung (Landzusatz)));
@@ -117,23 +117,23 @@ package body KartengeneratorZusatzlandschaftLogik is
    
    function Zusatzberechnungen
      (GesamtgrundExtern : in KartenRecords.KartengrundRecord)
-      return KartenzusatzgrundDatentypen.Zusatzgrund_Enum
+      return KartenzusatzgrundDatentypen.Zusatzgrundart_Enum
    is begin
       
       case
         GesamtgrundExtern.Zusatzgrund
       is
-         when KartenzusatzgrundDatentypen.Zusatzgrund_Wald_Enum'Range =>
+         when KartenzusatzgrundDatentypen.Wald_Enum =>
             return ZusatzberechnungWald (GesamtgrundExtern => GesamtgrundExtern);
             
-         when KartenzusatzgrundDatentypen.Zusatzgrund_Dschungel_Enum'Range =>
+         when KartenzusatzgrundDatentypen.Dschungel_Enum =>
             return ZusatzberechnungDschungel (GesamtgrundExtern => GesamtgrundExtern);
             
-         when KartenzusatzgrundDatentypen.Zusatzgrund_Sumpf_Enum'Range =>
+         when KartenzusatzgrundDatentypen.Sumpf_Enum =>
             return ZusatzberechnungSumpf (GesamtgrundExtern => GesamtgrundExtern);
             
          when others =>
-            return KartenzusatzgrundDatentypen.Leer_Zusatzgrund_Enum;
+            return KartenzusatzgrundDatentypen.Leer_Zusatzgrundart_Enum;
       end case;
    
    end Zusatzberechnungen;
@@ -143,14 +143,14 @@ package body KartengeneratorZusatzlandschaftLogik is
    -- Arktis_Enum, Tundra_Enum, Grasland_Enum, Steppe_Enum, Savanne_Enum, Wüste_Enum
    function ZusatzberechnungWald
      (GesamtgrundExtern : in KartenRecords.KartengrundRecord)
-      return KartenzusatzgrundDatentypen.Zusatzgrund_Enum
+      return KartenzusatzgrundDatentypen.Zusatzgrundart_Enum
    is begin
       
       case
         GesamtgrundExtern.Basisgrund
       is
          when KartenbasisgrundDatentypen.Basisgrund_Wüste_Enum'Range | KartenbasisgrundDatentypen.Basisgrund_Arktis_Enum'Range =>
-            return KartenzusatzgrundDatentypen.Leer_Zusatzgrund_Enum;
+            return KartenzusatzgrundDatentypen.Leer_Zusatzgrundart_Enum;
          
          when others =>
             return GesamtgrundExtern.Zusatzgrund;
@@ -163,14 +163,14 @@ package body KartengeneratorZusatzlandschaftLogik is
    -- Arktis_Enum, Tundra_Enum, Grasland_Enum, Steppe_Enum, Savanne_Enum, Wüste_Enum
    function ZusatzberechnungDschungel
      (GesamtgrundExtern : in KartenRecords.KartengrundRecord)
-      return KartenzusatzgrundDatentypen.Zusatzgrund_Enum
+      return KartenzusatzgrundDatentypen.Zusatzgrundart_Enum
    is begin
       
       case
         GesamtgrundExtern.Basisgrund
       is
          when KartenbasisgrundDatentypen.Basisgrund_Wüste_Enum'Range | KartenbasisgrundDatentypen.Basisgrund_Arktis_Enum'Range =>
-            return KartenzusatzgrundDatentypen.Leer_Zusatzgrund_Enum;
+            return KartenzusatzgrundDatentypen.Leer_Zusatzgrundart_Enum;
          
          when others =>
             return GesamtgrundExtern.Zusatzgrund;
@@ -183,14 +183,14 @@ package body KartengeneratorZusatzlandschaftLogik is
    -- Arktis_Enum, Tundra_Enum, Grasland_Enum, Steppe_Enum, Savanne_Enum, Wüste_Enum
    function ZusatzberechnungSumpf
      (GesamtgrundExtern : in KartenRecords.KartengrundRecord)
-      return KartenzusatzgrundDatentypen.Zusatzgrund_Enum
+      return KartenzusatzgrundDatentypen.Zusatzgrundart_Enum
    is begin
       
       case
         GesamtgrundExtern.Basisgrund
       is
          when KartenbasisgrundDatentypen.Basisgrund_Wüste_Enum'Range | KartenbasisgrundDatentypen.Basisgrund_Arktis_Enum'Range =>
-            return KartenzusatzgrundDatentypen.Leer_Zusatzgrund_Enum;
+            return KartenzusatzgrundDatentypen.Leer_Zusatzgrundart_Enum;
          
          when others =>
             return GesamtgrundExtern.Zusatzgrund;

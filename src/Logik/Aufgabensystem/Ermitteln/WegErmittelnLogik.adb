@@ -121,7 +121,7 @@ package body WegErmittelnLogik is
       case
         GrundExtern.Zusatzgrund
       is
-         when KartenzusatzgrundDatentypen.Leer_Zusatzgrund_Enum =>
+         when KartenzusatzgrundDatentypen.Leer_Zusatzgrundart_Enum =>
             null;
 
          when others =>
@@ -181,7 +181,7 @@ package body WegErmittelnLogik is
       case
         GrundExtern.Zusatzgrund
       is
-         when KartenzusatzgrundDatentypen.Leer_Zusatzgrund_Enum =>
+         when KartenzusatzgrundDatentypen.Leer_Zusatzgrundart_Enum =>
             null;
 
          when others =>
@@ -227,7 +227,7 @@ package body WegErmittelnLogik is
       case
         GrundExtern.Zusatzgrund
       is
-         when KartenzusatzgrundDatentypen.Leer_Zusatzgrund_Enum =>
+         when KartenzusatzgrundDatentypen.Leer_Zusatzgrundart_Enum =>
             null;
 
          when others =>
@@ -275,7 +275,7 @@ package body WegErmittelnLogik is
       case
         GrundExtern.Zusatzgrund
       is
-         when KartenzusatzgrundDatentypen.Leer_Zusatzgrund_Enum =>
+         when KartenzusatzgrundDatentypen.Leer_Zusatzgrundart_Enum =>
             null;
 
          when others =>
