@@ -148,16 +148,16 @@ package ChangelogNovember2026 is
    
    
 
-   -- Version 0.06. => 0.06. (09.11.2026):
+   -- Version 0.06.7745 => 0.06. (09.11.2026):
    
    -- 
    -- Kleinigkeiten korrigiert.
    
    
 
-   -- Version 0.06.7720 => 0.06. (08.11.2026):
+   -- Version 0.06.7720 => 0.06.7745 (08.11.2026):
    
-   -- 
+   -- GNAT 16.2.0-8 auf 16.2.0-9 aktualisiert.
    -- Kleinigkeiten korrigiert.
    
    
