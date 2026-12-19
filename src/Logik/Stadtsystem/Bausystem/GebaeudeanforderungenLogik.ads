@@ -90,7 +90,7 @@ private
    
    function UmgebungVorhanden
      (BasisgrundExtern : in KartenbasisgrundDatentypen.Basisgrund_Enum;
-      ZusatzgrundExtern : in KartenzusatzgrundDatentypen.Zusatzgrundart_Enum;
+      ZusatzgrundartExtern : in KartenzusatzgrundDatentypen.Zusatzgrundart_Enum;
       FlussartExtern : in KartenerweiterungenDatentypen.Flussart_Enum;
       RohstoffeExtern : in KartenrohstoffeDatentypen.Rohstoffe_Enum;
       VerbesserungExtern : in KartenverbesserungDatentypen.Verbesserungen_Enum;
@@ -100,7 +100,7 @@ private
        Pre => (
                  BasisgrundExtern /= KartenbasisgrundDatentypen.Leer_Basisgrund_Enum
                or
-                 ZusatzgrundExtern /= KartenzusatzgrundDatentypen.Leer_Zusatzgrundart_Enum
+                 ZusatzgrundartExtern /= KartenzusatzgrundDatentypen.Leer_Zusatzgrundart_Enum
                or
                  FlussartExtern /= KartenerweiterungenDatentypen.Leer_Flussart_Enum
                or

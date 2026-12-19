@@ -6,7 +6,7 @@ with LeseWeltkarte;
 
 with KartenkoordinatenberechnungssystemLogik;
 
-package body Basisgrundplatzierungssystem is
+package body BasisgrundplatzierungssystemLogik is
 
    procedure Basisgrundplatzierung
      (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
@@ -230,4 +230,4 @@ package body Basisgrundplatzierungssystem is
       
    end Platzierung;
 
-end Basisgrundplatzierungssystem;
+end BasisgrundplatzierungssystemLogik;

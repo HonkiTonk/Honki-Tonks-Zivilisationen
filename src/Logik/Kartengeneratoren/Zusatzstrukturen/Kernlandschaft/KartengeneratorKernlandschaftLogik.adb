@@ -7,7 +7,7 @@ with LeseWeltkarte;
 
 with LadezeitenLogik;
 with KartengeneratorVariablenLogik;
-with Basisgrundplatzierungssystem;
+with BasisgrundplatzierungssystemLogik;
 
 package body KartengeneratorKernlandschaftLogik is
 
@@ -67,8 +67,8 @@ package body KartengeneratorKernlandschaftLogik is
          
       end loop BasisgrundSchleife;
       
-      Basisgrundplatzierungssystem.Basisgrundplatzierung (KoordinatenExtern => (KoordinatenExtern.Ebene, KoordinatenExtern.Senkrechte, KoordinatenExtern.Waagerechte),
-                                                          BasisgrundExtern  => Basisgrundumwandlung (WelcherGrund));
+      BasisgrundplatzierungssystemLogik.Basisgrundplatzierung (KoordinatenExtern => (KoordinatenExtern.Ebene, KoordinatenExtern.Senkrechte, KoordinatenExtern.Waagerechte),
+                                                               BasisgrundExtern  => Basisgrundumwandlung (WelcherGrund));
       
    end BasisgrundBestimmen;
 

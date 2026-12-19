@@ -92,7 +92,7 @@ package body BewegungspunkteBerechnenLogik is
       
       BewegungspunkteGesamt := Positive (LeseKartenDatenbanken.BewegungBasisgrund (GrundExtern   => Gesamtgrund.Basisgrund,
                                                                                    SpeziesExtern => EinheitSpeziesNummerExtern.Spezies))
-        + Natural (LeseKartenDatenbanken.BewegungZusatzgrund (GrundExtern   => Gesamtgrund.Zusatzgrund,
+        + Natural (LeseKartenDatenbanken.BewegungZusatzgrund (GrundExtern   => Gesamtgrund.Zusatzgrund.Zusatzgrundart,
                                                               SpeziesExtern => EinheitSpeziesNummerExtern.Spezies))
         + Integer (LeseVerbesserungenDatenbank.BewegungWeg (WegartExtern     => LeseWeltkarte.Wegart (KoordinatenExtern => NeueKoordinatenExtern),
                                                             SpeziesExtern => EinheitSpeziesNummerExtern.Spezies));

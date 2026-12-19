@@ -88,14 +88,14 @@ package body FestungErmittelnLogik is
                                          ZusatzwertExtern => ArbeitszeitFestungLogik.Basiszeit (SpeziesExtern, GrundExtern.Basisgrund));
 
       case
-        GrundExtern.Zusatzgrund
+        GrundExtern.Zusatzgrund.Zusatzgrundart
       is
          when KartenzusatzgrundDatentypen.Leer_Zusatzgrundart_Enum =>
             null;
 
          when others =>
             Arbeitszeit := ArbeitszeitPrüfen (GrundwertExtern  => Arbeitszeit,
-                                               ZusatzwertExtern => ArbeitszeitFestungLogik.Zusatzzeit (SpeziesExtern, GrundExtern.Zusatzgrund));
+                                               ZusatzwertExtern => ArbeitszeitFestungLogik.Zusatzzeit (SpeziesExtern, GrundExtern.Zusatzgrund.Zusatzgrundart));
       end case;
       
       return (
@@ -117,14 +117,14 @@ package body FestungErmittelnLogik is
                                          ZusatzwertExtern => ArbeitszeitFestungLogik.Basiszeit (SpeziesExtern, GrundExtern.Basisgrund));
 
       case
-        GrundExtern.Zusatzgrund
+        GrundExtern.Zusatzgrund.Zusatzgrundart
       is
          when KartenzusatzgrundDatentypen.Leer_Zusatzgrundart_Enum =>
             null;
 
          when others =>
             Arbeitszeit := ArbeitszeitPrüfen (GrundwertExtern  => Arbeitszeit,
-                                               ZusatzwertExtern => ArbeitszeitFestungLogik.Zusatzzeit (SpeziesExtern, GrundExtern.Zusatzgrund));
+                                               ZusatzwertExtern => ArbeitszeitFestungLogik.Zusatzzeit (SpeziesExtern, GrundExtern.Zusatzgrund.Zusatzgrundart));
       end case;
       
       return (
@@ -146,14 +146,14 @@ package body FestungErmittelnLogik is
                                          ZusatzwertExtern => ArbeitszeitFestungLogik.Basiszeit (SpeziesExtern, GrundExtern.Basisgrund));
 
       case
-        GrundExtern.Zusatzgrund
+        GrundExtern.Zusatzgrund.Zusatzgrundart
       is
          when KartenzusatzgrundDatentypen.Leer_Zusatzgrundart_Enum =>
             null;
 
          when others =>
             Arbeitszeit := ArbeitszeitPrüfen (GrundwertExtern  => Arbeitszeit,
-                                               ZusatzwertExtern => ArbeitszeitFestungLogik.Zusatzzeit (SpeziesExtern, GrundExtern.Zusatzgrund));
+                                               ZusatzwertExtern => ArbeitszeitFestungLogik.Zusatzzeit (SpeziesExtern, GrundExtern.Zusatzgrund.Zusatzgrundart));
       end case;
       
       return (

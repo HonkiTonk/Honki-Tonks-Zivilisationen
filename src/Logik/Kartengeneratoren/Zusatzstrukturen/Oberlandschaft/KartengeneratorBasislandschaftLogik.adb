@@ -1,6 +1,6 @@
 with ZufallsgeneratorenHTSEB;
 
-with Basisgrundplatzierungssystem;
+with BasisgrundplatzierungssystemLogik;
 with KartengeneratorArktisberechnungenLogik;
 with KartengeneratorTundraberechnungenLogik;
 with KartengeneratorGraslandberechnungenLogik;
@@ -35,8 +35,8 @@ package body KartengeneratorBasislandschaftLogik is
       Basisgrund := Zusatzberechnungen (KoordinatenExtern => KoordinatenExtern,
                                         GrundExtern       => Basisgrundumwandlung (WelcherGrund));
       
-      Basisgrundplatzierungssystem.Basisgrundplatzierung (KoordinatenExtern => (KoordinatenExtern.Ebene, KoordinatenExtern.Senkrechte, KoordinatenExtern.Waagerechte),
-                                                          BasisgrundExtern  => Basisgrund);
+      BasisgrundplatzierungssystemLogik.Basisgrundplatzierung (KoordinatenExtern => (KoordinatenExtern.Ebene, KoordinatenExtern.Senkrechte, KoordinatenExtern.Waagerechte),
+                                                               BasisgrundExtern  => Basisgrund);
       
    end BasisgrundBestimmen;
    

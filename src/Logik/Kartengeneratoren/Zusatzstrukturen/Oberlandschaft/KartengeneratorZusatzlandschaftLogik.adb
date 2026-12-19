@@ -1,8 +1,10 @@
 with ZufallsgeneratorenHTSEB;
 
+with KartenerweiterungenDatentypen;
+
 with LeseWeltkarte;
 
-with Zusatzgrundplatzierungssystem;
+with ZusatzgrundplatzierungssystemLogik;
 
 package body KartengeneratorZusatzlandschaftLogik is
    
@@ -31,8 +33,8 @@ package body KartengeneratorZusatzlandschaftLogik is
         Zusatzgrund
       is
          when KartenzusatzgrundDatentypen.Zusatzgrundart_Oberfläche_Enum'Range =>
-            Zusatzgrundplatzierungssystem.Zusatzgrundplatzierung (KoordinatenExtern => (KoordinatenExtern.Ebene, KoordinatenExtern.Senkrechte, KoordinatenExtern.Waagerechte),
-                                                                  ZusatzgrundExtern => Zusatzgrund);
+            ZusatzgrundplatzierungssystemLogik.Zusatzgrundplatzierung (KoordinatenExtern => (KoordinatenExtern.Ebene, KoordinatenExtern.Senkrechte, KoordinatenExtern.Waagerechte),
+                                                                       ZusatzgrundExtern => Zusatzgrund);
             
          when others =>
             null;
@@ -108,7 +110,7 @@ package body KartengeneratorZusatzlandschaftLogik is
             return KartenzusatzgrundDatentypen.Leer_Zusatzgrundart_Enum;
             
          when others =>
-            return Zusatzberechnungen (GesamtgrundExtern => (BasisgrundExtern, Landumwandlung (Landzusatz)));
+            return Zusatzberechnungen (GesamtgrundExtern => (BasisgrundExtern, (Landumwandlung (Landzusatz), KartenerweiterungenDatentypen.Leer_Ausrichtung_Enum)));
       end case;
       
    end Landbestimmung;
@@ -121,7 +123,7 @@ package body KartengeneratorZusatzlandschaftLogik is
    is begin
       
       case
-        GesamtgrundExtern.Zusatzgrund
+        GesamtgrundExtern.Zusatzgrund.Zusatzgrundart
       is
          when KartenzusatzgrundDatentypen.Wald_Enum =>
             return ZusatzberechnungWald (GesamtgrundExtern => GesamtgrundExtern);
@@ -153,7 +155,7 @@ package body KartengeneratorZusatzlandschaftLogik is
             return KartenzusatzgrundDatentypen.Leer_Zusatzgrundart_Enum;
          
          when others =>
-            return GesamtgrundExtern.Zusatzgrund;
+            return GesamtgrundExtern.Zusatzgrund.Zusatzgrundart;
       end case;
       
    end ZusatzberechnungWald;
@@ -173,7 +175,7 @@ package body KartengeneratorZusatzlandschaftLogik is
             return KartenzusatzgrundDatentypen.Leer_Zusatzgrundart_Enum;
          
          when others =>
-            return GesamtgrundExtern.Zusatzgrund;
+            return GesamtgrundExtern.Zusatzgrund.Zusatzgrundart;
       end case;
             
    end ZusatzberechnungDschungel;
@@ -193,7 +195,7 @@ package body KartengeneratorZusatzlandschaftLogik is
             return KartenzusatzgrundDatentypen.Leer_Zusatzgrundart_Enum;
          
          when others =>
-            return GesamtgrundExtern.Zusatzgrund;
+            return GesamtgrundExtern.Zusatzgrund.Zusatzgrundart;
       end case;
       
    end ZusatzberechnungSumpf;

@@ -72,7 +72,7 @@ package body KartengeneratorUnterrohstoffeLogik is
             if
               RohstoffKonstanten.BasisgrundRohstoffe (VorhandenerGrund.Basisgrund, Rohstoff) = True
               or
-                RohstoffKonstanten.ZusatzgrundRohstoffe (VorhandenerGrund.Zusatzgrund, Rohstoff) = True
+                RohstoffKonstanten.ZusatzgrundRohstoffe (VorhandenerGrund.Zusatzgrund.Zusatzgrundart, Rohstoff) = True
               or
                 RohstoffKonstanten.FlussRohstoffe (VorhandenerFluss, Rohstoff) = True
             then
@@ -115,7 +115,7 @@ package body KartengeneratorUnterrohstoffeLogik is
             elsif
               RohstoffKonstanten.BasisgrundRohstoffe (VorhandenerGrund.Basisgrund, Rohstoff) = True
               or
-                RohstoffKonstanten.ZusatzgrundRohstoffe (VorhandenerGrund.Zusatzgrund, Rohstoff) = True
+                RohstoffKonstanten.ZusatzgrundRohstoffe (VorhandenerGrund.Zusatzgrund.Zusatzgrundart, Rohstoff) = True
               or
                 RohstoffKonstanten.FlussRohstoffe (VorhandenerFluss, Rohstoff) = True
             then

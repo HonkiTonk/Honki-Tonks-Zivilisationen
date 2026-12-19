@@ -141,17 +141,20 @@ package ChangelogNovember2026 is
    
    
 
-   -- Version 0.06. => 0.06. (10.11.2026):
+   -- Version 0.06.7800 => 0.06. (10.11.2026):
    
    -- 
    -- Kleinigkeiten korrigiert.
    
    
 
-   -- Version 0.06.7745 => 0.06. (09.11.2026):
+   -- Version 0.06.7745 => 0.06.7800 (09.11.2026):
    
-   -- 
-   -- Kleinigkeiten korrigiert.
+   -- Die Art und Ausrichtung des Zusatzgrundes aufgeteilt.
+   -- Die Zusatzgrundgrafiken neu erstellt und erweitert.
+   -- Verschieden Arten von Zusatzgründen gehen jetzt ineinander über.
+   -- Interne Benennung an einige Stellen vereinheitlicht.
+   -- Kommentare und Kleinigkeiten korrigiert/angepasst.
    
    
 

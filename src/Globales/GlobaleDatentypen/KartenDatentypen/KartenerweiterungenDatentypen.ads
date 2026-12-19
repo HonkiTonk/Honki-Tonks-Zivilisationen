@@ -1,6 +1,7 @@
 package KartenerweiterungenDatentypen is
    pragma Pure;
 
+   -- Es sind 16 Elemente.
    type Ausrichtung_Enum is (
                              Leer_Ausrichtung_Enum,
                              
@@ -11,6 +12,11 @@ package KartenerweiterungenDatentypen is
                             );
    
    subtype Ausrichtung_Vorhanden_Enum is Ausrichtung_Enum range Ausrichtung_Enum'Succ (Ausrichtung_Enum'First) .. Ausrichtung_Enum'Last;
+   
+   -- Das auch beim Basisgrund verwenden? äöü
+   -- Vier kleine Bereiche für die Himmelrichtungen einbauen und dann den großen Mittelteil mit dem jeweiligen Feld füllen? äöü
+   -- Dann müsste ich aber festlegen welcher Teil womit gefüllt wird. äöü
+   -- Einfach in Richtung der Generierung beschreiben? äöü
    
    
    

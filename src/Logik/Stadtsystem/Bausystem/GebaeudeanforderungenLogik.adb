@@ -152,12 +152,12 @@ package body GebaeudeanforderungenLogik is
             null;
             
          elsif
-           True = UmgebungVorhanden (BasisgrundExtern   => BasisgrundSchleifenwert,
-                                     ZusatzgrundExtern  => KartenzusatzgrundDatentypen.Leer_Zusatzgrundart_Enum,
-                                     FlussartExtern     => KartenerweiterungenDatentypen.Leer_Flussart_Enum,
-                                     RohstoffeExtern    => KartenrohstoffeDatentypen.Leer_Rohstoffe_Enum,
-                                     VerbesserungExtern => KartenverbesserungDatentypen.Leer_Verbesserungen_Enum,
-                                     WegartExtern       => KartenerweiterungenDatentypen.Leer_Wegart_Enum)
+           True = UmgebungVorhanden (BasisgrundExtern     => BasisgrundSchleifenwert,
+                                     ZusatzgrundartExtern => KartenzusatzgrundDatentypen.Leer_Zusatzgrundart_Enum,
+                                     FlussartExtern       => KartenerweiterungenDatentypen.Leer_Flussart_Enum,
+                                     RohstoffeExtern      => KartenrohstoffeDatentypen.Leer_Rohstoffe_Enum,
+                                     VerbesserungExtern   => KartenverbesserungDatentypen.Leer_Verbesserungen_Enum,
+                                     WegartExtern         => KartenerweiterungenDatentypen.Leer_Wegart_Enum)
          then
             null;
             
@@ -178,12 +178,12 @@ package body GebaeudeanforderungenLogik is
             null;
             
          elsif
-           True = UmgebungVorhanden (BasisgrundExtern   => KartenbasisgrundDatentypen.Leer_Basisgrund_Enum,
-                                     ZusatzgrundExtern  => ZusatzgrundSchleifenwert,
-                                     FlussartExtern     => KartenerweiterungenDatentypen.Leer_Flussart_Enum,
-                                     RohstoffeExtern    => KartenrohstoffeDatentypen.Leer_Rohstoffe_Enum,
-                                     VerbesserungExtern => KartenverbesserungDatentypen.Leer_Verbesserungen_Enum,
-                                     WegartExtern       => KartenerweiterungenDatentypen.Leer_Wegart_Enum)
+           True = UmgebungVorhanden (BasisgrundExtern     => KartenbasisgrundDatentypen.Leer_Basisgrund_Enum,
+                                     ZusatzgrundartExtern => ZusatzgrundSchleifenwert,
+                                     FlussartExtern       => KartenerweiterungenDatentypen.Leer_Flussart_Enum,
+                                     RohstoffeExtern      => KartenrohstoffeDatentypen.Leer_Rohstoffe_Enum,
+                                     VerbesserungExtern   => KartenverbesserungDatentypen.Leer_Verbesserungen_Enum,
+                                     WegartExtern         => KartenerweiterungenDatentypen.Leer_Wegart_Enum)
          then
             null;
             
@@ -204,12 +204,12 @@ package body GebaeudeanforderungenLogik is
             null;
             
          elsif
-           True = UmgebungVorhanden (BasisgrundExtern   => KartenbasisgrundDatentypen.Leer_Basisgrund_Enum,
-                                     ZusatzgrundExtern  => KartenzusatzgrundDatentypen.Leer_Zusatzgrundart_Enum,
-                                     FlussartExtern     => FlussSchleifenwert,
-                                     RohstoffeExtern    => KartenrohstoffeDatentypen.Leer_Rohstoffe_Enum,
-                                     VerbesserungExtern => KartenverbesserungDatentypen.Leer_Verbesserungen_Enum,
-                                     WegartExtern       => KartenerweiterungenDatentypen.Leer_Wegart_Enum)
+           True = UmgebungVorhanden (BasisgrundExtern     => KartenbasisgrundDatentypen.Leer_Basisgrund_Enum,
+                                     ZusatzgrundartExtern => KartenzusatzgrundDatentypen.Leer_Zusatzgrundart_Enum,
+                                     FlussartExtern       => FlussSchleifenwert,
+                                     RohstoffeExtern      => KartenrohstoffeDatentypen.Leer_Rohstoffe_Enum,
+                                     VerbesserungExtern   => KartenverbesserungDatentypen.Leer_Verbesserungen_Enum,
+                                     WegartExtern         => KartenerweiterungenDatentypen.Leer_Wegart_Enum)
          then
             null;
             
@@ -230,12 +230,12 @@ package body GebaeudeanforderungenLogik is
             null;
             
          elsif
-           True = UmgebungVorhanden (BasisgrundExtern   => KartenbasisgrundDatentypen.Leer_Basisgrund_Enum,
-                                     ZusatzgrundExtern  => KartenzusatzgrundDatentypen.Leer_Zusatzgrundart_Enum,
-                                     FlussartExtern     => KartenerweiterungenDatentypen.Leer_Flussart_Enum,
-                                     RohstoffeExtern    => RohstoffeSchleifenwert,
-                                     VerbesserungExtern => KartenverbesserungDatentypen.Leer_Verbesserungen_Enum,
-                                     WegartExtern       => KartenerweiterungenDatentypen.Leer_Wegart_Enum)
+           True = UmgebungVorhanden (BasisgrundExtern     => KartenbasisgrundDatentypen.Leer_Basisgrund_Enum,
+                                     ZusatzgrundartExtern => KartenzusatzgrundDatentypen.Leer_Zusatzgrundart_Enum,
+                                     FlussartExtern       => KartenerweiterungenDatentypen.Leer_Flussart_Enum,
+                                     RohstoffeExtern      => RohstoffeSchleifenwert,
+                                     VerbesserungExtern   => KartenverbesserungDatentypen.Leer_Verbesserungen_Enum,
+                                     WegartExtern         => KartenerweiterungenDatentypen.Leer_Wegart_Enum)
          then
             null;
             
@@ -256,12 +256,12 @@ package body GebaeudeanforderungenLogik is
             null;
             
          elsif
-           True = UmgebungVorhanden (BasisgrundExtern   => KartenbasisgrundDatentypen.Leer_Basisgrund_Enum,
-                                     ZusatzgrundExtern  => KartenzusatzgrundDatentypen.Leer_Zusatzgrundart_Enum,
-                                     FlussartExtern     => KartenerweiterungenDatentypen.Leer_Flussart_Enum,
-                                     RohstoffeExtern    => KartenrohstoffeDatentypen.Leer_Rohstoffe_Enum,
-                                     VerbesserungExtern => VerbesserungenSchleifenwert,
-                                     WegartExtern       => KartenerweiterungenDatentypen.Leer_Wegart_Enum)
+           True = UmgebungVorhanden (BasisgrundExtern     => KartenbasisgrundDatentypen.Leer_Basisgrund_Enum,
+                                     ZusatzgrundartExtern => KartenzusatzgrundDatentypen.Leer_Zusatzgrundart_Enum,
+                                     FlussartExtern       => KartenerweiterungenDatentypen.Leer_Flussart_Enum,
+                                     RohstoffeExtern      => KartenrohstoffeDatentypen.Leer_Rohstoffe_Enum,
+                                     VerbesserungExtern   => VerbesserungenSchleifenwert,
+                                     WegartExtern         => KartenerweiterungenDatentypen.Leer_Wegart_Enum)
          then
             null;
             
@@ -282,12 +282,12 @@ package body GebaeudeanforderungenLogik is
             null;
             
          elsif
-           True = UmgebungVorhanden (BasisgrundExtern   => KartenbasisgrundDatentypen.Leer_Basisgrund_Enum,
-                                     ZusatzgrundExtern  => KartenzusatzgrundDatentypen.Leer_Zusatzgrundart_Enum,
-                                     FlussartExtern     => KartenerweiterungenDatentypen.Leer_Flussart_Enum,
-                                     RohstoffeExtern    => KartenrohstoffeDatentypen.Leer_Rohstoffe_Enum,
-                                     VerbesserungExtern => KartenverbesserungDatentypen.Leer_Verbesserungen_Enum,
-                                     WegartExtern       => WegeSchleifenwert)
+           True = UmgebungVorhanden (BasisgrundExtern     => KartenbasisgrundDatentypen.Leer_Basisgrund_Enum,
+                                     ZusatzgrundartExtern => KartenzusatzgrundDatentypen.Leer_Zusatzgrundart_Enum,
+                                     FlussartExtern       => KartenerweiterungenDatentypen.Leer_Flussart_Enum,
+                                     RohstoffeExtern      => KartenrohstoffeDatentypen.Leer_Rohstoffe_Enum,
+                                     VerbesserungExtern   => KartenverbesserungDatentypen.Leer_Verbesserungen_Enum,
+                                     WegartExtern         => WegeSchleifenwert)
          then
             null;
             

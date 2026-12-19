@@ -3,7 +3,6 @@ package KartenzusatzgrundDatentypen is
    
    -- Man könnte bei der Oberfläche Riffe mit einbauen, aber wie ist das dann Unterwasser? Sollte die da nicht auch vorhanden sein? äöü
    -- Einfach Riffe für beide Ebenen einbauen? Und dann sind die Riffe das Ende der Oberfläche und der Beginn der Unterfläche. äöü
-   -- Übergänge Wald -> Dschungel, Dschungel -> Wald, Wald -> Sumpf, usw. einbauen? äöü
    type Zusatzgrundart_Enum is (
                                 Leer_Zusatzgrundart_Enum,
                              
@@ -24,7 +23,6 @@ package KartenzusatzgrundDatentypen is
                                 -- Planetenkern
                              
                                );
-   pragma Ordered (Zusatzgrundart_Enum);
    
    subtype Zusatzgrundart_Vorhanden_Enum is Zusatzgrundart_Enum range Zusatzgrundart_Enum'Succ (Zusatzgrundart_Enum'First) .. Zusatzgrundart_Enum'Last;
    

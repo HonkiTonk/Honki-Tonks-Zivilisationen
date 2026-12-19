@@ -1,5 +1,4 @@
 with KartenKonstanten;
-with KartenzusatzgrundDatentypen;
 with KartenverbesserungDatentypen;
 with StadtKonstanten;
 with DiplomatieDatentypen;
@@ -184,7 +183,7 @@ package body PZBEingesetztLogik is
       end case;
       
       SchreibeWeltkarte.Gesamtgrund (KoordinatenExtern => KoordinatenExtern,
-                                     GrundExtern       => (KartenbasisgrundDatentypen.Vernichtet_Enum, KartenzusatzgrundDatentypen.Leer_Zusatzgrundart_Enum));
+                                     GrundExtern       => (KartenbasisgrundDatentypen.Vernichtet_Enum, KartenRecordKonstanten.LeerZusatzgrund));
       SchreibeWeltkarte.Gesamtfluss (KoordinatenExtern => KoordinatenExtern,
                                      FlussExtern       => KartenRecordKonstanten.LeerFluss);
       SchreibeWeltkarte.Gesamtweg (KoordinatenExtern => KoordinatenExtern,

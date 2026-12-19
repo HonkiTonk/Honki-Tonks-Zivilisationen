@@ -48,11 +48,11 @@ package body SichtbereicheErmittelnLogik is
          return (3, 3);
 
       elsif
-        Gesamtgrund.Zusatzgrund = KartenzusatzgrundDatentypen.Dschungel_Enum
+        Gesamtgrund.Zusatzgrund.Zusatzgrundart = KartenzusatzgrundDatentypen.Dschungel_Enum
         or
-          Gesamtgrund.Zusatzgrund = KartenzusatzgrundDatentypen.Sumpf_Enum
+          Gesamtgrund.Zusatzgrund.Zusatzgrundart = KartenzusatzgrundDatentypen.Sumpf_Enum
           or
-            Gesamtgrund.Zusatzgrund = KartenzusatzgrundDatentypen.Wald_Enum
+            Gesamtgrund.Zusatzgrund.Zusatzgrundart = KartenzusatzgrundDatentypen.Wald_Enum
       then
          return (1, 1);
                
@@ -102,11 +102,11 @@ package body SichtbereicheErmittelnLogik is
          or
            SichtweiteExtern.Waagerechte /= 3)
         and
-          (Gesamtgrund.Zusatzgrund = KartenzusatzgrundDatentypen.Dschungel_Enum
+          (Gesamtgrund.Zusatzgrund.Zusatzgrundart = KartenzusatzgrundDatentypen.Dschungel_Enum
            or
-             Gesamtgrund.Zusatzgrund = KartenzusatzgrundDatentypen.Sumpf_Enum
+             Gesamtgrund.Zusatzgrund.Zusatzgrundart = KartenzusatzgrundDatentypen.Sumpf_Enum
            or
-             Gesamtgrund.Zusatzgrund = KartenzusatzgrundDatentypen.Wald_Enum)
+             Gesamtgrund.Zusatzgrund.Zusatzgrundart = KartenzusatzgrundDatentypen.Wald_Enum)
       then
          null;
          

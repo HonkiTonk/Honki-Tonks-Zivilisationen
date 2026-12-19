@@ -98,7 +98,7 @@ package body MineErmittelnLogik is
                                          ZusatzwertExtern => ArbeitszeitMineLogik.Basiszeit (EinheitSpeziesNummerExtern.Spezies, GrundExtern.Basisgrund));
       
       if
-        GrundExtern.Zusatzgrund = KartenzusatzgrundDatentypen.Leer_Zusatzgrundart_Enum
+        GrundExtern.Zusatzgrund.Zusatzgrundart = KartenzusatzgrundDatentypen.Leer_Zusatzgrundart_Enum
       then
          VorarbeitNötig := False;
          
@@ -108,7 +108,7 @@ package body MineErmittelnLogik is
                                                    KoordinatenExtern          => KoordinatenExtern)
       then
          Arbeitszeit := ArbeitszeitPrüfen (GrundwertExtern  => Arbeitszeit,
-                                            ZusatzwertExtern => ArbeitszeitMineLogik.Zusatzzeit (EinheitSpeziesNummerExtern.Spezies, GrundExtern.Zusatzgrund));
+                                            ZusatzwertExtern => ArbeitszeitMineLogik.Zusatzzeit (EinheitSpeziesNummerExtern.Spezies, GrundExtern.Zusatzgrund.Zusatzgrundart));
          VorarbeitNötig := True;
          
       else
@@ -137,13 +137,13 @@ package body MineErmittelnLogik is
                                          ZusatzwertExtern => ArbeitszeitMineLogik.Basiszeit (EinheitSpeziesNummerExtern.Spezies, GrundExtern.Basisgrund));
       
       if
-        GrundExtern.Zusatzgrund = KartenzusatzgrundDatentypen.Leer_Zusatzgrundart_Enum
+        GrundExtern.Zusatzgrund.Zusatzgrundart = KartenzusatzgrundDatentypen.Leer_Zusatzgrundart_Enum
       then
          VorarbeitNötig := False;
          
       else
          Arbeitszeit := ArbeitszeitPrüfen (GrundwertExtern  => Arbeitszeit,
-                                            ZusatzwertExtern => ArbeitszeitMineLogik.Zusatzzeit (EinheitSpeziesNummerExtern.Spezies, GrundExtern.Zusatzgrund));
+                                            ZusatzwertExtern => ArbeitszeitMineLogik.Zusatzzeit (EinheitSpeziesNummerExtern.Spezies, GrundExtern.Zusatzgrund.Zusatzgrundart));
          VorarbeitNötig := False;
       end if;
       
@@ -171,7 +171,7 @@ package body MineErmittelnLogik is
                                          ZusatzwertExtern => ArbeitszeitMineLogik.Basiszeit (EinheitSpeziesNummerExtern.Spezies, GrundExtern.Basisgrund));
       
       if
-        GrundExtern.Zusatzgrund = KartenzusatzgrundDatentypen.Leer_Zusatzgrundart_Enum
+        GrundExtern.Zusatzgrund.Zusatzgrundart = KartenzusatzgrundDatentypen.Leer_Zusatzgrundart_Enum
       then
          VorarbeitNötig := False;
          
@@ -181,7 +181,7 @@ package body MineErmittelnLogik is
                                                    KoordinatenExtern          => KoordinatenExtern)
       then
          Arbeitszeit := ArbeitszeitPrüfen (GrundwertExtern  => Arbeitszeit,
-                                            ZusatzwertExtern => ArbeitszeitMineLogik.Zusatzzeit (EinheitSpeziesNummerExtern.Spezies, GrundExtern.Zusatzgrund));
+                                            ZusatzwertExtern => ArbeitszeitMineLogik.Zusatzzeit (EinheitSpeziesNummerExtern.Spezies, GrundExtern.Zusatzgrund.Zusatzgrundart));
          VorarbeitNötig := True;
          
       else

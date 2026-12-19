@@ -93,6 +93,9 @@ package KartenbeschreibungenGrafik is
 
 private
 
+   Zeilenmultiplikator : constant Positive := 2;
+   Zeilenabzug : constant Positive := 1;
+
    -- Name, Beschreibung, Vorkommen, Verwendung
    Rohstoffzeilen : constant Positive := Kartentexte.Rohstofftextmultiplikator;
    Rohstoffbenennung : constant Positive := Rohstoffzeilen - 1;

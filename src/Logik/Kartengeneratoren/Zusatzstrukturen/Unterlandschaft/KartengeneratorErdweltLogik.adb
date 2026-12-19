@@ -1,6 +1,6 @@
 with ZufallsgeneratorenHTSEB;
 
-with Basisgrundplatzierungssystem;
+with BasisgrundplatzierungssystemLogik;
 
 package body KartengeneratorErdweltLogik is
 
@@ -29,8 +29,8 @@ package body KartengeneratorErdweltLogik is
       end loop BasisgrundSchleife;
       -- Ende
       
-      Basisgrundplatzierungssystem.Basisgrundplatzierung (KoordinatenExtern => (KoordinatenExtern.Ebene, KoordinatenExtern.Senkrechte, KoordinatenExtern.Waagerechte),
-                                                          BasisgrundExtern  => Basisgrundumwandlung (WelcherGrund));
+      BasisgrundplatzierungssystemLogik.Basisgrundplatzierung (KoordinatenExtern => (KoordinatenExtern.Ebene, KoordinatenExtern.Senkrechte, KoordinatenExtern.Waagerechte),
+                                                               BasisgrundExtern  => Basisgrundumwandlung (WelcherGrund));
       
    end KartengeneratorErdwelt;
 

@@ -3,7 +3,7 @@ with KartenbasisgrundDatentypen;
 
 with Contracts;
 
-package Basisgrundplatzierungssystem is
+package BasisgrundplatzierungssystemLogik is
    pragma Elaborate_Body;
 
    procedure Basisgrundplatzierung
@@ -241,4 +241,4 @@ private
 
    end Platzierung;
 
-end Basisgrundplatzierungssystem;
+end BasisgrundplatzierungssystemLogik;

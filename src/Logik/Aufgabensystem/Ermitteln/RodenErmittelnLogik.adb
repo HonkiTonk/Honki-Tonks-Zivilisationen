@@ -24,7 +24,7 @@ package body RodenErmittelnLogik is
       Gesamtgrund := LeseWeltkarte.Gesamtgrund (KoordinatenExtern => KoordinatenExtern);
       
       if
-        Gesamtgrund.Zusatzgrund = KartenzusatzgrundDatentypen.Leer_Zusatzgrundart_Enum
+        Gesamtgrund.Zusatzgrund.Zusatzgrundart = KartenzusatzgrundDatentypen.Leer_Zusatzgrundart_Enum
       then
          MeldungFestlegenLogik.SpielermeldungFestlegen (MeldungExtern => TextnummernKonstanten.MeldungVerbesserung,
                                                         SpeziesExtern => EinheitSpeziesNummerExtern.Spezies);
@@ -95,7 +95,7 @@ package body RodenErmittelnLogik is
                                          ZusatzwertExtern => ArbeitszeitRodenLogik.Basiszeit (SpeziesExtern, GrundExtern.Basisgrund));
 
       Arbeitszeit := ArbeitszeitPrüfen (GrundwertExtern  => Arbeitszeit,
-                                         ZusatzwertExtern => ArbeitszeitRodenLogik.Zusatzzeit (SpeziesExtern, GrundExtern.Zusatzgrund));
+                                         ZusatzwertExtern => ArbeitszeitRodenLogik.Zusatzzeit (SpeziesExtern, GrundExtern.Zusatzgrund.Zusatzgrundart));
       
       return (
               Aufgabe     => AufgabenDatentypen.Roden_Trockenlegen_Enum,
@@ -116,7 +116,7 @@ package body RodenErmittelnLogik is
                                          ZusatzwertExtern => ArbeitszeitRodenLogik.Basiszeit (SpeziesExtern, GrundExtern.Basisgrund));
 
       Arbeitszeit := ArbeitszeitPrüfen (GrundwertExtern  => Arbeitszeit,
-                                         ZusatzwertExtern => ArbeitszeitRodenLogik.Zusatzzeit (SpeziesExtern, GrundExtern.Zusatzgrund));
+                                         ZusatzwertExtern => ArbeitszeitRodenLogik.Zusatzzeit (SpeziesExtern, GrundExtern.Zusatzgrund.Zusatzgrundart));
       
       return (
               Aufgabe     => AufgabenDatentypen.Roden_Trockenlegen_Enum,

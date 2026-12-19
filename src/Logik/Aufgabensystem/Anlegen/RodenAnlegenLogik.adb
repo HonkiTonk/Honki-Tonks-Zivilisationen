@@ -3,7 +3,7 @@
 -- with SchreibeWeltkarte;
 with LeseWeltkarte;
 
-with Zusatzgrundplatzierungssystem;
+with ZusatzgrundplatzierungssystemLogik;
 
 package body RodenAnlegenLogik is
 
@@ -11,12 +11,12 @@ package body RodenAnlegenLogik is
      (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
    is begin
       
-      Zusatzgrundplatzierungssystem.Zusatzgrundentfernung (KoordinatenExtern => KoordinatenExtern);
+      ZusatzgrundplatzierungssystemLogik.Zusatzgrundentfernung (KoordinatenExtern => KoordinatenExtern);
       
       case
         LeseWeltkarte.Rohstoff (KoordinatenExtern => KoordinatenExtern)
       is
-        -- when KartenrohstoffeDatentypen.Hochwertiges_Holz_Enum =>
+         -- when KartenrohstoffeDatentypen.Hochwertiges_Holz_Enum =>
          --   SchreibeWeltkarte.Rohstoff (KoordinatenExtern => KoordinatenExtern,
          --                                RohstoffeExtern   => KartenrohstoffeDatentypen.Leer_Rohstoffe_Enum);
             

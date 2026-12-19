@@ -5,7 +5,7 @@ with SchreibeWeltkarte;
 with LeseWeltkarte;
 
 with MeldungssystemHTSEB;
-with Zusatzgrundplatzierungssystem;
+with ZusatzgrundplatzierungssystemLogik;
 
 package body WaldAnlegenLogik is
 
@@ -27,8 +27,8 @@ package body WaldAnlegenLogik is
             return;
       end case;
       
-      Zusatzgrundplatzierungssystem.Zusatzgrundplatzierung (KoordinatenExtern => KoordinatenExtern,
-                                                            ZusatzgrundExtern => NeuerGrund);
+      ZusatzgrundplatzierungssystemLogik.Zusatzgrundplatzierung (KoordinatenExtern => KoordinatenExtern,
+                                                                 ZusatzgrundExtern => NeuerGrund);
       
       case
         LeseWeltkarte.Verbesserung (KoordinatenExtern => KoordinatenExtern)

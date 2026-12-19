@@ -2,7 +2,7 @@ with ZufallsgeneratorenHTSEB;
 
 with LeseWeltkarte;
 
-with Zusatzgrundplatzierungssystem;
+with ZusatzgrundplatzierungssystemLogik;
 
 package body KartengeneratorWasserweltLogik is
    
@@ -31,8 +31,8 @@ package body KartengeneratorWasserweltLogik is
         Zusatzgrund
       is
          when KartenzusatzgrundDatentypen.Zusatzgrundart_Unterfläche_Enum'Range =>
-            Zusatzgrundplatzierungssystem.Zusatzgrundplatzierung (KoordinatenExtern => (KoordinatenExtern.Ebene, KoordinatenExtern.Senkrechte, KoordinatenExtern.Waagerechte),
-                                                                  ZusatzgrundExtern => Zusatzgrund);
+            ZusatzgrundplatzierungssystemLogik.Zusatzgrundplatzierung (KoordinatenExtern => (KoordinatenExtern.Ebene, KoordinatenExtern.Senkrechte, KoordinatenExtern.Waagerechte),
+                                                                       ZusatzgrundExtern => Zusatzgrund);
             
          when others =>
             null;
@@ -44,7 +44,7 @@ package body KartengeneratorWasserweltLogik is
    
    function Wasserbestimmung
      (TemperaturExtern : in KartenartDatentypen.Kartentemperatur_Enum)
-     return KartenzusatzgrundDatentypen.Zusatzgrundart_Enum
+      return KartenzusatzgrundDatentypen.Zusatzgrundart_Enum
    is begin
       
       GezogeneZahl := ZufallsgeneratorenHTSEB.Hunderterbereich;

@@ -119,14 +119,14 @@ package body WegErmittelnLogik is
                                          ZusatzwertExtern => ArbeitszeitWegLogik.Basiszeit (SpeziesExtern, GrundExtern.Basisgrund));
 
       case
-        GrundExtern.Zusatzgrund
+        GrundExtern.Zusatzgrund.Zusatzgrundart
       is
          when KartenzusatzgrundDatentypen.Leer_Zusatzgrundart_Enum =>
             null;
 
          when others =>
             Arbeitszeit := ArbeitszeitPrüfen (GrundwertExtern  => Arbeitszeit,
-                                               ZusatzwertExtern => ArbeitszeitWegLogik.Zusatzzeit (SpeziesExtern, GrundExtern.Zusatzgrund));
+                                               ZusatzwertExtern => ArbeitszeitWegLogik.Zusatzzeit (SpeziesExtern, GrundExtern.Zusatzgrund.Zusatzgrundart));
       end case;
       
       return (WelcheArbeit, Arbeitszeit);
@@ -179,14 +179,14 @@ package body WegErmittelnLogik is
                                          ZusatzwertExtern => ArbeitszeitWegLogik.Basiszeit (SpeziesExtern, GrundExtern.Basisgrund));
 
       case
-        GrundExtern.Zusatzgrund
+        GrundExtern.Zusatzgrund.Zusatzgrundart
       is
          when KartenzusatzgrundDatentypen.Leer_Zusatzgrundart_Enum =>
             null;
 
          when others =>
             Arbeitszeit := ArbeitszeitPrüfen (GrundwertExtern  => Arbeitszeit,
-                                               ZusatzwertExtern => ArbeitszeitWegLogik.Zusatzzeit (SpeziesExtern, GrundExtern.Zusatzgrund));
+                                               ZusatzwertExtern => ArbeitszeitWegLogik.Zusatzzeit (SpeziesExtern, GrundExtern.Zusatzgrund.Zusatzgrundart));
       end case;
       
       return (WelcheArbeit, Arbeitszeit);
@@ -225,14 +225,14 @@ package body WegErmittelnLogik is
                                          ZusatzwertExtern => ArbeitszeitWegLogik.Basiszeit (SpeziesExtern, GrundExtern.Basisgrund));
 
       case
-        GrundExtern.Zusatzgrund
+        GrundExtern.Zusatzgrund.Zusatzgrundart
       is
          when KartenzusatzgrundDatentypen.Leer_Zusatzgrundart_Enum =>
             null;
 
          when others =>
             Arbeitszeit := ArbeitszeitPrüfen (GrundwertExtern  => Arbeitszeit,
-                                               ZusatzwertExtern => ArbeitszeitWegLogik.Zusatzzeit (SpeziesExtern, GrundExtern.Zusatzgrund));
+                                               ZusatzwertExtern => ArbeitszeitWegLogik.Zusatzzeit (SpeziesExtern, GrundExtern.Zusatzgrund.Zusatzgrundart));
       end case;
       
       return (WelcheArbeit, Arbeitszeit);
@@ -273,14 +273,14 @@ package body WegErmittelnLogik is
                                          ZusatzwertExtern => ArbeitszeitWegLogik.Basiszeit (SpeziesExtern, GrundExtern.Basisgrund));
 
       case
-        GrundExtern.Zusatzgrund
+        GrundExtern.Zusatzgrund.Zusatzgrundart
       is
          when KartenzusatzgrundDatentypen.Leer_Zusatzgrundart_Enum =>
             null;
 
          when others =>
             Arbeitszeit := ArbeitszeitPrüfen (GrundwertExtern  => Arbeitszeit,
-                                               ZusatzwertExtern => ArbeitszeitWegLogik.Zusatzzeit (SpeziesExtern, GrundExtern.Zusatzgrund));
+                                               ZusatzwertExtern => ArbeitszeitWegLogik.Zusatzzeit (SpeziesExtern, GrundExtern.Zusatzgrund.Zusatzgrundart));
       end case;
       
       return EinheitenRecordKonstanten.KeineArbeit;

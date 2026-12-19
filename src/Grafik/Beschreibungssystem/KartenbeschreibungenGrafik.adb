@@ -11,7 +11,7 @@ package body KartenbeschreibungenGrafik is
       return Unbounded_Wide_Wide_String
    is begin
    
-      return Kartentexte.Basisgrund (2 * KartenbasisgrundDatentypen.Basisgrund_Vorhanden_Enum'Pos (KartenGrundExtern) - 1);
+      return Kartentexte.Basisgrund (Zeilenmultiplikator * KartenbasisgrundDatentypen.Basisgrund_Vorhanden_Enum'Pos (KartenGrundExtern) - Zeilenabzug);
       
    end KurzbeschreibungBasisgrund;
    
@@ -22,7 +22,7 @@ package body KartenbeschreibungenGrafik is
       return Unbounded_Wide_Wide_String
    is begin
    
-      return Kartentexte.Basisgrund (2 * KartenbasisgrundDatentypen.Basisgrund_Vorhanden_Enum'Pos (KartenGrundExtern));
+      return Kartentexte.Basisgrund (Zeilenmultiplikator * KartenbasisgrundDatentypen.Basisgrund_Vorhanden_Enum'Pos (KartenGrundExtern));
       
    end LangbeschreibungBasisgrund;
    
@@ -33,7 +33,7 @@ package body KartenbeschreibungenGrafik is
       return Unbounded_Wide_Wide_String
    is begin
    
-      return Kartentexte.Zusatzgrund (2 * KartenzusatzgrundDatentypen.Zusatzgrundart_Vorhanden_Enum'Pos (KartenGrundExtern) - 1);
+      return Kartentexte.Zusatzgrund (Zeilenmultiplikator * KartenzusatzgrundDatentypen.Zusatzgrundart_Vorhanden_Enum'Pos (KartenGrundExtern) - Zeilenabzug);
       
    end KurzbeschreibungZusatzgrund;
    
@@ -44,7 +44,7 @@ package body KartenbeschreibungenGrafik is
       return Unbounded_Wide_Wide_String
    is begin
    
-      return Kartentexte.Zusatzgrund (2 * KartenzusatzgrundDatentypen.Zusatzgrundart_Vorhanden_Enum'Pos (KartenGrundExtern));
+      return Kartentexte.Zusatzgrund (Zeilenmultiplikator * KartenzusatzgrundDatentypen.Zusatzgrundart_Vorhanden_Enum'Pos (KartenGrundExtern));
       
    end LangbeschreibungZusatzgrund;
    
@@ -115,7 +115,7 @@ package body KartenbeschreibungenGrafik is
       return Unbounded_Wide_Wide_String
    is begin
       
-      return Kartentexte.Feldeffekte (2 * KarteneffekteDatentypen.Effekt_Kartenfeld_Vorhanden_Enum'Pos (FeldeffekteExtern) - 1);
+      return Kartentexte.Feldeffekte (Zeilenmultiplikator * KarteneffekteDatentypen.Effekt_Kartenfeld_Vorhanden_Enum'Pos (FeldeffekteExtern) - Zeilenabzug);
       
    end KurzbeschreibungFeldeffekte;
    
@@ -126,7 +126,7 @@ package body KartenbeschreibungenGrafik is
       return Unbounded_Wide_Wide_String
    is begin
       
-      return Kartentexte.Feldeffekte (2 * KarteneffekteDatentypen.Effekt_Kartenfeld_Vorhanden_Enum'Pos (FeldeffekteExtern));
+      return Kartentexte.Feldeffekte (Zeilenmultiplikator * KarteneffekteDatentypen.Effekt_Kartenfeld_Vorhanden_Enum'Pos (FeldeffekteExtern));
       
    end LangbeschreibungFeldeffekte;
 

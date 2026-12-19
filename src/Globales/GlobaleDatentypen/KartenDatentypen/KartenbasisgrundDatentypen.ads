@@ -1,11 +1,7 @@
 package KartenbasisgrundDatentypen is
    pragma Pure;
    
-   -- Es sind immer 16 Elemente bei den Mehrfachmöglichkeiten.
-  
-   -- Alle nötigen Möglichkeiten ergeben 29 Elemente, sollte ich diese auch einbauen? äöü
    -- Bräuchte dann auch noch Extrabasisgrund für den Übergangsbereich zu allen anderen Gründen, inklusive Wasser. äöü
-   
    type Basisgrund_Enum is (
                             Leer_Basisgrund_Enum,
                              
@@ -46,10 +42,7 @@ package KartenbasisgrundDatentypen is
                               
                             -- Sonstiges
                             Vernichtet_Enum
-                              
-                              -- 0, 1, 2, 3, 4, 5, 6
                            );
-   pragma Ordered (Basisgrund_Enum);
       
    subtype Basisgrund_Vorhanden_Enum is Basisgrund_Enum range Basisgrund_Enum'Succ (Basisgrund_Enum'First) .. Basisgrund_Enum'Last;
    

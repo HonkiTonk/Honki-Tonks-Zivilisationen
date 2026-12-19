@@ -76,14 +76,14 @@ package body AllgemeinesSeitenleisteGrafik is
    is begin
       
       case
-        GesamtgrundExtern.Zusatzgrund
+        GesamtgrundExtern.Zusatzgrund.Zusatzgrundart
       is
          when KartenzusatzgrundDatentypen.Leer_Zusatzgrundart_Enum =>
             return KartenbeschreibungenGrafik.KurzbeschreibungBasisgrund (KartenGrundExtern => GesamtgrundExtern.Basisgrund);
          
          when others =>
             return KartenbeschreibungenGrafik.KurzbeschreibungBasisgrund (KartenGrundExtern => GesamtgrundExtern.Basisgrund) & TextKonstantenHTSEB.Trennzeichen
-              & KartenbeschreibungenGrafik.KurzbeschreibungZusatzgrund (KartenGrundExtern => GesamtgrundExtern.Zusatzgrund);
+              & KartenbeschreibungenGrafik.KurzbeschreibungZusatzgrund (KartenGrundExtern => GesamtgrundExtern.Zusatzgrund.Zusatzgrundart);
       end case;
       
    end Gesamtgrund;
