@@ -4,7 +4,7 @@ with SpeziesDatentypen;
 
 private with EinheitenRecords;
 private with StadtRecords;
-private with KartenRecords;
+private with KartenabmessungenRecord;
 private with GrafikRecordKonstanten;
 private with GrafikRecords;
 
@@ -24,6 +24,6 @@ private
 
    Viewbereich : GrafikRecords.ViewbereichRecord := GrafikRecordKonstanten.Anfangsviewbereich;
 
-   AktuelleKoordinaten : KartenRecords.KartenfeldNaturalRecord;
+   AktuelleKoordinaten : KartenabmessungenRecord.KartenfeldNaturalRecord;
 
 end SeitenleisteGrafik;

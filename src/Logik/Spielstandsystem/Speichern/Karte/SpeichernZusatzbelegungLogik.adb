@@ -27,7 +27,7 @@ package body SpeichernZusatzbelegungLogik is
    
    
    procedure ZusätzeAbfragen
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
       FelderanzahlExtern : in Positive)
    is begin
       

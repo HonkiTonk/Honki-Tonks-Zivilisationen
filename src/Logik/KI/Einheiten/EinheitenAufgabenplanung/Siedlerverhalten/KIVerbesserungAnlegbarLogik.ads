@@ -1,4 +1,4 @@
-with KartenRecords;
+with KartenabmessungenRecord;
 with EinheitenRecords;
 with EinheitenKonstanten;
 with SpeziesDatentypen;
@@ -18,7 +18,7 @@ package KIVerbesserungAnlegbarLogik is
    use type SpeziesDatentypen.Spieler_Enum;
 
    function VerbesserungAnlegbar
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
       EinheitSpeziesNummerExtern : in EinheitenRecords.SpeziesEinheitnummerRecord)
       return Boolean
      with
@@ -41,7 +41,7 @@ private
    
    
    function MineAnlegen
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
       EinheitSpeziesNummerExtern : in EinheitenRecords.SpeziesEinheitnummerRecord;
       BasisgrundExtern : in KartenbasisgrundDatentypen.Basisgrund_Vorhanden_Enum;
       RohstoffeExtern : in KartenrohstoffeDatentypen.Rohstoffe_Enum)
@@ -58,7 +58,7 @@ private
               );
    
    function FestungAnlegen
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
       EinheitSpeziesNummerExtern : in EinheitenRecords.SpeziesEinheitnummerRecord;
       BasisgrundExtern : in KartenbasisgrundDatentypen.Basisgrund_Vorhanden_Enum)
       return Boolean
@@ -74,7 +74,7 @@ private
               );
    
    function FarmAnlegen
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
       EinheitSpeziesNummerExtern : in EinheitenRecords.SpeziesEinheitnummerRecord)
       return Boolean
      with

@@ -3,7 +3,7 @@ private with SystemDatentypenHTSEB;
 private with KartenDatentypen;
 private with SpeziesDatentypen;
 private with RueckgabeDatentypen;
-private with KartenRecords;
+private with KartenabmessungenRecord;
 
 private with LeseWeltkarteneinstellungen;
 
@@ -34,12 +34,12 @@ private
          
    LadezeitBasis : Float;
    
-   GezogeneKoordinate : KartenRecords.KartenfeldNaturalRecord;
-   KartenWert : KartenRecords.KartenfeldNaturalRecord;
-   Zusatzkoordinate : KartenRecords.KartenfeldNaturalRecord;
-   Ebenen : KartenRecords.KartenebenenVorhandenRecord;
+   GezogeneKoordinate : KartenabmessungenRecord.KartenfeldNaturalRecord;
+   KartenWert : KartenabmessungenRecord.KartenfeldNaturalRecord;
+   Zusatzkoordinate : KartenabmessungenRecord.KartenfeldNaturalRecord;
+   Ebenen : KartenabmessungenRecord.KartenebenenVorhandenRecord;
       
-   type KoordinatenArray is array (1 .. 2) of KartenRecords.KartenfeldNaturalRecord;
+   type KoordinatenArray is array (1 .. 2) of KartenabmessungenRecord.KartenfeldNaturalRecord;
    StartKoordinaten : KoordinatenArray;
    
    procedure BelegungÄndern
@@ -47,8 +47,8 @@ private
 
    procedure StartpunktFestlegen
      (SpeziesExtern : in SpeziesDatentypen.Spezies_Vorhanden_Enum;
-      StartkoordinateEinsExtern : in KartenRecords.KartenfeldNaturalRecord;
-      StartkoordinateZweiExtern : in KartenRecords.KartenfeldNaturalRecord)
+      StartkoordinateEinsExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
+      StartkoordinateZweiExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
      with
        Pre => (
                  StartkoordinateEinsExtern.Senkrechte <= LeseWeltkarteneinstellungen.Senkrechte
@@ -68,10 +68,10 @@ private
       return Boolean;
    
    function ZusatzfeldBestimmen
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
       SpeziesExtern : in SpeziesDatentypen.Spezies_Vorhanden_Enum;
       NotAusExtern : in SystemDatentypenHTSEB.Durchläufe100)
-      return KartenRecords.KartenfeldNaturalRecord
+      return KartenabmessungenRecord.KartenfeldNaturalRecord
      with
        Pre => (
                  KoordinatenExtern.Senkrechte <= LeseWeltkarteneinstellungen.Senkrechte

@@ -36,8 +36,8 @@ package body GeheZuGrafik is
    
    
    function Koordinatenberechnung
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
-      return KartenRecords.KartenfeldNaturalRecord
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
+      return KartenabmessungenRecord.KartenfeldNaturalRecord
    is
       use type KartenartDatentypen.Kartenform_Enum;
    begin

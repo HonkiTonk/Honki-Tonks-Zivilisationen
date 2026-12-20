@@ -4,7 +4,7 @@ private with Sf.Graphics.Color;
 with MenueDatentypen;
 
 private with GrafikRecordKonstanten;
-private with KartenRecords;
+private with KartenabmessungenRecord;
 
 package DoppelmenueGrafik is
    pragma Elaborate_Body;
@@ -24,7 +24,7 @@ private
    
    Textposition : Sf.System.Vector2.sfVector2f;
    
-   Ebenen : KartenRecords.KartenebenenVorhandenRecord;
+   Ebenen : KartenabmessungenRecord.KartenebenenVorhandenRecord;
    
    type ViewflächenArray is array (GrafikRecordKonstanten.MenüDoppelbereich'Range) of Sf.System.Vector2.sfVector2f;
    Viewfläche : ViewflächenArray := (others => GrafikRecordKonstanten.StartView);

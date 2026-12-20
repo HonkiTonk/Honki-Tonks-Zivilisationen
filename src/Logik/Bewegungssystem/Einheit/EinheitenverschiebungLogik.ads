@@ -2,10 +2,10 @@ with SpeziesDatentypen;
 with EinheitenRecords;
 with EinheitenKonstanten;
 
-private with KartenRecords;
 private with EinheitenDatentypen;
 private with StadtRecords;
 private with StadtKonstanten;
+private with KartenabmessungenRecord;
 
 with LeseGrenzen;
 with LeseSpeziesbelegung;
@@ -38,17 +38,17 @@ package EinheitenverschiebungLogik is
    
 private
    
-   Umgebungsgröße : KartenRecords.UmgebungDreiRecord;
+   Umgebungsgröße : KartenabmessungenRecord.UmgebungDreiRecord;
    
-   UmgebungPrüfen : KartenRecords.KartenfeldumgebungPositivRecord;
-   BereitsGeprüft : KartenRecords.KartenfeldumgebungNaturalRecord;
+   UmgebungPrüfen : KartenabmessungenRecord.KartenfeldumgebungPositivRecord;
+   BereitsGeprüft : KartenabmessungenRecord.KartenfeldumgebungNaturalRecord;
    
    EinheitNummer : EinheitenDatentypen.EinheitenbereichBasis;
    
-   Kartenwert : KartenRecords.KartenfeldNaturalRecord;
-   KartenwertVerschieben : KartenRecords.KartenfeldNaturalRecord;
-   Stadtkoordinaten : KartenRecords.KartenfeldNaturalRecord;
-   Einheitenkoordinaten : KartenRecords.KartenfeldNaturalRecord;
+   Kartenwert : KartenabmessungenRecord.KartenfeldNaturalRecord;
+   KartenwertVerschieben : KartenabmessungenRecord.KartenfeldNaturalRecord;
+   Stadtkoordinaten : KartenabmessungenRecord.KartenfeldNaturalRecord;
+   Einheitenkoordinaten : KartenabmessungenRecord.KartenfeldNaturalRecord;
    
    procedure EinheitenErmitteln
      (StadtSpeziesNummerExtern : in StadtRecords.SpeziesStadtnummerRecord;

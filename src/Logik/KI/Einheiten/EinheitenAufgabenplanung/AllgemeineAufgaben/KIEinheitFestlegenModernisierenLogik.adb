@@ -99,7 +99,7 @@ package body KIEinheitFestlegenModernisierenLogik is
    function EinheitVerbessernPlatz
      (StadtSpeziesNummerExtern : in StadtRecords.SpeziesStadtnummerRecord;
       EinheitNummerExtern : in EinheitenDatentypen.EinheitenbereichVorhanden)
-      return KartenRecords.KartenfeldNaturalRecord
+      return KartenabmessungenRecord.KartenfeldNaturalRecord
    is
       use type KartenDatentypen.SenkrechteBasis;
       use type KartenDatentypen.WaagerechteBasis;

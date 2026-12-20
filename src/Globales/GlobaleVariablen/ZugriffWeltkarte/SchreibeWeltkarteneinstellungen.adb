@@ -4,7 +4,7 @@ with KartenRecordKonstanten;
 package body SchreibeWeltkarteneinstellungen is
    
    procedure Fläche
-     (AchsenExtern : in KartenRecords.KartenfeldumgebungPositivRecord)
+     (AchsenExtern : in KartenabmessungenRecord.KartenfeldumgebungPositivRecord)
    is begin
       
       Weltkarte.Karteneinstellungen.Kartengröße := AchsenExtern;
@@ -14,7 +14,7 @@ package body SchreibeWeltkarteneinstellungen is
    
    
    procedure Ebenen
-     (EbenenExtern : in KartenRecords.KartenebenenVorhandenRecord)
+     (EbenenExtern : in KartenabmessungenRecord.KartenebenenVorhandenRecord)
    is begin
       
       Weltkarte.Karteneinstellungen.Kartenebene := EbenenExtern;

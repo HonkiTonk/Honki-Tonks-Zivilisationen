@@ -11,7 +11,7 @@ with KartenkoordinatenberechnungssystemLogik;
 package body WegeplatzierungssystemLogik is
    
    procedure Wegentfernung
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
    is
       use type KartenerweiterungenDatentypen.Wegart_Enum;
       use type KartenDatentypen.SenkrechteBasis;
@@ -65,7 +65,7 @@ package body WegeplatzierungssystemLogik is
    
 
    procedure Wegplatzierung
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
       WegartExtern : in AufgabenDatentypen.Einheitenbefehle_Wege_Enum)
    is
       use type KartenDatentypen.SenkrechteBasis;
@@ -130,7 +130,7 @@ package body WegeplatzierungssystemLogik is
    
                                 
    function BerechnungOben
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
       return Natural
    is begin
       
@@ -154,7 +154,7 @@ package body WegeplatzierungssystemLogik is
    
    
    function BerechnungRechts
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
       return Natural
    is begin
       
@@ -178,7 +178,7 @@ package body WegeplatzierungssystemLogik is
    
    
    function BerechnungUnten
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
       return Natural
    is begin
       
@@ -203,7 +203,7 @@ package body WegeplatzierungssystemLogik is
    
    -- Brauche ich in den Unterpunkten die Wegeart überhaupt oder reicht auch die Ausrichtung? äöü
    function BerechnungLinks
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
       return Natural
    is begin
       

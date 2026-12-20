@@ -1,6 +1,6 @@
 with KartenDatentypen;
 with SpeziesDatentypen;
-with KartenRecords;
+with KartenabmessungenRecord;
 with EinheitenRecords;
 with EinheitenDatentypen;
 with StadtRecords;
@@ -17,7 +17,7 @@ package EinheitenErzeugenEntfernenLogik is
    use type KartenDatentypen.WaagerechteBasis;
 
    procedure EinheitErzeugen
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
       EinheitNummerExtern : in EinheitenDatentypen.EinheitenbereichVorhanden;
       IDExtern : in EinheitenDatentypen.EinheitenIDVorhanden;
       StadtSpeziesNummerExtern : in StadtRecords.SpeziesStadtnummerRecord)

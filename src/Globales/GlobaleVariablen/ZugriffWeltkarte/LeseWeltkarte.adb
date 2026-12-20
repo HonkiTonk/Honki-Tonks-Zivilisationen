@@ -10,7 +10,7 @@ with FehlermeldungssystemZusatzinformationen;
 package body LeseWeltkarte is
    
    function Basisgrund
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
       return KartenbasisgrundDatentypen.Basisgrund_Enum
    is begin
       
@@ -29,7 +29,7 @@ package body LeseWeltkarte is
    
    
    function Zusatzgrundart
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
       return KartenzusatzgrundDatentypen.Zusatzgrundart_Enum
    is begin
       
@@ -48,7 +48,7 @@ package body LeseWeltkarte is
    
    
    function Gesamtzusatzgrund
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
       return KartenRecords.ZusatzgrundRecord
    is begin
       
@@ -67,7 +67,7 @@ package body LeseWeltkarte is
    
    
    function Gesamtgrund
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
       return KartenRecords.KartengrundRecord
    is begin
       
@@ -86,7 +86,7 @@ package body LeseWeltkarte is
    
    
    function Effekt
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
       WelcherEffektExtern : in KarteneffekteDatentypen.Effekt_Kartenfeld_Vorhanden_Enum)
       return Boolean
    is begin
@@ -106,7 +106,7 @@ package body LeseWeltkarte is
    
    
    function Feldeffekte
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
       return KartenArrays.FeldeffektArray
    is begin
       
@@ -125,7 +125,7 @@ package body LeseWeltkarte is
    
       
    function Sichtbar
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
       SpeziesExtern : in SpeziesDatentypen.Spezies_Vorhanden_Enum)
       return Boolean
    is begin
@@ -145,8 +145,8 @@ package body LeseWeltkarte is
    
    
    function GesamteSichtbarkeit
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
-      return KartenRecords.SichtbarkeitArray
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
+      return KartenArrays.SichtbarkeitArray
    is begin
       
       case
@@ -164,7 +164,7 @@ package body LeseWeltkarte is
    
    
    function Flussart
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
       return KartenerweiterungenDatentypen.Flussart_Enum
    is begin
             
@@ -183,7 +183,7 @@ package body LeseWeltkarte is
    
    
    function Gesamtfluss
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
       return KartenRecords.FlussRecord
    is begin
             
@@ -202,7 +202,7 @@ package body LeseWeltkarte is
    
    
    function Wegart
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
       return KartenerweiterungenDatentypen.Wegart_Enum
    is begin
             
@@ -221,7 +221,7 @@ package body LeseWeltkarte is
    
    
    function Gesamtweg
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
       return KartenRecords.WegRecord
    is begin
             
@@ -243,7 +243,7 @@ package body LeseWeltkarte is
    -- Ne, das ist Unsinn da ja unter Umständen nur eine Verbesserung für 2+ vorhanden sein kann.
    -- Das hier kann also später weg. äöü
    function Verbesserung
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
       return KartenverbesserungDatentypen.Verbesserungen_Enum
    is begin
       
@@ -262,7 +262,7 @@ package body LeseWeltkarte is
    
    
    function Verbesserungen
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
       VerbesserungExtern : in KartenverbesserungDatentypen.Verbesserungenanzahl_Enum)
       return KartenverbesserungDatentypen.Verbesserungen_Enum
    is begin
@@ -282,7 +282,7 @@ package body LeseWeltkarte is
    
    
    function AlleVerbesserungen
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
       return KartenArrays.VerbesserungenArray
    is begin
       
@@ -301,7 +301,7 @@ package body LeseWeltkarte is
       
    
    function Rohstoff
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
       return KartenrohstoffeDatentypen.Rohstoffe_Enum
    is begin
       
@@ -320,7 +320,7 @@ package body LeseWeltkarte is
    
    
    function Rohstoffe
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
       RohstoffnummerExtern : in KartenrohstoffeDatentypen.Rohstoffanzahl_Enum)
       return KartenrohstoffeDatentypen.Rohstoffe_Enum
    is begin
@@ -340,7 +340,7 @@ package body LeseWeltkarte is
    
    
    function AlleRohstoffe
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
       return KartenArrays.RohstoffeArray
    is begin
       
@@ -360,7 +360,7 @@ package body LeseWeltkarte is
    
    function BelegterGrund
      (SpeziesExtern : in SpeziesDatentypen.Spezies_Vorhanden_Enum;
-      KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+      KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
       return Boolean
    is begin
       
@@ -392,7 +392,7 @@ package body LeseWeltkarte is
       
    
    function UnbelegterGrund
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
       return Boolean
    is begin
       
@@ -433,7 +433,7 @@ package body LeseWeltkarte is
    
    
    function StadtbelegungGrund
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
       return StadtRecords.SpeziesStadtnummerRecord
    is begin
       
@@ -456,7 +456,7 @@ package body LeseWeltkarte is
       
    function BestimmteStadtBelegtGrund
      (StadtSpeziesNummerExtern : in StadtRecords.SpeziesStadtnummerRecord;
-      KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+      KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
       return Boolean
    is begin
       
@@ -487,7 +487,7 @@ package body LeseWeltkarte is
    
    
    function SpeziesBelegtGrund
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
       return SpeziesDatentypen.Spezies_Enum
    is begin
       
@@ -509,7 +509,7 @@ package body LeseWeltkarte is
    
    
    function EinheitenbelegungGrund
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
       return EinheitenRecords.SpeziesEinheitnummerRecord
    is begin
       
@@ -529,7 +529,7 @@ package body LeseWeltkarte is
    
    
    function GanzerEintrag
-     (KoordinatenExtern : in KartenRecords.KartenfeldVorhandenRecord)
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldVorhandenRecord)
       return WeltkarteRecords.WeltkarteRecord
    is begin
       

@@ -1,6 +1,6 @@
 with Ada.Streams.Stream_IO; use Ada.Streams.Stream_IO;
 
-with KartenRecords;
+with KartenabmessungenRecord;
 with KartenDatentypen;
 
 private with KartenbasisgrundDatentypen;
@@ -14,7 +14,7 @@ package SpeichernBasisgrundLogik is
    use type KartenDatentypen.WaagerechteBasis;
       
    function Basisgrund
-     (KoordinatenExtern : in KartenRecords.KartenfeldVorhandenRecord;
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldVorhandenRecord;
       DateiSpeichernExtern : in File_Type)
       return Boolean
      with

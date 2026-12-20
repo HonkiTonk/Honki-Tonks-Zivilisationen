@@ -2,7 +2,7 @@ with SpeziesDatentypen;
 with KartenDatentypen;
 with EinheitenRecords;
 with EinheitenKonstanten;
-with KartenRecords;
+with KartenabmessungenRecord;
 
 with LeseWeltkarteneinstellungen;
 with LeseGrenzen;
@@ -18,7 +18,7 @@ package TransporterLadungsverschiebungLogik is
    
    procedure LadungVerschieben
      (EinheitSpeziesNummerExtern : in EinheitenRecords.SpeziesEinheitnummerRecord;
-      NeueKoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+      NeueKoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
      with
        Pre => (
                  EinheitSpeziesNummerExtern.Nummer in EinheitenKonstanten.AnfangNummer .. LeseGrenzen.Einheitengrenze (SpeziesExtern => EinheitSpeziesNummerExtern.Spezies)

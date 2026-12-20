@@ -1,5 +1,5 @@
 private with KartenDatentypen;
-private with KartenRecords;
+private with KartenabmessungenRecord;
 
 private with LeseWeltkarteneinstellungen;
 
@@ -16,12 +16,12 @@ private
 
    Ladezeitbasis : Float;
    
-   KartenWert : KartenRecords.KartenfeldNaturalRecord;
+   KartenWert : KartenabmessungenRecord.KartenfeldNaturalRecord;
    
-   Schleifenbereich : KartenRecords.LandgrößenNaturalRecord;
+   Schleifenbereich : KartenabmessungenRecord.LandgrößenNaturalRecord;
    
    procedure GewässerFestlegen
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
      with
        Pre => (
                  KoordinatenExtern.Senkrechte <= LeseWeltkarteneinstellungen.Senkrechte
@@ -30,7 +30,7 @@ private
               );
    
    procedure KüsteSchreiben
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
      with
        Pre => (
                  KoordinatenExtern.Senkrechte <= LeseWeltkarteneinstellungen.Senkrechte

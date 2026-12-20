@@ -183,7 +183,7 @@ package body SchreibeGrafiktask is
    
    
    procedure GeheZu
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
    is begin
       
       Grafiktask.Aktuell.GeheZu := KoordinatenExtern;

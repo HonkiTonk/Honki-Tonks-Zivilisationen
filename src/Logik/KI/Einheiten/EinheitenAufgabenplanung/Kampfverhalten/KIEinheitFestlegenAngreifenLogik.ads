@@ -2,7 +2,7 @@ with SpeziesDatentypen;
 with EinheitenRecords;
 with EinheitenKonstanten;
 
-private with KartenRecords;
+private with KartenabmessungenRecord;
 
 with LeseGrenzen;
 with LeseSpeziesbelegung;
@@ -26,7 +26,7 @@ private
    WenAngreifen : SpeziesDatentypen.Spezies_Enum;
    Ziel : SpeziesDatentypen.Spezies_Enum;
    
-   KoordinatenFeind : KartenRecords.KartenfeldNaturalRecord;
+   KoordinatenFeind : KartenabmessungenRecord.KartenfeldNaturalRecord;
    
    
    

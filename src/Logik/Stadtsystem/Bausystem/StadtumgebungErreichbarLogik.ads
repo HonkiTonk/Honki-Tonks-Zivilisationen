@@ -1,9 +1,9 @@
 with KartenDatentypen;
 with SpeziesDatentypen;
-with KartenRecords;
 with EinheitenDatentypen;
 with StadtRecords;
 with StadtKonstanten;
+with KartenabmessungenRecord;
 
 with LeseWeltkarteneinstellungen;
 with LeseSpeziesbelegung;
@@ -16,10 +16,10 @@ package StadtumgebungErreichbarLogik is
    use type KartenDatentypen.WaagerechteBasis;
    
    function UmgebungErreichbar
-     (StadtKoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+     (StadtKoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
       StadtSpeziesNummerExtern : in StadtRecords.SpeziesStadtnummerRecord;
       IDExtern : in EinheitenDatentypen.EinheitenIDBasis)
-      return KartenRecords.KartenfeldNaturalRecord
+      return KartenabmessungenRecord.KartenfeldNaturalRecord
      with
        Pre => (
                  StadtKoordinatenExtern.Senkrechte <= LeseWeltkarteneinstellungen.Senkrechte
@@ -39,21 +39,21 @@ package StadtumgebungErreichbarLogik is
    
 private
    
-   BereitsGetestet : KartenRecords.UmgebungZweiRecord;
+   BereitsGetestet : KartenabmessungenRecord.UmgebungZweiRecord;
    
-   Umgebung : KartenRecords.UmgebungDreiRecord;
-   Stadtumgebung : KartenRecords.UmgebungDreiRecord;
+   Umgebung : KartenabmessungenRecord.UmgebungDreiRecord;
+   Stadtumgebung : KartenabmessungenRecord.UmgebungDreiRecord;
    
-   KartenWert : KartenRecords.KartenfeldNaturalRecord;
-   KartenWertZwei : KartenRecords.KartenfeldNaturalRecord;
+   KartenWert : KartenabmessungenRecord.KartenfeldNaturalRecord;
+   KartenWertZwei : KartenabmessungenRecord.KartenfeldNaturalRecord;
    
    
    
    function Prüfungen
-     (StadtKoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+     (StadtKoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
       StadtSpeziesNummerExtern : in StadtRecords.SpeziesStadtnummerRecord;
       IDExtern : in EinheitenDatentypen.EinheitenIDBasis;
-      AktuelleKoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+      AktuelleKoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
       return Boolean
      with
        Pre => (

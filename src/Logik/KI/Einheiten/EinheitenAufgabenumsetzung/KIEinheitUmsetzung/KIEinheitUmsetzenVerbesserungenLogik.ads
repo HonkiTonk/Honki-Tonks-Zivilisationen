@@ -2,7 +2,7 @@ with SpeziesDatentypen;
 with EinheitenRecords;
 with EinheitenKonstanten;
 
-private with KartenRecords;
+private with KartenabmessungenRecord;
 private with AufgabenDatentypen;
 private with KartenverbesserungDatentypen;
 private with BefehleDatentypen;
@@ -32,6 +32,6 @@ private
    
    Befehl : BefehleDatentypen.Einheitenbelegung_Enum;
    
-   EinheitKoordinaten : KartenRecords.KartenfeldNaturalRecord;
+   EinheitKoordinaten : KartenabmessungenRecord.KartenfeldNaturalRecord;
 
 end KIEinheitUmsetzenVerbesserungenLogik;

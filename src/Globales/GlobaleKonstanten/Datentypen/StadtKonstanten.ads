@@ -14,7 +14,7 @@ with ProduktionDatentypen;
 with StadtRecords;
 with KampfDatentypen;
 with SpeziesKonstanten;
-with KartenRecords;
+with KartenabmessungenRecord;
 
 with KIDatentypen;
 
@@ -48,7 +48,7 @@ package StadtKonstanten is
    LeerGebäude : constant Boolean := False;
    LeerName : constant Unbounded_Wide_Wide_String := TextKonstantenHTSEB.LeerUnboundedString;
    LeerUmgebungBewirtschaftet : constant Boolean := False;
-   LeerUmgebungGröße : constant KartenRecords.UmgebungDreiRecord := (0, 0);
+   LeerUmgebungGröße : constant KartenabmessungenRecord.UmgebungDreiRecord := (0, 0);
    LeerMeldung : constant StadtDatentypen.Stadt_Meldung_Enum := StadtDatentypen.Leer_Stadt_Meldung_Enum;
    LeerKIBeschäftigung : constant KIDatentypen.Stadt_Aufgabe_Enum := KIDatentypen.Keine_Aufgabe_Enum;
    

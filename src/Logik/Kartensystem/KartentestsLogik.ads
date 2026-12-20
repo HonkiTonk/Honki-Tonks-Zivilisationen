@@ -1,6 +1,6 @@
 with KartenDatentypen;
 with KartenartDatentypen;
-with KartenRecords;
+with KartenabmessungenRecord;
 
 package KartentestsLogik is
    pragma Elaborate_Body;
@@ -29,7 +29,7 @@ package KartentestsLogik is
               );
 
    function VorhandeneEbenen
-     (EbenenExtern : in KartenRecords.KartenebenenVorhandenRecord)
+     (EbenenExtern : in KartenabmessungenRecord.KartenebenenVorhandenRecord)
       return KartenDatentypen.SenkrechtePositiv
      with
        Pre => (
@@ -41,7 +41,7 @@ package KartentestsLogik is
                );
 
    function PlanetenEbenen
-     (EbenenExtern : in KartenRecords.KartenebenenVorhandenRecord)
+     (EbenenExtern : in KartenabmessungenRecord.KartenebenenVorhandenRecord)
       return KartenDatentypen.SenkrechtePositiv
      with
        Pre => (
@@ -53,7 +53,7 @@ package KartentestsLogik is
                );
 
    function KartengeneratorAllgemeines
-     (EbenenExtern : in KartenRecords.KartenebenenVorhandenRecord)
+     (EbenenExtern : in KartenabmessungenRecord.KartenebenenVorhandenRecord)
       return KartenDatentypen.SenkrechtePositiv
      with
        Pre => (
@@ -66,8 +66,8 @@ package KartentestsLogik is
 
 private
 
-   Landgrößen : KartenRecords.LandgrößenRecord;
+   Landgrößen : KartenabmessungenRecord.LandgrößenRecord;
 
-   Kartengröße : KartenRecords.KartenfeldumgebungPositivRecord;
+   Kartengröße : KartenabmessungenRecord.KartenfeldumgebungPositivRecord;
 
 end KartentestsLogik;

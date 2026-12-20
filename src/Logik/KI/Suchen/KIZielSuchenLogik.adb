@@ -22,7 +22,7 @@ package body KIZielSuchenLogik is
    function ZielSuchen
      (EinheitSpeziesNummerExtern : in EinheitenRecords.SpeziesEinheitnummerRecord;
       ZielartExtern : in KIDatentypen.Ziel_Suchen_Enum)
-      return KartenRecords.KartenfeldNaturalRecord
+      return KartenabmessungenRecord.KartenfeldNaturalRecord
    is begin
       
       EinheitenKoordinaten := LeseEinheitenGebaut.Koordinaten (EinheitSpeziesNummerExtern => EinheitSpeziesNummerExtern);
@@ -130,7 +130,7 @@ package body KIZielSuchenLogik is
    
    function Aufteilung
      (EinheitSpeziesNummerExtern : in EinheitenRecords.SpeziesEinheitnummerRecord;
-      KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+      KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
       ZielartExtern : in KIDatentypen.Ziel_Suchen_Enum)
       return Boolean
    is begin
@@ -164,7 +164,7 @@ package body KIZielSuchenLogik is
    -- Die Prüfungen hier drin später noch erweitern. äöü
    function Fliehen
      (SpeziesExtern : in SpeziesDatentypen.Spezies_Vorhanden_Enum;
-      KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+      KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
       return Boolean
    is begin
       
@@ -187,7 +187,7 @@ package body KIZielSuchenLogik is
    
    function Siedeln
      (EinheitSpeziesNummerExtern : in EinheitenRecords.SpeziesEinheitnummerRecord;
-      KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+      KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
       return Boolean
    is
       use type KartenbasisgrundDatentypen.Basisgrund_Enum;
@@ -230,7 +230,7 @@ package body KIZielSuchenLogik is
    
    function Erkunden
      (EinheitSpeziesNummerExtern : in EinheitenRecords.SpeziesEinheitnummerRecord;
-      KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+      KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
       return Boolean
    is begin
       
@@ -257,7 +257,7 @@ package body KIZielSuchenLogik is
    
    function EigenesFeld
      (EinheitSpeziesNummerExtern : in EinheitenRecords.SpeziesEinheitnummerRecord;
-      KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+      KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
       return Boolean
    is begin
       

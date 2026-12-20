@@ -2,7 +2,7 @@ with SpeziesDatentypen;
 with EinheitenKonstanten;
 with EinheitenRecords;
 
-private with KartenRecords;
+private with KartenabmessungenRecord;
 
 with LeseGrenzen;
 with LeseSpeziesbelegung;
@@ -23,6 +23,6 @@ package KIEinheitUmsetzenErkundenLogik is
 
 private
 
-   ZielKoordinaten : KartenRecords.KartenfeldNaturalRecord;
+   ZielKoordinaten : KartenabmessungenRecord.KartenfeldNaturalRecord;
 
 end KIEinheitUmsetzenErkundenLogik;

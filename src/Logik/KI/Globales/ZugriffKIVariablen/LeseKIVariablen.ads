@@ -1,7 +1,7 @@
 with SpeziesDatentypen;
 with EinheitenDatentypen;
-with KartenRecords;
 with KartenDatentypen;
+with KartenabmessungenRecord;
 
 with LeseSpeziesbelegung;
 with LeseWeltkarteneinstellungen;
@@ -18,7 +18,7 @@ package LeseKIVariablen is
    function Stadtverbindung
      (SpeziesExtern : in SpeziesDatentypen.Spezies_Vorhanden_Enum;
       AbschnittExtern : in EinheitenDatentypen.BewegungsplanBasis)
-      return KartenRecords.KartenfeldNaturalRecord
+      return KartenabmessungenRecord.KartenfeldNaturalRecord
      with
        Pre => (
                  LeseSpeziesbelegung.Belegung (SpeziesExtern => SpeziesExtern) = SpeziesDatentypen.KI_Spieler_Enum

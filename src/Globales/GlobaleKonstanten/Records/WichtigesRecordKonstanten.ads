@@ -1,6 +1,6 @@
 with TextKonstantenHTSEB;
 
-with KartenRecords;
+with KartenabmessungenRecord;
 with KartenRecordKonstanten;
 with SpielRecords;
 with WichtigesKonstanten;
@@ -11,10 +11,10 @@ with SpeziesKonstanten;
 package WichtigesRecordKonstanten is
    pragma Elaborate_Body;
 
-   LeerZeiger : constant KartenRecords.ZeigerRecord := (
-                                                        KoordinatenAktuell => KartenRecordKonstanten.LeerKoordinate,
-                                                        KoordinatenAlt     => KartenRecordKonstanten.LeerKoordinate
-                                                       );
+   LeerZeiger : constant KartenabmessungenRecord.ZeigerRecord := (
+                                                                  KoordinatenAktuell => KartenRecordKonstanten.LeerKoordinate,
+                                                                  KoordinatenAlt     => KartenRecordKonstanten.LeerKoordinate
+                                                                 );
    
    LeerWichtigesZeug : constant SpielRecords.WichtigesRecord := (
                                                                  Geldmenge                  => WichtigesKonstanten.LeerGeldmenge,

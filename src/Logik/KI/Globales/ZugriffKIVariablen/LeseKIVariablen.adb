@@ -15,7 +15,7 @@ package body LeseKIVariablen is
    function Stadtverbindung
      (SpeziesExtern : in SpeziesDatentypen.Spezies_Vorhanden_Enum;
       AbschnittExtern : in EinheitenDatentypen.BewegungsplanBasis)
-      return KartenRecords.KartenfeldNaturalRecord
+      return KartenabmessungenRecord.KartenfeldNaturalRecord
    is begin
       
       return KIVariablen.Stadtverbindung (SpeziesExtern, AbschnittExtern);

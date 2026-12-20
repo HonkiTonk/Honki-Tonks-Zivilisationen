@@ -6,7 +6,7 @@ with KartengeneratorVariablenLogik;
 package body ZufallsgeneratorenKartenLogik is
    
    function KartengeneratorLandgrößen
-     return KartenRecords.KartenfeldumgebungPositivRecord
+     return KartenabmessungenRecord.KartenfeldumgebungPositivRecord
    is
       use type KartenDatentypen.SenkrechteBasis;
       use type KartenDatentypen.WaagerechteBasis;

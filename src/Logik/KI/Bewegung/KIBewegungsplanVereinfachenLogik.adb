@@ -12,7 +12,7 @@ package body KIBewegungsplanVereinfachenLogik is
    procedure Planvereinfachung
      (EinheitSpeziesNummerExtern : in EinheitenRecords.SpeziesEinheitnummerRecord)
    is
-      use type KartenRecords.KartenfeldNaturalRecord;
+      use type KartenabmessungenRecord.KartenfeldNaturalRecord;
       use type EinheitenDatentypen.BewegungsplanBasis;
    begin
             
@@ -83,10 +83,10 @@ package body KIBewegungsplanVereinfachenLogik is
    function Verschieben
      (EinheitSpeziesNummerExtern : in EinheitenRecords.SpeziesEinheitnummerRecord;
       PlanschrittExtern : in EinheitenDatentypen.BewegungsplanVorhanden;
-      KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+      KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
       return Boolean
    is
-      use type KartenRecords.KartenfeldNaturalRecord;
+      use type KartenabmessungenRecord.KartenfeldNaturalRecord;
       use type EinheitenDatentypen.BewegungsplanVorhanden;
    begin
       

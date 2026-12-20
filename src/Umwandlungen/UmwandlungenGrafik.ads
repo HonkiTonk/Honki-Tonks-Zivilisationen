@@ -1,7 +1,7 @@
 with Sf.System.Vector2;
 
 with SpeziesDatentypen;
-with KartenRecords;
+with KartenabmessungenRecord;
 
 with Contracts;
 
@@ -9,7 +9,7 @@ package UmwandlungenGrafik is
    pragma Elaborate_Body;
 
    function KoordinatenKartenposition
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
       SpeziesExtern : in SpeziesDatentypen.Spezies_Vorhanden_Enum)
       return Sf.System.Vector2.sfVector2f
      with
@@ -27,12 +27,12 @@ package UmwandlungenGrafik is
    
 private
    
-   Sichtbereich : KartenRecords.KartenfeldumgebungPositivRecord;
+   Sichtbereich : KartenabmessungenRecord.KartenfeldumgebungPositivRecord;
    
    Feldposition : Sf.System.Vector2.sfVector2f;
    Kartenfeldfläche : Sf.System.Vector2.sfVector2f;
    
-   KartenWert : KartenRecords.KartenfeldNaturalRecord;
-   ZeigerKoordinatenAlt : KartenRecords.KartenfeldNaturalRecord;
+   KartenWert : KartenabmessungenRecord.KartenfeldNaturalRecord;
+   ZeigerKoordinatenAlt : KartenabmessungenRecord.KartenfeldNaturalRecord;
 
 end UmwandlungenGrafik;

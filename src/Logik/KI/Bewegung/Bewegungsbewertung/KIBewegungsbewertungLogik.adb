@@ -10,7 +10,7 @@ package body KIBewegungsbewertungLogik is
 
    function PositionsbewertungEinheit
      (EinheitSpeziesNummerExtern : in EinheitenRecords.SpeziesEinheitnummerRecord;
-      NeueKoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+      NeueKoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
       return KartenDatentypen.SenkrechteNatural
    is begin
       
@@ -32,8 +32,8 @@ package body KIBewegungsbewertungLogik is
    
    
    function PositionsbewertungKoordinaten
-     (ZielkoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
-      NeueKoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+     (ZielkoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
+      NeueKoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
       return KartenDatentypen.SenkrechteNatural
    is begin
       

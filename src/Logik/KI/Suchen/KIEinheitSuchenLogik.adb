@@ -16,7 +16,7 @@ package body KIEinheitSuchenLogik is
    function FeindlicheEinheitInUmgebungSuchen
      (EinheitSpeziesNummerExtern : in EinheitenRecords.SpeziesEinheitnummerRecord;
       FeindExtern : in SpeziesDatentypen.Spezies_Vorhanden_Enum)
-      return KartenRecords.KartenfeldNaturalRecord
+      return KartenabmessungenRecord.KartenfeldNaturalRecord
    is
       use type KartenDatentypen.SenkrechteBasis;
       use type KartenDatentypen.WaagerechteBasis;

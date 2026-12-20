@@ -9,7 +9,7 @@ private with StadtRecords;
 private with StadtDatentypen;
 private with KartenverbesserungDatentypen;
 private with ProduktionDatentypen;
-private with KartenRecords;
+private with KartenabmessungenRecord;
 private with KIDatentypen;
 private with StadtArrays;
 
@@ -33,7 +33,7 @@ private
    
    ID : KartenverbesserungDatentypen.Verbesserungen_Städte_Enum;
    
-   Koordinaten : KartenRecords.KartenfeldNaturalRecord;
+   Koordinaten : KartenabmessungenRecord.KartenfeldNaturalRecord;
    
    EinwohnerArbeiter : StadtRecords.EinwohnerArbeiterArray;
    
@@ -69,7 +69,7 @@ private
    
    Bewirtschaftungsbelegung : StadtRecords.UmgebungBewirtschaftungArray;
    
-   Gesamtumgebung : KartenRecords.UmgebungDreiRecord;
+   Gesamtumgebung : KartenabmessungenRecord.UmgebungDreiRecord;
    
    Meldungen : StadtRecords.StadtMeldungenArray;
    

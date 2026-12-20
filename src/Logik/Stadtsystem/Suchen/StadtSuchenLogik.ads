@@ -3,7 +3,7 @@ private with SystemRecordsHTSEB;
 with KartenDatentypen;
 with SpeziesDatentypen;
 with StadtDatentypen;
-with KartenRecords;
+with KartenabmessungenRecord;
 with StadtRecords;
 
 with LeseWeltkarteneinstellungen;
@@ -19,7 +19,7 @@ package StadtSuchenLogik is
    
    function KoordinatenStadtMitSpeziesSuchen
      (SpeziesExtern : in SpeziesDatentypen.Spezies_Vorhanden_Enum;
-      KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+      KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
       return StadtDatentypen.StädtebereichBasis
      with
        Pre => (
@@ -35,7 +35,7 @@ package StadtSuchenLogik is
                );
    
    function KoordinatenStadtOhneSpeziesSuchen
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
       return StadtRecords.SpeziesStadtnummerRecord
      with
        Pre => (
@@ -46,7 +46,7 @@ package StadtSuchenLogik is
 
    function KoordinatenStadtOhneSpezielleSpeziesSuchen
      (SpeziesExtern : in SpeziesDatentypen.Spezies_Vorhanden_Enum;
-      KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+      KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
       return StadtRecords.SpeziesStadtnummerRecord
      with
        Pre => (

@@ -2,7 +2,7 @@ with SpeziesDatentypen;
 with KartenDatentypen;
 with EinheitenRecords;
 with EinheitenKonstanten;
-with KartenRecords;
+with KartenabmessungenRecord;
 
 with LeseWeltkarteneinstellungen;
 with LeseGrenzen;
@@ -30,7 +30,7 @@ package KIAufgabenVerteiltLogik is
    function EinheitAufgabeZiel
      (AufgabeExtern : in KIDatentypen.Einheit_Aufgabe_Enum;
       SpeziesExtern : in SpeziesDatentypen.Spezies_Vorhanden_Enum;
-      ZielKoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+      ZielKoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
       return Boolean
      with
        Pre => (
@@ -43,7 +43,7 @@ package KIAufgabenVerteiltLogik is
    
    function EinheitZiel
      (SpeziesExtern : in SpeziesDatentypen.Spezies_Vorhanden_Enum;
-      ZielKoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+      ZielKoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
       return Boolean
      with
        Pre => (
@@ -58,6 +58,6 @@ private
      
    GleicheAufgabe : Natural;
    
-   Zielkoordinaten : KartenRecords.KartenfeldNaturalRecord;
+   Zielkoordinaten : KartenabmessungenRecord.KartenfeldNaturalRecord;
 
 end KIAufgabenVerteiltLogik;

@@ -5,7 +5,7 @@ with SpeziesDatentypen;
 with EinheitenRecords;
 with EinheitenKonstanten;
 
-private with KartenRecords;
+private with KartenabmessungenRecord;
 private with StadtRecords;
 private with KartenDatentypen;
 
@@ -40,13 +40,13 @@ private
 
    Stadt : StadtRecords.SpeziesStadtnummerRecord;
 
-   Kartenwert : KartenRecords.KartenfeldNaturalRecord;
+   Kartenwert : KartenabmessungenRecord.KartenfeldNaturalRecord;
 
-   Vernichtungsbereich : KartenRecords.EffektbereichRecord;
+   Vernichtungsbereich : KartenabmessungenRecord.EffektbereichRecord;
 
    procedure PlanetenVernichten
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
-      VernichtungsbereichExtern : in KartenRecords.EffektbereichRecord)
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
+      VernichtungsbereichExtern : in KartenabmessungenRecord.EffektbereichRecord)
      with
        Pre => (
                  KoordinatenExtern.Senkrechte <= LeseWeltkarteneinstellungen.Senkrechte
@@ -55,7 +55,7 @@ private
               );
 
    procedure FeldVernichten
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
      with
        Pre => (
                  KoordinatenExtern.Senkrechte <= LeseWeltkarteneinstellungen.Senkrechte

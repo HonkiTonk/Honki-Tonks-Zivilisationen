@@ -2,14 +2,22 @@ with SystemDatentypenHTSEB;
 with ZufallsgeneratorenDatentypenHTSEB;
 
 with SpeziesDatentypen;
-with KartenRecords;
 with KarteneffekteDatentypen;
 with KartenrohstoffeDatentypen;
 with KartenverbesserungDatentypen;
 with KartenerweiterungenDatentypen;
+with KartenabmessungenRecord;
 
 package KartenArrays is
-   pragma Preelaborate;
+   pragma Pure;
+
+   type SichtbarkeitArray is array (SpeziesDatentypen.Spezies_Vorhanden_Enum'Range) of Boolean;
+   -- Mehr davon einbauen um den Arbeitsspeicherverbrauch zu reduzieren? äöü
+   for SichtbarkeitArray'Component_Size use 1;
+   for SichtbarkeitArray'Size use 18;
+   for SichtbarkeitArray'Alignment use 1;
+
+
 
    type FeldeffektArray is array (KarteneffekteDatentypen.Effekt_Kartenfeld_Vorhanden_Enum'Range) of Boolean;
 
@@ -21,7 +29,7 @@ package KartenArrays is
 
    type SichtbarkeitGesamtArray is array (SpeziesDatentypen.Spezies_Vorhanden_Enum'Range, SystemDatentypenHTSEB.AchtElemente'Range) of Boolean;
 
-   type SichtbarkeitKoordinatenArray is array (SystemDatentypenHTSEB.AchtElemente'Range) of KartenRecords.KartenfeldNaturalRecord;
+   type SichtbarkeitKoordinatenArray is array (SystemDatentypenHTSEB.AchtElemente'Range) of KartenabmessungenRecord.KartenfeldNaturalRecord;
 
    type RohstoffeArray is array (KartenrohstoffeDatentypen.Rohstoffanzahl_Enum'Range) of KartenrohstoffeDatentypen.Rohstoffe_Enum;
    type VerbesserungenArray is array (KartenverbesserungDatentypen.Verbesserungenanzahl_Enum) of KartenverbesserungDatentypen.Verbesserungen_Enum;

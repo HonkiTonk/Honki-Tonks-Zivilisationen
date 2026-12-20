@@ -2,7 +2,7 @@ with Ada.Streams.Stream_IO; use Ada.Streams.Stream_IO;
 
 private with SystemDatentypenHTSEB;
 
-with KartenRecords;
+with KartenabmessungenRecord;
 with KartenDatentypen;
 with SpeziesDatentypen;
 with KartenArrays;
@@ -25,7 +25,7 @@ package LadenSichtbarkeitLogik is
    
    function AufteilungSpezieszeile
      (DateiLadenExtern : in File_Type;
-      KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+      KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
       VorhandeneSpeziesExtern : in SpeziesDatentypen.SpeziesnummernBasis;
       LadenPrüfenExtern : in Boolean)
       return Boolean
@@ -55,7 +55,7 @@ private
    
    SichtbarkeitVorhandenVorzeichen : SpeziesArrays.SoeziesSichtbarkeitVorzeichenArray;
    
-   GesamteSichtbarkeit : KartenRecords.SichtbarkeitArray;
+   GesamteSichtbarkeit : KartenArrays.SichtbarkeitArray;
    
    type SichtbarkeitGleichArray is array (SystemKonstanten.AllesUnsichtbar .. SystemKonstanten.AllesSichtbar) of Boolean;
    SichtbarkeitGleich : constant SichtbarkeitGleichArray := (
@@ -74,7 +74,7 @@ private
    
    function SichtbarkeitZweiByte
      (DateiLadenExtern : in File_Type;
-      KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+      KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
       VorhandeneSpeziesExtern : in SpeziesDatentypen.SpeziesnummernVorhanden;
       LadenPrüfenExtern : in Boolean)
       return Boolean
@@ -92,7 +92,7 @@ private
    
    function SichtbarkeitVorzeichen
      (DateiLadenExtern : in File_Type;
-      KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+      KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
       VorhandeneSpeziesExtern : in SpeziesDatentypen.SpeziesnummernVorhanden;
       LadenPrüfenExtern : in Boolean)
       return Boolean

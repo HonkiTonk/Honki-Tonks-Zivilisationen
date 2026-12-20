@@ -56,7 +56,7 @@ package body KartengeneratorKuesteLogik is
    
    
    procedure GewässerFestlegen
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
    is begin
       
       SenkrechteSchleife:
@@ -93,7 +93,7 @@ package body KartengeneratorKuesteLogik is
    
    
    procedure KüsteSchreiben
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
    is
       use type KartenDatentypen.EbeneBasis;
    begin

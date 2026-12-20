@@ -9,7 +9,7 @@ with StadtKonstanten;
 with KartenverbesserungDatentypen;
 with ProduktionDatentypen;
 with KIDatentypen;
-with KartenRecords;
+with KartenabmessungenRecord;
 
 with LeseStadtGebaut;
 with LeseGrenzen;
@@ -82,7 +82,7 @@ package body SpeichernStaedteLogik is
          KartenverbesserungDatentypen.Verbesserungen_Städte_Enum'Write (Stream (File => DateiSpeichernExtern),
                                                                        LeseStadtGebaut.ID (StadtSpeziesNummerExtern => (SpeziesExtern, StadtSchleifenwert)));
          
-         KartenRecords.KartenfeldNaturalRecord'Write (Stream (File => DateiSpeichernExtern),
+         KartenabmessungenRecord.KartenfeldNaturalRecord'Write (Stream (File => DateiSpeichernExtern),
                                                       LeseStadtGebaut.Koordinaten (StadtSpeziesNummerExtern => (SpeziesExtern, StadtSchleifenwert)));
          
          StadtRecords.EinwohnerArbeiterArray'Write (Stream (File => DateiSpeichernExtern),
@@ -179,7 +179,7 @@ package body SpeichernStaedteLogik is
             
          end loop SenkrechteBewirtschaftungSchleife;
          
-         KartenRecords.UmgebungDreiRecord'Write (Stream (File => DateiSpeichernExtern),
+         KartenabmessungenRecord.UmgebungDreiRecord'Write (Stream (File => DateiSpeichernExtern),
                                                  LeseStadtGebaut.Gesamtumgebung (StadtSpeziesNummerExtern => (SpeziesExtern, StadtSchleifenwert)));
          
          case

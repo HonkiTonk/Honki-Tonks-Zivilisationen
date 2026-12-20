@@ -2,7 +2,7 @@ with SpeziesDatentypen;
 with EinheitenRecords;
 with EinheitenKonstanten;
 
-private with KartenRecords;
+private with KartenabmessungenRecord;
 private with KartenDatentypen;
 
 with LeseGrenzen;
@@ -29,15 +29,15 @@ private
 
    Spezies : SpeziesDatentypen.Spezies_Enum;
 
-   Gefahrenbereich : KartenRecords.EffektbereichRecord;
-   Gefahrenhöhe : KartenRecords.EffekthöheRecord;
+   Gefahrenbereich : KartenabmessungenRecord.EffektbereichRecord;
+   Gefahrenhöhe : KartenabmessungenRecord.EffekthöheRecord;
 
-   Kartenwert : KartenRecords.KartenfeldNaturalRecord;
-   KartenwertFluss : KartenRecords.KartenfeldNaturalRecord;
-   Koordinaten : KartenRecords.KartenfeldNaturalRecord;
+   Kartenwert : KartenabmessungenRecord.KartenfeldNaturalRecord;
+   KartenwertFluss : KartenabmessungenRecord.KartenfeldNaturalRecord;
+   Koordinaten : KartenabmessungenRecord.KartenfeldNaturalRecord;
 
    procedure Wasserverschmutzung
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
      with
        Pre => (
                  KoordinatenExtern.Senkrechte <= LeseWeltkarteneinstellungen.Senkrechte

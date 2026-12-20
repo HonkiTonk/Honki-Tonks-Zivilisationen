@@ -1,9 +1,9 @@
 with Ada.Strings.Wide_Wide_Unbounded; use Ada.Strings.Wide_Wide_Unbounded;
 
 with EinheitenRecords;
-with KartenRecords;
 with EinheitenDatentypen;
 with SpeziesDatentypen;
+with KartenabmessungenRecord;
 
 package EinheitenGrafikRecords is
    pragma Preelaborate;
@@ -13,7 +13,7 @@ package EinheitenGrafikRecords is
       SpeziesNummer : EinheitenRecords.SpeziesEinheitnummerRecord;
       
       ID : EinheitenDatentypen.EinheitenIDBasis;
-      Koordinaten : KartenRecords.KartenfeldNaturalRecord;
+      Koordinaten : KartenabmessungenRecord.KartenfeldNaturalRecord;
       
    end record;
    

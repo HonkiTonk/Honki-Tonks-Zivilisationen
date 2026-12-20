@@ -7,12 +7,13 @@ private with ArraysHTSEB;
 with SpeziesDatentypen;
 with SpeziesKonstanten;
 
-private with KartenRecords;
+private with KartenabmessungenRecord;
 private with KartenverbesserungDatentypen;
 private with TextaccessVariablen;
 private with KartenerweiterungenDatentypen;
 private with KartenbasisgrundDatentypen;
 private with KartenArrays;
+private with KartenRecords;
 
 with LeseSpeziesbelegung;
 
@@ -49,7 +50,7 @@ private
    
    Zwischenspeicher : Unbounded_Wide_Wide_String;
 
-   AktuelleKoordinaten : KartenRecords.KartenfeldNaturalRecord;
+   AktuelleKoordinaten : KartenabmessungenRecord.KartenfeldNaturalRecord;
    
    AnzuzeigenderText : ArraysHTSEB.AllgemeinesTextArray (TextaccessVariablen.KarteAllgemeinesAccess'Range);
    
@@ -85,7 +86,7 @@ private
       return Unbounded_Wide_Wide_String;
    
    function Feldeffekte
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
       return Unbounded_Wide_Wide_String;
    
 end AllgemeinesSeitenleisteGrafik;

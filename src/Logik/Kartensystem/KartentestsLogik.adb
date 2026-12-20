@@ -130,7 +130,7 @@ package body KartentestsLogik is
    
    
    function VorhandeneEbenen
-     (EbenenExtern : in KartenRecords.KartenebenenVorhandenRecord)
+     (EbenenExtern : in KartenabmessungenRecord.KartenebenenVorhandenRecord)
       return KartenDatentypen.SenkrechtePositiv
    is begin
             
@@ -148,7 +148,7 @@ package body KartentestsLogik is
    
    
    function PlanetenEbenen
-     (EbenenExtern : in KartenRecords.KartenebenenVorhandenRecord)
+     (EbenenExtern : in KartenabmessungenRecord.KartenebenenVorhandenRecord)
       return KartenDatentypen.SenkrechtePositiv
    is begin
       
@@ -166,7 +166,7 @@ package body KartentestsLogik is
    
    
    function KartengeneratorAllgemeines
-     (EbenenExtern : in KartenRecords.KartenebenenVorhandenRecord)
+     (EbenenExtern : in KartenabmessungenRecord.KartenebenenVorhandenRecord)
       return KartenDatentypen.SenkrechtePositiv
    is begin
       

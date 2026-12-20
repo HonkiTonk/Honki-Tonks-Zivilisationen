@@ -1,6 +1,6 @@
 with Sf.System.Vector2;
 
-with KartenRecords;
+with KartenabmessungenRecord;
 with SpeziesDatentypen;
 with EinheitenDatentypen;
 
@@ -8,7 +8,7 @@ package FehlermeldungssystemZusatzinformationen is
    pragma Elaborate_Body;
 
    function Koordinaten
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
       return Wide_Wide_String
      with
        Post => (

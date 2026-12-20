@@ -18,12 +18,12 @@ package body EinheitenbewegungLogik is
    
    function BewegungPrüfen
      (EinheitSpeziesNummerExtern : in EinheitenRecords.SpeziesEinheitnummerRecord;
-      KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+      KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
       return Boolean
    is
       use type EinheitenDatentypen.EinheitenbereichBasis;
       use type SpeziesDatentypen.Spezies_Enum;
-      use type KartenRecords.KartenfeldNaturalRecord;
+      use type KartenabmessungenRecord.KartenfeldNaturalRecord;
    begin
             
       FeldPassierbar := PassierbarkeitspruefungLogik.PassierbarkeitPrüfenNummer (EinheitSpeziesNummerExtern => EinheitSpeziesNummerExtern,

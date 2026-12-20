@@ -1,7 +1,7 @@
 with KartenDatentypen;
 
 private with KartenartDatentypen;
-private with KartenRecords;
+private with KartenabmessungenRecord;
 
 with LeseWeltkarteneinstellungen;
 
@@ -38,6 +38,6 @@ private
    ÜbergangWesten : KartenartDatentypen.Kartenform_Waagerechte_Einstellbar_Enum;
    ÜbergangOsten : KartenartDatentypen.Kartenform_Waagerechte_Einstellbar_Enum;
    
-   Schleifenbereich : KartenRecords.LandgrößenNaturalRecord;
+   Schleifenbereich : KartenabmessungenRecord.LandgrößenNaturalRecord;
 
 end KartengeneratorBasisberechnungenLogik;

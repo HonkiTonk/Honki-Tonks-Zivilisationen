@@ -6,7 +6,7 @@ package body KartengeneratorErdweltLogik is
 
    -- Noch so erweitern dass auf die Oberwelt Rücksicht genommen wird, wenn sie existiert? äöü
    procedure KartengeneratorErdwelt
-     (KoordinatenExtern : in KartenRecords.KartenfeldVorhandenRecord)
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldVorhandenRecord)
    is begin
       
       -- Könnte man sowas in eine Funktion Auslagern und dann entsprechend aufrufen? äöü

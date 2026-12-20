@@ -2,12 +2,13 @@ with Ada.Streams.Stream_IO; use Ada.Streams.Stream_IO;
 
 private with SystemDatentypenHTSEB;
 
-with KartenRecords;
+with KartenabmessungenRecord;
 
 private with KartenverbesserungDatentypen;
 private with EinheitenRecords;
 private with StadtRecords;
 private with KartenArrays;
+private with KartenRecords;
 
 package LadenZusatzbelegungLogik is
    pragma Elaborate_Body;
@@ -15,7 +16,7 @@ package LadenZusatzbelegungLogik is
    procedure Leersetzung;
    
    procedure KoordinatenSetzen
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
       FelderanzahlExtern : in Positive);
    
    
@@ -48,7 +49,7 @@ private
      
    Stadt : StadtRecords.SpeziesStadtnummerVorhandenRecord;
    
-   type KoordinatenArray is array (SystemDatentypenHTSEB.AchtElemente'Range) of KartenRecords.KartenfeldNaturalRecord;
+   type KoordinatenArray is array (SystemDatentypenHTSEB.AchtElemente'Range) of KartenabmessungenRecord.KartenfeldNaturalRecord;
    Koordinaten : KoordinatenArray;
    
    

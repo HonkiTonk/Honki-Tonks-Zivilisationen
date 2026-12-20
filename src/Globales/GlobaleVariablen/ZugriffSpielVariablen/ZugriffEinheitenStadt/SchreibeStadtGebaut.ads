@@ -4,7 +4,7 @@ with SpeziesDatentypen;
 with EinheitenDatentypen;
 with StadtDatentypen;
 with KartenDatentypen;
-with KartenRecords;
+with KartenabmessungenRecord;
 with KartenverbesserungDatentypen;
 with ProduktionDatentypen;
 with StadtRecords;
@@ -40,7 +40,7 @@ package SchreibeStadtGebaut is
    
    procedure Koordinaten
      (StadtSpeziesNummerExtern : in StadtRecords.SpeziesStadtnummerRecord;
-      KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+      KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
      with
        Pre => (
                  StadtSpeziesNummerExtern.Nummer in StadtKonstanten.AnfangNummer .. LeseGrenzen.Städtegrenzen (SpeziesExtern => StadtSpeziesNummerExtern.Spezies)
@@ -61,7 +61,7 @@ package SchreibeStadtGebaut is
    procedure IDKoordinatenLaden
      (StadtSpeziesNummerExtern : in StadtRecords.SpeziesStadtnummerRecord;
       IDExtern : in KartenverbesserungDatentypen.Verbesserungen_Städte_Enum;
-      KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+      KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
      with
        Pre => (
                  StadtSpeziesNummerExtern.Nummer in StadtKonstanten.AnfangNummer .. LeseGrenzen.Städtegrenzen (SpeziesExtern => StadtSpeziesNummerExtern.Spezies)
@@ -293,7 +293,7 @@ package SchreibeStadtGebaut is
    
    procedure Gesamtumgebung
      (StadtSpeziesNummerExtern : in StadtRecords.SpeziesStadtnummerRecord;
-      UmgebungGrößeExtern : in KartenRecords.UmgebungDreiRecord;
+      UmgebungGrößeExtern : in KartenabmessungenRecord.UmgebungDreiRecord;
       ÄndernSetzenExtern : in Boolean)
      with
        Pre => (
@@ -409,6 +409,6 @@ private
    AktuelleEinwohner : StadtDatentypen.EinwohnerBasis;
    AktuelleArbeiter : StadtDatentypen.EinwohnerBasis;
    
-   Stadtkoordinaten : KartenRecords.KartenfeldNaturalRecord;
+   Stadtkoordinaten : KartenabmessungenRecord.KartenfeldNaturalRecord;
 
 end SchreibeStadtGebaut;

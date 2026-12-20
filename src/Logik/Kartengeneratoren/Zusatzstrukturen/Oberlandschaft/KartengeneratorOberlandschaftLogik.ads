@@ -1,5 +1,5 @@
 private with KartenartDatentypen;
-private with KartenRecords;
+private with KartenabmessungenRecord;
 private with KartenbasisgrundDatentypen;
 
 package KartengeneratorOberlandschaftLogik is
@@ -20,6 +20,6 @@ private
    
    Temperatur : KartenartDatentypen.Kartentemperatur_Enum;
    
-   Schleifenbereiche : KartenRecords.LandgrößenNaturalRecord;
+   Schleifenbereiche : KartenabmessungenRecord.LandgrößenNaturalRecord;
 
 end KartengeneratorOberlandschaftLogik;

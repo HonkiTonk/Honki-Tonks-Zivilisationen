@@ -2,7 +2,7 @@ private with SystemDatentypenHTSEB;
 
 private with KartenDatentypen;
 private with KartenKonstanten;
-private with KartenRecords;
+private with KartenabmessungenRecord;
 
 package KartengeneratorFlussLogik is
    pragma Elaborate_Body;
@@ -11,9 +11,9 @@ package KartengeneratorFlussLogik is
 
 private
    
-   SchleifenbereicheOberfläche : KartenRecords.LandgrößenNaturalRecord;
-   SchleifenbereicheUnterfläche : KartenRecords.LandgrößenNaturalRecord;
-   SchleifenbereicheKernfläche : KartenRecords.LandgrößenNaturalRecord;
+   SchleifenbereicheOberfläche : KartenabmessungenRecord.LandgrößenNaturalRecord;
+   SchleifenbereicheUnterfläche : KartenabmessungenRecord.LandgrößenNaturalRecord;
+   SchleifenbereicheKernfläche : KartenabmessungenRecord.LandgrößenNaturalRecord;
    
    -- Später vom Nutzer einstellbar machen. äöü
    type WahrscheinlichkeitFlussArray is array (KartenDatentypen.EbenePlanet'Range) of SystemDatentypenHTSEB.NullBisHundert;

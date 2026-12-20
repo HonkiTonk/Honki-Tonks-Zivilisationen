@@ -1,10 +1,11 @@
 with Sf.System.Vector2;
 with Sf;
 
-with KartenRecords;
+with KartenabmessungenRecord;
 with KartenDatentypen;
 
 private with KartenArrays;
+private with KartenRecords;
 
 with LeseWeltkarteneinstellungen;
 
@@ -14,7 +15,7 @@ package WeltkartenfeldZeichnenGrafik is
    use type KartenDatentypen.WaagerechteBasis;
 
    procedure BasisgrundZeichnen
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
       PositionExtern : in Sf.System.Vector2.sfVector2f;
       DurchsichtigkeitExtern : in Sf.sfUint8)
      with
@@ -29,7 +30,7 @@ package WeltkartenfeldZeichnenGrafik is
               );
    
    procedure ZusatzgrundZeichnen
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
       PositionExtern : in Sf.System.Vector2.sfVector2f;
       DurchsichtigkeitExtern : in Sf.sfUint8)
      with
@@ -44,7 +45,7 @@ package WeltkartenfeldZeichnenGrafik is
               );
    
    procedure FlussZeichnen
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
       PositionExtern : in Sf.System.Vector2.sfVector2f)
      with
        Pre => (
@@ -58,7 +59,7 @@ package WeltkartenfeldZeichnenGrafik is
               );
    
    procedure RohstoffeZeichnen
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
       PositionExtern : in Sf.System.Vector2.sfVector2f)
      with
        Pre => (
@@ -72,7 +73,7 @@ package WeltkartenfeldZeichnenGrafik is
               );
    
    procedure VerbesserungenZeichnen
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
       PositionExtern : in Sf.System.Vector2.sfVector2f)
      with
        Pre => (
@@ -86,7 +87,7 @@ package WeltkartenfeldZeichnenGrafik is
               );
    
    procedure WegZeichnen
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
       PositionExtern : in Sf.System.Vector2.sfVector2f)
      with
        Pre => (
@@ -100,7 +101,7 @@ package WeltkartenfeldZeichnenGrafik is
               );
    
    procedure AnzeigeFeldeffekt
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
       PositionExtern : in Sf.System.Vector2.sfVector2f)
      with
        Pre => (

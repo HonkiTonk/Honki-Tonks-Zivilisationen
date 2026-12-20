@@ -3,12 +3,13 @@ private with GanzzahltestsHTSEB;
 with SpeziesDatentypen;
 with KartenDatentypen;
 with EinheitenRecords;
-with KartenRecords;
+with KartenabmessungenRecord;
 with EinheitenKonstanten;
 
 private with AufgabenDatentypen;
 private with ProduktionDatentypen;
 private with KartenbasisgrundDatentypen;
+private with KartenRecords;
 
 with LeseWeltkarteneinstellungen;
 with LeseGrenzen;
@@ -23,7 +24,7 @@ package RodenErmittelnLogik is
    function RodenErmitteln
      (EinheitSpeziesNummerExtern : in EinheitenRecords.SpeziesEinheitnummerRecord;
       AnlegenTestenExtern : in Boolean;
-      KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+      KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
       return Boolean
      with
        Pre => (

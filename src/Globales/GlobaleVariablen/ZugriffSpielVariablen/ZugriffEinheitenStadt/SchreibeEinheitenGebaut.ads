@@ -1,7 +1,7 @@
 with KartenDatentypen;
 with SpeziesDatentypen;
 with EinheitenRecords;
-with KartenRecords;
+with KartenabmessungenRecord;
 with EinheitenDatentypen;
 with StadtDatentypen;
 with AufgabenDatentypen;
@@ -36,7 +36,7 @@ package SchreibeEinheitenGebaut is
    
    procedure Koordinaten
      (EinheitSpeziesNummerExtern : in EinheitenRecords.SpeziesEinheitnummerRecord;
-      KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+      KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
       EinheitentauschExtern : in Boolean)
      with
        Pre => (
@@ -57,7 +57,7 @@ package SchreibeEinheitenGebaut is
    
    procedure KoordinatenLaden
      (EinheitSpeziesNummerExtern : in EinheitenRecords.SpeziesEinheitnummerRecord;
-      KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+      KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
       KartenplatzierungExtern : in Boolean)
      with
        Pre => (
@@ -188,7 +188,7 @@ package SchreibeEinheitenGebaut is
    
    procedure KIZielKoordinaten
      (EinheitSpeziesNummerExtern : in EinheitenRecords.SpeziesEinheitnummerRecord;
-      KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+      KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
      with
        Pre => (
                  EinheitSpeziesNummerExtern.Nummer in EinheitenKonstanten.AnfangNummer .. LeseGrenzen.Einheitengrenze (SpeziesExtern => EinheitSpeziesNummerExtern.Spezies)
@@ -221,7 +221,7 @@ package SchreibeEinheitenGebaut is
    
    procedure KIZielKoordinatenNachfolger
      (EinheitSpeziesNummerExtern : in EinheitenRecords.SpeziesEinheitnummerRecord;
-      KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+      KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
      with
        Pre => (
                  EinheitSpeziesNummerExtern.Nummer in EinheitenKonstanten.AnfangNummer .. LeseGrenzen.Einheitengrenze (SpeziesExtern => EinheitSpeziesNummerExtern.Spezies)
@@ -264,7 +264,7 @@ package SchreibeEinheitenGebaut is
    
    procedure KIBewegungPlan
      (EinheitSpeziesNummerExtern : in EinheitenRecords.SpeziesEinheitnummerRecord;
-      KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+      KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
       PlanplatzExtern : in EinheitenDatentypen.BewegungsplanVorhanden)
      with
        Pre => (
@@ -373,7 +373,7 @@ package SchreibeEinheitenGebaut is
    procedure Standardwerte
      (EinheitSpeziesNummerExtern : in EinheitenRecords.SpeziesEinheitnummerRecord;
       IDExtern : in EinheitenDatentypen.EinheitenIDVorhanden;
-      KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+      KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
       StadtNummerExtern : in StadtDatentypen.StädtebereichBasis)
      with
        Pre => (

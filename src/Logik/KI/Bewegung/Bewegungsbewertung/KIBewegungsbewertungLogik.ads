@@ -2,7 +2,7 @@ with SpeziesDatentypen;
 with KartenDatentypen;
 with EinheitenKonstanten;
 with EinheitenRecords;
-with KartenRecords;
+with KartenabmessungenRecord;
 
 with LeseWeltkarteneinstellungen;
 with LeseGrenzen;
@@ -16,7 +16,7 @@ package KIBewegungsbewertungLogik is
 
    function PositionsbewertungEinheit
      (EinheitSpeziesNummerExtern : in EinheitenRecords.SpeziesEinheitnummerRecord;
-      NeueKoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+      NeueKoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
       return KartenDatentypen.SenkrechteNatural
      with
        Pre => (
@@ -30,8 +30,8 @@ package KIBewegungsbewertungLogik is
               );
    
    function PositionsbewertungKoordinaten
-     (ZielkoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
-      NeueKoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+     (ZielkoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
+      NeueKoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
       return KartenDatentypen.SenkrechteNatural
      with
        Pre => (
@@ -50,6 +50,6 @@ private
    BewertungSenkrechte : KartenDatentypen.SenkrechteNatural;
    BewertungWaagerechte : KartenDatentypen.WaagerechteNatural;
    
-   Zielkoordinaten : KartenRecords.KartenfeldNaturalRecord;
+   Zielkoordinaten : KartenabmessungenRecord.KartenfeldNaturalRecord;
    
 end KIBewegungsbewertungLogik;

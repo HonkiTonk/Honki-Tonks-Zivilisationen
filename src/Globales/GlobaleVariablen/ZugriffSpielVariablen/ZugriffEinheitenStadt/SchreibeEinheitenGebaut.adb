@@ -22,7 +22,7 @@ package body SchreibeEinheitenGebaut is
    
    procedure Koordinaten
      (EinheitSpeziesNummerExtern : in EinheitenRecords.SpeziesEinheitnummerRecord;
-      KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+      KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
       EinheitentauschExtern : in Boolean)
    is begin
       
@@ -49,7 +49,7 @@ package body SchreibeEinheitenGebaut is
    
    procedure KoordinatenLaden
      (EinheitSpeziesNummerExtern : in EinheitenRecords.SpeziesEinheitnummerRecord;
-      KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+      KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
       KartenplatzierungExtern : in Boolean)
    is begin
       
@@ -360,7 +360,7 @@ package body SchreibeEinheitenGebaut is
    
    procedure KIZielKoordinaten
      (EinheitSpeziesNummerExtern : in EinheitenRecords.SpeziesEinheitnummerRecord;
-      KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+      KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
    is begin
       
       GebautVariablen.EinheitenGebaut (EinheitSpeziesNummerExtern.Spezies, EinheitSpeziesNummerExtern.Nummer).KIZielKoordinaten := KoordinatenExtern;
@@ -382,7 +382,7 @@ package body SchreibeEinheitenGebaut is
       
    procedure KIZielKoordinatenNachfolger
      (EinheitSpeziesNummerExtern : in EinheitenRecords.SpeziesEinheitnummerRecord;
-      KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+      KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
    is begin
       
       GebautVariablen.EinheitenGebaut (EinheitSpeziesNummerExtern.Spezies, EinheitSpeziesNummerExtern.Nummer).KIZielKoordinatenNachfolger := KoordinatenExtern;
@@ -415,7 +415,7 @@ package body SchreibeEinheitenGebaut is
    
    procedure KIBewegungPlan
      (EinheitSpeziesNummerExtern : in EinheitenRecords.SpeziesEinheitnummerRecord;
-      KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+      KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
       PlanplatzExtern : in EinheitenDatentypen.BewegungsplanVorhanden)
    is begin
       
@@ -518,7 +518,7 @@ package body SchreibeEinheitenGebaut is
    procedure Standardwerte
      (EinheitSpeziesNummerExtern : in EinheitenRecords.SpeziesEinheitnummerRecord;
       IDExtern : in EinheitenDatentypen.EinheitenIDVorhanden;
-      KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+      KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
       StadtNummerExtern : in StadtDatentypen.StädtebereichBasis)
    is begin
       

@@ -1,6 +1,6 @@
 with KartenDatentypen;
 with KartenKonstanten;
-with KartenRecords;
+with KartenabmessungenRecord;
 
 with LeseWeltkarteneinstellungen;
 
@@ -11,9 +11,9 @@ package KartenkoordinatenberechnungssystemLogik is
    use type KartenDatentypen.EbeneBasis;
 
    function Koordinatenberechnung
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
-      ÄnderungExtern : in KartenRecords.KartenfeldRecord)
-      return KartenRecords.KartenfeldNaturalRecord
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
+      ÄnderungExtern : in KartenabmessungenRecord.KartenfeldRecord)
+      return KartenabmessungenRecord.KartenfeldNaturalRecord
      with
        Pre => (
                  KoordinatenExtern.Senkrechte <= LeseWeltkarteneinstellungen.Senkrechte
@@ -59,9 +59,9 @@ package KartenkoordinatenberechnungssystemLogik is
                );
    
    function KoordinatenberechnungEbenenfest
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
-      ÄnderungExtern : in KartenRecords.KartenfeldumgebungRecord)
-      return KartenRecords.KartenfeldNaturalRecord
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
+      ÄnderungExtern : in KartenabmessungenRecord.KartenfeldumgebungRecord)
+      return KartenabmessungenRecord.KartenfeldNaturalRecord
      with
        Pre => (
                  KoordinatenExtern.Senkrechte <= LeseWeltkarteneinstellungen.Senkrechte
@@ -106,9 +106,9 @@ package KartenkoordinatenberechnungssystemLogik is
                );
    
    function KoordinatenberechnungUmgebungfest
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
       ÄnderungExtern : in KartenDatentypen.EbeneBasis)
-      return KartenRecords.KartenfeldNaturalRecord
+      return KartenabmessungenRecord.KartenfeldNaturalRecord
      with
        Pre => (
                  KoordinatenExtern.Senkrechte <= LeseWeltkarteneinstellungen.Senkrechte
@@ -154,14 +154,14 @@ package KartenkoordinatenberechnungssystemLogik is
      
 private
    
-   NeueKoordinate : KartenRecords.KartenfeldNaturalRecord;
+   NeueKoordinate : KartenabmessungenRecord.KartenfeldNaturalRecord;
    
    protected Berechnen is
       
       function Berechnungen
-        (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
-         ÄnderungExtern : in KartenRecords.KartenfeldRecord)
-         return KartenRecords.KartenfeldNaturalRecord
+        (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
+         ÄnderungExtern : in KartenabmessungenRecord.KartenfeldRecord)
+         return KartenabmessungenRecord.KartenfeldNaturalRecord
         with
           Pre => (
                     KoordinatenExtern.Senkrechte <= LeseWeltkarteneinstellungen.Senkrechte

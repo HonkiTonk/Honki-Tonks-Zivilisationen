@@ -5,8 +5,10 @@ private with Sf.System.Vector2;
 with SpeziesDatentypen;
 with EinheitenRecords;
 with EinheitenDatentypen;
-with KartenRecords;
+with KartenabmessungenRecord;
 with KartenDatentypen;
+
+private with KartenRecords;
 
 with LeseGrenzen;
 with LeseSpeziesbelegung;
@@ -21,7 +23,7 @@ package ZeigerplatzierungAltGrafik is
 
    procedure ZeigerplatzierungAlt
      (EinheitSpeziesNummerExtern : in EinheitenRecords.SpeziesEinheitnummerRecord;
-      EinheitenkoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+      EinheitenkoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
      with
        Pre => (
                  EinheitSpeziesNummerExtern.Nummer <= LeseGrenzen.Einheitengrenze (SpeziesExtern => EinheitSpeziesNummerExtern.Spezies)
@@ -59,21 +61,21 @@ private
    
    SenkrechteÜbergänge : KartenRecords.KartenformSenkrechteRecord;
    WaagerechteÜbergänge : KartenRecords.KartenformWaagerechteRecord;
-   Sichtbereich : KartenRecords.KartenfeldumgebungPositivRecord;
+   Sichtbereich : KartenabmessungenRecord.KartenfeldumgebungPositivRecord;
    
    Mausposition : Sf.System.Vector2.sfVector2f;
    Viewfläche : Sf.System.Vector2.sfVector2f;
    Viewzentrum : Sf.System.Vector2.sfVector2f;
    Achsenviewfläche : Sf.System.Vector2.sfVector2f;
    
-   Kartenwert : KartenRecords.KartenfeldNaturalRecord;
-   AlteZeigerkoordinaten : KartenRecords.KartenfeldNaturalRecord;
+   Kartenwert : KartenabmessungenRecord.KartenfeldNaturalRecord;
+   AlteZeigerkoordinaten : KartenabmessungenRecord.KartenfeldNaturalRecord;
    
-   Koordinatenänderung : KartenRecords.KartenfeldRecord;
+   Koordinatenänderung : KartenabmessungenRecord.KartenfeldRecord;
    
    procedure Platzierung
      (EinheitSpeziesNummerExtern : in EinheitenRecords.SpeziesEinheitnummerRecord;
-      EinheitenkoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+      EinheitenkoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
      with
        Pre => (
                  EinheitSpeziesNummerExtern.Nummer <= LeseGrenzen.Einheitengrenze (SpeziesExtern => EinheitSpeziesNummerExtern.Spezies)
@@ -99,7 +101,7 @@ private
    
    function Einheitenbereich
      (EinheitSpeziesNummerExtern : in EinheitenRecords.SpeziesEinheitnummerRecord;
-      EinheitenkoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+      EinheitenkoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
       return Boolean
      with
        Pre => (

@@ -1,5 +1,5 @@
 with KartenDatentypen;
-with KartenRecords;
+with KartenabmessungenRecord;
 
 with LeseWeltkarteneinstellungen;
 
@@ -11,7 +11,7 @@ package WaldAnlegenLogik is
    use type KartenDatentypen.WaagerechteBasis;
 
    procedure WaldAnlegen
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
      with
        Pre => (
                  KoordinatenExtern.Senkrechte <= LeseWeltkarteneinstellungen.Senkrechte

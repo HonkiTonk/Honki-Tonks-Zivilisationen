@@ -3,7 +3,7 @@ with Ada.Exceptions; use Ada.Exceptions;
 with MeldungssystemHTSEB;
 with UmwandlungssystemHTSEB;
 
-with KartenRecords;
+with KartenabmessungenRecord;
 with SpielRecords;
 with ProduktionDatentypen;
 with StadtDatentypen;
@@ -136,7 +136,7 @@ package body SpeichernSpezienspezifischesLogik is
         LeseSpeziesbelegung.Belegung (SpeziesExtern => SpeziesExtern)
       is
          when SpeziesDatentypen.Mensch_Spieler_Enum =>
-            KartenRecords.ZeigerRecord'Write (Stream (File => DateiSpeichernExtern),
+            KartenabmessungenRecord.ZeigerRecord'Write (Stream (File => DateiSpeichernExtern),
                                               LeseZeiger.GanzerEintrag (SpeziesExtern => SpeziesExtern));
             
          when others =>

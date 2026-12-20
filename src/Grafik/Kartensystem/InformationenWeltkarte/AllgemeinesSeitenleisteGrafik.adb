@@ -192,7 +192,7 @@ package body AllgemeinesSeitenleisteGrafik is
    
    
    function Feldeffekte
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
       return Unbounded_Wide_Wide_String
    is begin
       

@@ -75,7 +75,7 @@ package body SichtbarkeitsberechnungssystemLogik is
    
    procedure SichtbarkeitsprüfungOhneBlockade
      (EinheitSpeziesNummerExtern : in EinheitenRecords.SpeziesEinheitnummerRecord;
-      SichtweiteExtern : in KartenRecords.SichtweitePositiveRecord)
+      SichtweiteExtern : in KartenabmessungenRecord.SichtweitePositiveRecord)
    is
       use type KartenDatentypen.SenkrechteBasis;
       use type KartenDatentypen.WaagerechteBasis;

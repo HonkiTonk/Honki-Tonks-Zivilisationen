@@ -1,6 +1,6 @@
 with SpeziesDatentypen;
 with EinheitenDatentypen;
-with KartenRecords;
+with KartenabmessungenRecord;
 with KartenDatentypen;
 
 with LeseWeltkarteneinstellungen;
@@ -18,7 +18,7 @@ package SchreibeKIVariablen is
    procedure Stadtverbindung
      (SpeziesExtern : in SpeziesDatentypen.Spezies_Enum;
       AbschnittExtern : in EinheitenDatentypen.BewegungsplanBasis;
-      KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+      KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
      with
        Pre => (
                  LeseSpeziesbelegung.Belegung (SpeziesExtern => SpeziesExtern) = SpeziesDatentypen.KI_Spieler_Enum

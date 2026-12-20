@@ -12,7 +12,7 @@ package body SpeichernSichtbarkeitLogik is
    
    function SichtbarkeitsbelegungFelderreihe
      (AktuelleSichtbarkeitFelderbelegungExtern : in KartenArrays.SichtbarkeitGesamtArray;
-      KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+      KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
       FelderanzahlExtern : in Positive)
       return KartenArrays.SichtbarkeitGesamtArray
    is begin
@@ -111,7 +111,7 @@ package body SpeichernSichtbarkeitLogik is
    
    
    function SpeicherverbrauchErmitteln
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
       VorhandeneSpeziesExtern : in SpeziesDatentypen.SpeziesnummernVorhanden)
       return Positive
    is
@@ -213,7 +213,7 @@ package body SpeichernSichtbarkeitLogik is
 
 
    function Spezieszeile
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
       VorhandeneSpeziesExtern : in SpeziesDatentypen.SpeziesnummernVorhanden;
       DateiSpeichernExtern : in File_Type)
       return Boolean

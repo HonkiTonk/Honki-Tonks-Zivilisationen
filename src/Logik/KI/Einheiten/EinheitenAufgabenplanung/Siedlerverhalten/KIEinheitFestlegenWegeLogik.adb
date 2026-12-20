@@ -18,7 +18,7 @@ with KIStaedteverbindungssystemLogik;
 package body KIEinheitFestlegenWegeLogik is
 
    function WegAnlegbar
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
       EinheitSpeziesNummerExtern : in EinheitenRecords.SpeziesEinheitnummerRecord)
       return Boolean
    is begin
@@ -44,9 +44,9 @@ package body KIEinheitFestlegenWegeLogik is
    
    function StädteVerbinden
      (EinheitSpeziesNummerExtern : in EinheitenRecords.SpeziesEinheitnummerRecord)
-      return KartenRecords.KartenfeldNaturalRecord
+      return KartenabmessungenRecord.KartenfeldNaturalRecord
    is
-      use type KartenRecords.KartenfeldNaturalRecord;
+      use type KartenabmessungenRecord.KartenfeldNaturalRecord;
    begin
       
       case

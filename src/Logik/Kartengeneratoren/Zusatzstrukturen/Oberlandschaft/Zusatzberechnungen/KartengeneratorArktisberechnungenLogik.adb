@@ -7,7 +7,7 @@ with KartenkoordinatenberechnungssystemLogik;
 package body KartengeneratorArktisberechnungenLogik is
    
    function Arktis
-     (KoordinatenExtern : in KartenRecords.KartenfeldVorhandenRecord;
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldVorhandenRecord;
       GrundExtern : in KartenbasisgrundDatentypen.Basisgrund_Oberfläche_Land_Enum)
       return KartenbasisgrundDatentypen.Basisgrund_Oberfläche_Land_Enum
    is
@@ -42,10 +42,10 @@ package body KartengeneratorArktisberechnungenLogik is
                case
                  LeseWeltkarte.Basisgrund (KoordinatenExtern => KartenWert)
                is
-                  when KartenbasisgrundDatentypen.Basisgrund_Eis_Enum'Range =>
+                  when KartenbasisgrundDatentypen.Eis_Enum =>
                      return KartenbasisgrundDatentypen.Arktis_Enum;
                   
-                  when KartenbasisgrundDatentypen.Basisgrund_Wüste_Enum'Range =>
+                  when KartenbasisgrundDatentypen.Wüste_Enum =>
                      if
                        NeuerGrund = GrundExtern
                      then
@@ -55,7 +55,7 @@ package body KartengeneratorArktisberechnungenLogik is
                         null;
                      end if;
                      
-                  when KartenbasisgrundDatentypen.Basisgrund_Savanne_Enum'Range =>
+                  when KartenbasisgrundDatentypen.Savanne_Enum =>
                      if
                        NeuerGrund = GrundExtern
                      then
@@ -65,7 +65,7 @@ package body KartengeneratorArktisberechnungenLogik is
                         null;
                      end if;
                      
-                  when KartenbasisgrundDatentypen.Basisgrund_Grasland_Enum'Range =>
+                  when KartenbasisgrundDatentypen.Grasland_Enum =>
                      if
                        NeuerGrund = GrundExtern
                      then

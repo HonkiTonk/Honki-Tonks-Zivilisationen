@@ -2,7 +2,7 @@ private with Ada.Calendar;
 
 with Sf.System.Vector2;
 
-with KartenRecords;
+with KartenabmessungenRecord;
 with EinheitenRecords;
 with KartenDatentypen;
 with EinheitenGrafikRecords;
@@ -21,7 +21,7 @@ package WeltkarteEinheitZeichnenGrafik is
    use type SpeziesDatentypen.Spieler_Enum;
 
    procedure AnzeigeEinheit
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
       EinheitenauswahlExtern : in EinheitenGrafikRecords.EinheitGrafikRecord;
       PositionExtern : in Sf.System.Vector2.sfVector2f)
      with
@@ -44,7 +44,7 @@ package WeltkarteEinheitZeichnenGrafik is
               );
    
    procedure AnzeigeBewegungsfeld
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
       PositionExtern : in Sf.System.Vector2.sfVector2f)
      with
        Pre => (
@@ -69,7 +69,7 @@ private
    StartzeitBlinkintervall : Time := Clock;
             
    procedure Einheitenmarkierung
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
       EinheitenauswahlExtern : in EinheitenGrafikRecords.EinheitGrafikRecord;
       PositionExtern : in Sf.System.Vector2.sfVector2f)
      with

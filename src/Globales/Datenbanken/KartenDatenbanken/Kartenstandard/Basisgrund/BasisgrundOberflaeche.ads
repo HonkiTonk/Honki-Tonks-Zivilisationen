@@ -15,7 +15,7 @@ package BasisgrundOberflaeche is
 
    type BasisgrundlisteOberflächeArray is array (KartenbasisgrundDatentypen.Basisgrund_Oberfläche_Enum'Range) of KartendatenbankRecord.KartenbasisgrundlisteRecord;
    BasisgrundlisteOberfläche : constant BasisgrundlisteOberflächeArray := (
-                                                                             KartenbasisgrundDatentypen.Basisgrund_Eis_Enum'Range | KartenbasisgrundDatentypen.Basisgrund_Arktis_Enum'Range =>
+                                                                             KartenbasisgrundDatentypen.Eis_Enum | KartenbasisgrundDatentypen.Arktis_Enum =>
                                                                                (
                                                                                 Passierbarkeit => (EinheitenDatentypen.Boden_Enum    => True,
                                                                                                    EinheitenDatentypen.Luft_Enum     => True,
@@ -395,7 +395,7 @@ package BasisgrundOberflaeche is
                                                                                   )
                                                                                ),
                                       
-                                                                             KartenbasisgrundDatentypen.Basisgrund_Grasland_Enum'Range | KartenbasisgrundDatentypen.Basisgrund_Steppe_Enum'Range =>
+                                                                             KartenbasisgrundDatentypen.Grasland_Enum | KartenbasisgrundDatentypen.Steppe_Enum =>
                                                                                (
                                                                                 Passierbarkeit => (EinheitenDatentypen.Boden_Enum    => True,
                                                                                                    EinheitenDatentypen.Luft_Enum     => True,
@@ -775,7 +775,7 @@ package BasisgrundOberflaeche is
                                                                                   )
                                                                                ),
                                       
-                                                                             KartenbasisgrundDatentypen.Basisgrund_Wüste_Enum'Range | KartenbasisgrundDatentypen.Basisgrund_Savanne_Enum'Range =>
+                                                                             KartenbasisgrundDatentypen.Wüste_Enum | KartenbasisgrundDatentypen.Savanne_Enum =>
                                                                                (
                                                                                 Passierbarkeit => (EinheitenDatentypen.Boden_Enum    => True,
                                                                                                    EinheitenDatentypen.Luft_Enum     => True,

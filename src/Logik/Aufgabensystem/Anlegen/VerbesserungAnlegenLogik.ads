@@ -1,6 +1,6 @@
 with KartenDatentypen;
-with KartenRecords;
 with AufgabenDatentypen;
+with KartenabmessungenRecord;
 
 private with KartenverbesserungDatentypen;
 
@@ -12,7 +12,7 @@ package VerbesserungAnlegenLogik is
    use type KartenDatentypen.WaagerechteBasis;
 
    procedure VerbesserungAnlegen
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
       VerbesserungExtern : in AufgabenDatentypen.Einheitenbefehle_Gebilde_Enum)
      with
        Pre => (

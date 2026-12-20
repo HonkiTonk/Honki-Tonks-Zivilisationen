@@ -3,7 +3,7 @@ with EinheitenRecords;
 with EinheitenKonstanten;
 
 private with BefehleDatentypen;
-private with KartenRecords;
+private with KartenabmessungenRecord;
 private with EinheitenDatentypen;
 private with KartenRecordKonstanten;
 
@@ -31,10 +31,10 @@ private
    NeueBewegungspunkte : EinheitenDatentypen.BewegungspunkteVorhanden;
    AktuelleBewegungspunkte : EinheitenDatentypen.BewegungspunkteVorhanden;
    
-   KartenWert : KartenRecords.KartenfeldNaturalRecord;
-   Bewegungsschritt : KartenRecords.KartenfeldNaturalRecord;
+   KartenWert : KartenabmessungenRecord.KartenfeldNaturalRecord;
+   Bewegungsschritt : KartenabmessungenRecord.KartenfeldNaturalRecord;
    
-   type RichtungArray is array (BefehleDatentypen.Einheiten_Bewegung_Enum'Range) of KartenRecords.KartenfeldRecord;
+   type RichtungArray is array (BefehleDatentypen.Einheiten_Bewegung_Enum'Range) of KartenabmessungenRecord.KartenfeldRecord;
    Richtung : constant RichtungArray := (
                                          BefehleDatentypen.Oben_Enum         => KartenRecordKonstanten.Nordbewegung,
                                          BefehleDatentypen.Links_Enum        => KartenRecordKonstanten.Westbewegung,

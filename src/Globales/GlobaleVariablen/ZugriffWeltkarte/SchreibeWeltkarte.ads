@@ -1,6 +1,6 @@
 with SpeziesDatentypen;
 with KartenverbesserungDatentypen;
-with KartenRecords;
+with KartenabmessungenRecord;
 with EinheitenRecords;
 with StadtRecords;
 with WeltkarteRecords;
@@ -9,6 +9,7 @@ with KartenrohstoffeDatentypen;
 with KarteneffekteDatentypen;
 with KartenbasisgrundDatentypen;
 with KartenerweiterungenDatentypen;
+with KartenRecords;
 
 with Contracts;
 
@@ -16,7 +17,7 @@ package SchreibeWeltkarte is
    pragma Elaborate_Body;
    
    procedure Basisgrund
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
       GrundExtern : in KartenbasisgrundDatentypen.Basisgrund_Vorhanden_Enum)
      with
        Pre => (
@@ -24,7 +25,7 @@ package SchreibeWeltkarte is
               );
    
    procedure Zusatzgrundausrichtung
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
       AusrichtungExtern : in KartenerweiterungenDatentypen.Ausrichtung_Enum)
      with
        Pre => (
@@ -32,7 +33,7 @@ package SchreibeWeltkarte is
               );
 
    procedure Gesamtzusatzgrund
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
       GrundExtern : in KartenRecords.ZusatzgrundRecord)
      with
        Pre => (
@@ -40,7 +41,7 @@ package SchreibeWeltkarte is
               );
    
    procedure Gesamtgrund
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
       GrundExtern : in KartenRecords.KartengrundRecord)
      with
        Pre => (
@@ -48,7 +49,7 @@ package SchreibeWeltkarte is
               );
    
    procedure Feldeffekt
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
       FeldeffektExtern : in KarteneffekteDatentypen.Effekt_Kartenfeld_Vorhanden_Enum)
      with
        Pre => (
@@ -56,7 +57,7 @@ package SchreibeWeltkarte is
               );
    
    procedure AlleFeldeffekte
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
       FeldeffekteExtern : in KartenArrays.FeldeffektArray)
      with
        Pre => (
@@ -64,7 +65,7 @@ package SchreibeWeltkarte is
               );
    
    procedure Sichtbar
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
       SpeziesExtern : in SpeziesDatentypen.Spezies_Vorhanden_Enum;
       SichtbarExtern : in Boolean)
      with
@@ -75,15 +76,15 @@ package SchreibeWeltkarte is
               );
    
    procedure GesamteSichtbarkeit
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
-      SichtbarkeitExtern : in KartenRecords.SichtbarkeitArray)
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
+      SichtbarkeitExtern : in KartenArrays.SichtbarkeitArray)
      with
        Pre => (
                  Contracts.Koordinatenprüfung (KoordinatenExtern => KoordinatenExtern) = True
               );
    
    procedure Flussausrichtung
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
       AusrichtungExtern : in KartenerweiterungenDatentypen.Ausrichtung_Enum)
      with
        Pre => (
@@ -91,7 +92,7 @@ package SchreibeWeltkarte is
               );
    
    procedure Gesamtfluss
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
       FlussExtern : in KartenRecords.FlussRecord)
      with
        Pre => (
@@ -99,7 +100,7 @@ package SchreibeWeltkarte is
               );
 
    procedure Rohstoff
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
       RohstoffeExtern : in KartenrohstoffeDatentypen.Rohstoffe_Enum)
      with
        Pre => (
@@ -107,7 +108,7 @@ package SchreibeWeltkarte is
               );
    
    procedure Rohstoffe
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
       RohstoffnummerExtern : in KartenrohstoffeDatentypen.Rohstoffanzahl_Enum;
       RohstoffExtern : in KartenrohstoffeDatentypen.Rohstoffe_Enum)
      with
@@ -116,7 +117,7 @@ package SchreibeWeltkarte is
               );
    
    procedure AlleRohstoffe
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
       RohstoffeExtern : in KartenArrays.RohstoffeArray)
      with
        Pre => (
@@ -124,7 +125,7 @@ package SchreibeWeltkarte is
               );
 
    procedure Wegausrichtung
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
       AusrichtungExtern : in KartenerweiterungenDatentypen.Ausrichtung_Enum)
      with
        Pre => (
@@ -132,7 +133,7 @@ package SchreibeWeltkarte is
               );
 
    procedure Gesamtweg
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
       WegExtern : in KartenRecords.WegRecord)
      with
        Pre => (
@@ -140,7 +141,7 @@ package SchreibeWeltkarte is
               );
 
    procedure Verbesserung
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
       VerbesserungExtern : in KartenverbesserungDatentypen.Verbesserungen_Enum)
      with
        Pre => (
@@ -148,7 +149,7 @@ package SchreibeWeltkarte is
               );
    
    procedure Verbesserungen
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
       VerbesserungsnummerExtern : in KartenverbesserungDatentypen.Verbesserungenanzahl_Enum;
       VerbesserungExtern : in KartenverbesserungDatentypen.Verbesserungen_Enum)
      with
@@ -157,7 +158,7 @@ package SchreibeWeltkarte is
               );
    
    procedure AlleVerbesserungen
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
       VerbesserungenExtern : in KartenArrays.VerbesserungenArray)
      with
        Pre => (
@@ -165,7 +166,7 @@ package SchreibeWeltkarte is
               );
 
    procedure BelegterGrund
-     (KoordinatenExtern : KartenRecords.KartenfeldNaturalRecord;
+     (KoordinatenExtern : KartenabmessungenRecord.KartenfeldNaturalRecord;
       BelegterGrundExtern : in StadtRecords.SpeziesStadtnummerRecord)
      with
        Pre => (
@@ -173,7 +174,7 @@ package SchreibeWeltkarte is
               );
    
    procedure EinheitSchreiben
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
       EinheitSpeziesNummerExtern : in EinheitenRecords.SpeziesEinheitnummerRecord;
       EinheitentauschExtern : in Boolean)
      with
@@ -182,7 +183,7 @@ package SchreibeWeltkarte is
               );
    
    procedure EinheitEntfernen
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
       EinheitSpeziesNummerExtern : in EinheitenRecords.SpeziesEinheitnummerRecord)
      with
        Pre => (
@@ -191,7 +192,7 @@ package SchreibeWeltkarte is
    
    procedure GanzerEintrag
      (EintragExtern : in WeltkarteRecords.WeltkarteRecord;
-      KoordinatenExtern : in KartenRecords.KartenfeldVorhandenRecord)
+      KoordinatenExtern : in KartenabmessungenRecord.KartenfeldVorhandenRecord)
      with
        Pre => (
                  Contracts.VorhandeneKoordinatenprüfung (KoordinatenExtern => KoordinatenExtern) = True

@@ -2,7 +2,7 @@ with SpeziesDatentypen;
 with EinheitenKonstanten;
 with EinheitenRecords;
 
-private with KartenRecords;
+private with KartenabmessungenRecord;
 
 with LeseGrenzen;
 with LeseSpeziesbelegung;
@@ -24,6 +24,6 @@ package KIEinheitFestlegenBewachenLogik is
    
 private
    
-   Stadtkoordinaten : KartenRecords.KartenfeldNaturalRecord;
+   Stadtkoordinaten : KartenabmessungenRecord.KartenfeldNaturalRecord;
 
 end KIEinheitFestlegenBewachenLogik;

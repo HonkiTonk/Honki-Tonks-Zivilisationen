@@ -3,7 +3,7 @@ with EinheitenRecords;
 with EinheitenKonstanten;
 with EinheitenDatentypen;
 
-private with KartenRecords;
+private with KartenabmessungenRecord;
 private with KartenDatentypen;
 
 with LeseGrenzen;
@@ -101,11 +101,11 @@ private
    
    EinheitVorhanden : EinheitenRecords.SpeziesEinheitnummerRecord;
    
-   TransporterKoordinaten : KartenRecords.KartenfeldNaturalRecord;
-   KartenWert : KartenRecords.KartenfeldNaturalRecord;
+   TransporterKoordinaten : KartenabmessungenRecord.KartenfeldNaturalRecord;
+   KartenWert : KartenabmessungenRecord.KartenfeldNaturalRecord;
    
    procedure TransporterUmgebung
-     (TranspoterKoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+     (TranspoterKoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
       LadungExtern : in EinheitenRecords.SpeziesEinheitnummerRecord)
      with
        Pre => (
@@ -121,7 +121,7 @@ private
    
    
    function Entladung
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
       LadungExtern : in EinheitenRecords.SpeziesEinheitnummerRecord)
                   return Boolean
      with

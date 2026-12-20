@@ -27,7 +27,7 @@ package DiagnosesystemZusatzinformationen is
    procedure GrößenprüfungDatei;
    
    procedure Koordinateninformationen
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord);
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord);
    
    procedure Einheiteninformationen
      (EinheitSpeziesNummerExtern : in EinheitenRecords.SpeziesEinheitnummerRecord);

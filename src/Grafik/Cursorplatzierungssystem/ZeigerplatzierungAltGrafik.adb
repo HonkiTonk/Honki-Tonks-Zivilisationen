@@ -25,7 +25,7 @@ package body ZeigerplatzierungAltGrafik is
 
    procedure ZeigerplatzierungAlt
      (EinheitSpeziesNummerExtern : in EinheitenRecords.SpeziesEinheitnummerRecord;
-      EinheitenkoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+      EinheitenkoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
    is begin
       
       case
@@ -72,7 +72,7 @@ package body ZeigerplatzierungAltGrafik is
    
    procedure Platzierung
      (EinheitSpeziesNummerExtern : in EinheitenRecords.SpeziesEinheitnummerRecord;
-      EinheitenkoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+      EinheitenkoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
    is begin
       
       case
@@ -140,10 +140,10 @@ package body ZeigerplatzierungAltGrafik is
    
    function Einheitenbereich
      (EinheitSpeziesNummerExtern : in EinheitenRecords.SpeziesEinheitnummerRecord;
-      EinheitenkoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+      EinheitenkoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
       return Boolean
    is
-      use type KartenRecords.KartenfeldNaturalRecord;
+      use type KartenabmessungenRecord.KartenfeldNaturalRecord;
    begin
       
       case

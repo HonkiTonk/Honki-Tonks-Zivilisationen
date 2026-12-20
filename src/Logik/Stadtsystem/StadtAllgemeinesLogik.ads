@@ -6,7 +6,7 @@ with StadtKonstanten;
 
 private with StadtDatentypen;
 private with KartenverbesserungDatentypen;
-private with KartenRecords;
+private with KartenabmessungenRecord;
 
 with LeseGrenzen;
 with LeseSpeziesbelegung;
@@ -35,7 +35,7 @@ private
    
    StadtVorhanden : KartenverbesserungDatentypen.Verbesserungen_Stadt_ID_Enum;
    
-   Stadtumgebung : KartenRecords.UmgebungDreiRecord;
+   Stadtumgebung : KartenabmessungenRecord.UmgebungDreiRecord;
    
    AlterPlatz : StadtDatentypen.StädtebereichVorhanden;
    
@@ -43,7 +43,7 @@ private
    
    NeuerName : SystemRecordsHTSEB.TextEingabeRecord;
    
-   Kartenwert : KartenRecords.KartenfeldNaturalRecord;
-   Stadtkoordinaten : KartenRecords.KartenfeldNaturalRecord;
+   Kartenwert : KartenabmessungenRecord.KartenfeldNaturalRecord;
+   Stadtkoordinaten : KartenabmessungenRecord.KartenfeldNaturalRecord;
       
 end StadtAllgemeinesLogik;

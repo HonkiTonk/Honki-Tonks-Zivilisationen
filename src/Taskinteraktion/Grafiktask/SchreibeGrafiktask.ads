@@ -8,11 +8,11 @@ with MenueDatentypen;
 with SpeziesDatentypen;
 with StadtDatentypen;
 with EinheitenDatentypen;
-with KartenRecords;
 with TextnummernKonstanten;
 with EinheitenRecords;
 with StadtRecords;
 with SystemRecords;
+with KartenabmessungenRecord;
 
 package SchreibeGrafiktask is
    pragma Elaborate_Body;
@@ -72,7 +72,7 @@ package SchreibeGrafiktask is
      (EinheitnummerExtern : in EinheitenDatentypen.EinheitenbereichBasis);
    
    procedure GeheZu
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord);
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord);
    
    procedure Seitenauswahl
      (JaNeinExtern : in Boolean);

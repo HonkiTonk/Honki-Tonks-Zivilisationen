@@ -98,8 +98,8 @@ package body EinheitInUmgebungLogik is
    
    
    function EinheitFinden
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
-      UmgebungExtern : in KartenRecords.SichtweitePositiveRecord;
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
+      UmgebungExtern : in KartenabmessungenRecord.SichtweitePositiveRecord;
       SpeziesExtern : in SpeziesDatentypen.Spezies_Vorhanden_Enum)
       return Boolean
    is

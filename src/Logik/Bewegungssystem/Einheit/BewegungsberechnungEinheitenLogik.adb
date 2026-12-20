@@ -13,7 +13,7 @@ package body BewegungsberechnungEinheitenLogik is
 
    procedure Bewegungsberechnung
      (EinheitSpeziesNummerExtern : in EinheitenRecords.SpeziesEinheitnummerRecord;
-      NeueKoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+      NeueKoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
       EinheitentauschExtern : in Boolean)
    is
       use type EinheitenDatentypen.BewegungspunkteBasis;
@@ -76,7 +76,7 @@ package body BewegungsberechnungEinheitenLogik is
    
    
    procedure NachBewegung
-     (NeueKoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+     (NeueKoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
       EinheitSpeziesNummerExtern : in EinheitenRecords.SpeziesEinheitnummerRecord)
    is
       use type SpeziesDatentypen.Spezies_Enum;

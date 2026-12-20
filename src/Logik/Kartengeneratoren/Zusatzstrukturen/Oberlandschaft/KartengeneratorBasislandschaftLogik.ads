@@ -1,7 +1,7 @@
 private with SystemDatentypenHTSEB;
 private with ZahlenRecordsHTSEB;
 
-with KartenRecords;
+with KartenabmessungenRecord;
 with KartenDatentypen;
 with KartenartDatentypen;
 
@@ -15,7 +15,7 @@ package KartengeneratorBasislandschaftLogik is
    use type KartenDatentypen.WaagerechteBasis;
    
    procedure BasisgrundBestimmen
-     (KoordinatenExtern : in KartenRecords.KartenfeldVorhandenRecord;
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldVorhandenRecord;
       TemperaturExtern : in KartenartDatentypen.Kartentemperatur_Enum)
      with
        Pre => (
@@ -118,7 +118,7 @@ private
    
     
    function Zusatzberechnungen
-     (KoordinatenExtern : in KartenRecords.KartenfeldVorhandenRecord;
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldVorhandenRecord;
       GrundExtern : in KartenbasisgrundDatentypen.Basisgrund_Oberfläche_Land_Enum)
       return KartenbasisgrundDatentypen.Basisgrund_Oberfläche_Land_Enum
      with

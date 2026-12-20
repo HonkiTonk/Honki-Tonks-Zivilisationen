@@ -1,7 +1,8 @@
 with SpeziesDatentypen;
 
-private with KartenRecords;
+private with KartenabmessungenRecord;
 private with KartenDatentypen;
+private with KartenRecords;
 
 with LeseSpeziesbelegung;
 
@@ -22,19 +23,19 @@ private
    use type KartenDatentypen.SenkrechteBasis;
    use type KartenDatentypen.WaagerechteBasis;
    
-   AktuelleSichtweite : KartenRecords.KartenfeldumgebungPositivRecord;
+   AktuelleSichtweite : KartenabmessungenRecord.KartenfeldumgebungPositivRecord;
    
    SenkrechteÜbergänge : KartenRecords.KartenformSenkrechteRecord;
    WaagerechteÜbergänge : KartenRecords.KartenformWaagerechteRecord;
    
-   Kartenwert : KartenRecords.KartenfeldNaturalRecord;
-   KartenwertKoordinatenberechnung : KartenRecords.KartenfeldNaturalRecord;
+   Kartenwert : KartenabmessungenRecord.KartenfeldNaturalRecord;
+   KartenwertKoordinatenberechnung : KartenabmessungenRecord.KartenfeldNaturalRecord;
    
    
    
    function Koordinatenberechnung
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
-      return KartenRecords.KartenfeldNaturalRecord
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
+      return KartenabmessungenRecord.KartenfeldNaturalRecord
      with
        Pre => (
                  KoordinatenExtern.Senkrechte <= LeseWeltkarteneinstellungen.Senkrechte

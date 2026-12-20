@@ -11,7 +11,7 @@ package body SichtbereicheErmittelnLogik is
 
    function SichtweiteErmitteln
      (EinheitSpeziesNummerExtern : in EinheitenRecords.SpeziesEinheitnummerRecord)
-      return KartenRecords.SichtweitePositiveRecord
+      return KartenabmessungenRecord.SichtweitePositiveRecord
    is
       use type KartenDatentypen.EbeneBasis;
       use type KartenbasisgrundDatentypen.Basisgrund_Enum;
@@ -65,10 +65,10 @@ package body SichtbereicheErmittelnLogik is
    
    
    function SichtbarkeitBlockadeTesten
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
       SenkrechteÄnderungExtern : in KartenDatentypen.SenkrechteUmgebungZwei;
       WaagerechteÄnderungExtern : in KartenDatentypen.WaagerechteUmgebungZwei;
-      SichtweiteExtern : in KartenRecords.UmgebungDreiRecord)
+      SichtweiteExtern : in KartenabmessungenRecord.UmgebungDreiRecord)
       return Boolean
    is
       use type KartenDatentypen.SenkrechteBasis;

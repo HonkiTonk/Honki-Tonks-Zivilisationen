@@ -134,17 +134,18 @@ package ChangelogNovember2026 is
    
    
 
-   -- Version 0.06. => 0.06. (11.11.2026):
+   -- Version 0.06.7840 => 0.06. (11.11.2026):
    
    -- 
    -- Kleinigkeiten korrigiert.
    
    
 
-   -- Version 0.06.7800 => 0.06. (10.11.2026):
+   -- Version 0.06.7800 => 0.06.7840 (10.11.2026):
    
-   -- 
-   -- Kleinigkeiten korrigiert.
+   -- Unnötigen Code gelöscht.
+   -- Code neu aufgeteilt.
+   -- Kommentare und Kleinigkeiten korrigiert/angepasst/überarbeitet.
    
    
 

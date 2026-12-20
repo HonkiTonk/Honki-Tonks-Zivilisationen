@@ -1,14 +1,15 @@
 with KartenRecords;
+with KartenabmessungenRecord;
 
 package SchreibeWeltkarteneinstellungen is
    pragma Elaborate_Body;
 
    procedure Fläche
-     (AchsenExtern : in KartenRecords.KartenfeldumgebungPositivRecord);
+     (AchsenExtern : in KartenabmessungenRecord.KartenfeldumgebungPositivRecord);
    pragma Inline (Fläche);
    
    procedure Ebenen
-     (EbenenExtern : in KartenRecords.KartenebenenVorhandenRecord);
+     (EbenenExtern : in KartenabmessungenRecord.KartenebenenVorhandenRecord);
    pragma Inline (Ebenen);
    
    procedure Kartenform

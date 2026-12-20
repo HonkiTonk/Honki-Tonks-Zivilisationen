@@ -16,7 +16,7 @@ package body PassierbarkeitspruefungLogik is
    
    function PassierbarkeitPrüfenNummer
      (EinheitSpeziesNummerExtern : in EinheitenRecords.SpeziesEinheitnummerRecord;
-      NeueKoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+      NeueKoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
       return Boolean
    is begin
       
@@ -45,7 +45,7 @@ package body PassierbarkeitspruefungLogik is
    function PassierbarkeitPrüfenID
      (SpeziesExtern : in SpeziesDatentypen.Spezies_Vorhanden_Enum;
       IDExtern : in EinheitenDatentypen.EinheitenIDVorhanden;
-      NeueKoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+      NeueKoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
       StadtBerücksichtigenExtern : in Boolean)
       return Boolean
    is begin
@@ -90,7 +90,7 @@ package body PassierbarkeitspruefungLogik is
    function IstPassierbar
      (SpeziesExtern : in SpeziesDatentypen.Spezies_Vorhanden_Enum;
       UmgebungExtern : in EinheitenDatentypen.Passierbarkeit_Enum;
-      NeueKoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+      NeueKoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
       StadtBerücksichtigenExtern : in Boolean)
       return Boolean
    is begin
@@ -137,7 +137,7 @@ package body PassierbarkeitspruefungLogik is
    function IstNichtPassierbar
      (SpeziesExtern : in SpeziesDatentypen.Spezies_Vorhanden_Enum;
       UmgebungExtern : in EinheitenDatentypen.Passierbarkeit_Enum;
-      NeueKoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+      NeueKoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
       return Boolean
    is
       use type SpeziesDatentypen.Spezies_Enum;

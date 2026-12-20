@@ -1,4 +1,4 @@
-with KartenRecords;
+with KartenabmessungenRecord;
 with KartenDatentypen;
 
 with LeseWeltkarteneinstellungen;
@@ -9,7 +9,7 @@ package KartenfeldereffekteLogik is
    use type KartenDatentypen.WaagerechteBasis;
 
    function FeldeffektVorhanden
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
       return Boolean
      with
        Pre => (

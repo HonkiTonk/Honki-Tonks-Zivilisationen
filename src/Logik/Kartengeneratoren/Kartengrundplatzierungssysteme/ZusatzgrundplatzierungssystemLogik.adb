@@ -13,7 +13,7 @@ with KartenkoordinatenberechnungssystemLogik;
 package body ZusatzgrundplatzierungssystemLogik is
    
    procedure Zusatzgrundentfernung
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
    is
       use type KartenzusatzgrundDatentypen.Zusatzgrundart_Enum;
       use type KartenDatentypen.SenkrechteBasis;
@@ -84,7 +84,7 @@ package body ZusatzgrundplatzierungssystemLogik is
    
 
    procedure Zusatzgrundplatzierung
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
       ZusatzgrundExtern : in KartenzusatzgrundDatentypen.Zusatzgrundart_Vorhanden_Enum)
    is begin
       
@@ -98,7 +98,7 @@ package body ZusatzgrundplatzierungssystemLogik is
    protected body Platzierung is
    
       procedure ErweitertePlatzierung
-        (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+        (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
          ZusatzgrundExtern : in KartenzusatzgrundDatentypen.Zusatzgrundart_Vorhanden_Enum)
       is
          use type KartenDatentypen.SenkrechteBasis;
@@ -167,7 +167,7 @@ package body ZusatzgrundplatzierungssystemLogik is
    
       
       function BerechnungOben
-        (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+        (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
          ZusatzgrundExtern : in KartenzusatzgrundDatentypen.Zusatzgrundart_Vorhanden_Enum)
          return Natural
       is begin
@@ -201,7 +201,7 @@ package body ZusatzgrundplatzierungssystemLogik is
    
    
       function BerechnungRechts
-        (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+        (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
          ZusatzgrundExtern : in KartenzusatzgrundDatentypen.Zusatzgrundart_Vorhanden_Enum)
          return Natural
       is begin
@@ -235,7 +235,7 @@ package body ZusatzgrundplatzierungssystemLogik is
    
    
       function BerechnungUnten
-        (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+        (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
          ZusatzgrundExtern : in KartenzusatzgrundDatentypen.Zusatzgrundart_Vorhanden_Enum)
          return Natural
       is begin
@@ -269,7 +269,7 @@ package body ZusatzgrundplatzierungssystemLogik is
    
    
       function BerechnungLinks
-        (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+        (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
          ZusatzgrundExtern : in KartenzusatzgrundDatentypen.Zusatzgrundart_Vorhanden_Enum)
          return Natural
       is begin

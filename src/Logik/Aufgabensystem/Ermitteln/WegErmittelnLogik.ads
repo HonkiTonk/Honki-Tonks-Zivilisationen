@@ -3,13 +3,14 @@ private with GanzzahltestsHTSEB;
 with SpeziesDatentypen;
 with KartenDatentypen;
 with EinheitenRecords;
-with KartenRecords;
+with KartenabmessungenRecord;
 with EinheitenKonstanten;
 
 private with AufgabenDatentypen;
 private with ProduktionDatentypen;
 private with KartenbasisgrundDatentypen;
 private with KartenerweiterungenDatentypen;
+private with KartenRecords;
 
 with LeseWeltkarteneinstellungen;
 with LeseGrenzen;
@@ -24,7 +25,7 @@ package WegErmittelnLogik is
    function WegErmitteln
      (EinheitSpeziesNummerExtern : in EinheitenRecords.SpeziesEinheitnummerRecord;
       AnlegenTestenExtern : in Boolean;
-      KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+      KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
       return Boolean
      with
        Pre => (

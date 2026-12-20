@@ -8,7 +8,7 @@ with ZusatzgrundplatzierungssystemLogik;
 package body RodenAnlegenLogik is
 
    procedure RodenAnlegen
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
    is begin
       
       ZusatzgrundplatzierungssystemLogik.Zusatzgrundentfernung (KoordinatenExtern => KoordinatenExtern);

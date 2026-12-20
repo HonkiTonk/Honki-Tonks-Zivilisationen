@@ -2,7 +2,7 @@ with SpeziesDatentypen;
 with EinheitenRecords;
 with EinheitenKonstanten;
 
-private with KartenRecords;
+private with KartenabmessungenRecord;
 
 with LeseGrenzen;
 with LeseSpeziesbelegung;
@@ -35,8 +35,8 @@ private
 
    EinheitUnzugeordnet : EinheitenRecords.SpeziesEinheitnummerRecord;
 
-   KartenWert : KartenRecords.KartenfeldNaturalRecord;
-   AktuelleKoordinaten : KartenRecords.KartenfeldNaturalRecord;
+   KartenWert : KartenabmessungenRecord.KartenfeldNaturalRecord;
+   AktuelleKoordinaten : KartenabmessungenRecord.KartenfeldNaturalRecord;
 
 
 

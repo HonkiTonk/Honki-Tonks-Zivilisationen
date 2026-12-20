@@ -2,7 +2,7 @@ private with Sf.System.Vector2;
 
 with SpeziesDatentypen;
 
-private with KartenRecords;
+private with KartenabmessungenRecord;
 
 with LeseSpeziesbelegung;
 
@@ -19,12 +19,12 @@ package ZeigerplatzierungGrafik is
    
 private
    
-   Sichtbereich : KartenRecords.KartenfeldumgebungPositivRecord;
+   Sichtbereich : KartenabmessungenRecord.KartenfeldumgebungPositivRecord;
       
-   Kartenänderung : KartenRecords.KartenfeldumgebungRecord;
+   Kartenänderung : KartenabmessungenRecord.KartenfeldumgebungRecord;
    
    Mausposition : Sf.System.Vector2.sfVector2f;
    
-   KartenWert : KartenRecords.KartenfeldNaturalRecord;
+   KartenWert : KartenabmessungenRecord.KartenfeldNaturalRecord;
 
 end ZeigerplatzierungGrafik;

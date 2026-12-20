@@ -26,7 +26,7 @@ with TexturenfelderVariablenGrafik;
 package body WeltkartenzusatzZeichnenGrafik is
    
    procedure AnzeigeFeldbesitzer
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
       PositionExtern : in Sf.System.Vector2.sfVector2f)
    is begin
       
@@ -49,7 +49,7 @@ package body WeltkartenzusatzZeichnenGrafik is
    
    
    procedure RahmenBesetztesFeld
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
       PositionExtern : in Sf.System.Vector2.sfVector2f;
       SpeziesExtern : in SpeziesDatentypen.Spezies_Vorhanden_Enum)
    is
@@ -125,7 +125,7 @@ package body WeltkartenzusatzZeichnenGrafik is
    
    
    procedure StadtnameAnzeigen
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
       PositionExtern : in Sf.System.Vector2.sfVector2f;
       ObenUntenExtern : in Boolean)
    is

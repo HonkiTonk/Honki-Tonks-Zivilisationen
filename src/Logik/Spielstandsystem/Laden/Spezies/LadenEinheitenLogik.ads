@@ -3,7 +3,7 @@ with Ada.Streams.Stream_IO; use Ada.Streams.Stream_IO;
 with SpeziesDatentypen;
 
 private with EinheitenDatentypen;
-private with KartenRecords;
+private with KartenabmessungenRecord;
 private with StadtDatentypen;
 private with KampfDatentypen;
 private with EinheitenRecords;
@@ -29,7 +29,7 @@ private
 
    ID : EinheitenDatentypen.EinheitenIDVorhanden;
    
-   Koordinaten : KartenRecords.KartenfeldNaturalRecord;
+   Koordinaten : KartenabmessungenRecord.KartenfeldNaturalRecord;
    
    Heimatstadt : StadtDatentypen.StädtebereichBasis;
    
@@ -45,11 +45,11 @@ private
    
    BeschäftigungNachfolger : EinheitenRecords.ArbeitRecord;
    
-   KIZielKoordinaten : KartenRecords.KartenfeldNaturalRecord;
+   KIZielKoordinaten : KartenabmessungenRecord.KartenfeldNaturalRecord;
    
    KIBeschäftigt : KIDatentypen.Einheit_Aufgabe_Enum;
    
-   KIZielKoordinatenNachfolger : KartenRecords.KartenfeldNaturalRecord;
+   KIZielKoordinatenNachfolger : KartenabmessungenRecord.KartenfeldNaturalRecord;
    
    KIBeschäftigtNachfolger : KIDatentypen.Einheit_Aufgabe_Enum;
    

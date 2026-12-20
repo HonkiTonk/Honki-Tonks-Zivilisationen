@@ -8,10 +8,10 @@ with MenueDatentypen;
 with SpeziesDatentypen;
 with StadtDatentypen;
 with EinheitenDatentypen;
-with KartenRecords;
 with TextnummernKonstanten;
 with EinheitenRecords;
 with SystemRecords;
+with KartenabmessungenRecord;
 
 -- Hier noch Contracts einbauen. äöü
 package LeseGrafiktask is
@@ -72,7 +72,7 @@ package LeseGrafiktask is
      return EinheitenDatentypen.EinheitenbereichBasis;
    
    function GeheZu
-     return KartenRecords.KartenfeldNaturalRecord;
+     return KartenabmessungenRecord.KartenfeldNaturalRecord;
    
    function Seitenauswahl
      return Boolean;

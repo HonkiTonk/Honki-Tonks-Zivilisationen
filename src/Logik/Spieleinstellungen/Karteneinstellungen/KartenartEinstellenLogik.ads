@@ -1,7 +1,7 @@
 private with SystemRecordsHTSEB;
 
 private with RueckgabeDatentypen;
-private with KartenRecords;
+private with KartenabmessungenRecord;
 
 package KartenartEinstellenLogik is
    pragma Elaborate_Body;
@@ -22,7 +22,7 @@ private
    
    ZwischenwertKartenart : Positive;
    
-   Größeneingabe : KartenRecords.LandgrößenRecord;
+   Größeneingabe : KartenabmessungenRecord.LandgrößenRecord;
    
    BenutzerdefinierteKartenart : SystemRecordsHTSEB.ZahlenEingabeRecord;
    

@@ -11,7 +11,7 @@ package SpeichernVerebsserungenLogik is
    use type KartenDatentypen.WaagerechteBasis;
 
    function Verbesserungen
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
       DateiSpeichernExtern : in File_Type)
       return Boolean
      with

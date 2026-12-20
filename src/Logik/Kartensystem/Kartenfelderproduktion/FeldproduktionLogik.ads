@@ -1,7 +1,7 @@
 with ProduktionDatentypen;
 with SpeziesDatentypen;
-with KartenRecords;
 with KartenDatentypen;
+with KartenabmessungenRecord;
 
 private with KartenbasisgrundDatentypen;
 
@@ -15,7 +15,7 @@ package FeldproduktionLogik is
    use type KartenDatentypen.WaagerechteBasis;
 
    function Feldproduktion
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
       SpeziesExtern : in SpeziesDatentypen.Spezies_Vorhanden_Enum;
       ProduktionsartExtern : in ProduktionDatentypen.Produktion_Enum)
       return ProduktionDatentypen.Feldproduktion

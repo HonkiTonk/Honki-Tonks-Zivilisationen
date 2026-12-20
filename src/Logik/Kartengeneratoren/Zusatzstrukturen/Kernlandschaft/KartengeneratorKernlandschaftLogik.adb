@@ -47,7 +47,7 @@ package body KartengeneratorKernlandschaftLogik is
    
    
    procedure BasisgrundBestimmen
-     (KoordinatenExtern : in KartenRecords.KartenfeldVorhandenRecord)
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldVorhandenRecord)
    is begin
       
       GezogeneZahl := ZufallsgeneratorenHTSEB.Hunderterbereich;

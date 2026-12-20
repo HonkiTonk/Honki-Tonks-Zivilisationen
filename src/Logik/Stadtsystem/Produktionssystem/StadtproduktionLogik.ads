@@ -2,7 +2,7 @@ with SpeziesDatentypen;
 with StadtKonstanten;
 with StadtRecords;
 
-private with KartenRecords;
+private with KartenabmessungenRecord;
 private with ProduktionDatentypen;
 private with StadtDatentypen;
 
@@ -48,12 +48,12 @@ private
    Geldgewinnung : ProduktionDatentypen.Stadtproduktion;
    Forschungsgewinnung : ProduktionDatentypen.Stadtproduktion;
    
-   NutzbarerBereich : KartenRecords.UmgebungDreiRecord;
+   NutzbarerBereich : KartenabmessungenRecord.UmgebungDreiRecord;
    
    Bauprojekt : StadtRecords.BauprojektRecord;
 
-   KartenWert : KartenRecords.KartenfeldNaturalRecord;
-   Stadtkoordinaten : KartenRecords.KartenfeldNaturalRecord;
+   KartenWert : KartenabmessungenRecord.KartenfeldNaturalRecord;
+   Stadtkoordinaten : KartenabmessungenRecord.KartenfeldNaturalRecord;
       
    procedure FelderProduktionBerechnen
      (StadtSpeziesNummerExtern : in StadtRecords.SpeziesStadtnummerRecord)

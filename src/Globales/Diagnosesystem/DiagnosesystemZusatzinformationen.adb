@@ -59,7 +59,7 @@ package body DiagnosesystemZusatzinformationen is
    
 
    procedure Koordinateninformationen
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
    is begin
       
       Put_Line (Item => "Ebene: " & KoordinatenExtern.Ebene'Wide_Wide_Image & "    Senkrechte: " & KoordinatenExtern.Senkrechte'Wide_Wide_Image & "    Waagerechte: " & KoordinatenExtern.Waagerechte'Wide_Wide_Image);

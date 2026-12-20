@@ -1,5 +1,5 @@
 with EinheitenRecords;
-with KartenRecords;
+with KartenabmessungenRecord;
 with EinheitenKonstanten;
 with SpeziesDatentypen;
 with KartenDatentypen;
@@ -21,7 +21,7 @@ package KIZielSuchenLogik is
    function ZielSuchen
      (EinheitSpeziesNummerExtern : in EinheitenRecords.SpeziesEinheitnummerRecord;
       ZielartExtern : in KIDatentypen.Ziel_Suchen_Enum)
-      return KartenRecords.KartenfeldNaturalRecord
+      return KartenabmessungenRecord.KartenfeldNaturalRecord
      with
        Pre => (
                  EinheitSpeziesNummerExtern.Nummer in EinheitenKonstanten.AnfangNummer .. LeseGrenzen.Einheitengrenze (SpeziesExtern => EinheitSpeziesNummerExtern.Spezies)
@@ -43,13 +43,13 @@ private
    
    Schwierigkeitsgrad : SpielDatentypen.Schwierigkeitsgrad_Enum;
 
-   YQuadrantenbereich : KartenRecords.SenkrechteAnfangEndeRecord;
-   XQuadrantenbereich : KartenRecords.WaagerechteAnfangEndeRecord;
+   YQuadrantenbereich : KartenabmessungenRecord.SenkrechteAnfangEndeRecord;
+   XQuadrantenbereich : KartenabmessungenRecord.WaagerechteAnfangEndeRecord;
    
-   EinheitenKoordinaten : KartenRecords.KartenfeldNaturalRecord;
-   Kartenwert : KartenRecords.KartenfeldNaturalRecord;
+   EinheitenKoordinaten : KartenabmessungenRecord.KartenfeldNaturalRecord;
+   Kartenwert : KartenabmessungenRecord.KartenfeldNaturalRecord;
 
-   Multiplikator : KartenRecords.KartenfeldumgebungRecord;
+   Multiplikator : KartenabmessungenRecord.KartenfeldumgebungRecord;
 
    type QuadrantenDurchgegangenArray is array (KartenDatentypen.StandardQuadranten'Range) of Boolean;
    QuadrantenDurchgegangen : QuadrantenDurchgegangenArray;
@@ -58,7 +58,7 @@ private
    
    function Aufteilung
      (EinheitSpeziesNummerExtern : in EinheitenRecords.SpeziesEinheitnummerRecord;
-      KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+      KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
       ZielartExtern : in KIDatentypen.Ziel_Suchen_Enum)
       return Boolean
      with
@@ -74,7 +74,7 @@ private
    
    function Fliehen
      (SpeziesExtern : in SpeziesDatentypen.Spezies_Vorhanden_Enum;
-      KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+      KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
       return Boolean
      with
        Pre => (
@@ -87,7 +87,7 @@ private
    
    function Siedeln
      (EinheitSpeziesNummerExtern : in EinheitenRecords.SpeziesEinheitnummerRecord;
-      KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+      KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
       return Boolean
      with
        Pre => (
@@ -102,7 +102,7 @@ private
    
    function Erkunden
      (EinheitSpeziesNummerExtern : in EinheitenRecords.SpeziesEinheitnummerRecord;
-      KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+      KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
       return Boolean
      with
        Pre => (
@@ -117,7 +117,7 @@ private
    
    function EigenesFeld
      (EinheitSpeziesNummerExtern : in EinheitenRecords.SpeziesEinheitnummerRecord;
-      KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+      KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
       return Boolean
      with
        Pre => (

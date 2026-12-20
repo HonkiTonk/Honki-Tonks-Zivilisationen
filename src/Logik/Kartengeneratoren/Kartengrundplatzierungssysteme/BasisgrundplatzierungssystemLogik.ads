@@ -1,4 +1,4 @@
-with KartenRecords;
+with KartenabmessungenRecord;
 with KartenbasisgrundDatentypen;
 
 with Contracts;
@@ -7,7 +7,7 @@ package BasisgrundplatzierungssystemLogik is
    pragma Elaborate_Body;
 
    procedure Basisgrundplatzierung
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
       BasisgrundExtern : in KartenbasisgrundDatentypen.Basisgrund_Vorhanden_Enum)
      with
        Pre => (Contracts.Koordinatenprüfung (KoordinatenExtern => KoordinatenExtern) = True);
@@ -20,7 +20,7 @@ private
    Umrechnungswert : Natural;
    Grundumgebung : Natural;
 
-   Kartenwert : KartenRecords.KartenfeldNaturalRecord;
+   Kartenwert : KartenabmessungenRecord.KartenfeldNaturalRecord;
 
    Hügelzusatz : constant Natural := 0;
    Gebirgezusatz : constant Natural := KartenbasisgrundDatentypen.Basisgrund_Gebirge_Enum'Pos (KartenbasisgrundDatentypen.Gebirgekreuzung_Vier_Enum)
@@ -208,7 +208,7 @@ private
    protected Platzierung is
 
       procedure ErweitertePlatzierung
-        (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+        (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
          BasisgrundExtern : in KartenbasisgrundDatentypen.Basisgrund_Vorhanden_Enum)
         with
           Pre => (Contracts.Koordinatenprüfung (KoordinatenExtern => KoordinatenExtern) = True);
@@ -216,25 +216,25 @@ private
    private
 
       function BerechnungLinks
-        (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+        (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
          return Natural
         with
           Pre => (Contracts.Koordinatenprüfung (KoordinatenExtern => KoordinatenExtern) = True);
 
       function BerechnungRechts
-        (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+        (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
          return Natural
         with
           Pre => (Contracts.Koordinatenprüfung (KoordinatenExtern => KoordinatenExtern) = True);
 
       function BerechnungOben
-        (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+        (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
          return Natural
         with
           Pre => (Contracts.Koordinatenprüfung (KoordinatenExtern => KoordinatenExtern) = True);
 
       function BerechnungUnten
-        (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+        (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
          return Natural
         with
           Pre => (Contracts.Koordinatenprüfung (KoordinatenExtern => KoordinatenExtern) = True);

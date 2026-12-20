@@ -3,7 +3,7 @@ with EinheitenRecords;
 with EinheitenKonstanten;
 
 private with EinheitenDatentypen;
-private with KartenRecords;
+private with KartenabmessungenRecord;
 
 with LeseGrenzen;
 with LeseSpeziesbelegung;
@@ -38,8 +38,8 @@ private
    
    Planschritt : EinheitenDatentypen.BewegungsplanBasis;
       
-   KartenwertVereinfachung : KartenRecords.KartenfeldNaturalRecord;
-   AktuellePlankoordinaten : KartenRecords.KartenfeldNaturalRecord;
+   KartenwertVereinfachung : KartenabmessungenRecord.KartenfeldNaturalRecord;
+   AktuellePlankoordinaten : KartenabmessungenRecord.KartenfeldNaturalRecord;
    
    procedure PlanvereinfachungPrüfen
      (EinheitSpeziesNummerExtern : in EinheitenRecords.SpeziesEinheitnummerRecord;
@@ -56,7 +56,7 @@ private
    function Verschieben
      (EinheitSpeziesNummerExtern : in EinheitenRecords.SpeziesEinheitnummerRecord;
       PlanschrittExtern : in EinheitenDatentypen.BewegungsplanVorhanden;
-      KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+      KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
       return Boolean
      with
        Pre => (

@@ -2,7 +2,7 @@ with SpeziesDatentypen;
 with EinheitenRecords;
 with EinheitenKonstanten;
 
-private with KartenRecords;
+private with KartenabmessungenRecord;
 private with KartenDatentypen;
 
 with LeseGrenzen;
@@ -28,14 +28,14 @@ private
    use type KartenDatentypen.SenkrechteBasis;
    use type KartenDatentypen.WaagerechteBasis;
 
-   ZielKoordinate : KartenRecords.KartenfeldNaturalRecord;
-   MöglicheKoordinate : KartenRecords.KartenfeldNaturalRecord;
+   ZielKoordinate : KartenabmessungenRecord.KartenfeldNaturalRecord;
+   MöglicheKoordinate : KartenabmessungenRecord.KartenfeldNaturalRecord;
 
 
 
    function Ziel
      (EinheitSpeziesNummerExtern : in EinheitenRecords.SpeziesEinheitnummerRecord)
-      return KartenRecords.KartenfeldNaturalRecord
+      return KartenabmessungenRecord.KartenfeldNaturalRecord
      with
        Pre => (
                  EinheitSpeziesNummerExtern.Nummer in EinheitenKonstanten.AnfangNummer .. LeseGrenzen.Einheitengrenze (SpeziesExtern => EinheitSpeziesNummerExtern.Spezies)

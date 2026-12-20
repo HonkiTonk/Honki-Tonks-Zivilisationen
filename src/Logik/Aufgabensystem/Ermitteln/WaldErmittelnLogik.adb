@@ -16,7 +16,7 @@ package body WaldErmittelnLogik is
    function WaldErmitteln
      (EinheitSpeziesNummerExtern : in EinheitenRecords.SpeziesEinheitnummerRecord;
       AnlegenTestenExtern : in Boolean;
-      KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+      KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
       return Boolean
    is
       use type KartenverbesserungDatentypen.Verbesserungen_Enum;
@@ -109,7 +109,7 @@ package body WaldErmittelnLogik is
      (EinheitSpeziesNummerExtern : in EinheitenRecords.SpeziesEinheitnummerRecord;
       GrundExtern : in KartenRecords.KartengrundRecord;
       AnlegenTestenExtern : in Boolean;
-      KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+      KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
       return EinheitenRecords.ArbeitVorleistungRecord
    is
       use type KartenzusatzgrundDatentypen.Zusatzgrundart_Enum;
@@ -150,7 +150,7 @@ package body WaldErmittelnLogik is
      (EinheitSpeziesNummerExtern : in EinheitenRecords.SpeziesEinheitnummerRecord;
       GrundExtern : in KartenRecords.KartengrundRecord;
       AnlegenTestenExtern : in Boolean;
-      KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+      KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
       return EinheitenRecords.ArbeitVorleistungRecord
    is
       use type KartenzusatzgrundDatentypen.Zusatzgrundart_Enum;

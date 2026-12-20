@@ -145,7 +145,7 @@ package body LadenSpezienspezifischesLogik is
         SpielstandAllgemeinesLogik.SpeziesbelegungLesen (SpeziesExtern => SpeziesExtern)
       is
          when SpeziesDatentypen.Mensch_Spieler_Enum =>
-            KartenRecords.ZeigerRecord'Read (Stream (File => DateiLadenExtern),
+            KartenabmessungenRecord.ZeigerRecord'Read (Stream (File => DateiLadenExtern),
                                              Zeiger);
             
          when others =>

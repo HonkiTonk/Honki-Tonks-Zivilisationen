@@ -1,6 +1,6 @@
 with SpeziesDatentypen;
 with KartenKonstanten;
-with KartenRecords;
+with KartenabmessungenRecord;
 
 with LeseWeltkarteneinstellungen;
 with LeseSpeziesbelegung;
@@ -11,8 +11,8 @@ package QuadrantenberechnungenLogik is
 
    procedure QuadrantenDurchlaufen
      (SpeziesExtern : in SpeziesDatentypen.Spezies_Vorhanden_Enum;
-      SichtweiteExtern : in KartenRecords.SichtweitePositiveRecord;
-      KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+      SichtweiteExtern : in KartenabmessungenRecord.SichtweitePositiveRecord;
+      KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
      with
        Pre => (
                  KoordinatenExtern.Senkrechte in KartenKonstanten.AnfangSenkrechte .. LeseWeltkarteneinstellungen.Senkrechte
@@ -24,13 +24,13 @@ package QuadrantenberechnungenLogik is
    
 private
    
-   KartenQuadrantenwert : KartenRecords.KartenfeldNaturalRecord;
+   KartenQuadrantenwert : KartenabmessungenRecord.KartenfeldNaturalRecord;
    
    procedure QuadrantEins
      (SpeziesExtern : in SpeziesDatentypen.Spezies_Vorhanden_Enum;
-      SichtweiteRichtungExtern : in KartenRecords.SichtweiteNaturalRecord;
-      SichtweiteExtern : in KartenRecords.SichtweitePositiveRecord;
-      KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+      SichtweiteRichtungExtern : in KartenabmessungenRecord.SichtweiteNaturalRecord;
+      SichtweiteExtern : in KartenabmessungenRecord.SichtweitePositiveRecord;
+      KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
      with
        Pre => (
                  KoordinatenExtern.Senkrechte in KartenKonstanten.AnfangSenkrechte .. LeseWeltkarteneinstellungen.Senkrechte
@@ -42,9 +42,9 @@ private
 
    procedure QuadrantZwei
      (SpeziesExtern : in SpeziesDatentypen.Spezies_Vorhanden_Enum;
-      SichtweiteRichtungExtern : in KartenRecords.SichtweiteNaturalRecord;
-      SichtweiteExtern : in KartenRecords.SichtweitePositiveRecord;
-      KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+      SichtweiteRichtungExtern : in KartenabmessungenRecord.SichtweiteNaturalRecord;
+      SichtweiteExtern : in KartenabmessungenRecord.SichtweitePositiveRecord;
+      KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
      with
        Pre => (
                  KoordinatenExtern.Senkrechte in KartenKonstanten.AnfangSenkrechte .. LeseWeltkarteneinstellungen.Senkrechte
@@ -56,9 +56,9 @@ private
 
    procedure QuadrantDrei
      (SpeziesExtern : in SpeziesDatentypen.Spezies_Vorhanden_Enum;
-      SichtweiteRichtungExtern : in KartenRecords.SichtweiteNaturalRecord;
-      SichtweiteExtern : in KartenRecords.SichtweitePositiveRecord;
-      KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+      SichtweiteRichtungExtern : in KartenabmessungenRecord.SichtweiteNaturalRecord;
+      SichtweiteExtern : in KartenabmessungenRecord.SichtweitePositiveRecord;
+      KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
      with
        Pre => (
                  KoordinatenExtern.Senkrechte in KartenKonstanten.AnfangSenkrechte .. LeseWeltkarteneinstellungen.Senkrechte
@@ -70,9 +70,9 @@ private
 
    procedure QuadrantVier
      (SpeziesExtern : in SpeziesDatentypen.Spezies_Vorhanden_Enum;
-      SichtweiteRichtungExtern : in KartenRecords.SichtweiteNaturalRecord;
-      SichtweiteExtern : in KartenRecords.SichtweitePositiveRecord;
-      KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+      SichtweiteRichtungExtern : in KartenabmessungenRecord.SichtweiteNaturalRecord;
+      SichtweiteExtern : in KartenabmessungenRecord.SichtweitePositiveRecord;
+      KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
      with
        Pre => (
                  KoordinatenExtern.Senkrechte in KartenKonstanten.AnfangSenkrechte .. LeseWeltkarteneinstellungen.Senkrechte

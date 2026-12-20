@@ -6,11 +6,11 @@ package body TransporterSuchenLogik is
 
    function KoordinatenTransporterMitSpeziesSuchen
      (SpeziesExtern : in SpeziesDatentypen.Spezies_Vorhanden_Enum;
-      KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+      KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
       return EinheitenDatentypen.EinheitenbereichBasis
    is
       use type EinheitenDatentypen.Transport_Enum;
-      use type KartenRecords.KartenfeldNaturalRecord;
+      use type KartenabmessungenRecord.KartenfeldNaturalRecord;
       use type EinheitenDatentypen.EinheitenIDBasis;
    begin
       

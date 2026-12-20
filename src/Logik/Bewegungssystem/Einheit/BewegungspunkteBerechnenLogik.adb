@@ -8,7 +8,7 @@ package body BewegungspunkteBerechnenLogik is
 
    -- Eventuell Bewegungspunkte entfernen und überall durch NotwendigeBewegungspunkte ersetzen? äöü
    function Bewegungspunkte
-     (NeueKoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+     (NeueKoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
       EinheitSpeziesNummerExtern : in EinheitenRecords.SpeziesEinheitnummerRecord)
       return EinheitenDatentypen.BewegungspunkteBasis
    is begin
@@ -34,7 +34,7 @@ package body BewegungspunkteBerechnenLogik is
    
    
    function NotwendigeBewegungspunkte
-     (NeueKoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+     (NeueKoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
       EinheitSpeziesNummerExtern : in EinheitenRecords.SpeziesEinheitnummerRecord)
       return EinheitenDatentypen.BewegungspunkteVorhanden
    is begin
@@ -59,7 +59,7 @@ package body BewegungspunkteBerechnenLogik is
 
    function NotwendigeBewegungspunkteErmitteln
      (EinheitSpeziesNummerExtern : in EinheitenRecords.SpeziesEinheitnummerRecord;
-      NeueKoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+      NeueKoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
       return EinheitenDatentypen.BewegungspunkteBasis
    is begin
       

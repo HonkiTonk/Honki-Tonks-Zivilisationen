@@ -111,7 +111,7 @@ package body LadenSichtbarkeitLogik is
    
    function AufteilungSpezieszeile
      (DateiLadenExtern : in File_Type;
-      KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+      KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
       VorhandeneSpeziesExtern : in SpeziesDatentypen.SpeziesnummernBasis;
       LadenPrüfenExtern : in Boolean)
       return Boolean
@@ -143,7 +143,7 @@ package body LadenSichtbarkeitLogik is
    
    function SichtbarkeitZweiByte
      (DateiLadenExtern : in File_Type;
-      KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+      KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
       VorhandeneSpeziesExtern : in SpeziesDatentypen.SpeziesnummernVorhanden;
       LadenPrüfenExtern : in Boolean)
       return Boolean
@@ -207,7 +207,7 @@ package body LadenSichtbarkeitLogik is
    
    function SichtbarkeitVorzeichen
      (DateiLadenExtern : in File_Type;
-      KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+      KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
       VorhandeneSpeziesExtern : in SpeziesDatentypen.SpeziesnummernVorhanden;
       LadenPrüfenExtern : in Boolean)
       return Boolean

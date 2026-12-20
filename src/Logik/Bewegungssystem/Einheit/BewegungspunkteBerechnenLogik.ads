@@ -1,9 +1,11 @@
 with SpeziesDatentypen;
 with KartenDatentypen;
 with EinheitenDatentypen;
-with KartenRecords;
+with KartenabmessungenRecord;
 with EinheitenRecords;
 with EinheitenKonstanten;
+
+private with KartenRecords;
 
 with LeseWeltkarteneinstellungen;
 with LeseGrenzen;
@@ -17,7 +19,7 @@ package BewegungspunkteBerechnenLogik is
    use type EinheitenDatentypen.BewegungspunkteBasis;
    
    function Bewegungspunkte
-     (NeueKoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+     (NeueKoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
       EinheitSpeziesNummerExtern : in EinheitenRecords.SpeziesEinheitnummerRecord)
       return EinheitenDatentypen.BewegungspunkteBasis
      with
@@ -32,7 +34,7 @@ package BewegungspunkteBerechnenLogik is
               );
    
    function NotwendigeBewegungspunkte
-     (NeueKoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+     (NeueKoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
       EinheitSpeziesNummerExtern : in EinheitenRecords.SpeziesEinheitnummerRecord)
       return EinheitenDatentypen.BewegungspunkteVorhanden
      with
@@ -67,7 +69,7 @@ private
 
    function NotwendigeBewegungspunkteErmitteln
      (EinheitSpeziesNummerExtern : in EinheitenRecords.SpeziesEinheitnummerRecord;
-      NeueKoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+      NeueKoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
       return EinheitenDatentypen.BewegungspunkteBasis
      with
        Pre => (

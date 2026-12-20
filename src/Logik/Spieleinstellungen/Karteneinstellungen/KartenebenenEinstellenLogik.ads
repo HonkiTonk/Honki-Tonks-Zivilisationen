@@ -1,5 +1,5 @@
-private with KartenRecords;
 private with RueckgabeDatentypen;
+private with KartenabmessungenRecord;
 
 package KartenebenenEinstellenLogik is
    pragma Elaborate_Body;
@@ -18,15 +18,15 @@ private
    
    KartenebeneAuswahl : RueckgabeDatentypen.Rückgabe_Werte_Enum;
    
-   Ebene : KartenRecords.KartenebenenVorhandenRecord;
+   Ebene : KartenabmessungenRecord.KartenebenenVorhandenRecord;
       
    procedure SpeziesTests
-     (EbenenExtern : in KartenRecords.KartenebenenVorhandenRecord);
+     (EbenenExtern : in KartenabmessungenRecord.KartenebenenVorhandenRecord);
    
    
    
    function KartenebenenTests
      (EingabeExtern : in RueckgabeDatentypen.Kartenebenen_Enum)
-      return KartenRecords.KartenebenenVorhandenRecord;
+      return KartenabmessungenRecord.KartenebenenVorhandenRecord;
 
 end KartenebenenEinstellenLogik;

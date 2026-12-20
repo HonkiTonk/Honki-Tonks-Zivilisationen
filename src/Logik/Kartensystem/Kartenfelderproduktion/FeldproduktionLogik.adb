@@ -15,7 +15,7 @@ with Produktionsgrenzen;
 package body FeldproduktionLogik is
    
    function Feldproduktion
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
       SpeziesExtern : in SpeziesDatentypen.Spezies_Vorhanden_Enum;
       ProduktionsartExtern : in ProduktionDatentypen.Produktion_Enum)
      -- Datentypen in ProduktionDatentypen mal an das nweue System anpassen. äöü

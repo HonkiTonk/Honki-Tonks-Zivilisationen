@@ -13,7 +13,7 @@ with FehlermeldungssystemZusatzinformationen;
 package body SchreibeWeltkarte is
    
    procedure Basisgrund
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
       GrundExtern : in KartenbasisgrundDatentypen.Basisgrund_Vorhanden_Enum)
    is begin
       
@@ -32,7 +32,7 @@ package body SchreibeWeltkarte is
    
    
    procedure Zusatzgrundausrichtung
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
       AusrichtungExtern : in KartenerweiterungenDatentypen.Ausrichtung_Enum)
    is begin
       
@@ -51,7 +51,7 @@ package body SchreibeWeltkarte is
    
 
    procedure Gesamtzusatzgrund
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
       GrundExtern : in KartenRecords.ZusatzgrundRecord)
    is begin
       
@@ -70,7 +70,7 @@ package body SchreibeWeltkarte is
    
    
    procedure Gesamtgrund
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
       GrundExtern : in KartenRecords.KartengrundRecord)
    is begin
       
@@ -90,7 +90,7 @@ package body SchreibeWeltkarte is
    
    
    procedure Feldeffekt
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
       FeldeffektExtern : in KarteneffekteDatentypen.Effekt_Kartenfeld_Vorhanden_Enum)
    is begin
       
@@ -109,7 +109,7 @@ package body SchreibeWeltkarte is
    
    
    procedure AlleFeldeffekte
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
       FeldeffekteExtern : in KartenArrays.FeldeffektArray)
    is begin
       
@@ -128,7 +128,7 @@ package body SchreibeWeltkarte is
    
    
    procedure Sichtbar
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
       SpeziesExtern : in SpeziesDatentypen.Spezies_Vorhanden_Enum;
       SichtbarExtern : in Boolean)
    is begin
@@ -148,8 +148,8 @@ package body SchreibeWeltkarte is
    
    
    procedure GesamteSichtbarkeit
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
-      SichtbarkeitExtern : in KartenRecords.SichtbarkeitArray)
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
+      SichtbarkeitExtern : in KartenArrays.SichtbarkeitArray)
    is begin
       
       case
@@ -167,7 +167,7 @@ package body SchreibeWeltkarte is
    
    
    procedure Flussausrichtung
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
       AusrichtungExtern : in KartenerweiterungenDatentypen.Ausrichtung_Enum)
    is begin
       
@@ -186,7 +186,7 @@ package body SchreibeWeltkarte is
 
 
    procedure Gesamtfluss
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
       FlussExtern : in KartenRecords.FlussRecord)
    is begin
       
@@ -205,7 +205,7 @@ package body SchreibeWeltkarte is
    
    
    procedure Rohstoff
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
       RohstoffeExtern : in KartenrohstoffeDatentypen.Rohstoffe_Enum)
    is begin
       
@@ -224,7 +224,7 @@ package body SchreibeWeltkarte is
    
    
    procedure Rohstoffe
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
       RohstoffnummerExtern : in KartenrohstoffeDatentypen.Rohstoffanzahl_Enum;
       RohstoffExtern : in KartenrohstoffeDatentypen.Rohstoffe_Enum)
    is begin
@@ -244,7 +244,7 @@ package body SchreibeWeltkarte is
    
    
    procedure AlleRohstoffe
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
       RohstoffeExtern : in KartenArrays.RohstoffeArray)
    is begin
       
@@ -263,7 +263,7 @@ package body SchreibeWeltkarte is
    
    
    procedure Wegausrichtung
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
       AusrichtungExtern : in KartenerweiterungenDatentypen.Ausrichtung_Enum)
    is begin
       
@@ -282,7 +282,7 @@ package body SchreibeWeltkarte is
 
 
    procedure Gesamtweg
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
       WegExtern : in KartenRecords.WegRecord)
    is begin
       
@@ -301,7 +301,7 @@ package body SchreibeWeltkarte is
    
    
    procedure Verbesserung
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
       VerbesserungExtern : in KartenverbesserungDatentypen.Verbesserungen_Enum)
    is begin
       
@@ -320,7 +320,7 @@ package body SchreibeWeltkarte is
    
    
    procedure Verbesserungen
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
       VerbesserungsnummerExtern : in KartenverbesserungDatentypen.Verbesserungenanzahl_Enum;
       VerbesserungExtern : in KartenverbesserungDatentypen.Verbesserungen_Enum)
    is begin
@@ -340,7 +340,7 @@ package body SchreibeWeltkarte is
    
    
    procedure AlleVerbesserungen
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
       VerbesserungenExtern : in KartenArrays.VerbesserungenArray)
    is begin
       
@@ -359,7 +359,7 @@ package body SchreibeWeltkarte is
    
    
    procedure BelegterGrund
-     (KoordinatenExtern : KartenRecords.KartenfeldNaturalRecord;
+     (KoordinatenExtern : KartenabmessungenRecord.KartenfeldNaturalRecord;
       BelegterGrundExtern : in StadtRecords.SpeziesStadtnummerRecord)
    is begin
       
@@ -378,7 +378,7 @@ package body SchreibeWeltkarte is
    
    
    procedure EinheitSchreiben
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
       EinheitSpeziesNummerExtern : in EinheitenRecords.SpeziesEinheitnummerRecord;
       EinheitentauschExtern : in Boolean)
    is
@@ -407,7 +407,7 @@ package body SchreibeWeltkarte is
    
    
    procedure EinheitEntfernen
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
       EinheitSpeziesNummerExtern : in EinheitenRecords.SpeziesEinheitnummerRecord)
    is
       use type SpeziesDatentypen.Spezies_Enum;
@@ -451,7 +451,7 @@ package body SchreibeWeltkarte is
    
    procedure GanzerEintrag
      (EintragExtern : in WeltkarteRecords.WeltkarteRecord;
-      KoordinatenExtern : in KartenRecords.KartenfeldVorhandenRecord)
+      KoordinatenExtern : in KartenabmessungenRecord.KartenfeldVorhandenRecord)
    is begin
       
       Weltkarte.Karte (KoordinatenExtern.Ebene, KoordinatenExtern.Senkrechte, KoordinatenExtern.Waagerechte) := EintragExtern;

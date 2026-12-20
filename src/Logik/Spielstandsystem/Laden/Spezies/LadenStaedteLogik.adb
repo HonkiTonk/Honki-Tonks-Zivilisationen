@@ -78,7 +78,7 @@ package body LadenStaedteLogik is
       KartenverbesserungDatentypen.Verbesserungen_Städte_Enum'Read (Stream (File => DateiLadenExtern),
                                                                    ID);
          
-      KartenRecords.KartenfeldNaturalRecord'Read (Stream (File => DateiLadenExtern),
+      KartenabmessungenRecord.KartenfeldNaturalRecord'Read (Stream (File => DateiLadenExtern),
                                                   Koordinaten);
          
       StadtRecords.EinwohnerArbeiterArray'Read (Stream (File => DateiLadenExtern),
@@ -168,7 +168,7 @@ package body LadenStaedteLogik is
          end loop WaagerechteBewirtschaftungSchleife;
       end loop SenkrechteBewirtschaftungSchleife;
       
-      KartenRecords.UmgebungDreiRecord'Read (Stream (File => DateiLadenExtern),
+      KartenabmessungenRecord.UmgebungDreiRecord'Read (Stream (File => DateiLadenExtern),
                                              Gesamtumgebung);
       
       case

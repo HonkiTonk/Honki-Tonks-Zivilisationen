@@ -1,4 +1,4 @@
-with KartenRecords;
+with KartenabmessungenRecord;
 
 with Contracts;
 
@@ -6,8 +6,8 @@ package UmwandlungenRecords is
    pragma Elaborate_Body;
 
    function KartenfeldVorhandenNatural
-     (KoordinatenExtern : in KartenRecords.KartenfeldVorhandenRecord)
-      return KartenRecords.KartenfeldNaturalRecord
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldVorhandenRecord)
+      return KartenabmessungenRecord.KartenfeldNaturalRecord
      with
        Pre => (
                  Contracts.VorhandeneKoordinatenprüfung (KoordinatenExtern => KoordinatenExtern)
@@ -15,8 +15,8 @@ package UmwandlungenRecords is
    pragma Inline (KartenfeldVorhandenNatural);
 
    function KartenfeldNaturalVorhanden
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
-     return KartenRecords.KartenfeldVorhandenRecord
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
+     return KartenabmessungenRecord.KartenfeldVorhandenRecord
      with
        Pre => (
                  Contracts.Koordinatenprüfung (KoordinatenExtern => KoordinatenExtern)

@@ -2,7 +2,7 @@ private with Ada.Numerics.Discrete_Random;
 
 with KartenDatentypen;
 with SpeziesDatentypen;
-with KartenRecords;
+with KartenabmessungenRecord;
 
 with LeseWeltkarteneinstellungen;
 with LeseSpeziesbelegung;
@@ -15,7 +15,7 @@ package ZufallsgeneratorenStartkoordinatenLogik is
      
    function Startkoordinaten
      (SpeziesExtern : in SpeziesDatentypen.Spezies_Vorhanden_Enum)
-      return KartenRecords.KartenfeldNaturalRecord
+      return KartenabmessungenRecord.KartenfeldNaturalRecord
      with
        Pre => (
                  LeseSpeziesbelegung.Belegung (SpeziesExtern => SpeziesExtern) /= SpeziesDatentypen.Leer_Spieler_Enum
@@ -31,7 +31,7 @@ package ZufallsgeneratorenStartkoordinatenLogik is
 
 private
    
-   Startkoordinate : KartenRecords.KartenfeldNaturalRecord;
+   Startkoordinate : KartenabmessungenRecord.KartenfeldNaturalRecord;
 
    package YKartenpunktWählen is new Ada.Numerics.Discrete_Random (Result_Subtype => KartenDatentypen.SenkrechtePositiv);
    package XKartenpunktWählen is new Ada.Numerics.Discrete_Random (Result_Subtype => KartenDatentypen.WaagerechtePositiv);

@@ -30,7 +30,7 @@ package body SeitenleisteGrafik is
    procedure SeitenleisteGrafik
      (SpeziesExtern : in SpeziesDatentypen.Spezies_Vorhanden_Enum)
    is
-      use type KartenRecords.KartenfeldNaturalRecord;
+      use type KartenabmessungenRecord.KartenfeldNaturalRecord;
       use type StadtDatentypen.StädtebereichBasis;
       use type EinheitenDatentypen.EinheitenbereichBasis;
    begin

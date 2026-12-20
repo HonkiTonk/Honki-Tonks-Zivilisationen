@@ -2,7 +2,7 @@ with Sf.System.Vector2;
 
 with SpeziesDatentypen;
 with KartenDatentypen;
-with KartenRecords;
+with KartenabmessungenRecord;
 
 private with TastenbelegungDatentypen;
 
@@ -25,7 +25,7 @@ package SichtweitenGrafik is
      return KartenDatentypen.WaagerechtePositiv;
    
    function SichtbereichLesen
-     return KartenRecords.KartenfeldumgebungPositivRecord;
+     return KartenabmessungenRecord.KartenfeldumgebungPositivRecord;
    
    function BewegungshöheLesen
      return KartenDatentypen.SenkrechtePositiv;
@@ -34,7 +34,7 @@ package SichtweitenGrafik is
      return KartenDatentypen.WaagerechtePositiv;
    
    function BewegungsbereichLesen
-     return KartenRecords.KartenfeldumgebungPositivRecord;
+     return KartenabmessungenRecord.KartenfeldumgebungPositivRecord;
    
    -- Hier keinen Contract einfügen, da die Grafik möglicherweise noch einmal darauf zugreift nachdem die SpielerSpezies besiegt und entfernt wurde.
    function UntenRechts
@@ -83,13 +83,13 @@ private
    StandardWaagerechteZoomstufe : constant KartenDatentypen.WaagerechtePositiv := 5;
    AktuelleWaagerechteZoomstufe : KartenDatentypen.WaagerechtePositiv := StandardWaagerechteZoomstufe;
    
-   Sichtbereich : KartenRecords.KartenfeldumgebungPositivRecord;
-   Bewegungsbereich : KartenRecords.KartenfeldumgebungPositivRecord;
+   Sichtbereich : KartenabmessungenRecord.KartenfeldumgebungPositivRecord;
+   Bewegungsbereich : KartenabmessungenRecord.KartenfeldumgebungPositivRecord;
    
    StadtumgebungAbmessung : Sf.System.Vector2.sfVector2f;
    KartenfelderAbmessung : Sf.System.Vector2.sfVector2f;
    
-   Zeiger : KartenRecords.KartenfeldNaturalRecord;
+   Zeiger : KartenabmessungenRecord.KartenfeldNaturalRecord;
    
    FensterKarte : Sf.System.Vector2.sfVector2f;
 

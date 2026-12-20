@@ -2,7 +2,7 @@ private with SystemDatentypenHTSEB;
 private with ZahlenRecordsHTSEB;
 
 with KartenDatentypen;
-with KartenRecords;
+with KartenabmessungenRecord;
 
 private with KartenbasisgrundDatentypen;
 
@@ -14,7 +14,7 @@ package KartengeneratorErdweltLogik is
    use type KartenDatentypen.WaagerechteBasis;
 
    procedure KartengeneratorErdwelt
-     (KoordinatenExtern : in KartenRecords.KartenfeldVorhandenRecord)
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldVorhandenRecord)
      with
        Pre => (
                  KoordinatenExtern.Senkrechte <= LeseWeltkarteneinstellungen.Senkrechte

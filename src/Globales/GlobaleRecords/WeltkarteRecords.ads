@@ -17,7 +17,7 @@ package WeltkarteRecords is
       
       Zusatzgrund : KartenRecords.ZusatzgrundRecord;
       
-      Sichtbar : KartenRecords.SichtbarkeitArray;
+      Sichtbar : KartenArrays.SichtbarkeitArray;
       
       Effekte : KartenArrays.FeldeffektArray;
       

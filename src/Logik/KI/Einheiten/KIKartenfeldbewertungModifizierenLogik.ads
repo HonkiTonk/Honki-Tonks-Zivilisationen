@@ -1,6 +1,6 @@
 with SpeziesDatentypen;
 with KartenDatentypen;
-with KartenRecords;
+with KartenabmessungenRecord;
 
 with LeseWeltkarteneinstellungen;
 with LeseSpeziesbelegung;
@@ -12,7 +12,7 @@ package KIKartenfeldbewertungModifizierenLogik is
    use type KartenDatentypen.WaagerechteBasis;
 
    function BewertungStadtBauen
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
       SpeziesExtern : in SpeziesDatentypen.Spezies_Vorhanden_Enum)
       return Boolean
      with
@@ -25,7 +25,7 @@ package KIKartenfeldbewertungModifizierenLogik is
               );
    
    function StadtabstandVorhanden
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
       return Boolean
      with
        Pre => (
@@ -38,7 +38,7 @@ private
       
    GuteFelder : Float;
    
-   KartenWert : KartenRecords.KartenfeldNaturalRecord;
+   KartenWert : KartenabmessungenRecord.KartenfeldNaturalRecord;
 
    type KartenfeldBewertungStadtBauenMinimumArray is array (SpeziesDatentypen.Spezies_Vorhanden_Enum'Range) of Float;
    KartenfeldBewertungStadtBauenMinimum : constant KartenfeldBewertungStadtBauenMinimumArray := (
@@ -65,7 +65,7 @@ private
    
       
    function GutGenug
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
       SpeziesExtern : in SpeziesDatentypen.Spezies_Vorhanden_Enum)
       return Boolean
      with

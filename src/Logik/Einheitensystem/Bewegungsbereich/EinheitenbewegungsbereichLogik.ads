@@ -5,7 +5,7 @@ with SpeziesDatentypen;
 with EinheitenKonstanten;
 with KartenDatentypen;
 
-private with KartenRecords;
+private with KartenabmessungenRecord;
 private with StadtRecords;
 
 with LeseGrenzen;
@@ -43,12 +43,12 @@ private
 
    Einheit : EinheitenRecords.SpeziesEinheitnummerRecord;
 
-   AktuelleKoordinaten : KartenRecords.KartenfeldNaturalRecord;
-   Kartenwert : KartenRecords.KartenfeldNaturalRecord;
+   AktuelleKoordinaten : KartenabmessungenRecord.KartenfeldNaturalRecord;
+   Kartenwert : KartenabmessungenRecord.KartenfeldNaturalRecord;
 
    procedure BewegungsbereichErmitteln
-     (BewegungsfeldExtern : in KartenRecords.KartenfeldRecord;
-      KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+     (BewegungsfeldExtern : in KartenabmessungenRecord.KartenfeldRecord;
+      KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
       EinheitSpeziesNummerExtern : in EinheitenRecords.SpeziesEinheitnummerRecord;
       NotwendigeBewegungspunkteExtern : in Natural;
       VorhandeneBewegungspunkteExtern : in Positive)
@@ -66,7 +66,7 @@ private
 
 
    function FeldPrüfen
-     (NeueKoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+     (NeueKoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
       EinheitSpeziesNummerExtern : in EinheitenRecords.SpeziesEinheitnummerRecord;
       NotwendigeBewegungspunkteExtern : in Natural;
       VorhandeneBewegungspunkteExtern : in Positive)

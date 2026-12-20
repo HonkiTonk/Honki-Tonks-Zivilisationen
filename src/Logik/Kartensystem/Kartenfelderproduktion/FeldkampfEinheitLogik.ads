@@ -1,5 +1,5 @@
 with SpeziesDatentypen;
-with KartenRecords;
+with KartenabmessungenRecord;
 with KartenDatentypen;
 with KampfDatentypen;
 with SystemDatentypen;
@@ -14,7 +14,7 @@ package FeldkampfEinheitLogik is
    use type KartenDatentypen.WaagerechteBasis;
 
    function Feldkampf
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
       SpeziesExtern : in SpeziesDatentypen.Spezies_Vorhanden_Enum;
       KampfartExtern : in KampfDatentypen.Kampf_Enum;
       KampfBasiswertExtern : in KampfDatentypen.KampfwerteEinheiten;

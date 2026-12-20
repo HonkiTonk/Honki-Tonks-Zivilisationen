@@ -11,9 +11,9 @@ with KartenkoordinatenWerteLogik;
 package body KartenkoordinatenberechnungssystemLogik is
 
    function Koordinatenberechnung
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
-      ÄnderungExtern : in KartenRecords.KartenfeldRecord)
-      return KartenRecords.KartenfeldNaturalRecord
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
+      ÄnderungExtern : in KartenabmessungenRecord.KartenfeldRecord)
+      return KartenabmessungenRecord.KartenfeldNaturalRecord
    is begin
       
       return Berechnen.Berechnungen (KoordinatenExtern => KoordinatenExtern,
@@ -24,9 +24,9 @@ package body KartenkoordinatenberechnungssystemLogik is
    
    
    function KoordinatenberechnungEbenenfest
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
-      ÄnderungExtern : in KartenRecords.KartenfeldumgebungRecord)
-      return KartenRecords.KartenfeldNaturalRecord
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
+      ÄnderungExtern : in KartenabmessungenRecord.KartenfeldumgebungRecord)
+      return KartenabmessungenRecord.KartenfeldNaturalRecord
    is begin
       
       return Berechnen.Berechnungen (KoordinatenExtern => KoordinatenExtern,
@@ -37,9 +37,9 @@ package body KartenkoordinatenberechnungssystemLogik is
    
    
    function KoordinatenberechnungUmgebungfest
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
       ÄnderungExtern : in KartenDatentypen.EbeneBasis)
-      return KartenRecords.KartenfeldNaturalRecord
+      return KartenabmessungenRecord.KartenfeldNaturalRecord
    is begin
       
       return Berechnen.Berechnungen (KoordinatenExtern => KoordinatenExtern,
@@ -52,11 +52,11 @@ package body KartenkoordinatenberechnungssystemLogik is
    protected body Berechnen is
       
       function Berechnungen
-        (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
-         ÄnderungExtern : in KartenRecords.KartenfeldRecord)
-         return KartenRecords.KartenfeldNaturalRecord
+        (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
+         ÄnderungExtern : in KartenabmessungenRecord.KartenfeldRecord)
+         return KartenabmessungenRecord.KartenfeldNaturalRecord
       is
-         use type KartenRecords.KartenfeldNaturalRecord;
+         use type KartenabmessungenRecord.KartenfeldNaturalRecord;
       begin
       
          if

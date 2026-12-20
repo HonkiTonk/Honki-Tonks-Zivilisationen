@@ -5,7 +5,7 @@ with SpeziesDatentypen;
 with ProduktionDatentypen;
 with EinheitenDatentypen;
 with KartenDatentypen;
-with KartenRecords;
+with KartenabmessungenRecord;
 with KartenverbesserungDatentypen;
 with StadtRecords;
 with KartenKonstanten;
@@ -40,7 +40,7 @@ package LeseStadtGebaut is
    
    function Koordinaten
      (StadtSpeziesNummerExtern : in StadtRecords.SpeziesStadtnummerRecord)
-      return KartenRecords.KartenfeldNaturalRecord
+      return KartenabmessungenRecord.KartenfeldNaturalRecord
      with
        Pre => (
                  StadtSpeziesNummerExtern.Nummer in StadtKonstanten.AnfangNummer .. LeseGrenzen.Städtegrenzen (SpeziesExtern => StadtSpeziesNummerExtern.Spezies)
@@ -290,7 +290,7 @@ package LeseStadtGebaut is
    
    function Gesamtumgebung
      (StadtSpeziesNummerExtern : in StadtRecords.SpeziesStadtnummerRecord)
-      return KartenRecords.UmgebungDreiRecord
+      return KartenabmessungenRecord.UmgebungDreiRecord
      with
        Pre => (
                  StadtSpeziesNummerExtern.Nummer in StadtKonstanten.AnfangNummer .. LeseGrenzen.Städtegrenzen (SpeziesExtern => StadtSpeziesNummerExtern.Spezies)

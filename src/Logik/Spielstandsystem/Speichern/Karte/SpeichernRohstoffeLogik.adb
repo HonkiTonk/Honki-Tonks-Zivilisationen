@@ -13,7 +13,7 @@ package body SpeichernRohstoffeLogik is
    -- Auch im Himmel und im Orbit. äöü
    -- Eventuell eine Abfrage einbauen ob schon eine Spezies in der Lage ist dies zu tun und nur dann mitspeichern? äöü
    function Rohstoffe
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
       DateiSpeichernExtern : in File_Type)
       return Boolean
    is begin

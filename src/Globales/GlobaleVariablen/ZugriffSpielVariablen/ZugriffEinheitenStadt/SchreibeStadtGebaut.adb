@@ -24,7 +24,7 @@ package body SchreibeStadtGebaut is
    
    procedure Koordinaten
      (StadtSpeziesNummerExtern : in StadtRecords.SpeziesStadtnummerRecord;
-      KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+      KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
    is begin
       
       case
@@ -44,7 +44,7 @@ package body SchreibeStadtGebaut is
    procedure IDKoordinatenLaden
      (StadtSpeziesNummerExtern : in StadtRecords.SpeziesStadtnummerRecord;
       IDExtern : in KartenverbesserungDatentypen.Verbesserungen_Städte_Enum;
-      KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+      KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
    is begin
       
       ID (StadtSpeziesNummerExtern => StadtSpeziesNummerExtern,
@@ -585,7 +585,7 @@ package body SchreibeStadtGebaut is
    
    procedure Gesamtumgebung
      (StadtSpeziesNummerExtern : in StadtRecords.SpeziesStadtnummerRecord;
-      UmgebungGrößeExtern : in KartenRecords.UmgebungDreiRecord;
+      UmgebungGrößeExtern : in KartenabmessungenRecord.UmgebungDreiRecord;
       ÄndernSetzenExtern : in Boolean)
    is begin
       

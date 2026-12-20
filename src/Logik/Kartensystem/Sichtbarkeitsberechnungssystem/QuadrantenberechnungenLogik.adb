@@ -9,8 +9,8 @@ package body QuadrantenberechnungenLogik is
 
    procedure QuadrantenDurchlaufen
      (SpeziesExtern : in SpeziesDatentypen.Spezies_Vorhanden_Enum;
-      SichtweiteExtern : in KartenRecords.SichtweitePositiveRecord;
-      KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+      SichtweiteExtern : in KartenabmessungenRecord.SichtweitePositiveRecord;
+      KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
    is
       use type KartenDatentypen.SenkrechteBasis;
       use type KartenDatentypen.WaagerechteBasis;
@@ -75,9 +75,9 @@ package body QuadrantenberechnungenLogik is
    
    procedure QuadrantEins
      (SpeziesExtern : in SpeziesDatentypen.Spezies_Vorhanden_Enum;
-      SichtweiteRichtungExtern : in KartenRecords.SichtweiteNaturalRecord;
-      SichtweiteExtern : in KartenRecords.SichtweitePositiveRecord;
-      KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+      SichtweiteRichtungExtern : in KartenabmessungenRecord.SichtweiteNaturalRecord;
+      SichtweiteExtern : in KartenabmessungenRecord.SichtweitePositiveRecord;
+      KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
    is
       use type KartenDatentypen.SenkrechteBasis;
       use type KartenDatentypen.WaagerechteBasis;
@@ -208,9 +208,9 @@ package body QuadrantenberechnungenLogik is
    
    procedure QuadrantZwei
      (SpeziesExtern : in SpeziesDatentypen.Spezies_Vorhanden_Enum;
-      SichtweiteRichtungExtern : in KartenRecords.SichtweiteNaturalRecord;
-      SichtweiteExtern : in KartenRecords.SichtweitePositiveRecord;
-      KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+      SichtweiteRichtungExtern : in KartenabmessungenRecord.SichtweiteNaturalRecord;
+      SichtweiteExtern : in KartenabmessungenRecord.SichtweitePositiveRecord;
+      KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
    is
       use type KartenDatentypen.SenkrechteBasis;
       use type KartenDatentypen.WaagerechteBasis;
@@ -341,9 +341,9 @@ package body QuadrantenberechnungenLogik is
    
    procedure QuadrantDrei
      (SpeziesExtern : in SpeziesDatentypen.Spezies_Vorhanden_Enum;
-      SichtweiteRichtungExtern : in KartenRecords.SichtweiteNaturalRecord;
-      SichtweiteExtern : in KartenRecords.SichtweitePositiveRecord;
-      KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+      SichtweiteRichtungExtern : in KartenabmessungenRecord.SichtweiteNaturalRecord;
+      SichtweiteExtern : in KartenabmessungenRecord.SichtweitePositiveRecord;
+      KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
    is
       use type KartenDatentypen.SenkrechteBasis;
       use type KartenDatentypen.WaagerechteBasis;
@@ -474,9 +474,9 @@ package body QuadrantenberechnungenLogik is
    
    procedure QuadrantVier
      (SpeziesExtern : in SpeziesDatentypen.Spezies_Vorhanden_Enum;
-      SichtweiteRichtungExtern : in KartenRecords.SichtweiteNaturalRecord;
-      SichtweiteExtern : in KartenRecords.SichtweitePositiveRecord;
-      KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+      SichtweiteRichtungExtern : in KartenabmessungenRecord.SichtweiteNaturalRecord;
+      SichtweiteExtern : in KartenabmessungenRecord.SichtweitePositiveRecord;
+      KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
    is
       use type KartenDatentypen.SenkrechteBasis;
       use type KartenDatentypen.WaagerechteBasis;

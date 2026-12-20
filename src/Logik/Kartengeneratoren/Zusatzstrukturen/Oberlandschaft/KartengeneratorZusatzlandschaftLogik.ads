@@ -1,11 +1,12 @@
 private with SystemDatentypenHTSEB;
 private with ZahlenRecordsHTSEB;
 
-with KartenRecords;
+with KartenabmessungenRecord;
 with KartenartDatentypen;
 
 private with KartenzusatzgrundDatentypen;
 private with KartenbasisgrundDatentypen;
+private with KartenRecords;
 
 with Contracts;
 
@@ -13,7 +14,7 @@ package KartengeneratorZusatzlandschaftLogik is
    pragma Elaborate_Body;
 
    procedure ZusatzgrundBestimmen
-     (KoordinatenExtern : in KartenRecords.KartenfeldVorhandenRecord;
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldVorhandenRecord;
       TemperaturExtern : in KartenartDatentypen.Kartentemperatur_Enum)
      with
        Pre => (Contracts.Koordinatenprüfung (KoordinatenExtern => (KoordinatenExtern.Ebene, KoordinatenExtern.Senkrechte, KoordinatenExtern.Waagerechte)) = True);

@@ -1,18 +1,18 @@
 with SystemDatentypenHTSEB;
 
-with KartenRecords;
+with KartenabmessungenRecord;
 with SpeziesDatentypen;
 
 package Contracts is
    pragma Elaborate_Body;
 
    function Koordinatenprüfung
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
       return Boolean;
    pragma Inline (Koordinatenprüfung);
 
    function VorhandeneKoordinatenprüfung
-     (KoordinatenExtern : in KartenRecords.KartenfeldVorhandenRecord)
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldVorhandenRecord)
       return Boolean;
    pragma Inline (VorhandeneKoordinatenprüfung);
 

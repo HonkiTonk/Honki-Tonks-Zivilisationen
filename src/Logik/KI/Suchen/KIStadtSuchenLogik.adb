@@ -13,8 +13,8 @@ package body KIStadtSuchenLogik is
    
    function NähesteFeindlicheStadtSuchen
      (SpeziesExtern : in SpeziesDatentypen.Spezies_Vorhanden_Enum;
-      AnfangKoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
-      return KartenRecords.KartenfeldNaturalRecord
+      AnfangKoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
+      return KartenabmessungenRecord.KartenfeldNaturalRecord
    is begin
    
       GefundeneStadt := StadtSuchen (SpeziesExtern           => SpeziesExtern,
@@ -36,7 +36,7 @@ package body KIStadtSuchenLogik is
    
    function StadtSuchen
      (SpeziesExtern : in SpeziesDatentypen.Spezies_Vorhanden_Enum;
-      AnfangKoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+      AnfangKoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
       return StadtDatentypen.StädtebereichBasis
    is
       use type KartenverbesserungDatentypen.Verbesserungen_Enum;
@@ -88,7 +88,7 @@ package body KIStadtSuchenLogik is
    
    function UnbewachteStadtSuchen
      (FeindlicheSpeziesExtern : in SpeziesDatentypen.Spezies_Vorhanden_Enum)
-      return KartenRecords.KartenfeldNaturalRecord
+      return KartenabmessungenRecord.KartenfeldNaturalRecord
    is
       use type KartenverbesserungDatentypen.Verbesserungen_Enum;
    begin

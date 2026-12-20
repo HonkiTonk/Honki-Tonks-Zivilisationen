@@ -5,9 +5,9 @@ with StadtDatentypen;
 with EinheitenDatentypen;
 with ProduktionDatentypen;
 with KartenDatentypen;
-with KartenRecords;
 with KartenverbesserungDatentypen;
 with StadtArrays;
+with KartenabmessungenRecord;
 
 with KIDatentypen;
 
@@ -90,7 +90,7 @@ package StadtRecords is
    type StadtGebautRecord is record
       
       ID : KartenverbesserungDatentypen.Verbesserungen_Stadt_ID_Enum;
-      Koordinaten : KartenRecords.KartenfeldNaturalRecord;
+      Koordinaten : KartenabmessungenRecord.KartenfeldNaturalRecord;
       EinwohnerArbeiter : EinwohnerArbeiterArray;
       
       Nahrungsmittel : ProduktionDatentypen.Stadtproduktion;
@@ -112,7 +112,7 @@ package StadtRecords is
       Name : Unbounded_Wide_Wide_String;
 
       UmgebungBewirtschaftung : UmgebungBewirtschaftungArray;
-      UmgebungGröße : KartenRecords.UmgebungDreiRecord;
+      UmgebungGröße : KartenabmessungenRecord.UmgebungDreiRecord;
       
       Meldungen : StadtMeldungenArray;
       

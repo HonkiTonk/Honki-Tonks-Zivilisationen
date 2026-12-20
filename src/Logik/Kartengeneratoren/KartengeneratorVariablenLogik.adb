@@ -53,7 +53,7 @@ package body KartengeneratorVariablenLogik is
    
    
    procedure LandgrößenSchreiben
-     (GrößeExtern : in KartenRecords.LandgrößenRecord)
+     (GrößeExtern : in KartenabmessungenRecord.LandgrößenRecord)
    is begin
       
       Landgrößen := GrößeExtern;
@@ -63,7 +63,7 @@ package body KartengeneratorVariablenLogik is
    
    
    procedure PolfreierBereichSchreiben
-     (BereichExtern : in KartenRecords.LandgrößenNaturalRecord)
+     (BereichExtern : in KartenabmessungenRecord.LandgrößenNaturalRecord)
    is begin
       
       PolfreierBereich := BereichExtern;
@@ -73,7 +73,7 @@ package body KartengeneratorVariablenLogik is
    
    
    procedure KartengrößeSchreiben
-     (GrößeExtern : in KartenRecords.KartenfeldumgebungPositivRecord)
+     (GrößeExtern : in KartenabmessungenRecord.KartenfeldumgebungPositivRecord)
    is begin
       
       Kartenparameter.Kartengröße := GrößeExtern;
@@ -83,7 +83,7 @@ package body KartengeneratorVariablenLogik is
    
    
    procedure KartenebenenSchreiben
-     (EbenenExtern : in KartenRecords.KartenebenenVorhandenRecord)
+     (EbenenExtern : in KartenabmessungenRecord.KartenebenenVorhandenRecord)
    is begin
       
       Kartenparameter.Kartenebene := EbenenExtern;
@@ -229,7 +229,7 @@ package body KartengeneratorVariablenLogik is
    
    
    function LandgrößenLesen
-     return KartenRecords.LandgrößenRecord
+     return KartenabmessungenRecord.LandgrößenRecord
    is begin
       
       return Landgrößen;
@@ -239,7 +239,7 @@ package body KartengeneratorVariablenLogik is
    
    
    function PolfreierBereichLesen
-     return KartenRecords.LandgrößenNaturalRecord
+     return KartenabmessungenRecord.LandgrößenNaturalRecord
    is begin
       
       return PolfreierBereich;
@@ -249,7 +249,7 @@ package body KartengeneratorVariablenLogik is
    
    
    function KartengrößeLesen
-     return KartenRecords.KartenfeldumgebungPositivRecord
+     return KartenabmessungenRecord.KartenfeldumgebungPositivRecord
    is begin
       
       return Kartenparameter.Kartengröße;
@@ -259,7 +259,7 @@ package body KartengeneratorVariablenLogik is
    
    
    function KartenebenenLesen
-     return KartenRecords.KartenebenenVorhandenRecord
+     return KartenabmessungenRecord.KartenebenenVorhandenRecord
    is begin
       
       return Kartenparameter.Kartenebene;

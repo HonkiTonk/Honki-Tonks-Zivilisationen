@@ -2,8 +2,8 @@ with Ada.Streams.Stream_IO; use Ada.Streams.Stream_IO;
 
 private with SpeziesDatentypen;
 private with KartenArrays;
-private with KartenRecords;
 private with KartenDatentypen;
+private with KartenabmessungenRecord;
 
 package SpeichernKarteLogik is
    pragma Elaborate_Body;
@@ -27,7 +27,7 @@ private
    SpeicherzeitKarteBasiswert : Float;
    SpeicherzeitSichtbarkeitBasiswert : Float;
    
-   Ebenen : KartenRecords.KartenebenenVorhandenRecord;
+   Ebenen : KartenabmessungenRecord.KartenebenenVorhandenRecord;
    
    SichtbarkeitFelderreiheFestgelegt : KartenArrays.SichtbarkeitGesamtArray;
    
@@ -35,7 +35,7 @@ private
       
    function Felderzusammenfassung
      (DateiSpeichernExtern : in File_Type;
-      EbenenExtern : in KartenRecords.KartenebenenVorhandenRecord)
+      EbenenExtern : in KartenabmessungenRecord.KartenebenenVorhandenRecord)
       return Boolean
      with
        Pre => (
@@ -44,7 +44,7 @@ private
    
    function Spezieszusammenfassung
      (DateiSpeichernExtern : in File_Type;
-      EbenenExtern : in KartenRecords.KartenebenenVorhandenRecord)
+      EbenenExtern : in KartenabmessungenRecord.KartenebenenVorhandenRecord)
       return Boolean
      with
        Pre => (

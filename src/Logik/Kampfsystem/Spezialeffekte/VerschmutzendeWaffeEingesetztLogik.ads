@@ -2,7 +2,7 @@ with SpeziesDatentypen;
 with EinheitenRecords;
 with EinheitenKonstanten;
 
-private with KartenRecords;
+private with KartenabmessungenRecord;
 
 with LeseGrenzen;
 with LeseSpeziesbelegung;
@@ -22,10 +22,10 @@ package VerschmutzendeWaffeEingesetztLogik is
 
 private
 
-   Verschmutzungsbereich : KartenRecords.EffektbereichRecord;
-   Verschmutzungshöhe : KartenRecords.EffekthöheRecord;
+   Verschmutzungsbereich : KartenabmessungenRecord.EffektbereichRecord;
+   Verschmutzungshöhe : KartenabmessungenRecord.EffekthöheRecord;
 
-   Kartenwert : KartenRecords.KartenfeldNaturalRecord;
-   Koordinaten : KartenRecords.KartenfeldNaturalRecord;
+   Kartenwert : KartenabmessungenRecord.KartenfeldNaturalRecord;
+   Koordinaten : KartenabmessungenRecord.KartenfeldNaturalRecord;
 
 end VerschmutzendeWaffeEingesetztLogik;

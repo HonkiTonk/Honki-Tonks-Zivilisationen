@@ -2,7 +2,7 @@ private with SystemDatentypenHTSEB;
 private with ZahlenRecordsHTSEB;
 
 with KartenDatentypen;
-with KartenRecords;
+with KartenabmessungenRecord;
 with KartenartDatentypen;
 
 private with KartenzusatzgrundDatentypen;
@@ -16,7 +16,7 @@ package KartengeneratorWasserweltLogik is
    use type KartenDatentypen.WaagerechteBasis;
 
    procedure ZusatzgrundBestimmen
-     (KoordinatenExtern : in KartenRecords.KartenfeldVorhandenRecord;
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldVorhandenRecord;
       TemperaturExtern : in KartenartDatentypen.Kartentemperatur_Enum)
      with
        Pre => (

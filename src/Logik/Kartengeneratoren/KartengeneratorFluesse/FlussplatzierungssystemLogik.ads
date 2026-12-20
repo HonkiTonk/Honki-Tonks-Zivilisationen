@@ -1,8 +1,9 @@
 with KartenDatentypen;
-with KartenRecords;
+with KartenabmessungenRecord;
 
 private with KartenKonstanten;
 private with KartenerweiterungenDatentypen;
+private with KartenRecords;
 
 with Contracts;
 
@@ -10,7 +11,7 @@ package FlussplatzierungssystemLogik is
    pragma Elaborate_Body;
    
    procedure Flussplatzierung
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
      with
        Pre => (
                  Contracts.Koordinatenprüfung (KoordinatenExtern => KoordinatenExtern) = True
@@ -28,7 +29,7 @@ private
    
    WelcherFluss : KartenRecords.FlussRecord;
    
-   KartenWert : KartenRecords.KartenfeldNaturalRecord;
+   KartenWert : KartenabmessungenRecord.KartenfeldNaturalRecord;
    
    type StandardFlussArray is array (KartenDatentypen.EbenePlanet'Range) of KartenerweiterungenDatentypen.Flussart_Vorhanden_Enum;
    StandardFluss : constant StandardFlussArray := (
@@ -42,7 +43,7 @@ private
    protected Platzierung is
 
       procedure ErweitertePlatzierung
-        (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+        (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
         with
           Pre => (
                     Contracts.Koordinatenprüfung (KoordinatenExtern => KoordinatenExtern) = True
@@ -51,7 +52,7 @@ private
    private
    
       function BerechnungLinks
-        (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+        (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
          return Natural
         with
           Pre => (
@@ -59,7 +60,7 @@ private
                  );
    
       function BerechnungRechts
-        (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+        (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
          return Natural
         with
           Pre => (
@@ -67,7 +68,7 @@ private
                  );
    
       function BerechnungOben
-        (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+        (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
          return Natural
         with
           Pre => (
@@ -75,7 +76,7 @@ private
                  );
    
       function BerechnungUnten
-        (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+        (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
          return Natural
         with
           Pre => (

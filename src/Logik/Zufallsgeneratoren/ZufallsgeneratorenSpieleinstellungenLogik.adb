@@ -21,7 +21,7 @@ package body ZufallsgeneratorenSpieleinstellungenLogik is
    
    
    function ZufälligeKartengröße
-     return KartenRecords.KartenfeldumgebungPositivRecord
+     return KartenabmessungenRecord.KartenfeldumgebungPositivRecord
    is begin
       
       ZufälligeKartensenkrechteWählen.Reset (Gen => ZufälligeKartensenkrechteGewählt);
@@ -40,7 +40,7 @@ package body ZufallsgeneratorenSpieleinstellungenLogik is
    
    
    function ZufälligeKartenebenen
-     return KartenRecords.KartenebenenVorhandenRecord
+     return KartenabmessungenRecord.KartenebenenVorhandenRecord
    is
       use type KartenDatentypen.EbeneBasis;
    begin
@@ -154,7 +154,7 @@ package body ZufallsgeneratorenSpieleinstellungenLogik is
    
    
    function ZufälligeSpezies
-     (EbenenExtern : in KartenRecords.KartenebenenVorhandenRecord)
+     (EbenenExtern : in KartenabmessungenRecord.KartenebenenVorhandenRecord)
       return SpeziesDatentypen.Spezies_Vorhanden_Enum
    is
       use type KartenDatentypen.EbeneBasis;
@@ -185,7 +185,7 @@ package body ZufallsgeneratorenSpieleinstellungenLogik is
    
    
    procedure ZufälligeSpeziesbelegung
-     (EbenenExtern : in KartenRecords.KartenebenenVorhandenRecord)
+     (EbenenExtern : in KartenabmessungenRecord.KartenebenenVorhandenRecord)
    is
       use type SpeziesDatentypen.Spieler_Enum;
       use type KartenDatentypen.EbeneBasis;

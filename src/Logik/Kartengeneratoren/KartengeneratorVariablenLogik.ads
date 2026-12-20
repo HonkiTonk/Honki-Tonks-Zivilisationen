@@ -5,6 +5,7 @@ with KartenartDatentypen;
 with KartenbasisgrundDatentypen;
 with KartenDatentypen;
 with KartenrohstoffeDatentypen;
+with KartenabmessungenRecord;
 
 -- Man kann den Polgrund noch nicht einstellen, auch irgendwann mal einbauen. äöü
 package KartengeneratorVariablenLogik is
@@ -27,16 +28,16 @@ package KartengeneratorVariablenLogik is
    procedure Standardpole;
 
    procedure LandgrößenSchreiben
-     (GrößeExtern : in KartenRecords.LandgrößenRecord);
+     (GrößeExtern : in KartenabmessungenRecord.LandgrößenRecord);
 
    procedure PolfreierBereichSchreiben
-     (BereichExtern : in KartenRecords.LandgrößenNaturalRecord);
+     (BereichExtern : in KartenabmessungenRecord.LandgrößenNaturalRecord);
 
    procedure KartengrößeSchreiben
-     (GrößeExtern : in KartenRecords.KartenfeldumgebungPositivRecord);
+     (GrößeExtern : in KartenabmessungenRecord.KartenfeldumgebungPositivRecord);
 
    procedure KartenebenenSchreiben
-     (EbenenExtern : in KartenRecords.KartenebenenVorhandenRecord);
+     (EbenenExtern : in KartenabmessungenRecord.KartenebenenVorhandenRecord);
 
    procedure KartenformSchreiben
      (FormExtern : in KartenRecords.KartenformRecord);
@@ -79,16 +80,16 @@ package KartengeneratorVariablenLogik is
       return KartenDatentypen.WaagerechteNatural;
 
    function LandgrößenLesen
-     return KartenRecords.LandgrößenRecord;
+     return KartenabmessungenRecord.LandgrößenRecord;
 
    function PolfreierBereichLesen
-     return KartenRecords.LandgrößenNaturalRecord;
+     return KartenabmessungenRecord.LandgrößenNaturalRecord;
 
    function KartengrößeLesen
-     return KartenRecords.KartenfeldumgebungPositivRecord;
+     return KartenabmessungenRecord.KartenfeldumgebungPositivRecord;
 
    function KartenebenenLesen
-     return KartenRecords.KartenebenenVorhandenRecord;
+     return KartenabmessungenRecord.KartenebenenVorhandenRecord;
 
    function KartenformLesen
      return KartenRecords.KartenformRecord;
@@ -119,9 +120,9 @@ private
    Polwaagerechte : KartengeneratorRecordKonstanten.WaagerechtePolregionenArray := KartengeneratorRecordKonstanten.WaagerechterEisrand;
 
    -- Alle Angaben sind Radien.
-   Landgrößen : KartenRecords.LandgrößenRecord := KartengeneratorRecordKonstanten.Kartenartgrößen (KartenartDatentypen.Kontinente_Enum);
+   Landgrößen : KartenabmessungenRecord.LandgrößenRecord := KartengeneratorRecordKonstanten.Kartenartgrößen (KartenartDatentypen.Kontinente_Enum);
 
-   PolfreierBereich : KartenRecords.LandgrößenNaturalRecord;
+   PolfreierBereich : KartenabmessungenRecord.LandgrößenNaturalRecord;
 
    Kartenparameter : KartenRecords.TemporäreKartenparameterRecord := KartenRecordKonstanten.Standardkartengeneratorparameter;
 

@@ -1,5 +1,5 @@
 with SpeziesDatentypen;
-with KartenRecords;
+with KartenabmessungenRecord;
 with KartenzusatzgrundDatentypen;
 with KartenverbesserungDatentypen;
 with StadtRecords;
@@ -12,6 +12,7 @@ with KartenrohstoffeDatentypen;
 with KarteneffekteDatentypen;
 with KartenbasisgrundDatentypen;
 with KartenerweiterungenDatentypen;
+with KartenRecords;
 
 with LeseGrenzen;
 with LeseSpeziesbelegung;
@@ -25,7 +26,7 @@ package LeseWeltkarte is
    use type StadtDatentypen.StädtebereichBasis;
    
    function Basisgrund
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
       return KartenbasisgrundDatentypen.Basisgrund_Enum
      with
        Pre => (
@@ -33,7 +34,7 @@ package LeseWeltkarte is
               );
 
    function Zusatzgrundart
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
       return KartenzusatzgrundDatentypen.Zusatzgrundart_Enum
      with
        Pre => (
@@ -41,7 +42,7 @@ package LeseWeltkarte is
               );
 
    function Gesamtzusatzgrund
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
       return KartenRecords.ZusatzgrundRecord
      with
        Pre => (
@@ -49,7 +50,7 @@ package LeseWeltkarte is
               );
    
    function Gesamtgrund
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
       return KartenRecords.KartengrundRecord
      with
        Pre => (
@@ -57,7 +58,7 @@ package LeseWeltkarte is
               );
    
    function Effekt
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
       WelcherEffektExtern : in KarteneffekteDatentypen.Effekt_Kartenfeld_Vorhanden_Enum)
       return Boolean
      with
@@ -66,7 +67,7 @@ package LeseWeltkarte is
               );
    
    function Feldeffekte
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
       return KartenArrays.FeldeffektArray
      with
        Pre => (
@@ -74,7 +75,7 @@ package LeseWeltkarte is
               );
    
    function Sichtbar
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
       SpeziesExtern : in SpeziesDatentypen.Spezies_Vorhanden_Enum)
       return Boolean
      with
@@ -83,15 +84,15 @@ package LeseWeltkarte is
               );
    
    function GesamteSichtbarkeit
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
-      return KartenRecords.SichtbarkeitArray
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
+      return KartenArrays.SichtbarkeitArray
      with
        Pre => (
                  Contracts.Koordinatenprüfung (KoordinatenExtern => KoordinatenExtern) = True
               );
 
    function Flussart
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
       return KartenerweiterungenDatentypen.Flussart_Enum
      with
        Pre => (
@@ -99,7 +100,7 @@ package LeseWeltkarte is
               );
    
    function Gesamtfluss
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
       return KartenRecords.FlussRecord
      with
        Pre => (
@@ -107,7 +108,7 @@ package LeseWeltkarte is
               );
 
    function Wegart
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
       return KartenerweiterungenDatentypen.Wegart_Enum
      with
        Pre => (
@@ -115,7 +116,7 @@ package LeseWeltkarte is
               );
    
    function Gesamtweg
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
       return KartenRecords.WegRecord
      with
        Pre => (
@@ -123,7 +124,7 @@ package LeseWeltkarte is
               );
 
    function Verbesserung
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
       return KartenverbesserungDatentypen.Verbesserungen_Enum
      with
        Pre => (
@@ -131,7 +132,7 @@ package LeseWeltkarte is
               );
    
    function Verbesserungen
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
       VerbesserungExtern : in KartenverbesserungDatentypen.Verbesserungenanzahl_Enum)
       return KartenverbesserungDatentypen.Verbesserungen_Enum
      with
@@ -140,7 +141,7 @@ package LeseWeltkarte is
               );
    
    function AlleVerbesserungen
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
       return KartenArrays.VerbesserungenArray
      with
        Pre => (
@@ -148,7 +149,7 @@ package LeseWeltkarte is
               );
 
    function Rohstoff
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
       return KartenrohstoffeDatentypen.Rohstoffe_Enum
      with
        Pre => (
@@ -156,7 +157,7 @@ package LeseWeltkarte is
               );
    
    function Rohstoffe
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
       RohstoffnummerExtern : in KartenrohstoffeDatentypen.Rohstoffanzahl_Enum)
       return KartenrohstoffeDatentypen.Rohstoffe_Enum
      with
@@ -165,7 +166,7 @@ package LeseWeltkarte is
               );
    
    function AlleRohstoffe
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
       return KartenArrays.RohstoffeArray
      with
        Pre => (
@@ -174,7 +175,7 @@ package LeseWeltkarte is
 
    function BelegterGrund
      (SpeziesExtern : in SpeziesDatentypen.Spezies_Vorhanden_Enum;
-      KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+      KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
       return Boolean
      with
        Pre => (
@@ -184,7 +185,7 @@ package LeseWeltkarte is
               );
    
    function UnbelegterGrund
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
       return Boolean
      with
        Pre => (
@@ -192,7 +193,7 @@ package LeseWeltkarte is
               );
    
    function StadtbelegungGrund
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
       return StadtRecords.SpeziesStadtnummerRecord
      with
        Pre => (
@@ -208,7 +209,7 @@ package LeseWeltkarte is
    
    function BestimmteStadtBelegtGrund
      (StadtSpeziesNummerExtern : in StadtRecords.SpeziesStadtnummerRecord;
-      KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+      KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
       return Boolean
      with
        Pre => (
@@ -220,7 +221,7 @@ package LeseWeltkarte is
               );
    
    function SpeziesBelegtGrund
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
       return SpeziesDatentypen.Spezies_Enum
      with
        Pre => (
@@ -228,7 +229,7 @@ package LeseWeltkarte is
               );
    
    function EinheitenbelegungGrund
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
       return EinheitenRecords.SpeziesEinheitnummerRecord
      with
        Pre => (
@@ -236,7 +237,7 @@ package LeseWeltkarte is
               );
       
    function GanzerEintrag
-     (KoordinatenExtern : in KartenRecords.KartenfeldVorhandenRecord)
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldVorhandenRecord)
       return WeltkarteRecords.WeltkarteRecord
      with
        Pre => (

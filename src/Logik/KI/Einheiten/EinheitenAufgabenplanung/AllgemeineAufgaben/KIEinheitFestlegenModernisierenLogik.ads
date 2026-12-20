@@ -3,7 +3,7 @@ with EinheitenKonstanten;
 with EinheitenRecords;
 
 private with StadtRecords;
-private with KartenRecords;
+private with KartenabmessungenRecord;
 private with EinheitenDatentypen;
 private with StadtKonstanten;
 
@@ -27,18 +27,18 @@ package KIEinheitFestlegenModernisierenLogik is
 private
    use type EinheitenDatentypen.EinheitenbereichBasis;
    
-   Umgebung : KartenRecords.UmgebungDreiRecord;
+   Umgebung : KartenabmessungenRecord.UmgebungDreiRecord;
    
    NeueEinheitenID : EinheitenDatentypen.EinheitenIDBasis;
    
-   StadtKoordinaten : KartenRecords.KartenfeldNaturalRecord;
-   PlatzGefunden : KartenRecords.KartenfeldNaturalRecord;
-   KartenWert : KartenRecords.KartenfeldNaturalRecord;
+   StadtKoordinaten : KartenabmessungenRecord.KartenfeldNaturalRecord;
+   PlatzGefunden : KartenabmessungenRecord.KartenfeldNaturalRecord;
+   KartenWert : KartenabmessungenRecord.KartenfeldNaturalRecord;
    
    function EinheitVerbessernPlatz
      (StadtSpeziesNummerExtern : in StadtRecords.SpeziesStadtnummerRecord;
       EinheitNummerExtern : in EinheitenDatentypen.EinheitenbereichVorhanden)
-      return KartenRecords.KartenfeldNaturalRecord
+      return KartenabmessungenRecord.KartenfeldNaturalRecord
      with
        Pre => (
                  EinheitNummerExtern <= LeseGrenzen.Einheitengrenze (SpeziesExtern => StadtSpeziesNummerExtern.Spezies)

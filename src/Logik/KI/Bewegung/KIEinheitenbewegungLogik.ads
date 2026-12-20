@@ -3,7 +3,7 @@ with EinheitenRecords;
 with EinheitenKonstanten;
 
 private with StadtRecords;
-private with KartenRecords;
+private with KartenabmessungenRecord;
 private with KartenDatentypen;
 
 with LeseGrenzen;
@@ -43,11 +43,11 @@ private
    FremdeEinheit : EinheitenRecords.SpeziesEinheitnummerRecord;
    Tauscheinheit : EinheitenRecords.SpeziesEinheitnummerRecord;
    
-   NeueKoordinaten : KartenRecords.KartenfeldNaturalRecord;
-   Zielkoordinaten : KartenRecords.KartenfeldNaturalRecord;
-   BewegendeKoordinaten : KartenRecords.KartenfeldNaturalRecord;
-   StehendeKoordinaten : KartenRecords.KartenfeldNaturalRecord;
-   Bewegungsschritt : KartenRecords.KartenfeldNaturalRecord;
+   NeueKoordinaten : KartenabmessungenRecord.KartenfeldNaturalRecord;
+   Zielkoordinaten : KartenabmessungenRecord.KartenfeldNaturalRecord;
+   BewegendeKoordinaten : KartenabmessungenRecord.KartenfeldNaturalRecord;
+   StehendeKoordinaten : KartenabmessungenRecord.KartenfeldNaturalRecord;
+   Bewegungsschritt : KartenabmessungenRecord.KartenfeldNaturalRecord;
 
    procedure BewegungDurchführen
      (EinheitSpeziesNummerExtern : in EinheitenRecords.SpeziesEinheitnummerRecord)
@@ -69,7 +69,7 @@ private
    
    procedure EinheitTauschen
      (EinheitSpeziesNummerExtern : in EinheitenRecords.SpeziesEinheitnummerRecord;
-      NeueKoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+      NeueKoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
      with
        Pre => (
                  EinheitSpeziesNummerExtern.Nummer in EinheitenKonstanten.AnfangNummer .. LeseGrenzen.Einheitengrenze (SpeziesExtern => EinheitSpeziesNummerExtern.Spezies)

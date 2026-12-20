@@ -2,7 +2,7 @@ with SpeziesDatentypen;
 with EinheitenRecords;
 with EinheitenKonstanten;
 
-private with KartenRecords;
+private with KartenabmessungenRecord;
 private with StadtRecords;
 private with EinheitenDatentypen;
 private with KartenDatentypen;
@@ -34,21 +34,21 @@ private
    VerbesserungTesten : Boolean;
    WelcheVerbesserung : Boolean;
 
-   Stadtumgebung : KartenRecords.UmgebungDreiRecord;
+   Stadtumgebung : KartenabmessungenRecord.UmgebungDreiRecord;
 
    EinheitAufFeld : EinheitenRecords.SpeziesEinheitnummerRecord;
 
-   ZielVerbesserungKoordinaten : KartenRecords.KartenfeldNaturalRecord;
-   VerbesserungAnlegen : KartenRecords.KartenfeldNaturalRecord;
-   VerbesserungKoordinaten : KartenRecords.KartenfeldNaturalRecord;
-   StadtKoordinaten : KartenRecords.KartenfeldNaturalRecord;
-   EinheitKoordinaten : KartenRecords.KartenfeldNaturalRecord;
+   ZielVerbesserungKoordinaten : KartenabmessungenRecord.KartenfeldNaturalRecord;
+   VerbesserungAnlegen : KartenabmessungenRecord.KartenfeldNaturalRecord;
+   VerbesserungKoordinaten : KartenabmessungenRecord.KartenfeldNaturalRecord;
+   StadtKoordinaten : KartenabmessungenRecord.KartenfeldNaturalRecord;
+   EinheitKoordinaten : KartenabmessungenRecord.KartenfeldNaturalRecord;
 
 
 
    function StädteDurchgehen
      (EinheitSpeziesNummerExtern : in EinheitenRecords.SpeziesEinheitnummerRecord)
-      return KartenRecords.KartenfeldNaturalRecord
+      return KartenabmessungenRecord.KartenfeldNaturalRecord
      with
        Pre => (
                  EinheitSpeziesNummerExtern.Nummer in EinheitenKonstanten.AnfangNummer .. LeseGrenzen.Einheitengrenze (SpeziesExtern => EinheitSpeziesNummerExtern.Spezies)
@@ -64,7 +64,7 @@ private
 
    function DirekteUmgebung
      (EinheitSpeziesNummerExtern : in EinheitenRecords.SpeziesEinheitnummerRecord)
-      return KartenRecords.KartenfeldNaturalRecord
+      return KartenabmessungenRecord.KartenfeldNaturalRecord
      with
        Pre => (
                  EinheitSpeziesNummerExtern.Nummer in EinheitenKonstanten.AnfangNummer .. LeseGrenzen.Einheitengrenze (SpeziesExtern => EinheitSpeziesNummerExtern.Spezies)
@@ -81,7 +81,7 @@ private
    function StadtumgebungErmitteln
      (StadtSpeziesNummerExtern : in StadtRecords.SpeziesStadtnummerRecord;
       EinheitNummerExtern : in EinheitenDatentypen.EinheitenbereichVorhanden)
-      return KartenRecords.KartenfeldNaturalRecord
+      return KartenabmessungenRecord.KartenfeldNaturalRecord
      with
        Pre => (
                  LeseSpeziesbelegung.Belegung (SpeziesExtern => StadtSpeziesNummerExtern.Spezies) = SpeziesDatentypen.KI_Spieler_Enum
@@ -96,7 +96,7 @@ private
                );
 
    function AllgemeineVerbesserungenPrüfungen
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
       EinheitSpeziesNummerExtern : in EinheitenRecords.SpeziesEinheitnummerRecord)
       return Boolean
      with

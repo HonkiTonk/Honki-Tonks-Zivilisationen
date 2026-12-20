@@ -52,7 +52,7 @@ package body KartenebenenEinstellenLogik is
    
    function KartenebenenTests
      (EingabeExtern : in RueckgabeDatentypen.Kartenebenen_Enum)
-      return KartenRecords.KartenebenenVorhandenRecord
+      return KartenabmessungenRecord.KartenebenenVorhandenRecord
    is
       use type KartenDatentypen.EbeneVorhanden;
    begin
@@ -140,7 +140,7 @@ package body KartenebenenEinstellenLogik is
    
    
    procedure SpeziesTests
-     (EbenenExtern : in KartenRecords.KartenebenenVorhandenRecord)
+     (EbenenExtern : in KartenabmessungenRecord.KartenebenenVorhandenRecord)
    is
       use type KartenDatentypen.EbeneBasis;
    begin

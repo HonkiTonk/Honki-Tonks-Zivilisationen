@@ -19,7 +19,7 @@ with TexturenfelderVariablenGrafik;
 package body WeltkarteEinheitZeichnenGrafik is
 
    procedure AnzeigeEinheit
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
       EinheitenauswahlExtern : in EinheitenGrafikRecords.EinheitGrafikRecord;
       PositionExtern : in Sf.System.Vector2.sfVector2f)
    is
@@ -126,7 +126,7 @@ package body WeltkarteEinheitZeichnenGrafik is
    
    -- Anstelle des Rahmens später vielleicht eine bessere Markierung ausdenken? äöü
    procedure Einheitenmarkierung
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
       EinheitenauswahlExtern : in EinheitenGrafikRecords.EinheitGrafikRecord;
       PositionExtern : in Sf.System.Vector2.sfVector2f)
    is
@@ -178,7 +178,7 @@ package body WeltkarteEinheitZeichnenGrafik is
    
    
    procedure AnzeigeBewegungsfeld
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
       PositionExtern : in Sf.System.Vector2.sfVector2f)
    is begin
       

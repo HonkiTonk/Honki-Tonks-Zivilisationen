@@ -2,7 +2,7 @@ private with SystemRecordsHTSEB;
 
 private with RueckgabeDatentypen;
 private with KartenDatentypen;
-private with KartenRecords;
+private with KartenabmessungenRecord;
 
 package KartengroesseEinstellenLogik is
    pragma Elaborate_Body;
@@ -25,6 +25,6 @@ private
         
    
    function GrößeSelbstBestimmen
-     return KartenRecords.KartenfeldumgebungPositivRecord;
+     return KartenabmessungenRecord.KartenfeldumgebungPositivRecord;
 
 end KartengroesseEinstellenLogik;

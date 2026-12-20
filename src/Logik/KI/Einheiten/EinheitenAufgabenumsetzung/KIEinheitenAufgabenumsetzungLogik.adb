@@ -1,6 +1,6 @@
 with AufgabenDatentypen;
 with KartenRecordKonstanten;
-with KartenRecords;
+with KartenabmessungenRecord;
 
 with LeseEinheitenGebaut;
 with SchreibeEinheitenGebaut;
@@ -32,7 +32,7 @@ package body KIEinheitenAufgabenumsetzungLogik is
    is
       use type KIDatentypen.Einheit_Aufgabe_Enum;
       use type AufgabenDatentypen.Einheiten_Aufgaben_Enum;
-      use type KartenRecords.KartenfeldNaturalRecord;
+      use type KartenabmessungenRecord.KartenfeldNaturalRecord;
    begin
       
       AktuelleBeschäftigung := LeseEinheitenGebaut.KIBeschäftigt (EinheitSpeziesNummerExtern => EinheitSpeziesNummerExtern);

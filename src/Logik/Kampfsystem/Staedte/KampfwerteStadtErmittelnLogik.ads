@@ -1,7 +1,7 @@
 with SpeziesDatentypen;
 with KampfDatentypen;
 with KartenverbesserungDatentypen;
-with KartenRecords;
+with KartenabmessungenRecord;
 with StadtArrays;
 with StadtDatentypen;
 with SystemDatentypen;
@@ -14,7 +14,7 @@ package KampfwerteStadtErmittelnLogik is
 
    function AktuelleVerteidigungStadt
      (IDExtern : in KartenverbesserungDatentypen.Verbesserungen_Städte_Enum;
-      KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+      KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
       SpeziesExtern : in SpeziesDatentypen.Spezies_Vorhanden_Enum;
       GebäudeExtern : in StadtArrays.GebäudeArray;
       EinwohnerExtern : in StadtDatentypen.EinwohnerVorhanden;
@@ -27,7 +27,7 @@ package KampfwerteStadtErmittelnLogik is
    
    function AktuellerAngriffStadt
      (IDExtern : in KartenverbesserungDatentypen.Verbesserungen_Städte_Enum;
-      KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+      KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
       SpeziesExtern : in SpeziesDatentypen.Spezies_Vorhanden_Enum;
       GebäudeExtern : in StadtArrays.GebäudeArray;
       EinwohnerExtern : in StadtDatentypen.EinwohnerVorhanden;

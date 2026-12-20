@@ -3,6 +3,7 @@ with SystemDatentypenHTSEB;
 private with KartenRecords;
 private with KartenrohstoffeDatentypen;
 private with KartenerweiterungenDatentypen;
+private with KartenabmessungenRecord;
 
 with Contracts;
 
@@ -23,19 +24,19 @@ private
    VorhandenerGrund : KartenRecords.KartengrundRecord;
 
    procedure RohstoffMehrfach
-     (KoordinatenExtern : in KartenRecords.KartenfeldVorhandenRecord)
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldVorhandenRecord)
      with
        Pre => (Contracts.VorhandeneKoordinatenprüfung (KoordinatenExtern => KoordinatenExtern));
 
    procedure RohstoffEinmal
-     (KoordinatenExtern : in KartenRecords.KartenfeldVorhandenRecord)
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldVorhandenRecord)
      with
        Pre => (Contracts.VorhandeneKoordinatenprüfung (KoordinatenExtern => KoordinatenExtern));
 
 
 
    function RohstoffeVergleichen
-     (KoordinatenExtern : in KartenRecords.KartenfeldVorhandenRecord;
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldVorhandenRecord;
       RohstoffExtern : in KartenrohstoffeDatentypen.Rohstoffe_Vorhanden_Enum)
       return Boolean
      with

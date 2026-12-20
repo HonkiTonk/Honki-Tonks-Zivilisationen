@@ -2,7 +2,7 @@ with SpeziesDatentypen;
 with EinheitenRecords;
 with EinheitenKonstanten;
 
-private with KartenRecords;
+private with KartenabmessungenRecord;
 
 with LeseGrenzen;
 with LeseSpeziesbelegung;
@@ -24,10 +24,10 @@ private
 
    Spezies : SpeziesDatentypen.Spezies_Enum;
 
-   Strahlungsbereich : KartenRecords.EffektbereichRecord;
-   Strahlungshöhe : KartenRecords.EffekthöheRecord;
+   Strahlungsbereich : KartenabmessungenRecord.EffektbereichRecord;
+   Strahlungshöhe : KartenabmessungenRecord.EffekthöheRecord;
 
-   Kartenwert : KartenRecords.KartenfeldNaturalRecord;
-   Koordinaten : KartenRecords.KartenfeldNaturalRecord;
+   Kartenwert : KartenabmessungenRecord.KartenfeldNaturalRecord;
+   Koordinaten : KartenabmessungenRecord.KartenfeldNaturalRecord;
 
 end StrahlungswaffeEingesetztLogik;

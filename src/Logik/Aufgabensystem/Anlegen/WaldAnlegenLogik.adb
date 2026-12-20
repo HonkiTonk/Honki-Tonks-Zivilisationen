@@ -10,7 +10,7 @@ with ZusatzgrundplatzierungssystemLogik;
 package body WaldAnlegenLogik is
 
    procedure WaldAnlegen
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
    is begin
       
       case

@@ -10,7 +10,7 @@ with LeseWeltkarte;
 package body SpeichernBasisgrundLogik is
    
    function Basisgrund
-     (KoordinatenExtern : in KartenRecords.KartenfeldVorhandenRecord;
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldVorhandenRecord;
       DateiSpeichernExtern : in File_Type)
       return Boolean
    is begin

@@ -10,40 +10,41 @@ with KartenrohstoffeDatentypen;
 with KartenverbesserungDatentypen;
 with KartenerweiterungenDatentypen;
 with KartenzusatzgrundDatentypen;
+with KartenabmessungenRecord;
 
 package KartenRecordKonstanten is
    pragma Elaborate_Body;
 
-   LeerKoordinate : constant KartenRecords.KartenfeldNaturalRecord := (
-                                                                       Ebene       => KartenKonstanten.LeerEbene,
-                                                                       Senkrechte  => KartenKonstanten.LeerSenkrechte,
-                                                                       Waagerechte => KartenKonstanten.LeerWaagerechte
-                                                                      );
+   LeerKoordinate : constant KartenabmessungenRecord.KartenfeldNaturalRecord := (
+                                                                                 Ebene       => KartenKonstanten.LeerEbene,
+                                                                                 Senkrechte  => KartenKonstanten.LeerSenkrechte,
+                                                                                 Waagerechte => KartenKonstanten.LeerWaagerechte
+                                                                                );
    
-   LeerKoordinatenänderung : constant KartenRecords.KartenfeldRecord := (KartenKonstanten.LeerEbeneÄnderung, KartenKonstanten.LeerSenkrechteÄnderung, KartenKonstanten.LeerWaagerechteÄnderung);
+   LeerKoordinatenänderung : constant KartenabmessungenRecord.KartenfeldRecord := (KartenKonstanten.LeerEbeneÄnderung, KartenKonstanten.LeerSenkrechteÄnderung, KartenKonstanten.LeerWaagerechteÄnderung);
    
-   EbeneHoch : constant KartenRecords.KartenfeldRecord := (KartenKonstanten.EbeneHoch, KartenKonstanten.LeerSenkrechteÄnderung, KartenKonstanten.LeerWaagerechteÄnderung);
-   EbeneRunter : constant KartenRecords.KartenfeldRecord := (KartenKonstanten.EbeneRunter, KartenKonstanten.LeerSenkrechteÄnderung, KartenKonstanten.LeerWaagerechteÄnderung);
+   EbeneHoch : constant KartenabmessungenRecord.KartenfeldRecord := (KartenKonstanten.EbeneHoch, KartenKonstanten.LeerSenkrechteÄnderung, KartenKonstanten.LeerWaagerechteÄnderung);
+   EbeneRunter : constant KartenabmessungenRecord.KartenfeldRecord := (KartenKonstanten.EbeneRunter, KartenKonstanten.LeerSenkrechteÄnderung, KartenKonstanten.LeerWaagerechteÄnderung);
    
-   Nordbewegung : constant KartenRecords.KartenfeldRecord := (KartenKonstanten.LeerEbeneÄnderung, KartenKonstanten.SenkrechteNorden, KartenKonstanten.LeerWaagerechteÄnderung);
-   Südbewegung : constant KartenRecords.KartenfeldRecord := (KartenKonstanten.LeerEbeneÄnderung, KartenKonstanten.SenkrechteSüden, KartenKonstanten.LeerWaagerechteÄnderung);
-   Westbewegung : constant KartenRecords.KartenfeldRecord := (KartenKonstanten.LeerEbeneÄnderung, KartenKonstanten.LeerSenkrechteÄnderung, KartenKonstanten.WaagerechteWesten);
-   OstBewegung : constant KartenRecords.KartenfeldRecord := (KartenKonstanten.LeerEbeneÄnderung, KartenKonstanten.LeerSenkrechteÄnderung, KartenKonstanten.WaagerechteOsten);
-   Nordwestbewegung : constant KartenRecords.KartenfeldRecord := (KartenKonstanten.LeerEbeneÄnderung, KartenKonstanten.SenkrechteNorden, KartenKonstanten.WaagerechteWesten);
-   Nordostbewegung : constant KartenRecords.KartenfeldRecord := (KartenKonstanten.LeerEbeneÄnderung, KartenKonstanten.SenkrechteNorden, KartenKonstanten.WaagerechteOsten);
-   Südwestbewegung : constant KartenRecords.KartenfeldRecord := (KartenKonstanten.LeerEbeneÄnderung, KartenKonstanten.SenkrechteSüden, KartenKonstanten.WaagerechteWesten);
-   Südostbewegung : constant KartenRecords.KartenfeldRecord := (KartenKonstanten.LeerEbeneÄnderung, KartenKonstanten.SenkrechteSüden, KartenKonstanten.WaagerechteOsten);
+   Nordbewegung : constant KartenabmessungenRecord.KartenfeldRecord := (KartenKonstanten.LeerEbeneÄnderung, KartenKonstanten.SenkrechteNorden, KartenKonstanten.LeerWaagerechteÄnderung);
+   Südbewegung : constant KartenabmessungenRecord.KartenfeldRecord := (KartenKonstanten.LeerEbeneÄnderung, KartenKonstanten.SenkrechteSüden, KartenKonstanten.LeerWaagerechteÄnderung);
+   Westbewegung : constant KartenabmessungenRecord.KartenfeldRecord := (KartenKonstanten.LeerEbeneÄnderung, KartenKonstanten.LeerSenkrechteÄnderung, KartenKonstanten.WaagerechteWesten);
+   OstBewegung : constant KartenabmessungenRecord.KartenfeldRecord := (KartenKonstanten.LeerEbeneÄnderung, KartenKonstanten.LeerSenkrechteÄnderung, KartenKonstanten.WaagerechteOsten);
+   Nordwestbewegung : constant KartenabmessungenRecord.KartenfeldRecord := (KartenKonstanten.LeerEbeneÄnderung, KartenKonstanten.SenkrechteNorden, KartenKonstanten.WaagerechteWesten);
+   Nordostbewegung : constant KartenabmessungenRecord.KartenfeldRecord := (KartenKonstanten.LeerEbeneÄnderung, KartenKonstanten.SenkrechteNorden, KartenKonstanten.WaagerechteOsten);
+   Südwestbewegung : constant KartenabmessungenRecord.KartenfeldRecord := (KartenKonstanten.LeerEbeneÄnderung, KartenKonstanten.SenkrechteSüden, KartenKonstanten.WaagerechteWesten);
+   Südostbewegung : constant KartenabmessungenRecord.KartenfeldRecord := (KartenKonstanten.LeerEbeneÄnderung, KartenKonstanten.SenkrechteSüden, KartenKonstanten.WaagerechteOsten);
    
-   LeerEffektbereich : constant KartenRecords.EffektbereichRecord := (
-                                                                      SenkrechteAnfang  => KartenKonstanten.LeerSenkrechte,
-                                                                      SenkrechteEnde    => KartenKonstanten.LeerSenkrechte,
-                                                                      WaagerechteAnfang => KartenKonstanten.LeerWaagerechte,
-                                                                      WaagerechteEnde   => KartenKonstanten.LeerWaagerechte
-                                                                     );
+   LeerEffektbereich : constant KartenabmessungenRecord.EffektbereichRecord := (
+                                                                                SenkrechteAnfang  => KartenKonstanten.LeerSenkrechte,
+                                                                                SenkrechteEnde    => KartenKonstanten.LeerSenkrechte,
+                                                                                WaagerechteAnfang => KartenKonstanten.LeerWaagerechte,
+                                                                                WaagerechteEnde   => KartenKonstanten.LeerWaagerechte
+                                                                               );
    
    LeerEffekte : constant KartenArrays.FeldeffektArray := (others => False);
    
-   LeerSichtbarkeit : constant KartenRecords.SichtbarkeitArray := (others => False);
+   LeerSichtbarkeit : constant KartenArrays.SichtbarkeitArray := (others => False);
    
    -- Das nach StadtRecordKonstanten verschieben? äöü
    LeerDurchStadtBelegterGrund : constant StadtRecords.SpeziesStadtnummerRecord := (
@@ -67,7 +68,7 @@ package KartenRecordKonstanten is
                                                                     Ostpol  => KartenartDatentypen.Kartenpol_Nicht_Vorhanden_Enum
                                                                    );
    
-   StandardKartenebenen : constant KartenRecords.KartenebenenVorhandenRecord := (KartenDatentypen.EbeneVorhanden'First, KartenDatentypen.EbeneVorhanden'Last);
+   StandardKartenebenen : constant KartenabmessungenRecord.KartenebenenVorhandenRecord := (KartenDatentypen.EbeneVorhanden'First, KartenDatentypen.EbeneVorhanden'Last);
    
    Standardkartenparameter : constant KartenRecords.PermanenteKartenparameterRecord := (
                                                                                         Kartengröße => (40, 40),

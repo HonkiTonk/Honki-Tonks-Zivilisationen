@@ -4,7 +4,7 @@ with EinheitenKonstanten;
 
 private with AufgabenDatentypen;
 private with KartenverbesserungDatentypen;
-private with KartenRecords;
+private with KartenabmessungenRecord;
 
 with LeseSpeziesbelegung;
 with LeseGrenzen;
@@ -26,7 +26,7 @@ private
    
    WelcheAufgabe : AufgabenDatentypen.Einheitenbefehle_Verbesserungen_Enum;
    
-   Koordinaten : KartenRecords.KartenfeldNaturalRecord;
+   Koordinaten : KartenabmessungenRecord.KartenfeldNaturalRecord;
    
    type VerbesserungArray is array (AufgabenDatentypen.Einheitenbefehle_Gebilde_Enum'Range) of KartenverbesserungDatentypen.Verbesserungen_Gebilde_Enum;
    Verbesserung : constant VerbesserungArray := (

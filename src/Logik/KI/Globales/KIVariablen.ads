@@ -1,6 +1,6 @@
 with SpeziesDatentypen;
 with EinheitenDatentypen;
-with KartenRecords;
+with KartenabmessungenRecord;
 with KartenRecordKonstanten;
 
 package KIVariablen is
@@ -8,7 +8,7 @@ package KIVariablen is
 
    Kriegszustand : Boolean;
 
-   type StadtverbindungArray is array (SpeziesDatentypen.Spezies_Vorhanden_Enum'Range, EinheitenDatentypen.BewegungsplanBasis'Range) of KartenRecords.KartenfeldNaturalRecord;
+   type StadtverbindungArray is array (SpeziesDatentypen.Spezies_Vorhanden_Enum'Range, EinheitenDatentypen.BewegungsplanBasis'Range) of KartenabmessungenRecord.KartenfeldNaturalRecord;
    Stadtverbindung : StadtverbindungArray := (others => (others => KartenRecordKonstanten.LeerKoordinate));
 
 end KIVariablen;

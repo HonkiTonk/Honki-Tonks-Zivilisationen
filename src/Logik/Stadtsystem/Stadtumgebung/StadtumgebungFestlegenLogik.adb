@@ -152,7 +152,7 @@ package body StadtumgebungFestlegenLogik is
    
    procedure GrundBelegen
      (StadtSpeziesNummerExtern : in StadtRecords.SpeziesStadtnummerRecord;
-      KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+      KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
    is
       use type SpeziesDatentypen.Spezies_Enum;
       use type StadtDatentypen.StädtebereichBasis;
@@ -208,8 +208,8 @@ package body StadtumgebungFestlegenLogik is
    
    
    procedure UmgebendeStädteAnpassen
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
-      GrößeAltExtern : in KartenRecords.UmgebungDreiRecord)
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
+      GrößeAltExtern : in KartenabmessungenRecord.UmgebungDreiRecord)
    is
       use type StadtDatentypen.StädtebereichBasis;
    begin

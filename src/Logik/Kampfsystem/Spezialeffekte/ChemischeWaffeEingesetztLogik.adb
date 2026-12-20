@@ -126,7 +126,7 @@ package body ChemischeWaffeEingesetztLogik is
    
    -- Hier auch noch die Kriegserklärung/Meinungsverschlechterung einbauen. äöü
    procedure Wasserverschmutzung
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
    is
       use type KartenDatentypen.EbeneBasis;
       use type KartenerweiterungenDatentypen.Flussart_Enum;

@@ -1,6 +1,6 @@
 with SpeziesDatentypen;
 with EinheitenRecords;
-with KartenRecords;
+with KartenabmessungenRecord;
 with EinheitenKonstanten;
 
 private with EinheitenDatentypen;
@@ -16,7 +16,7 @@ package KIEinheitSuchenLogik is
    function FeindlicheEinheitInUmgebungSuchen
      (EinheitSpeziesNummerExtern : in EinheitenRecords.SpeziesEinheitnummerRecord;
       FeindExtern : in SpeziesDatentypen.Spezies_Vorhanden_Enum)
-      return KartenRecords.KartenfeldNaturalRecord
+      return KartenabmessungenRecord.KartenfeldNaturalRecord
      with
        Pre => (
                  LeseSpeziesbelegung.Belegung (SpeziesExtern => FeindExtern) /= SpeziesDatentypen.Leer_Spieler_Enum
@@ -39,7 +39,7 @@ private
    WaagerechtePrüfen : KartenDatentypen.WaagerechtePositiv;
    WaagerechteGeprüft : KartenDatentypen.WaagerechteNatural;
    
-   KartenWert : KartenRecords.KartenfeldNaturalRecord;
-   Einheitenkoordinaten : KartenRecords.KartenfeldNaturalRecord;
+   KartenWert : KartenabmessungenRecord.KartenfeldNaturalRecord;
+   Einheitenkoordinaten : KartenabmessungenRecord.KartenfeldNaturalRecord;
 
 end KIEinheitSuchenLogik;

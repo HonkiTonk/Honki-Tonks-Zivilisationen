@@ -2,12 +2,13 @@ with Ada.Streams.Stream_IO; use Ada.Streams.Stream_IO;
 
 private with SystemDatentypenHTSEB;
 
-with KartenRecords;
+with KartenabmessungenRecord;
 with KartenDatentypen;
 
 private with KartenverbesserungDatentypen;
 private with StadtRecords;
 private with KartenArrays;
+private with KartenRecords;
 
 with LeseWeltkarteneinstellungen;
 
@@ -19,7 +20,7 @@ package SpeichernZusatzbelegungLogik is
    procedure Leersetzung;
    
    procedure ZusätzeAbfragen
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
       FelderanzahlExtern : in Positive)
      with
        Pre => (

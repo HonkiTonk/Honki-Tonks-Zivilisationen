@@ -3,7 +3,7 @@ private with SystemRecordsHTSEB;
 with SpeziesDatentypen;
 with TastenbelegungDatentypen;
 
-private with KartenRecords;
+private with KartenabmessungenRecord;
 private with KartenRecordKonstanten;
 
 with LeseSpeziesbelegung;
@@ -26,11 +26,11 @@ private
    
    KoordinatenPunkt : SystemRecordsHTSEB.ZahlenEingabeRecord;
 
-   NeueKoordinate : KartenRecords.KartenfeldNaturalRecord;
-   KartenWert : KartenRecords.KartenfeldNaturalRecord;
-   BasisKoordinaten : KartenRecords.KartenfeldNaturalRecord;
+   NeueKoordinate : KartenabmessungenRecord.KartenfeldNaturalRecord;
+   KartenWert : KartenabmessungenRecord.KartenfeldNaturalRecord;
+   BasisKoordinaten : KartenabmessungenRecord.KartenfeldNaturalRecord;
    
-   type RichtungArray is array (TastenbelegungDatentypen.Tastenbelegung_Bewegung_Erweitert_Enum'Range) of KartenRecords.KartenfeldRecord;
+   type RichtungArray is array (TastenbelegungDatentypen.Tastenbelegung_Bewegung_Erweitert_Enum'Range) of KartenabmessungenRecord.KartenfeldRecord;
    Richtung : constant RichtungArray := (
                                          TastenbelegungDatentypen.Auswählen_Enum    => KartenRecordKonstanten.LeerKoordinatenänderung,
                                          

@@ -1,7 +1,7 @@
 private with Ada.Numerics.Discrete_Random;
 
 with KartenrohstoffeDatentypen;
-with KartenRecords;
+with KartenabmessungenRecord;
 
 private with KartenDatentypen;
 
@@ -10,7 +10,7 @@ package ZufallsgeneratorenKartenLogik is
    use type KartenrohstoffeDatentypen.Rohstoffe_Vorhanden_Enum;
 
    function KartengeneratorLandgrößen
-     return KartenRecords.KartenfeldumgebungPositivRecord;
+     return KartenabmessungenRecord.KartenfeldumgebungPositivRecord;
 
    function KartengeneratorRohstoffe
      return KartenrohstoffeDatentypen.Rohstoffe_Vorhanden_Enum;
@@ -26,10 +26,10 @@ package ZufallsgeneratorenKartenLogik is
 
 private
 
-   Zwischenspeicher : KartenRecords.KartenfeldumgebungPositivRecord;
-   Gesamtwert : KartenRecords.KartenfeldumgebungPositivRecord;
+   Zwischenspeicher : KartenabmessungenRecord.KartenfeldumgebungPositivRecord;
+   Gesamtwert : KartenabmessungenRecord.KartenfeldumgebungPositivRecord;
 
-   Landgröße : KartenRecords.LandgrößenRecord;
+   Landgröße : KartenabmessungenRecord.LandgrößenRecord;
 
    package ZufälligeSenkrechteLandgrößen is new Ada.Numerics.Discrete_Random (Result_Subtype => KartenDatentypen.SenkrechtePositiv);
    package ZufälligeWaagerechteLandgrößen is new Ada.Numerics.Discrete_Random (Result_Subtype => KartenDatentypen.WaagerechtePositiv);

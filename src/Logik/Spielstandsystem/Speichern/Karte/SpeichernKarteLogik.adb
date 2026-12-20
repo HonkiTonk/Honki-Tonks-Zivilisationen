@@ -6,6 +6,7 @@ with UmwandlungssystemHTSEB;
 
 with KartenKonstanten;
 with LadezeitenDatentypen;
+with KartenRecords;
 
 with LeseWeltkarteneinstellungen;
 
@@ -227,7 +228,7 @@ package body SpeichernKarteLogik is
    
    function Felderzusammenfassung
      (DateiSpeichernExtern : in File_Type;
-      EbenenExtern : in KartenRecords.KartenebenenVorhandenRecord)
+      EbenenExtern : in KartenabmessungenRecord.KartenebenenVorhandenRecord)
       return Boolean
    is begin
       
@@ -304,7 +305,7 @@ package body SpeichernKarteLogik is
    
    function Spezieszusammenfassung
      (DateiSpeichernExtern : in File_Type;
-      EbenenExtern : in KartenRecords.KartenebenenVorhandenRecord)
+      EbenenExtern : in KartenabmessungenRecord.KartenebenenVorhandenRecord)
       return Boolean
    is begin
       

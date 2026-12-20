@@ -4,7 +4,7 @@ package body ZufallsgeneratorenStartkoordinatenLogik is
 
    function Startkoordinaten
      (SpeziesExtern : in SpeziesDatentypen.Spezies_Vorhanden_Enum)
-      return KartenRecords.KartenfeldNaturalRecord
+      return KartenabmessungenRecord.KartenfeldNaturalRecord
    is begin
       
       case

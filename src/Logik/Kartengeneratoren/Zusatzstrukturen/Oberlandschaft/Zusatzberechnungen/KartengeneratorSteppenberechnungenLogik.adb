@@ -7,7 +7,7 @@ with KartenkoordinatenberechnungssystemLogik;
 package body KartengeneratorSteppenberechnungenLogik is
    
    function Steppe
-     (KoordinatenExtern : in KartenRecords.KartenfeldVorhandenRecord;
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldVorhandenRecord;
       GrundExtern : in KartenbasisgrundDatentypen.Basisgrund_Oberfläche_Land_Enum)
       return KartenbasisgrundDatentypen.Basisgrund_Oberfläche_Land_Enum
    is
@@ -42,7 +42,7 @@ package body KartengeneratorSteppenberechnungenLogik is
                case
                  LeseWeltkarte.Basisgrund (KoordinatenExtern => KartenWert)
                is
-                  when KartenbasisgrundDatentypen.Basisgrund_Eis_Enum'Range =>
+                  when KartenbasisgrundDatentypen.Eis_Enum =>
                      return KartenbasisgrundDatentypen.Arktis_Enum;
                      
                   when others =>

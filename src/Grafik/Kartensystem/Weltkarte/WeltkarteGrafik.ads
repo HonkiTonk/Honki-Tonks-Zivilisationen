@@ -7,7 +7,7 @@ with KartenDatentypen;
 with EinheitenDatentypen;
 with KartenKonstanten;
 
-private with KartenRecords;
+private with KartenabmessungenRecord;
 
 with LeseSpeziesbelegung;
 with LeseGrenzen;
@@ -44,13 +44,13 @@ private
    
    Stadtnamenposition : Natural;
    
-   Sichtbereich : KartenRecords.KartenfeldumgebungPositivRecord;
+   Sichtbereich : KartenabmessungenRecord.KartenfeldumgebungPositivRecord;
       
    Feldposition : Sf.System.Vector2.sfVector2f;
    
-   KartenWert : KartenRecords.KartenfeldNaturalRecord;
-   ZeigerKoordinatenAlt : KartenRecords.KartenfeldNaturalRecord;
-   AktuelleKoordinaten : KartenRecords.KartenfeldNaturalRecord;
+   KartenWert : KartenabmessungenRecord.KartenfeldNaturalRecord;
+   ZeigerKoordinatenAlt : KartenabmessungenRecord.KartenfeldNaturalRecord;
+   AktuelleKoordinaten : KartenabmessungenRecord.KartenfeldNaturalRecord;
    
    -- Die Sichtbarkeit unten drunter hier nicht mit einbauen, aber eventuell später dennoch einen Knopf dafür haben? äöü
    type Weltkarte_Anzeige_Enum is (
@@ -62,7 +62,7 @@ private
    Anzeige : AnzeigeArray := (others => True);
          
    procedure IstSichtbar
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
       EinheitenauswahlExtern : in EinheitenGrafikRecords.EinheitGrafikRecord;
       PositionExtern : in Sf.System.Vector2.sfVector2f)
      with
@@ -89,7 +89,7 @@ private
               );
    
    procedure EbeneZeichnen
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
       EinheitenauswahlExtern : in EinheitenGrafikRecords.EinheitGrafikRecord;
       PositionExtern : in Sf.System.Vector2.sfVector2f;
       TransparentsExtern : in Sf.sfUint8)

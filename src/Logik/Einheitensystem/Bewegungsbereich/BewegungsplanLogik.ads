@@ -4,6 +4,7 @@ with EinheitenKonstanten;
 with KartenRecords;
 with KartenDatentypen;
 with StadtRecords;
+with KartenabmessungenRecord;
 
 private with EinheitenDatentypen;
 
@@ -19,7 +20,7 @@ package BewegungsplanLogik is
 
    function BewegungPlanen
      (EinheitSpeziesNummerExtern : in EinheitenRecords.SpeziesEinheitnummerRecord;
-      ZielkoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+      ZielkoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
       return Boolean
      with
        Pre => (
@@ -34,7 +35,7 @@ package BewegungsplanLogik is
    
    function Einzelschritt
      (EinheitSpeziesNummerExtern : in EinheitenRecords.SpeziesEinheitnummerRecord;
-      ÄnderungExtern : in KartenRecords.KartenfeldRecord)
+      ÄnderungExtern : in KartenabmessungenRecord.KartenfeldRecord)
       return Boolean
      with
        Pre => (
@@ -58,11 +59,11 @@ private
    
    AndereEinheit : EinheitenRecords.SpeziesEinheitnummerRecord;
       
-   KartenWert : KartenRecords.KartenfeldNaturalRecord;
-   EinzelbewegungKartenwert : KartenRecords.KartenfeldNaturalRecord;
-   EinheitenKoordinaten : KartenRecords.KartenfeldNaturalRecord;
-   NeueKoordinaten : KartenRecords.KartenfeldNaturalRecord;
-   KoordinatenzwischenspeicherWindows : KartenRecords.KartenfeldNaturalRecord;
+   KartenWert : KartenabmessungenRecord.KartenfeldNaturalRecord;
+   EinzelbewegungKartenwert : KartenabmessungenRecord.KartenfeldNaturalRecord;
+   EinheitenKoordinaten : KartenabmessungenRecord.KartenfeldNaturalRecord;
+   NeueKoordinaten : KartenabmessungenRecord.KartenfeldNaturalRecord;
+   KoordinatenzwischenspeicherWindows : KartenabmessungenRecord.KartenfeldNaturalRecord;
    
    Sortieren : KartenRecords.BewegungsbewertungRecord;
    
@@ -71,7 +72,7 @@ private
    
    procedure Felderbewertung
      (EinheitSpeziesNummerExtern : in EinheitenRecords.SpeziesEinheitnummerRecord;
-      AktuelleKoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+      AktuelleKoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
      with
        Pre => (
                  EinheitSpeziesNummerExtern.Nummer in EinheitenKonstanten.AnfangNummer .. LeseGrenzen.Einheitengrenze (SpeziesExtern => EinheitSpeziesNummerExtern.Spezies)
@@ -86,7 +87,7 @@ private
    procedure NeuGleichZiel
      (EinheitSpeziesNummerExtern : in EinheitenRecords.SpeziesEinheitnummerRecord;
       AndereEinheitExtern : in EinheitenRecords.SpeziesEinheitnummerRecord;
-      ZielkoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+      ZielkoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
       StadtSpeziesNummerExtern : in StadtRecords.SpeziesStadtnummerRecord)
      with
        Pre => (
@@ -103,7 +104,7 @@ private
    
    function PlanenRekursiv
      (EinheitSpeziesNummerExtern : in EinheitenRecords.SpeziesEinheitnummerRecord;
-      AktuelleKoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+      AktuelleKoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
       AktuellePlanpositionExtern : in EinheitenDatentypen.BewegungsplanVorhanden)
       return Boolean
      with
@@ -119,7 +120,7 @@ private
    
    function BewertungFeldposition
      (EinheitSpeziesNummerExtern : in EinheitenRecords.SpeziesEinheitnummerRecord;
-      NeueKoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+      NeueKoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
       return KartenDatentypen.SenkrechteNatural
      with
        Pre => (
@@ -146,8 +147,8 @@ private
    
    function PlanungUnnötig
      (EinheitSpeziesNummerExtern : in EinheitenRecords.SpeziesEinheitnummerRecord;
-      ZielkoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
-      EinheitenkoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+      ZielkoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
+      EinheitenkoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
       return Boolean
      with
        Pre => (

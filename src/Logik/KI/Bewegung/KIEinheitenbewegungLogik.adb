@@ -31,7 +31,7 @@ package body KIEinheitenbewegungLogik is
      (EinheitSpeziesNummerExtern : in EinheitenRecords.SpeziesEinheitnummerRecord)
       return Boolean
    is
-      use type KartenRecords.KartenfeldNaturalRecord;
+      use type KartenabmessungenRecord.KartenfeldNaturalRecord;
       use type EinheitenDatentypen.BewegungspunkteBasis;
    begin
       
@@ -141,7 +141,7 @@ package body KIEinheitenbewegungLogik is
    
    procedure EinheitTauschen
      (EinheitSpeziesNummerExtern : in EinheitenRecords.SpeziesEinheitnummerRecord;
-      NeueKoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+      NeueKoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
    is
       use type EinheitenDatentypen.EinheitenbereichBasis;
    begin

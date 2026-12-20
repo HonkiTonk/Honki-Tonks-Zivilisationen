@@ -16,7 +16,7 @@ with KIKonstanten;
 package body KIBewegungAllgemeinLogik is
 
    function FeldBetreten
-     (FeldKoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+     (FeldKoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
       EinheitSpeziesNummerExtern : in EinheitenRecords.SpeziesEinheitnummerRecord)
       return KIDatentypen.Bewegung_Enum
    is

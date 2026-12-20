@@ -11,12 +11,12 @@ with EinheitenRecords;
 with StadtRecords;
 with MenueDatentypen;
 with TextnummernKonstanten;
-with KartenRecords;
 with SpeziesDatentypen;
 with StadtDatentypen;
 with EinheitenDatentypen;
 with TonDatentypen;
 with SystemRecords;
+with KartenabmessungenRecord;
 
 -- Eventuell ein paar der Namen noch einmal anpassen. äöü
 package TaskRecords is
@@ -91,7 +91,7 @@ package TaskRecords is
    
       Einheitnummer : EinheitenDatentypen.EinheitenbereichBasis;
    
-      GeheZu : KartenRecords.KartenfeldNaturalRecord;
+      GeheZu : KartenabmessungenRecord.KartenfeldNaturalRecord;
       
    end record;
    

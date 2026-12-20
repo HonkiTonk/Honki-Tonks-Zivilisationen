@@ -2,7 +2,7 @@ with SpeziesDatentypen;
 with KartenDatentypen;
 with EinheitenRecords;
 with EinheitenKonstanten;
-with KartenRecords;
+with KartenabmessungenRecord;
 
 with LeseWeltkarteneinstellungen;
 with LeseGrenzen;
@@ -17,7 +17,7 @@ package VerbesserungPluendernLogik is
    function VerbesserungPlündern
      (EinheitSpeziesNummerExtern : in EinheitenRecords.SpeziesEinheitnummerRecord;
       AnlegenTestenExtern : in Boolean;
-      KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+      KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
       return Boolean
      with
        Pre => (

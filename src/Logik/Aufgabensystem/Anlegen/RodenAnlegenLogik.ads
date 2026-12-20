@@ -1,5 +1,5 @@
 with KartenDatentypen;
-with KartenRecords;
+with KartenabmessungenRecord;
 
 with LeseWeltkarteneinstellungen;
 
@@ -9,7 +9,7 @@ package RodenAnlegenLogik is
    use type KartenDatentypen.WaagerechteBasis;
 
    procedure RodenAnlegen
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
      with
        Pre => (
                  KoordinatenExtern.Senkrechte <= LeseWeltkarteneinstellungen.Senkrechte

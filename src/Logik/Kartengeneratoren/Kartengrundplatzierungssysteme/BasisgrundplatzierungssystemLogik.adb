@@ -9,7 +9,7 @@ with KartenkoordinatenberechnungssystemLogik;
 package body BasisgrundplatzierungssystemLogik is
 
    procedure Basisgrundplatzierung
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
       BasisgrundExtern : in KartenbasisgrundDatentypen.Basisgrund_Vorhanden_Enum)
    is begin
       
@@ -33,7 +33,7 @@ package body BasisgrundplatzierungssystemLogik is
    protected body Platzierung is
       
       procedure ErweitertePlatzierung
-        (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+        (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
          BasisgrundExtern : in KartenbasisgrundDatentypen.Basisgrund_Vorhanden_Enum)
       is
          use type KartenDatentypen.SenkrechteBasis;
@@ -111,7 +111,7 @@ package body BasisgrundplatzierungssystemLogik is
    
    
       function BerechnungLinks
-        (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+        (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
          return Natural
       is begin
       
@@ -141,7 +141,7 @@ package body BasisgrundplatzierungssystemLogik is
    
    
       function BerechnungRechts
-        (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+        (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
          return Natural
       is begin
       
@@ -171,7 +171,7 @@ package body BasisgrundplatzierungssystemLogik is
    
    
       function BerechnungOben
-        (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+        (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
          return Natural
       is begin
       
@@ -201,7 +201,7 @@ package body BasisgrundplatzierungssystemLogik is
    
    
       function BerechnungUnten
-        (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+        (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
          return Natural
       is begin
       

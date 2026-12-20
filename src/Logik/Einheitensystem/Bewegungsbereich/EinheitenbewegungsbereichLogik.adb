@@ -55,8 +55,8 @@ package body EinheitenbewegungsbereichLogik is
    
    
    procedure BewegungsbereichErmitteln
-     (BewegungsfeldExtern : in KartenRecords.KartenfeldRecord;
-      KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+     (BewegungsfeldExtern : in KartenabmessungenRecord.KartenfeldRecord;
+      KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
       EinheitSpeziesNummerExtern : in EinheitenRecords.SpeziesEinheitnummerRecord;
       NotwendigeBewegungspunkteExtern : in Natural;
       VorhandeneBewegungspunkteExtern : in Positive)
@@ -168,14 +168,14 @@ package body EinheitenbewegungsbereichLogik is
    
       
    function FeldPrüfen
-     (NeueKoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+     (NeueKoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
       EinheitSpeziesNummerExtern : in EinheitenRecords.SpeziesEinheitnummerRecord;
       NotwendigeBewegungspunkteExtern : in Natural;
       VorhandeneBewegungspunkteExtern : in Positive)
       return SystemDatentypenHTSEB.Erweiterter_Boolean_Enum
    is
       use type SpeziesDatentypen.Spezies_Enum;
-      use type KartenRecords.KartenfeldNaturalRecord;
+      use type KartenabmessungenRecord.KartenfeldNaturalRecord;
       use type StadtDatentypen.StädtebereichBasis;
    begin
             

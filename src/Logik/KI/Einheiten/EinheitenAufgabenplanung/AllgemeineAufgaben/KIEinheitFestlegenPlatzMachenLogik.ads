@@ -20,7 +20,7 @@ package KIEinheitFestlegenPlatzMachenLogik is
 
 private
 
-   Einheitenkoordinaten : KartenRecords.KartenfeldNaturalRecord;
-   Kartenwert : KartenRecords.KartenfeldNaturalRecord;
+   Einheitenkoordinaten : KartenabmessungenRecord.KartenfeldNaturalRecord;
+   Kartenwert : KartenabmessungenRecord.KartenfeldNaturalRecord;
 
 end KIEinheitFestlegenPlatzMachenLogik;

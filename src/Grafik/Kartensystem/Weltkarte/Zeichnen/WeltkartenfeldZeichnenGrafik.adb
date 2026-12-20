@@ -15,7 +15,7 @@ with SichtweitenGrafik;
 package body WeltkartenfeldZeichnenGrafik is
 
    procedure BasisgrundZeichnen
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
       PositionExtern : in Sf.System.Vector2.sfVector2f;
       DurchsichtigkeitExtern : in Sf.sfUint8)
    is begin
@@ -30,7 +30,7 @@ package body WeltkartenfeldZeichnenGrafik is
    
    
    procedure ZusatzgrundZeichnen
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
       PositionExtern : in Sf.System.Vector2.sfVector2f;
       DurchsichtigkeitExtern : in Sf.sfUint8)
    is begin
@@ -55,7 +55,7 @@ package body WeltkartenfeldZeichnenGrafik is
    
    
    procedure FlussZeichnen
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
       PositionExtern : in Sf.System.Vector2.sfVector2f)
    is begin
       
@@ -79,7 +79,7 @@ package body WeltkartenfeldZeichnenGrafik is
    
    
    procedure RohstoffeZeichnen
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
       PositionExtern : in Sf.System.Vector2.sfVector2f)
    is begin
       
@@ -129,7 +129,7 @@ package body WeltkartenfeldZeichnenGrafik is
    
    
    procedure VerbesserungenZeichnen
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
       PositionExtern : in Sf.System.Vector2.sfVector2f)
    is
       use type KartenverbesserungDatentypen.Verbesserungen_Enum;
@@ -187,7 +187,7 @@ package body WeltkartenfeldZeichnenGrafik is
    
    
    procedure WegZeichnen
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
       PositionExtern : in Sf.System.Vector2.sfVector2f)
    is begin
       
@@ -213,7 +213,7 @@ package body WeltkartenfeldZeichnenGrafik is
    -- Das später auch noch über die Ebenen hinweg sichtbar machen? äöü
    -- Ist das nicht schon über Ebenen hinweg sichtbar? äöü
    procedure AnzeigeFeldeffekt
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
       PositionExtern : in Sf.System.Vector2.sfVector2f)
    is begin
       

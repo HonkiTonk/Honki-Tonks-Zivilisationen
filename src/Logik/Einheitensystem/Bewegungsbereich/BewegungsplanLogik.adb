@@ -28,10 +28,10 @@ package body BewegungsplanLogik is
    
    function Einzelschritt
      (EinheitSpeziesNummerExtern : in EinheitenRecords.SpeziesEinheitnummerRecord;
-      ÄnderungExtern : in KartenRecords.KartenfeldRecord)
+      ÄnderungExtern : in KartenabmessungenRecord.KartenfeldRecord)
       return Boolean
    is
-      use type KartenRecords.KartenfeldRecord;
+      use type KartenabmessungenRecord.KartenfeldRecord;
    begin
             
       if
@@ -62,10 +62,10 @@ package body BewegungsplanLogik is
       
    function BewegungPlanen
      (EinheitSpeziesNummerExtern : in EinheitenRecords.SpeziesEinheitnummerRecord;
-      ZielkoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+      ZielkoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
       return Boolean
    is
-      use type KartenRecords.KartenfeldNaturalRecord;
+      use type KartenabmessungenRecord.KartenfeldNaturalRecord;
       use type EinheitenDatentypen.BewegungspunkteBasis;
       use type SpeziesDatentypen.Spezies_Enum;
       use type KampfDatentypen.LebenspunkteBasis;
@@ -171,11 +171,11 @@ package body BewegungsplanLogik is
    
    function PlanungUnnötig
      (EinheitSpeziesNummerExtern : in EinheitenRecords.SpeziesEinheitnummerRecord;
-      ZielkoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
-      EinheitenkoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+      ZielkoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
+      EinheitenkoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
       return Boolean
    is
-      use type KartenRecords.KartenfeldNaturalRecord;
+      use type KartenabmessungenRecord.KartenfeldNaturalRecord;
       use type SpeziesDatentypen.Spezies_Enum;
    begin
       
@@ -214,7 +214,7 @@ package body BewegungsplanLogik is
    procedure NeuGleichZiel
      (EinheitSpeziesNummerExtern : in EinheitenRecords.SpeziesEinheitnummerRecord;
       AndereEinheitExtern : in EinheitenRecords.SpeziesEinheitnummerRecord;
-      ZielkoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+      ZielkoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
       StadtSpeziesNummerExtern : in StadtRecords.SpeziesStadtnummerRecord)
    is
       use type SpeziesDatentypen.Spezies_Enum;
@@ -308,7 +308,7 @@ package body BewegungsplanLogik is
    -- Den Teil hier mit KIBewegunsplanBerechnenLogik verschmelzen? äöü
    function PlanenRekursiv
      (EinheitSpeziesNummerExtern : in EinheitenRecords.SpeziesEinheitnummerRecord;
-      AktuelleKoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+      AktuelleKoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
       AktuellePlanpositionExtern : in EinheitenDatentypen.BewegungsplanVorhanden)
       return Boolean
    is begin
@@ -390,9 +390,9 @@ package body BewegungsplanLogik is
    
    procedure Felderbewertung
      (EinheitSpeziesNummerExtern : in EinheitenRecords.SpeziesEinheitnummerRecord;
-      AktuelleKoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+      AktuelleKoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
    is
-      use type KartenRecords.KartenfeldNaturalRecord;
+      use type KartenabmessungenRecord.KartenfeldNaturalRecord;
    begin
             
       BewertungPosition := BewertungArray'First;
@@ -452,7 +452,7 @@ package body BewegungsplanLogik is
    
    function BewertungFeldposition
      (EinheitSpeziesNummerExtern : in EinheitenRecords.SpeziesEinheitnummerRecord;
-      NeueKoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+      NeueKoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
       return KartenDatentypen.SenkrechteNatural
    is begin
       

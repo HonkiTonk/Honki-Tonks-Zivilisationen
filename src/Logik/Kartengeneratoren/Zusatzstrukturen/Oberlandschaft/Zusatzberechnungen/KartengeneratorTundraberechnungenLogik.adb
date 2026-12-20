@@ -7,7 +7,7 @@ with KartenkoordinatenberechnungssystemLogik;
 package body KartengeneratorTundraberechnungenLogik is
    
    function Tundra
-     (KoordinatenExtern : in KartenRecords.KartenfeldVorhandenRecord;
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldVorhandenRecord;
       GrundExtern : in KartenbasisgrundDatentypen.Basisgrund_Oberfläche_Land_Enum)
       return KartenbasisgrundDatentypen.Basisgrund_Oberfläche_Land_Enum
    is
@@ -42,7 +42,7 @@ package body KartengeneratorTundraberechnungenLogik is
                case
                  LeseWeltkarte.Basisgrund (KoordinatenExtern => KartenWert)
                is
-                  when KartenbasisgrundDatentypen.Basisgrund_Wüste_Enum'Range =>
+                  when KartenbasisgrundDatentypen.Wüste_Enum =>
                      if
                        NeuerGrund = GrundExtern
                      then
@@ -52,7 +52,7 @@ package body KartengeneratorTundraberechnungenLogik is
                         null;
                      end if;
                      
-                  when KartenbasisgrundDatentypen.Basisgrund_Savanne_Enum'Range =>
+                  when KartenbasisgrundDatentypen.Savanne_Enum =>
                      if
                        NeuerGrund = GrundExtern
                      then

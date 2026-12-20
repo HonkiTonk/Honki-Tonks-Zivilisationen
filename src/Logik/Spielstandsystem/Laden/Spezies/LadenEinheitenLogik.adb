@@ -78,7 +78,7 @@ package body LadenEinheitenLogik is
       EinheitenDatentypen.EinheitenIDVorhanden'Read (Stream (File => DateiLadenExtern),
                                                      ID);
       
-      KartenRecords.KartenfeldNaturalRecord'Read (Stream (File => DateiLadenExtern),
+      KartenabmessungenRecord.KartenfeldNaturalRecord'Read (Stream (File => DateiLadenExtern),
                                                   Koordinaten);
       
       StadtDatentypen.StädtebereichBasis'Read (Stream (File => DateiLadenExtern),
@@ -103,7 +103,7 @@ package body LadenEinheitenLogik is
                                           BeschäftigungNachfolger);
                                           
       -- Das hier wird auch für die Festlegung der menschlichen Bewegung verwendet, muss also Belegungsunabhängig gespeichert werden.
-      KartenRecords.KartenfeldNaturalRecord'Read (Stream (File => DateiLadenExtern),
+      KartenabmessungenRecord.KartenfeldNaturalRecord'Read (Stream (File => DateiLadenExtern),
                                                   KIZielKoordinaten);
       
       case
@@ -113,7 +113,7 @@ package body LadenEinheitenLogik is
             KIDatentypen.Einheit_Aufgabe_Enum'Read (Stream (File => DateiLadenExtern),
                                                     KIBeschäftigt);
                
-            KartenRecords.KartenfeldNaturalRecord'Read (Stream (File => DateiLadenExtern),
+            KartenabmessungenRecord.KartenfeldNaturalRecord'Read (Stream (File => DateiLadenExtern),
                                                         KIZielKoordinatenNachfolger);
                
             KIDatentypen.Einheit_Aufgabe_Enum'Read (Stream (File => DateiLadenExtern),

@@ -6,7 +6,7 @@ with LeseSpeziesbelegung;
 package body Contracts is
 
    function Koordinatenprüfung
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
       return Boolean
    is
       use type KartenDatentypen.EbeneBasis;
@@ -32,7 +32,7 @@ package body Contracts is
    
    
    function VorhandeneKoordinatenprüfung
-     (KoordinatenExtern : in KartenRecords.KartenfeldVorhandenRecord)
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldVorhandenRecord)
       return Boolean
    is
       use type KartenDatentypen.SenkrechteBasis;

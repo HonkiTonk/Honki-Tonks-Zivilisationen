@@ -2,7 +2,7 @@ with SpeziesDatentypen;
 with StadtRecords;
 with StadtKonstanten;
 
-private with KartenRecords;
+private with KartenabmessungenRecord;
 
 with LeseGrenzen;
 with LeseSpeziesbelegung;
@@ -36,8 +36,8 @@ private
    
    Abriss : Boolean;
    
-   KartenWert : KartenRecords.KartenfeldNaturalRecord;
-   Stadtkoordinaten : KartenRecords.KartenfeldNaturalRecord;
+   KartenWert : KartenabmessungenRecord.KartenfeldNaturalRecord;
+   Stadtkoordinaten : KartenabmessungenRecord.KartenfeldNaturalRecord;
         
    procedure HeimatstädteEntfernen
      (StadtSpeziesNummerExtern : in StadtRecords.SpeziesStadtnummerRecord)

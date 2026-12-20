@@ -442,7 +442,7 @@ package body LeseEinheitenDatenbank is
      (SpeziesExtern : in SpeziesDatentypen.Spezies_Vorhanden_Enum;
       IDExtern : in EinheitenDatentypen.EinheitenIDBasis;
       EffektExtern : in KarteneffekteDatentypen.Effekt_Vorhanden_Enum)
-      return KartenRecords.EffektbereichRecord
+      return KartenabmessungenRecord.EffektbereichRecord
    is begin
             
       case

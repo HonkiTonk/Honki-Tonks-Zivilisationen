@@ -96,7 +96,7 @@ package body StadtumgebungGrafik is
    
    
    procedure DarstellungUmgebung
-     (KarteKoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+     (KarteKoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
       PositionExtern : in Sf.System.Vector2.sfVector2f;
       FeldgrößeExtern : in Sf.System.Vector2.sfVector2f;
       StadtSpeziesNummerExtern : in StadtRecords.SpeziesStadtnummerRecord;
@@ -154,7 +154,7 @@ package body StadtumgebungGrafik is
    
    
    procedure Wirtschaftsinformationen
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
       PositionExtern : in Sf.System.Vector2.sfVector2f;
       FeldgrößeExtern : in Sf.System.Vector2.sfVector2f;
       SpeziesExtern : in SpeziesDatentypen.Spezies_Vorhanden_Enum)
@@ -221,7 +221,7 @@ package body StadtumgebungGrafik is
    
    -- Hier auch noch Einheiten zeichnen lassen? äöü
    procedure AnzeigeLandschaft
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
       FeldgrößeExtern : in Sf.System.Vector2.sfVector2f;
       PositionExtern : in Sf.System.Vector2.sfVector2f)
    is begin
@@ -255,7 +255,7 @@ package body StadtumgebungGrafik is
    
    
    procedure KartenfeldZeichnen
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
       FeldgrößeExtern : in Sf.System.Vector2.sfVector2f;
       PositionExtern : in Sf.System.Vector2.sfVector2f)
    is begin
@@ -285,7 +285,7 @@ package body StadtumgebungGrafik is
    
    
    procedure FlussZeichnen
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
       FeldgrößeExtern : in Sf.System.Vector2.sfVector2f;
       PositionExtern : in Sf.System.Vector2.sfVector2f)
    is begin
@@ -310,7 +310,7 @@ package body StadtumgebungGrafik is
    
       
    procedure RohstoffZeichnen
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
       FeldgrößeExtern : in Sf.System.Vector2.sfVector2f;
       PositionExtern : in Sf.System.Vector2.sfVector2f)
    is begin
@@ -361,7 +361,7 @@ package body StadtumgebungGrafik is
    
       
    procedure WegZeichnen
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
       FeldgrößeExtern : in Sf.System.Vector2.sfVector2f;
       PositionExtern : in Sf.System.Vector2.sfVector2f)
    is begin
@@ -386,7 +386,7 @@ package body StadtumgebungGrafik is
    
    
    procedure VerbesserungZeichnen
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
       FeldgrößeExtern : in Sf.System.Vector2.sfVector2f;
       PositionExtern : in Sf.System.Vector2.sfVector2f)
    is begin
@@ -411,7 +411,7 @@ package body StadtumgebungGrafik is
    
    
    procedure FeldeffektZeichnen
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
       FeldgrößeExtern : in Sf.System.Vector2.sfVector2f;
       PositionExtern : in Sf.System.Vector2.sfVector2f)
    is begin

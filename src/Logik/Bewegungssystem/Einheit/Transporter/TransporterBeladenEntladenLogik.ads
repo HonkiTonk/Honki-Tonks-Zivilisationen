@@ -3,7 +3,7 @@ with EinheitenDatentypen;
 with EinheitenRecords;
 with EinheitenKonstanten;
 
-private with KartenRecords;
+private with KartenabmessungenRecord;
 
 with LeseGrenzen;
 with LeseSpeziesbelegung;
@@ -59,6 +59,6 @@ private
    FreierPlatzNummer : EinheitenDatentypen.TransportplätzeBasis;
    Transporterkapazität : EinheitenDatentypen.TransportplätzeBasis;
    
-   NeueKoordinaten : KartenRecords.KartenfeldNaturalRecord;
+   NeueKoordinaten : KartenabmessungenRecord.KartenfeldNaturalRecord;
 
 end TransporterBeladenEntladenLogik;

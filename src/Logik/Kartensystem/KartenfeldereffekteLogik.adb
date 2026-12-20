@@ -5,7 +5,7 @@ with LeseWeltkarte;
 package body KartenfeldereffekteLogik is
 
    function FeldeffektVorhanden
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
       return Boolean
    is begin
       

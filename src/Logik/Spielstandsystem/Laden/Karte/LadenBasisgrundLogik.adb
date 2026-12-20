@@ -11,7 +11,7 @@ package body LadenBasisgrundLogik is
    
    function BasisgrundEinlesen
      (DateiLadenExtern : in File_Type;
-      KoordinatenExtern : in KartenRecords.KartenfeldVorhandenRecord;
+      KoordinatenExtern : in KartenabmessungenRecord.KartenfeldVorhandenRecord;
       LadenPrüfenExtern : in Boolean)
       return Boolean
    is begin

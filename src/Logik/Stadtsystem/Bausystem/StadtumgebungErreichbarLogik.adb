@@ -13,10 +13,10 @@ with EinheitSuchenLogik;
 package body StadtumgebungErreichbarLogik is
    
    function UmgebungErreichbar
-     (StadtKoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+     (StadtKoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
       StadtSpeziesNummerExtern : in StadtRecords.SpeziesStadtnummerRecord;
       IDExtern : in EinheitenDatentypen.EinheitenIDBasis)
-      return KartenRecords.KartenfeldNaturalRecord
+      return KartenabmessungenRecord.KartenfeldNaturalRecord
    is begin  
       
       Umgebung := (1, 1);
@@ -80,14 +80,14 @@ package body StadtumgebungErreichbarLogik is
    
    
    function Prüfungen
-     (StadtKoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+     (StadtKoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
       StadtSpeziesNummerExtern : in StadtRecords.SpeziesStadtnummerRecord;
       IDExtern : in EinheitenDatentypen.EinheitenIDBasis;
-      AktuelleKoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+      AktuelleKoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
       return Boolean
    is
       use type EinheitenDatentypen.EinheitenbereichBasis;
-      use type KartenRecords.KartenfeldNaturalRecord;
+      use type KartenabmessungenRecord.KartenfeldNaturalRecord;
    begin  
       
       if

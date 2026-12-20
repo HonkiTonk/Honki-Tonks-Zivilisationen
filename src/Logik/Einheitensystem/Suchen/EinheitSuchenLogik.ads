@@ -1,7 +1,7 @@
 with KartenDatentypen;
 with SpeziesDatentypen;
 with EinheitenDatentypen;
-with KartenRecords;
+with KartenabmessungenRecord;
 with EinheitenRecords;
 with SystemDatentypen;
 
@@ -18,7 +18,7 @@ package EinheitSuchenLogik is
 
    function KoordinatenEinheitMitSpeziesSuchen
      (SpeziesExtern : in SpeziesDatentypen.Spezies_Vorhanden_Enum;
-      KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+      KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
       TaskExtern : in SystemDatentypen.Task_Enum)
       return EinheitenDatentypen.EinheitenbereichBasis
      with
@@ -35,7 +35,7 @@ package EinheitSuchenLogik is
                );
 
    function KoordinatenEinheitOhneSpeziesSuchen
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
       TaskExtern : in SystemDatentypen.Task_Enum)
       return EinheitenRecords.SpeziesEinheitnummerRecord
      with
@@ -47,7 +47,7 @@ package EinheitSuchenLogik is
 
    function KoordinatenEinheitOhneSpezielleSpeziesSuchen
      (SpeziesExtern : in SpeziesDatentypen.Spezies_Vorhanden_Enum;
-      KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+      KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
       TaskExtern : in SystemDatentypen.Task_Enum)
       return EinheitenRecords.SpeziesEinheitnummerRecord
      with

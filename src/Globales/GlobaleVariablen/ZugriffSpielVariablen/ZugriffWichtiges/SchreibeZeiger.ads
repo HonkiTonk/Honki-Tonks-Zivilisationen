@@ -1,5 +1,5 @@
 with SpeziesDatentypen;
-with KartenRecords;
+with KartenabmessungenRecord;
 with KartenDatentypen;
 
 with Contracts;
@@ -9,7 +9,7 @@ package SchreibeZeiger is
 
    procedure KoordinatenAktuell
      (SpeziesExtern : in SpeziesDatentypen.Spezies_Vorhanden_Enum;
-      KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+      KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
      with
        Pre => (
                  Contracts.Koordinatenprüfung (KoordinatenExtern => KoordinatenExtern) = True
@@ -23,7 +23,7 @@ package SchreibeZeiger is
 
    procedure KoordinatenAlt
      (SpeziesExtern : in SpeziesDatentypen.Spezies_Vorhanden_Enum;
-      KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+      KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
      with
        Pre => (
                  Contracts.Koordinatenprüfung (KoordinatenExtern => KoordinatenExtern) = True
@@ -40,7 +40,7 @@ package SchreibeZeiger is
    
    procedure GanzerEintrag
      (SpeziesExtern : in SpeziesDatentypen.Spezies_Vorhanden_Enum;
-      EintragExtern : in KartenRecords.ZeigerRecord)
+      EintragExtern : in KartenabmessungenRecord.ZeigerRecord)
      with
        Pre => (
                  Contracts.Koordinatenprüfung (KoordinatenExtern => EintragExtern.KoordinatenAktuell) = True

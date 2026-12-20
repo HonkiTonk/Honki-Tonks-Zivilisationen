@@ -17,7 +17,7 @@ package body KIEinheitFestlegenSiedelnLogik is
      (EinheitSpeziesNummerExtern : in EinheitenRecords.SpeziesEinheitnummerRecord)
       return Boolean
    is
-      use type KartenRecords.KartenfeldNaturalRecord;
+      use type KartenabmessungenRecord.KartenfeldNaturalRecord;
       use type StadtDatentypen.StädtebereichBasis;
    begin
       

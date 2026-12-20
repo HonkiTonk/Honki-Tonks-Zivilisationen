@@ -7,7 +7,7 @@ private with SystemDatentypenHTSEB;
 
 with SpeziesDatentypen;
 with KartenDatentypen;
-with KartenRecords;
+with KartenabmessungenRecord;
 
 private with TextaccessVariablen;
 private with ProduktionDatentypen;
@@ -26,7 +26,7 @@ package WichtigesSeitenleisteGrafik is
 
    function WichtigesInformationen
      (SpeziesExtern : in SpeziesDatentypen.Spezies_Vorhanden_Enum;
-      KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+      KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
       TextpositionExtern : in Sf.System.Vector2.sfVector2f;
       MaximaleTextbreiteExtern : in Float)
       return Float
@@ -69,7 +69,7 @@ private
    
          
    function Koordinaten
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
       return Unbounded_Wide_Wide_String
      with
        Pre => (

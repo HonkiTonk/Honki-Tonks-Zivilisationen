@@ -60,15 +60,7 @@ package KartenbasisgrundDatentypen is
    
    subtype Basisgrund_Gesamtoberfläche_Land_Enum is Basisgrund_Oberfläche_Enum range Eis_Enum .. Gebirge_Enum;
    subtype Basisgrund_Oberfläche_Land_Enum is Basisgrund_Gesamtoberfläche_Land_Enum range Basisgrund_Enum'Succ (Basisgrund_Gesamtoberfläche_Land_Enum'First) .. Basisgrund_Gesamtoberfläche_Land_Enum'Last;
-   
-   subtype Basisgrund_Eis_Enum is Basisgrund_Gesamtoberfläche_Land_Enum range Eis_Enum .. Eis_Enum;
-   subtype Basisgrund_Arktis_Enum is Basisgrund_Gesamtoberfläche_Land_Enum range Arktis_Enum .. Arktis_Enum;
-   subtype Basisgrund_Tundra_Enum is Basisgrund_Oberfläche_Land_Enum range Tundra_Enum .. Tundra_Enum;
-   subtype Basisgrund_Grasland_Enum is Basisgrund_Oberfläche_Land_Enum range Grasland_Enum .. Grasland_Enum;
-   subtype Basisgrund_Steppe_Enum is Basisgrund_Oberfläche_Land_Enum range Steppe_Enum .. Steppe_Enum;
-   subtype Basisgrund_Savanne_Enum is Basisgrund_Oberfläche_Land_Enum range Savanne_Enum .. Savanne_Enum;
-   subtype Basisgrund_Wüste_Enum is Basisgrund_Oberfläche_Land_Enum range Wüste_Enum .. Wüste_Enum;
-   
+      
    subtype Basisgrund_Berge_Enum is Basisgrund_Oberfläche_Land_Enum range Hügelkreuzung_Vier_Enum .. Gebirge_Enum;
    subtype Basisgrund_Hügel_Enum is Basisgrund_Berge_Enum range Basisgrund_Berge_Enum'First .. Hügel_Enum;
    subtype Basisgrund_Gebirge_Enum is Basisgrund_Berge_Enum range Basisgrund_Enum'Succ (Basisgrund_Hügel_Enum'Last) .. Basisgrund_Berge_Enum'Last;

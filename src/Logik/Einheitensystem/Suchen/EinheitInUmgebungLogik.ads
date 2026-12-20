@@ -2,7 +2,7 @@ with SpeziesDatentypen;
 
 private with KartenDatentypen;
 private with EinheitenRecords;
-private with KartenRecords;
+private with KartenabmessungenRecord;
 
 with LeseSpeziesbelegung;
 
@@ -24,7 +24,7 @@ private
    use type KartenDatentypen.SenkrechteBasis;
    use type KartenDatentypen.WaagerechteBasis;
       
-   KartenWert : KartenRecords.KartenfeldNaturalRecord;
+   KartenWert : KartenabmessungenRecord.KartenfeldNaturalRecord;
    
    AndereEinheit : EinheitenRecords.SpeziesEinheitnummerRecord;
    
@@ -45,8 +45,8 @@ private
    
    
    function EinheitFinden
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
-      UmgebungExtern : in KartenRecords.SichtweitePositiveRecord;
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
+      UmgebungExtern : in KartenabmessungenRecord.SichtweitePositiveRecord;
       SpeziesExtern : in SpeziesDatentypen.Spezies_Vorhanden_Enum)
       return Boolean
      with

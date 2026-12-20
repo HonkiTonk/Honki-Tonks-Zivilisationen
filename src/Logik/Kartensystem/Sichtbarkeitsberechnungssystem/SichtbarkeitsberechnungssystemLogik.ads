@@ -5,7 +5,7 @@ with StadtKonstanten;
 with EinheitenKonstanten;
 
 private with EinheitenDatentypen;
-private with KartenRecords;
+private with KartenabmessungenRecord;
 
 with LeseGrenzen;
 with LeseSpeziesbelegung;
@@ -36,16 +36,16 @@ private
 
    EinheitID : EinheitenDatentypen.EinheitenIDBasis;
 
-   SichtweiteEinheit : KartenRecords.SichtweitePositiveRecord;
-   SichtweiteStadt : KartenRecords.SichtweitePositiveRecord;
+   SichtweiteEinheit : KartenabmessungenRecord.SichtweitePositiveRecord;
+   SichtweiteStadt : KartenabmessungenRecord.SichtweitePositiveRecord;
 
-   KartenWert : KartenRecords.KartenfeldNaturalRecord;
-   Einheitenkoordinaten : KartenRecords.KartenfeldNaturalRecord;
-   Stadtkoordinaten : KartenRecords.KartenfeldNaturalRecord;
+   KartenWert : KartenabmessungenRecord.KartenfeldNaturalRecord;
+   Einheitenkoordinaten : KartenabmessungenRecord.KartenfeldNaturalRecord;
+   Stadtkoordinaten : KartenabmessungenRecord.KartenfeldNaturalRecord;
 
    procedure SichtbarkeitsprüfungOhneBlockade
      (EinheitSpeziesNummerExtern : in EinheitenRecords.SpeziesEinheitnummerRecord;
-      SichtweiteExtern : in KartenRecords.SichtweitePositiveRecord)
+      SichtweiteExtern : in KartenabmessungenRecord.SichtweitePositiveRecord)
      with
        Pre => (
                  EinheitSpeziesNummerExtern.Nummer in EinheitenKonstanten.AnfangNummer .. LeseGrenzen.Einheitengrenze (SpeziesExtern => EinheitSpeziesNummerExtern.Spezies)

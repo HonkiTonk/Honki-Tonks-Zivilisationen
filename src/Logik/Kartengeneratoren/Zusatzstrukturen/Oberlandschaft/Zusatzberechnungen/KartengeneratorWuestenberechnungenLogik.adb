@@ -7,7 +7,7 @@ with KartenkoordinatenberechnungssystemLogik;
 package body KartengeneratorWuestenberechnungenLogik is
    
    function Wüste
-     (KoordinatenExtern : in KartenRecords.KartenfeldVorhandenRecord;
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldVorhandenRecord;
       GrundExtern : in KartenbasisgrundDatentypen.Basisgrund_Oberfläche_Land_Enum)
       return KartenbasisgrundDatentypen.Basisgrund_Oberfläche_Land_Enum
    is
@@ -42,10 +42,10 @@ package body KartengeneratorWuestenberechnungenLogik is
                case
                  LeseWeltkarte.Basisgrund (KoordinatenExtern => KartenWert)
                is
-                  when KartenbasisgrundDatentypen.Basisgrund_Eis_Enum'Range =>
+                  when KartenbasisgrundDatentypen.Eis_Enum =>
                      return KartenbasisgrundDatentypen.Arktis_Enum;
                   
-                  when KartenbasisgrundDatentypen.Basisgrund_Arktis_Enum'Range =>
+                  when KartenbasisgrundDatentypen.Arktis_Enum =>
                      if
                        NeuerGrund = GrundExtern
                      then
@@ -55,7 +55,7 @@ package body KartengeneratorWuestenberechnungenLogik is
                         null;
                      end if;
                      
-                  when KartenbasisgrundDatentypen.Basisgrund_Tundra_Enum'Range =>
+                  when KartenbasisgrundDatentypen.Tundra_Enum =>
                      if
                        NeuerGrund = GrundExtern
                      then

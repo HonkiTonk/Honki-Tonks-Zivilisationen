@@ -1,8 +1,8 @@
 package body UmwandlungenRecords is
 
    function KartenfeldVorhandenNatural
-     (KoordinatenExtern : in KartenRecords.KartenfeldVorhandenRecord)
-     return KartenRecords.KartenfeldNaturalRecord
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldVorhandenRecord)
+     return KartenabmessungenRecord.KartenfeldNaturalRecord
    is begin
       
       return (KoordinatenExtern.Ebene, KoordinatenExtern.Senkrechte, KoordinatenExtern.Waagerechte);
@@ -12,8 +12,8 @@ package body UmwandlungenRecords is
    
    
    function KartenfeldNaturalVorhanden
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
-     return KartenRecords.KartenfeldVorhandenRecord
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
+     return KartenabmessungenRecord.KartenfeldVorhandenRecord
    is begin
       
       return (KoordinatenExtern.Ebene, KoordinatenExtern.Senkrechte, KoordinatenExtern.Waagerechte);

@@ -1,6 +1,6 @@
 with Ada.Streams.Stream_IO; use Ada.Streams.Stream_IO;
 
-with KartenRecords;
+with KartenabmessungenRecord;
 with KartenDatentypen;
 
 private with KartenrohstoffeDatentypen;
@@ -14,7 +14,7 @@ package LadenRohstoffeLogik is
 
    function Rohstoffe
      (DateiLadenExtern : in File_Type;
-      KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+      KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
       LadenPrüfenExtern : in Boolean)
       return Boolean
      with

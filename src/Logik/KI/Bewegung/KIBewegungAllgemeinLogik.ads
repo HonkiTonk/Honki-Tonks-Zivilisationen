@@ -1,8 +1,8 @@
 with KartenDatentypen;
 with SpeziesDatentypen;
 with EinheitenRecords;
-with KartenRecords;
 with EinheitenKonstanten;
+with KartenabmessungenRecord;
 
 with LeseWeltkarteneinstellungen;
 with LeseSpeziesbelegung;
@@ -17,7 +17,7 @@ package KIBewegungAllgemeinLogik is
    use type KartenDatentypen.WaagerechteBasis;
    
    function FeldBetreten
-     (FeldKoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+     (FeldKoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
       EinheitSpeziesNummerExtern : in EinheitenRecords.SpeziesEinheitnummerRecord)
       return KIDatentypen.Bewegung_Enum
      with

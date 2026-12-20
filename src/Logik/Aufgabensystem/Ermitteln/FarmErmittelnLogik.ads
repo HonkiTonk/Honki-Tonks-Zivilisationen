@@ -3,12 +3,13 @@ private with GanzzahltestsHTSEB;
 with SpeziesDatentypen;
 with KartenDatentypen;
 with EinheitenRecords;
-with KartenRecords;
+with KartenabmessungenRecord;
 with EinheitenKonstanten;
 
 private with AufgabenDatentypen;
 private with ProduktionDatentypen;
 private with KartenbasisgrundDatentypen;
+private with KartenRecords;
 
 with LeseWeltkarteneinstellungen;
 with LeseGrenzen;
@@ -23,7 +24,7 @@ package FarmErmittelnLogik is
    function FarmErmitteln
      (EinheitSpeziesNummerExtern : in EinheitenRecords.SpeziesEinheitnummerRecord;
       AnlegenTestenExtern : in Boolean;
-      KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+      KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
       return Boolean
      with
        Pre => (
@@ -53,7 +54,7 @@ private
      (EinheitSpeziesNummerExtern : in EinheitenRecords.SpeziesEinheitnummerRecord;
       GrundExtern : in KartenRecords.KartengrundRecord;
       AnlegenTestenExtern : in Boolean;
-      KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+      KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
       return EinheitenRecords.ArbeitVorleistungRecord
      with
        Pre => (
@@ -89,7 +90,7 @@ private
      (EinheitSpeziesNummerExtern : in EinheitenRecords.SpeziesEinheitnummerRecord;
       GrundExtern : in KartenRecords.KartengrundRecord;
       AnlegenTestenExtern : in Boolean;
-      KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+      KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
       return EinheitenRecords.ArbeitVorleistungRecord
      with
        Pre => (

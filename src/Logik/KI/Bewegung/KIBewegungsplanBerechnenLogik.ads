@@ -1,10 +1,11 @@
 with SpeziesDatentypen;
 with EinheitenRecords;
 with EinheitenKonstanten;
-with KartenRecords;
+with KartenabmessungenRecord;
 with KartenDatentypen;
 
 private with EinheitenDatentypen;
+private with KartenRecords;
 
 with LeseGrenzen;
 with LeseSpeziesbelegung;
@@ -28,7 +29,7 @@ package KIBewegungsplanBerechnenLogik is
    
    function FeldBereitsBetreten
      (EinheitSpeziesNummerExtern : in EinheitenRecords.SpeziesEinheitnummerRecord;
-      KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+      KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
       return Boolean
      with
        Pre => (
@@ -47,8 +48,8 @@ private
    
    BewertungPosition : Positive;
    
-   KartenWert : KartenRecords.KartenfeldNaturalRecord;
-   KoordinatenzwischenspeicherWindows : KartenRecords.KartenfeldNaturalRecord;
+   KartenWert : KartenabmessungenRecord.KartenfeldNaturalRecord;
+   KoordinatenzwischenspeicherWindows : KartenabmessungenRecord.KartenfeldNaturalRecord;
    
    Sortieren : KartenRecords.BewegungsbewertungRecord;
    
@@ -57,7 +58,7 @@ private
    
    procedure Felderbewertung
      (EinheitSpeziesNummerExtern : in EinheitenRecords.SpeziesEinheitnummerRecord;
-      AktuelleKoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+      AktuelleKoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
      with
        Pre => (
                  EinheitSpeziesNummerExtern.Nummer in EinheitenKonstanten.AnfangNummer .. LeseGrenzen.Einheitengrenze (SpeziesExtern => EinheitSpeziesNummerExtern.Spezies)
@@ -73,7 +74,7 @@ private
    
    function PlanenRekursiv
      (EinheitSpeziesNummerExtern : in EinheitenRecords.SpeziesEinheitnummerRecord;
-      AktuelleKoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+      AktuelleKoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
       AktuellePlanpositionExtern : in EinheitenDatentypen.BewegungsplanVorhanden)
       return Boolean
      with
@@ -89,7 +90,7 @@ private
    
    function BewertungFeldposition
      (EinheitSpeziesNummerExtern : in EinheitenRecords.SpeziesEinheitnummerRecord;
-      NeueKoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+      NeueKoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
       return KartenDatentypen.SenkrechteNatural
      with
        Pre => (
@@ -104,7 +105,7 @@ private
    
    function TransporterNutzen
      (EinheitSpeziesNummerExtern : in EinheitenRecords.SpeziesEinheitnummerRecord;
-      KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+      KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
       return Boolean
      with
        Pre => (

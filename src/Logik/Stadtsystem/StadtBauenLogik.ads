@@ -4,7 +4,7 @@ with SpeziesDatentypen;
 with EinheitenRecords;
 with EinheitenKonstanten;
 
-private with KartenRecords;
+private with KartenabmessungenRecord;
 private with StadtDatentypen;
 private with StadtRecords;
 private with AufgabenDatentypen;
@@ -42,14 +42,14 @@ private
 
    StadtName : SystemRecordsHTSEB.TextEingabeRecord;
 
-   Einheitenkoordinaten : KartenRecords.KartenfeldNaturalRecord;
+   Einheitenkoordinaten : KartenabmessungenRecord.KartenfeldNaturalRecord;
 
    type StandardStadtnameArray is array (SpeziesDatentypen.Spezies_Vorhanden_Enum'Range) of StadtDatentypen.StädtebereichVorhanden;
    StandardStadtname : StandardStadtnameArray := (others => StadtDatentypen.StädtebereichVorhanden'First);
 
    procedure StadtEintragen
      (StadtSpeziesNummerExtern : in StadtRecords.SpeziesStadtnummerRecord;
-      KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+      KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
      with
        Pre => (
                  StadtSpeziesNummerExtern.Nummer in StadtKonstanten.AnfangNummer .. LeseGrenzen.Städtegrenzen (SpeziesExtern => StadtSpeziesNummerExtern.Spezies)
@@ -62,7 +62,7 @@ private
               );
 
    procedure WegAnlegen
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
       SpeziesExtern : in SpeziesDatentypen.Spezies_Vorhanden_Enum)
      with
        Pre => (

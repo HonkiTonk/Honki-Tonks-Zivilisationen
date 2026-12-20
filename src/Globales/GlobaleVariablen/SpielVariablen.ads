@@ -1,5 +1,5 @@
 with SpeziesDatentypen;
-with KartenRecords;
+with KartenabmessungenRecord;
 with SpielRecords;
 with WichtigesRecordKonstanten;
 
@@ -11,7 +11,7 @@ package SpielVariablen is
    
    Allgemeines : SpielRecords.AllgemeinesRecord := WichtigesRecordKonstanten.LeerAllgemeines;
       
-   type SpielzeigerArray is array (SpeziesDatentypen.Spezies_Vorhanden_Enum'Range) of KartenRecords.ZeigerRecord;
+   type SpielzeigerArray is array (SpeziesDatentypen.Spezies_Vorhanden_Enum'Range) of KartenabmessungenRecord.ZeigerRecord;
    Spielzeiger : SpielzeigerArray := (others => WichtigesRecordKonstanten.LeerZeiger);
    
    -- Später über Nutzereingaben einstellbar machen. äöü

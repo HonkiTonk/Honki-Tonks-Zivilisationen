@@ -1,5 +1,5 @@
 private with KartenDatentypen;
-private with KartenRecords;
+private with KartenabmessungenRecord;
 
 package KartengeneratorPolregionLogik is
    pragma Elaborate_Body;
@@ -11,7 +11,7 @@ private
    SüdpolSchleifenkorrektur : KartenDatentypen.SenkrechteNatural;
    OstpolSchleifenkorrektur : KartenDatentypen.SenkrechteNatural;
 
-   Schleifenbereiche : KartenRecords.LandgrößenNaturalRecord;
+   Schleifenbereiche : KartenabmessungenRecord.LandgrößenNaturalRecord;
 
    procedure PolregionGenerieren;
    procedure Nordpol;

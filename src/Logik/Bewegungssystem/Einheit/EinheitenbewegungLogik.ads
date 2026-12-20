@@ -1,6 +1,6 @@
 with SpeziesDatentypen;
 with KartenDatentypen;
-with KartenRecords;
+with KartenabmessungenRecord;
 with EinheitenRecords;
 with EinheitenKonstanten;
 with StadtRecords;
@@ -48,7 +48,7 @@ package EinheitenbewegungLogik is
    
    function BewegungPrüfen
      (EinheitSpeziesNummerExtern : in EinheitenRecords.SpeziesEinheitnummerRecord;
-      KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+      KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
       return Boolean
      with
        Pre => (
@@ -114,8 +114,8 @@ private
       
    EinheitAufFeld : EinheitenRecords.SpeziesEinheitnummerRecord;
 
-   BewegendeKoordinaten : KartenRecords.KartenfeldNaturalRecord;
-   StehendeKoordinaten : KartenRecords.KartenfeldNaturalRecord;
-   Zielkoordinaten : KartenRecords.KartenfeldNaturalRecord;
+   BewegendeKoordinaten : KartenabmessungenRecord.KartenfeldNaturalRecord;
+   StehendeKoordinaten : KartenabmessungenRecord.KartenfeldNaturalRecord;
+   Zielkoordinaten : KartenabmessungenRecord.KartenfeldNaturalRecord;
 
 end EinheitenbewegungLogik;

@@ -1,6 +1,6 @@
 with KartenDatentypen;
-with KartenRecords;
 with KartenartDatentypen;
+with KartenabmessungenRecord;
 
 package KartengeneratorRecordKonstanten is
    pragma Pure;
@@ -19,7 +19,7 @@ package KartengeneratorRecordKonstanten is
                                                                   KartenartDatentypen.Osten_Enum  => 0
                                                                  );
    
-   type KartenartgrößenArray is array (KartenartDatentypen.Kartenart_Normal_Enum'Range) of KartenRecords.LandgrößenRecord;
+   type KartenartgrößenArray is array (KartenartDatentypen.Kartenart_Normal_Enum'Range) of KartenabmessungenRecord.LandgrößenRecord;
    Kartenartgrößen : constant KartenartgrößenArray := (
                                                            KartenartDatentypen.Inseln_Enum =>
                                                              (

@@ -3,7 +3,7 @@ with StadtKonstanten;
 with StadtRecords;
 
 private with StadtDatentypen;
-private with KartenRecords;
+private with KartenabmessungenRecord;
 
 with LeseGrenzen;
 with LeseSpeziesbelegung;
@@ -23,11 +23,11 @@ package StadtumgebungsbereichBerechnenLogik is
    
 private
       
-   GroßeStadt : constant KartenRecords.UmgebungDreiRecord := (3, 3);
-   MittlereStadt : constant KartenRecords.UmgebungDreiRecord := (2, 2);
-   KleineStadt : constant KartenRecords.UmgebungDreiRecord := (1, 1);
+   GroßeStadt : constant KartenabmessungenRecord.UmgebungDreiRecord := (3, 3);
+   MittlereStadt : constant KartenabmessungenRecord.UmgebungDreiRecord := (2, 2);
+   KleineStadt : constant KartenabmessungenRecord.UmgebungDreiRecord := (1, 1);
    
-   Umgebung : KartenRecords.UmgebungDreiRecord;
+   Umgebung : KartenabmessungenRecord.UmgebungDreiRecord;
    
    Einwohner : StadtDatentypen.EinwohnerBasis;
    

@@ -2,9 +2,9 @@ with SpeziesDatentypen;
 with StadtRecords;
 with StadtKonstanten;
 
-private with KartenRecords;
 private with EinheitenDatentypen;
 private with KartenKonstanten;
+private with KartenabmessungenRecord;
 
 with LeseGrenzen;
 with LeseSpeziesbelegung;
@@ -28,7 +28,7 @@ private
     
    EinheitNummer : EinheitenDatentypen.EinheitenbereichBasis;
       
-   KartenWert : KartenRecords.KartenfeldNaturalRecord;
+   KartenWert : KartenabmessungenRecord.KartenfeldNaturalRecord;
    
    procedure PlatzErmitteln
      (StadtSpeziesNummerExtern : in StadtRecords.SpeziesStadtnummerRecord)
@@ -41,7 +41,7 @@ private
    
    procedure EinheitPlatzieren
      (StadtSpeziesNummerExtern : in StadtRecords.SpeziesStadtnummerRecord;
-      KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+      KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
      with
        Pre => (
                  StadtSpeziesNummerExtern.Nummer in StadtKonstanten.AnfangNummer .. LeseGrenzen.Städtegrenzen (SpeziesExtern => StadtSpeziesNummerExtern.Spezies)

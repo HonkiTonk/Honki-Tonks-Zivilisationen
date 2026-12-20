@@ -1,5 +1,6 @@
 with KartenRecords;
 with AufgabenDatentypen;
+with KartenabmessungenRecord;
 
 private with KartenerweiterungenDatentypen;
 
@@ -9,12 +10,12 @@ package WegeplatzierungssystemLogik is
    pragma Elaborate_Body;
    
    procedure Wegentfernung
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
      with
        Pre => (Contracts.Koordinatenprüfung (KoordinatenExtern => KoordinatenExtern) = True);
 
    procedure Wegplatzierung
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
       WegartExtern : in AufgabenDatentypen.Einheitenbefehle_Wege_Enum)
      with
        Pre => (Contracts.Koordinatenprüfung (KoordinatenExtern => KoordinatenExtern) = True);
@@ -33,8 +34,8 @@ private
    
    WelcherWeg : KartenRecords.WegRecord;
    
-   Entfernungskartenwert : KartenRecords.KartenfeldNaturalRecord;
-   KartenWert : KartenRecords.KartenfeldNaturalRecord;
+   Entfernungskartenwert : KartenabmessungenRecord.KartenfeldNaturalRecord;
+   KartenWert : KartenabmessungenRecord.KartenfeldNaturalRecord;
    
    type WegAufgabeArray is array (KartenerweiterungenDatentypen.Wegart_Vorhanden_Enum'Range) of AufgabenDatentypen.Einheitenbefehle_Wege_Enum;
    WegAufgabe : constant WegAufgabeArray := (
@@ -53,7 +54,7 @@ private
    
       
    function BerechnungOben
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
       return Natural
      with
        Pre => (
@@ -61,7 +62,7 @@ private
               );
    
    function BerechnungRechts
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
       return Natural
      with
        Pre => (
@@ -69,7 +70,7 @@ private
               );
    
    function BerechnungUnten
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
       return Natural
      with
        Pre => (
@@ -77,7 +78,7 @@ private
               );
    
    function BerechnungLinks
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
       return Natural
      with
        Pre => (

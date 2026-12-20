@@ -1,7 +1,7 @@
 with KartenDatentypen;
 with SpeziesDatentypen;
 with EinheitenRecords;
-with KartenRecords;
+with KartenabmessungenRecord;
 with EinheitenKonstanten;
 
 private with EinheitenDatentypen;
@@ -18,7 +18,7 @@ package BewegungsberechnungEinheitenLogik is
 
    procedure Bewegungsberechnung
      (EinheitSpeziesNummerExtern : in EinheitenRecords.SpeziesEinheitnummerRecord;
-      NeueKoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+      NeueKoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
       EinheitentauschExtern : in Boolean)
      with
        Pre => (
@@ -38,7 +38,7 @@ private
    BewegungspunkteAbzug : EinheitenDatentypen.BewegungspunkteBasis;
    
    procedure NachBewegung
-     (NeueKoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+     (NeueKoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
       EinheitSpeziesNummerExtern : in EinheitenRecords.SpeziesEinheitnummerRecord)
      with
        Pre => (

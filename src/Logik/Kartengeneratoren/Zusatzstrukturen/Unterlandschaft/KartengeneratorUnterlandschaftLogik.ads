@@ -1,4 +1,4 @@
-private with KartenRecords;
+private with KartenabmessungenRecord;
 private with KartenbasisgrundDatentypen;
 private with KartenartDatentypen;
 
@@ -20,6 +20,6 @@ private
 
    Temperatur : KartenartDatentypen.Kartentemperatur_Enum;
 
-   Schleifenbereiche : KartenRecords.LandgrößenNaturalRecord;
+   Schleifenbereiche : KartenabmessungenRecord.LandgrößenNaturalRecord;
 
 end KartengeneratorUnterlandschaftLogik;

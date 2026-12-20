@@ -14,7 +14,7 @@ package LadenVerbesserungenLogik is
 
    function Verbesserungen
      (DateiLadenExtern : in File_Type;
-      KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+      KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
       LadenPrüfenExtern : in Boolean)
       return Boolean
      with

@@ -8,7 +8,7 @@ with KartenkoordinatenberechnungssystemLogik;
 package body FlussplatzierungssystemLogik is
 
    procedure Flussplatzierung
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
    is begin
       
       Platzierung.ErweitertePlatzierung (KoordinatenExtern => KoordinatenExtern);
@@ -20,7 +20,7 @@ package body FlussplatzierungssystemLogik is
    protected body Platzierung is
    
       procedure ErweitertePlatzierung
-        (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+        (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
       is
          use type KartenDatentypen.SenkrechteBasis;
          use type KartenDatentypen.WaagerechteBasis;
@@ -84,7 +84,7 @@ package body FlussplatzierungssystemLogik is
    
    
       function BerechnungOben
-        (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+        (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
          return Natural
       is begin
       
@@ -108,7 +108,7 @@ package body FlussplatzierungssystemLogik is
    
    
       function BerechnungRechts
-        (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+        (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
          return Natural
       is begin
       
@@ -132,7 +132,7 @@ package body FlussplatzierungssystemLogik is
    
    
       function BerechnungUnten
-        (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+        (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
          return Natural
       is begin
       
@@ -156,7 +156,7 @@ package body FlussplatzierungssystemLogik is
    
    
       function BerechnungLinks
-        (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+        (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
          return Natural
       is begin
       

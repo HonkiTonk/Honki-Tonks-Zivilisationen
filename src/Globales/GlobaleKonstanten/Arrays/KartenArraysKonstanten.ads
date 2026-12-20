@@ -2,8 +2,9 @@ with KartenArrays;
 with KartenerweiterungenDatentypen;
 
 package KartenArraysKonstanten is
-   pragma Preelaborate;
+   pragma Pure;
    
+   -- Geht hier ein einfache Aufteilung für schrägen? äöü
    Ausrichtung : constant KartenArrays.AusrichtungArray := (
                                                             0  => KartenerweiterungenDatentypen.Einzeln_Enum,
                                                             1  => KartenerweiterungenDatentypen.Ende_Unten_Enum,
@@ -22,6 +23,7 @@ package KartenArraysKonstanten is
                                                             14 => KartenerweiterungenDatentypen.Drei_Unten_Enum,
                                                             15 => KartenerweiterungenDatentypen.Vier_Enum
                                                            );
+   
    
 
    Nordausrichtung : constant KartenArrays.AusrichtungUmgebungArray := (
@@ -67,8 +69,7 @@ package KartenArraysKonstanten is
                                                                        KartenerweiterungenDatentypen.Drei_Unten_Enum   => KartenerweiterungenDatentypen.Drei_Unten_Enum,
                                                                        KartenerweiterungenDatentypen.Vier_Enum         => KartenerweiterungenDatentypen.Vier_Enum
                                                                       );
-   
-   
+      
    Südausrichtung : constant KartenArrays.AusrichtungUmgebungArray := (
                                                                         -- Alle Möglichkeiten die sich ändern.
                                                                         KartenerweiterungenDatentypen.Waagrecht_Enum    => KartenerweiterungenDatentypen.Drei_Oben_Enum,

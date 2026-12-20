@@ -2,7 +2,7 @@ with SpeziesDatentypen;
 with EinheitenKonstanten;
 with EinheitenRecords;
 
-private with KartenRecords;
+private with KartenabmessungenRecord;
 private with StadtDatentypen;
 
 with LeseGrenzen;
@@ -26,6 +26,6 @@ private
 
    AnzahlStädte : StadtDatentypen.StädtebereichBasis;
 
-   NeueStadtKoordinaten : KartenRecords.KartenfeldNaturalRecord;
+   NeueStadtKoordinaten : KartenabmessungenRecord.KartenfeldNaturalRecord;
 
 end KIEinheitFestlegenSiedelnLogik;

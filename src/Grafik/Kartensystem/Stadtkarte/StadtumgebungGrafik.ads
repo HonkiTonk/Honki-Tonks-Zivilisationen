@@ -8,11 +8,12 @@ with StadtKonstanten;
 with StadtGrafikRecords;
 
 private with KartenverbesserungDatentypen;
-private with KartenRecords;
+private with KartenabmessungenRecord;
 private with KartenKonstanten;
 private with GrafikRecordKonstanten;
 private with StadtRecords;
 private with KartenArrays;
+private with KartenRecords;
 
 with LeseGrenzen;
 with LeseSpeziesbelegung;
@@ -59,14 +60,14 @@ private
    Feldgröße : Sf.System.Vector2.sfVector2f;
    Rohstoffposition : Sf.System.Vector2.sfVector2f;
 
-   KartenWert : KartenRecords.KartenfeldNaturalRecord;
+   KartenWert : KartenabmessungenRecord.KartenfeldNaturalRecord;
 
    Farbe : Sf.Graphics.Color.sfColor;
    
    Rohstoffe : KartenArrays.RohstoffeArray;
    
    procedure DarstellungUmgebung
-     (KarteKoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+     (KarteKoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
       PositionExtern : in Sf.System.Vector2.sfVector2f;
       FeldgrößeExtern : in Sf.System.Vector2.sfVector2f;
       StadtSpeziesNummerExtern : in StadtRecords.SpeziesStadtnummerRecord;
@@ -91,7 +92,7 @@ private
               );
 
    procedure AnzeigeLandschaft
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
       FeldgrößeExtern : in Sf.System.Vector2.sfVector2f;
       PositionExtern : in Sf.System.Vector2.sfVector2f)
      with
@@ -106,7 +107,7 @@ private
               );
 
    procedure KartenfeldZeichnen
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
       FeldgrößeExtern : in Sf.System.Vector2.sfVector2f;
       PositionExtern : in Sf.System.Vector2.sfVector2f)
      with
@@ -121,7 +122,7 @@ private
               );
 
    procedure FlussZeichnen
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
       FeldgrößeExtern : in Sf.System.Vector2.sfVector2f;
       PositionExtern : in Sf.System.Vector2.sfVector2f)
      with
@@ -136,7 +137,7 @@ private
               );
 
    procedure RohstoffZeichnen
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
       FeldgrößeExtern : in Sf.System.Vector2.sfVector2f;
       PositionExtern : in Sf.System.Vector2.sfVector2f)
      with
@@ -151,7 +152,7 @@ private
               );
 
    procedure WegZeichnen
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
       FeldgrößeExtern : in Sf.System.Vector2.sfVector2f;
       PositionExtern : in Sf.System.Vector2.sfVector2f)
      with
@@ -166,7 +167,7 @@ private
               );
 
    procedure VerbesserungZeichnen
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
       FeldgrößeExtern : in Sf.System.Vector2.sfVector2f;
       PositionExtern : in Sf.System.Vector2.sfVector2f)
      with
@@ -181,7 +182,7 @@ private
               );
    
    procedure FeldeffektZeichnen
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
       FeldgrößeExtern : in Sf.System.Vector2.sfVector2f;
       PositionExtern : in Sf.System.Vector2.sfVector2f)
      with
@@ -196,7 +197,7 @@ private
               );
    
    procedure Wirtschaftsinformationen
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
       PositionExtern : in Sf.System.Vector2.sfVector2f;
       FeldgrößeExtern : in Sf.System.Vector2.sfVector2f;
       SpeziesExtern : in SpeziesDatentypen.Spezies_Vorhanden_Enum)

@@ -6,6 +6,7 @@ private with KartenDatentypen;
 private with StadtDatentypen;
 private with KartenbasisgrundDatentypen;
 private with KartenerweiterungenDatentypen;
+private with KartenabmessungenRecord;
 
 with LeseSpeziesbelegung;
 
@@ -46,10 +47,10 @@ private
    
    BewertungPosition : Positive;
    
-   KoordinatenAnfangsstadt : KartenRecords.KartenfeldNaturalRecord;
-   KoordinatenEndstadt : KartenRecords.KartenfeldNaturalRecord;
-   KartenWert : KartenRecords.KartenfeldNaturalRecord;
-   KoordinatenzwischenspeicherWindows : KartenRecords.KartenfeldNaturalRecord;
+   KoordinatenAnfangsstadt : KartenabmessungenRecord.KartenfeldNaturalRecord;
+   KoordinatenEndstadt : KartenabmessungenRecord.KartenfeldNaturalRecord;
+   KartenWert : KartenabmessungenRecord.KartenfeldNaturalRecord;
+   KoordinatenzwischenspeicherWindows : KartenabmessungenRecord.KartenfeldNaturalRecord;
    
    Sortieren : KartenRecords.BewegungsbewertungRecord;
    
@@ -58,8 +59,8 @@ private
    
    procedure Felderbewertung
      (SpeziesExtern : in SpeziesDatentypen.Spezies_Vorhanden_Enum;
-      AktuelleKoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
-      ZielkoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+      AktuelleKoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
+      ZielkoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
      with
        Pre => (
                  LeseSpeziesbelegung.Belegung (SpeziesExtern => SpeziesExtern) = SpeziesDatentypen.KI_Spieler_Enum
@@ -77,8 +78,8 @@ private
    
    function VerbindungPrüfen
      (SpeziesExtern : in SpeziesDatentypen.Spezies_Vorhanden_Enum;
-      StartkoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
-      ZielkoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+      StartkoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
+      ZielkoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
       return Boolean
      with
        Pre => (
@@ -95,8 +96,8 @@ private
    
    function PlanenRekursiv
      (SpeziesExtern : in SpeziesDatentypen.Spezies_Vorhanden_Enum;
-      AktuelleKoordinateExtern : in KartenRecords.KartenfeldNaturalRecord;
-      ZielkoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+      AktuelleKoordinateExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
+      ZielkoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
       AktuellePlanpositionExtern : in EinheitenDatentypen.BewegungsplanVorhanden)
       return Boolean
      with
@@ -114,7 +115,7 @@ private
    
    function PlanschrittFestlegen
      (SpeziesExtern : in SpeziesDatentypen.Spezies_Vorhanden_Enum;
-      ZielkoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+      ZielkoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
       DurchlaufExtern : in Positive;
       AktuellePlanpositionExtern : in EinheitenDatentypen.BewegungsplanVorhanden)
       return Boolean
@@ -129,7 +130,7 @@ private
    
    function FeldUngeeignet
      (SpeziesExtern : in SpeziesDatentypen.Spezies_Vorhanden_Enum;
-      KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+      KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
       return Boolean
      with
        Pre => (

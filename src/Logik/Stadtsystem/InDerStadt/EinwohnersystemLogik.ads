@@ -4,7 +4,7 @@ with SpeziesDatentypen;
 with StadtRecords;
 with StadtKonstanten;
 
-private with KartenRecords;
+private with KartenabmessungenRecord;
 private with KartenDatentypen;
 
 with LeseGrenzen;
@@ -31,12 +31,12 @@ private
    YKoordinatenausgleich : constant KartenDatentypen.SenkrechtePositiv := 3;
    XKoordinatenausgleich : constant KartenDatentypen.WaagerechtePositiv := 3;
       
-   Stadtfeld : KartenRecords.KartenfeldumgebungRecord;
+   Stadtfeld : KartenabmessungenRecord.KartenfeldumgebungRecord;
    
    Mausposition : Sf.System.Vector2.sfVector2f;
    Feldfläche : Sf.System.Vector2.sfVector2f;
    
-   Kartenwert : KartenRecords.KartenfeldNaturalRecord;
+   Kartenwert : KartenabmessungenRecord.KartenfeldNaturalRecord;
    
    procedure EinwohnerBelegungÄndern
      (StadtSpeziesNummerExtern : in StadtRecords.SpeziesStadtnummerRecord;

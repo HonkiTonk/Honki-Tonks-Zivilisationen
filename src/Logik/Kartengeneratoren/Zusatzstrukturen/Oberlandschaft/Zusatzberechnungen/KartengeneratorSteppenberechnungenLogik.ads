@@ -1,4 +1,4 @@
-with KartenRecords;
+with KartenabmessungenRecord;
 with KartenbasisgrundDatentypen;
 with KartenDatentypen;
 
@@ -10,7 +10,7 @@ package KartengeneratorSteppenberechnungenLogik is
    use type KartenDatentypen.WaagerechteBasis;
    
    function Steppe
-     (KoordinatenExtern : in KartenRecords.KartenfeldVorhandenRecord;
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldVorhandenRecord;
       GrundExtern : in KartenbasisgrundDatentypen.Basisgrund_Oberfläche_Land_Enum)
       return KartenbasisgrundDatentypen.Basisgrund_Oberfläche_Land_Enum
      with
@@ -24,6 +24,6 @@ private
    
    NeuerGrund : KartenbasisgrundDatentypen.Basisgrund_Oberfläche_Land_Enum;
          
-   KartenWert : KartenRecords.KartenfeldNaturalRecord;
+   KartenWert : KartenabmessungenRecord.KartenfeldNaturalRecord;
 
 end KartengeneratorSteppenberechnungenLogik;

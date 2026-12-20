@@ -4,7 +4,7 @@ with Sf.System.Vector2;
 
 with EinheitenRecords;
 
-private with KartenRecords;
+private with KartenabmessungenRecord;
 
 package DebuginformationenGrafik is
    pragma Elaborate_Body;
@@ -38,6 +38,6 @@ private
    
    Zwischenspeicher : Unbounded_Wide_Wide_String;
    
-   Koordinaten : KartenRecords.KartenfeldNaturalRecord;
+   Koordinaten : KartenabmessungenRecord.KartenfeldNaturalRecord;
    
 end DebuginformationenGrafik;

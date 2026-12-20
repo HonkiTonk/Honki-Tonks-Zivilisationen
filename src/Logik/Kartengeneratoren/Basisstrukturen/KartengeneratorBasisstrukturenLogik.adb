@@ -41,7 +41,7 @@ package body KartengeneratorBasisstrukturenLogik is
    
    
    procedure LandVorhanden
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
    is begin
       
       case
@@ -74,7 +74,7 @@ package body KartengeneratorBasisstrukturenLogik is
    
    -- Alle Größen- und Abstandsangaben sind Radien.
    procedure LandmasseAbstandGenerieren
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
    is begin
       
       LandmassenSchleife:
@@ -213,7 +213,7 @@ package body KartengeneratorBasisstrukturenLogik is
    
    
    procedure Landgrund
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
    is begin
       
       SchleifenbereichZusatz := KartengeneratorVariablenLogik.PolfreierBereichLesen;
@@ -239,7 +239,7 @@ package body KartengeneratorBasisstrukturenLogik is
    
    
    procedure Wassergrund
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
    is
       use type KartenbasisgrundDatentypen.Basisgrund_Enum;
    begin
@@ -272,7 +272,7 @@ package body KartengeneratorBasisstrukturenLogik is
    
    
    procedure MeerSchreiben
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
    is
       use type KartenDatentypen.EbeneBasis;
    begin
@@ -304,7 +304,7 @@ package body KartengeneratorBasisstrukturenLogik is
    
    
    procedure LandSchreiben
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
    is
       use type KartenDatentypen.EbeneBasis;
    begin

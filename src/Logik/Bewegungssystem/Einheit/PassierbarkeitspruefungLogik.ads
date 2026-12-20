@@ -1,6 +1,6 @@
 with KartenDatentypen;
 with SpeziesDatentypen;
-with KartenRecords;
+with KartenabmessungenRecord;
 with EinheitenRecords;
 with EinheitenDatentypen;
 with StadtRecords;
@@ -22,7 +22,7 @@ package PassierbarkeitspruefungLogik is
    
    function PassierbarkeitPrüfenNummer
      (EinheitSpeziesNummerExtern : in EinheitenRecords.SpeziesEinheitnummerRecord;
-      NeueKoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+      NeueKoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
       return Boolean
      with
        Pre => (
@@ -38,7 +38,7 @@ package PassierbarkeitspruefungLogik is
    function PassierbarkeitPrüfenID
      (SpeziesExtern : in SpeziesDatentypen.Spezies_Vorhanden_Enum;
       IDExtern : in EinheitenDatentypen.EinheitenIDVorhanden;
-      NeueKoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+      NeueKoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
       StadtBerücksichtigenExtern : in Boolean)
       return Boolean
      with
@@ -72,18 +72,18 @@ private
    StadtNummer : StadtDatentypen.StädtebereichBasis;
    StadtVorhanden : StadtDatentypen.StädtebereichBasis;
    
-   Stadtumgebung : KartenRecords.UmgebungDreiRecord;
+   Stadtumgebung : KartenabmessungenRecord.UmgebungDreiRecord;
    
-   KartenWert : KartenRecords.KartenfeldNaturalRecord;
-   Ekropaumgebung : KartenRecords.KartenfeldNaturalRecord;
-   StadtKoordinaten : KartenRecords.KartenfeldNaturalRecord;
+   KartenWert : KartenabmessungenRecord.KartenfeldNaturalRecord;
+   Ekropaumgebung : KartenabmessungenRecord.KartenfeldNaturalRecord;
+   StadtKoordinaten : KartenabmessungenRecord.KartenfeldNaturalRecord;
    
    
    
    function IstNichtPassierbar
      (SpeziesExtern : in SpeziesDatentypen.Spezies_Vorhanden_Enum;
       UmgebungExtern : in EinheitenDatentypen.Passierbarkeit_Enum;
-      NeueKoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+      NeueKoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
       return Boolean
      with
        Pre => (
@@ -97,7 +97,7 @@ private
    function IstPassierbar
      (SpeziesExtern : in SpeziesDatentypen.Spezies_Vorhanden_Enum;
       UmgebungExtern : in EinheitenDatentypen.Passierbarkeit_Enum;
-      NeueKoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+      NeueKoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
       StadtBerücksichtigenExtern : in Boolean)
       return Boolean
      with

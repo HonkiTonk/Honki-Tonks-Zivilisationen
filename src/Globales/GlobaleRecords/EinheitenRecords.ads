@@ -1,10 +1,10 @@
 with SpeziesDatentypen;
 with StadtDatentypen;
 with EinheitenDatentypen;
-with KartenRecords;
 with AufgabenDatentypen;
 with KampfDatentypen;
 with ProduktionDatentypen;
+with KartenabmessungenRecord;
 
 with KIDatentypen;
 
@@ -58,14 +58,14 @@ package EinheitenRecords is
    
    
    
-   type KIBewegungPlanArray is array (EinheitenDatentypen.BewegungsplanVorhanden'Range) of KartenRecords.KartenfeldNaturalRecord;
+   type KIBewegungPlanArray is array (EinheitenDatentypen.BewegungsplanVorhanden'Range) of KartenabmessungenRecord.KartenfeldNaturalRecord;
    type TransporterArray is array (EinheitenDatentypen.TransportplätzeVorhanden'Range) of EinheitenDatentypen.EinheitenbereichBasis;
    type EinheitMeldungenArray is array (EinheitenDatentypen.Einheit_Meldung_Art_Enum'Range) of EinheitenDatentypen.Einheit_Meldung_Enum;
 
    type EinheitenGebautRecord is record
       
       ID : EinheitenDatentypen.EinheitenIDBasis;
-      Koordinaten : KartenRecords.KartenfeldNaturalRecord;
+      Koordinaten : KartenabmessungenRecord.KartenfeldNaturalRecord;
       Heimatstadt : StadtDatentypen.StädtebereichBasis;
       
       Lebenspunkte : KampfDatentypen.LebenspunkteVorhanden;
@@ -76,9 +76,9 @@ package EinheitenRecords is
       Beschäftigung : ArbeitRecord;
       BeschäftigungNachfolger : ArbeitRecord;
       
-      KIZielKoordinaten : KartenRecords.KartenfeldNaturalRecord;
+      KIZielKoordinaten : KartenabmessungenRecord.KartenfeldNaturalRecord;
       KIBeschäftigt : KIDatentypen.Einheit_Aufgabe_Enum;
-      KIZielKoordinatenNachfolger : KartenRecords.KartenfeldNaturalRecord;
+      KIZielKoordinatenNachfolger : KartenabmessungenRecord.KartenfeldNaturalRecord;
       KIBeschäftigtNachfolger : KIDatentypen.Einheit_Aufgabe_Enum;
       KIVerbesserung : AufgabenDatentypen.Einheiten_Aufgaben_Enum;
       

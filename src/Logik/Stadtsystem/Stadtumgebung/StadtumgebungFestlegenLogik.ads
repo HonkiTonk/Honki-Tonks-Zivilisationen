@@ -4,7 +4,7 @@ with StadtRecords;
 with StadtDatentypen;
 with KartenDatentypen;
 
-private with KartenRecords;
+private with KartenabmessungenRecord;
 
 with LeseGrenzen;
 with LeseSpeziesbelegung;
@@ -38,17 +38,17 @@ private
    
    GrundBelegbar : Boolean;
    
-   GrößeAlt : KartenRecords.UmgebungDreiRecord;
-   GrößeNeu : KartenRecords.UmgebungDreiRecord;
+   GrößeAlt : KartenabmessungenRecord.UmgebungDreiRecord;
+   GrößeNeu : KartenabmessungenRecord.UmgebungDreiRecord;
    
-   KartenWert : KartenRecords.KartenfeldNaturalRecord;
-   UmgebendesKartenwert : KartenRecords.KartenfeldNaturalRecord;
-   Stadtkoordinaten : KartenRecords.KartenfeldNaturalRecord;
-   BelegungKartenwert : KartenRecords.KartenfeldNaturalRecord;
+   KartenWert : KartenabmessungenRecord.KartenfeldNaturalRecord;
+   UmgebendesKartenwert : KartenabmessungenRecord.KartenfeldNaturalRecord;
+   Stadtkoordinaten : KartenabmessungenRecord.KartenfeldNaturalRecord;
+   BelegungKartenwert : KartenabmessungenRecord.KartenfeldNaturalRecord;
    
    procedure GrundBelegen
      (StadtSpeziesNummerExtern : in StadtRecords.SpeziesStadtnummerRecord;
-      KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+      KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
      with
        Pre => (
                  StadtSpeziesNummerExtern.Nummer in StadtKonstanten.AnfangNummer .. LeseGrenzen.Städtegrenzen (SpeziesExtern => StadtSpeziesNummerExtern.Spezies)
@@ -61,8 +61,8 @@ private
               );
    
    procedure UmgebendeStädteAnpassen
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
-      GrößeAltExtern : in KartenRecords.UmgebungDreiRecord)
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
+      GrößeAltExtern : in KartenabmessungenRecord.UmgebungDreiRecord)
      with
        Pre => (
                  KoordinatenExtern.Senkrechte <= LeseWeltkarteneinstellungen.Senkrechte

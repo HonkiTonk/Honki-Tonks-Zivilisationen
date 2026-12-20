@@ -125,7 +125,7 @@ package body EinheitentransporterLogik is
    
    
    procedure TransporterUmgebung
-     (TranspoterKoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+     (TranspoterKoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
       LadungExtern : in EinheitenRecords.SpeziesEinheitnummerRecord)
    is begin
       
@@ -170,7 +170,7 @@ package body EinheitentransporterLogik is
    
    
    function Entladung
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
       LadungExtern : in EinheitenRecords.SpeziesEinheitnummerRecord)
       return Boolean
    is

@@ -87,8 +87,8 @@ package body KIStaedteverbindungssystemLogik is
    
    function VerbindungPrüfen
      (SpeziesExtern : in SpeziesDatentypen.Spezies_Vorhanden_Enum;
-      StartkoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
-      ZielkoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+      StartkoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
+      ZielkoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
       return Boolean
    is
       use type KartenDatentypen.EbeneBasis;
@@ -152,8 +152,8 @@ package body KIStaedteverbindungssystemLogik is
    
    function PlanenRekursiv
      (SpeziesExtern : in SpeziesDatentypen.Spezies_Vorhanden_Enum;
-      AktuelleKoordinateExtern : in KartenRecords.KartenfeldNaturalRecord;
-      ZielkoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+      AktuelleKoordinateExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
+      ZielkoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
       AktuellePlanpositionExtern : in EinheitenDatentypen.BewegungsplanVorhanden)
       return Boolean
    is begin
@@ -190,7 +190,7 @@ package body KIStaedteverbindungssystemLogik is
    
    function PlanschrittFestlegen
      (SpeziesExtern : in SpeziesDatentypen.Spezies_Vorhanden_Enum;
-      ZielkoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+      ZielkoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
       DurchlaufExtern : in Positive;
       AktuellePlanpositionExtern : in EinheitenDatentypen.BewegungsplanVorhanden)
       return Boolean
@@ -239,10 +239,10 @@ package body KIStaedteverbindungssystemLogik is
    
    procedure Felderbewertung
      (SpeziesExtern : in SpeziesDatentypen.Spezies_Vorhanden_Enum;
-      AktuelleKoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
-      ZielkoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+      AktuelleKoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
+      ZielkoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
    is
-      use type KartenRecords.KartenfeldNaturalRecord;
+      use type KartenabmessungenRecord.KartenfeldNaturalRecord;
    begin
       
       BewertungPosition := BewertungArray'First;
@@ -305,10 +305,10 @@ package body KIStaedteverbindungssystemLogik is
    
    function FeldUngeeignet
      (SpeziesExtern : in SpeziesDatentypen.Spezies_Vorhanden_Enum;
-      KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+      KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
       return Boolean
    is
-      use type KartenRecords.KartenfeldNaturalRecord;
+      use type KartenabmessungenRecord.KartenfeldNaturalRecord;
    begin
       
       FelderSchleife:
@@ -421,7 +421,7 @@ package body KIStaedteverbindungssystemLogik is
      (SpeziesExtern : in SpeziesDatentypen.Spezies_Vorhanden_Enum)
       return Boolean
    is
-      use type KartenRecords.KartenfeldNaturalRecord;
+      use type KartenabmessungenRecord.KartenfeldNaturalRecord;
    begin
       
       VerbindungSchleife:

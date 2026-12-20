@@ -3,7 +3,7 @@ with StadtRecords;
 with StadtKonstanten;
 
 private with EinheitenRecords;
-private with KartenRecords;
+private with KartenabmessungenRecord;
 private with EinheitenDatentypen;
 
 with LeseGrenzen;
@@ -29,12 +29,12 @@ private
    NotfallEinheit : EinheitenDatentypen.EinheitenIDBasis;
    AktuelleEinheit : EinheitenDatentypen.EinheitenIDBasis;
 
-   Umgebungsgröße : KartenRecords.UmgebungDreiRecord;
+   Umgebungsgröße : KartenabmessungenRecord.UmgebungDreiRecord;
 
    FremdeEinheit : EinheitenRecords.SpeziesEinheitnummerRecord;
 
-   KartenWert : KartenRecords.KartenfeldNaturalRecord;
-   StadtKoordinaten : KartenRecords.KartenfeldNaturalRecord;
+   KartenWert : KartenabmessungenRecord.KartenfeldNaturalRecord;
+   StadtKoordinaten : KartenabmessungenRecord.KartenfeldNaturalRecord;
 
    procedure NeuesBauprojekt
      (StadtSpeziesNummerExtern : in StadtRecords.SpeziesStadtnummerRecord;

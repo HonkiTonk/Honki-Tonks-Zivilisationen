@@ -1,5 +1,5 @@
 with SpeziesDatentypen;
-with KartenRecords;
+with KartenabmessungenRecord;
 with KartenKonstanten;
 with KartenDatentypen;
 
@@ -17,7 +17,7 @@ package SichtbarkeitSetzenLogik is
    
    procedure SichtbarkeitSetzen
      (SpeziesExtern : in SpeziesDatentypen.Spezies_Vorhanden_Enum;
-      KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+      KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
      with
        Pre => (
                  KoordinatenExtern.Senkrechte in KartenKonstanten.AnfangSenkrechte .. LeseWeltkarteneinstellungen.Senkrechte
@@ -29,7 +29,7 @@ package SichtbarkeitSetzenLogik is
 
    procedure EbenenBerechnungen
      (SpeziesExtern : in SpeziesDatentypen.Spezies_Vorhanden_Enum;
-      KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+      KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
      with
        Pre => (
                  KoordinatenExtern.Senkrechte in KartenKonstanten.AnfangSenkrechte .. LeseWeltkarteneinstellungen.Senkrechte

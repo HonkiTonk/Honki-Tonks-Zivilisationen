@@ -9,7 +9,7 @@ with ZusatzgrundplatzierungssystemLogik;
 package body KartengeneratorZusatzlandschaftLogik is
    
    procedure ZusatzgrundBestimmen
-     (KoordinatenExtern : in KartenRecords.KartenfeldVorhandenRecord;
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldVorhandenRecord;
       TemperaturExtern : in KartenartDatentypen.Kartentemperatur_Enum)
    is begin
             
@@ -18,7 +18,7 @@ package body KartengeneratorZusatzlandschaftLogik is
       case
         Basisgrund
       is
-         when KartenbasisgrundDatentypen.Basisgrund_Eis_Enum'Range =>
+         when KartenbasisgrundDatentypen.Eis_Enum =>
             return;
             
          when KartenbasisgrundDatentypen.Basisgrund_Oberfläche_Wasser_Enum'Range =>
@@ -151,7 +151,7 @@ package body KartengeneratorZusatzlandschaftLogik is
       case
         GesamtgrundExtern.Basisgrund
       is
-         when KartenbasisgrundDatentypen.Basisgrund_Wüste_Enum'Range | KartenbasisgrundDatentypen.Basisgrund_Arktis_Enum'Range =>
+         when KartenbasisgrundDatentypen.Wüste_Enum | KartenbasisgrundDatentypen.Arktis_Enum =>
             return KartenzusatzgrundDatentypen.Leer_Zusatzgrundart_Enum;
          
          when others =>
@@ -171,7 +171,7 @@ package body KartengeneratorZusatzlandschaftLogik is
       case
         GesamtgrundExtern.Basisgrund
       is
-         when KartenbasisgrundDatentypen.Basisgrund_Wüste_Enum'Range | KartenbasisgrundDatentypen.Basisgrund_Arktis_Enum'Range =>
+         when KartenbasisgrundDatentypen.Wüste_Enum | KartenbasisgrundDatentypen.Arktis_Enum =>
             return KartenzusatzgrundDatentypen.Leer_Zusatzgrundart_Enum;
          
          when others =>
@@ -191,7 +191,7 @@ package body KartengeneratorZusatzlandschaftLogik is
       case
         GesamtgrundExtern.Basisgrund
       is
-         when KartenbasisgrundDatentypen.Basisgrund_Wüste_Enum'Range | KartenbasisgrundDatentypen.Basisgrund_Arktis_Enum'Range =>
+         when KartenbasisgrundDatentypen.Wüste_Enum | KartenbasisgrundDatentypen.Arktis_Enum =>
             return KartenzusatzgrundDatentypen.Leer_Zusatzgrundart_Enum;
          
          when others =>

@@ -4,16 +4,17 @@ with KartenartDatentypen;
 with SpeziesDatentypen;
 with SpielDatentypen;
 with RueckgabeDatentypen;
-with KartenRecords;
+with KartenabmessungenRecord;
 with KartenrohstoffeDatentypen;
 
 private with KartenDatentypen;
+private with KartenRecords;
 
 package ZufallsgeneratorenSpieleinstellungenLogik is
    pragma Elaborate_Body;
      
    procedure ZufälligeSpeziesbelegung
-     (EbenenExtern : in KartenRecords.KartenebenenVorhandenRecord);
+     (EbenenExtern : in KartenabmessungenRecord.KartenebenenVorhandenRecord);
    procedure ZufälligeKartenform;
    procedure ZufälligePole;
    procedure ZufälligeKartenart;
@@ -24,10 +25,10 @@ package ZufallsgeneratorenSpieleinstellungenLogik is
      return RueckgabeDatentypen.Kartengrößen_Standard_Enum;
    
    function ZufälligeKartengröße
-     return KartenRecords.KartenfeldumgebungPositivRecord;
+     return KartenabmessungenRecord.KartenfeldumgebungPositivRecord;
    
    function ZufälligeKartenebenen
-     return KartenRecords.KartenebenenVorhandenRecord;
+     return KartenabmessungenRecord.KartenebenenVorhandenRecord;
    
    function ZufälligeVordefinierteKartenart
      return KartenartDatentypen.Kartenart_Normal_Enum;
@@ -42,7 +43,7 @@ package ZufallsgeneratorenSpieleinstellungenLogik is
      return SpielDatentypen.Schwierigkeitsgrad_Enum;
    
    function ZufälligeSpezies
-     (EbenenExtern : in KartenRecords.KartenebenenVorhandenRecord)
+     (EbenenExtern : in KartenabmessungenRecord.KartenebenenVorhandenRecord)
      return SpeziesDatentypen.Spezies_Vorhanden_Enum;
 
 private
@@ -53,9 +54,9 @@ private
    
    Poldicke : KartenDatentypen.SenkrechteNatural;
    
-   Landgröße : KartenRecords.LandgrößenRecord;
+   Landgröße : KartenabmessungenRecord.LandgrößenRecord;
    
-   Ebenen : KartenRecords.KartenebenenVorhandenRecord;
+   Ebenen : KartenabmessungenRecord.KartenebenenVorhandenRecord;
    
    Kartenpole : KartenRecords.KartenpoleRecord;
    

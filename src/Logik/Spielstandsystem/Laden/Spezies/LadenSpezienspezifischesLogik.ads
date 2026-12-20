@@ -9,7 +9,7 @@ private with ProduktionDatentypen;
 private with ForschungenDatentypen;
 private with StadtDatentypen;
 private with EinheitenDatentypen;
-private with KartenRecords;
+private with KartenabmessungenRecord;
 
 package LadenSpezienspezifischesLogik is
    pragma Elaborate_Body;
@@ -50,7 +50,7 @@ private
    
    AnzahlSonstiges : EinheitenDatentypen.EinheitenbereichBasis;
    
-   Zeiger : KartenRecords.ZeigerRecord;
+   Zeiger : KartenabmessungenRecord.ZeigerRecord;
    
    
    

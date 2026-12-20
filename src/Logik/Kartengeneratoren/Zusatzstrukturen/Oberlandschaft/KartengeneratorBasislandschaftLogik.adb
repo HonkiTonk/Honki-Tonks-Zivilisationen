@@ -11,7 +11,7 @@ with KartengeneratorWuestenberechnungenLogik;
 package body KartengeneratorBasislandschaftLogik is
 
    procedure BasisgrundBestimmen
-     (KoordinatenExtern : in KartenRecords.KartenfeldVorhandenRecord;
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldVorhandenRecord;
       TemperaturExtern : in KartenartDatentypen.Kartentemperatur_Enum)
    is begin
       
@@ -43,7 +43,7 @@ package body KartengeneratorBasislandschaftLogik is
    
    
    function Zusatzberechnungen
-     (KoordinatenExtern : in KartenRecords.KartenfeldVorhandenRecord;
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldVorhandenRecord;
       GrundExtern : in KartenbasisgrundDatentypen.Basisgrund_Oberfläche_Land_Enum)
       return KartenbasisgrundDatentypen.Basisgrund_Oberfläche_Land_Enum
    is begin
@@ -51,27 +51,27 @@ package body KartengeneratorBasislandschaftLogik is
       case
         GrundExtern
       is
-         when KartenbasisgrundDatentypen.Basisgrund_Arktis_Enum'Range =>
+         when KartenbasisgrundDatentypen.Arktis_Enum =>
             return KartengeneratorArktisberechnungenLogik.Arktis (KoordinatenExtern => KoordinatenExtern,
                                                                   GrundExtern       => GrundExtern);
             
-         when KartenbasisgrundDatentypen.Basisgrund_Tundra_Enum'Range =>
+         when KartenbasisgrundDatentypen.Tundra_Enum =>
             return KartengeneratorTundraberechnungenLogik.Tundra (KoordinatenExtern => KoordinatenExtern,
                                                                   GrundExtern       => GrundExtern);
             
-         when KartenbasisgrundDatentypen.Basisgrund_Grasland_Enum'Range =>
+         when KartenbasisgrundDatentypen.Grasland_Enum =>
             return KartengeneratorGraslandberechnungenLogik.Grasland (KoordinatenExtern => KoordinatenExtern,
                                                                       GrundExtern       => GrundExtern);
             
-         when KartenbasisgrundDatentypen.Basisgrund_Steppe_Enum'Range =>
+         when KartenbasisgrundDatentypen.Steppe_Enum =>
             return KartengeneratorSteppenberechnungenLogik.Steppe (KoordinatenExtern => KoordinatenExtern,
                                                                    GrundExtern       => GrundExtern);
             
-         when KartenbasisgrundDatentypen.Basisgrund_Savanne_Enum'Range =>
+         when KartenbasisgrundDatentypen.Savanne_Enum =>
             return KartengeneratorSavannenberechnungenLogik.Savanne (KoordinatenExtern => KoordinatenExtern,
                                                                      GrundExtern       => GrundExtern);
             
-         when KartenbasisgrundDatentypen.Basisgrund_Wüste_Enum'Range =>
+         when KartenbasisgrundDatentypen.Wüste_Enum =>
             return KartengeneratorWuestenberechnungenLogik.Wüste (KoordinatenExtern => KoordinatenExtern,
                                                                    GrundExtern       => GrundExtern);
                         

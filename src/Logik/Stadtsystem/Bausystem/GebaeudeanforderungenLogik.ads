@@ -3,13 +3,13 @@ with StadtDatentypen;
 with StadtRecords;
 with StadtKonstanten;
 
-private with KartenRecords;
 private with KartenzusatzgrundDatentypen;
 private with KartenverbesserungDatentypen;
 private with KartenDatentypen;
 private with KartenerweiterungenDatentypen;
 private with KartenrohstoffeDatentypen;
 private with KartenbasisgrundDatentypen;
+private with KartenabmessungenRecord;
 
 with LeseGrenzen;
 with LeseSpeziesbelegung;
@@ -37,10 +37,10 @@ private
    use type KartenverbesserungDatentypen.Verbesserungen_Enum;
    use type KartenerweiterungenDatentypen.Wegart_Enum;
    
-   Stadtumgebung : KartenRecords.UmgebungDreiRecord;
+   Stadtumgebung : KartenabmessungenRecord.UmgebungDreiRecord;
    
-   KartenWert : KartenRecords.KartenfeldNaturalRecord;
-   Stadtkoordinaten : KartenRecords.KartenfeldNaturalRecord;
+   KartenWert : KartenabmessungenRecord.KartenfeldNaturalRecord;
+   Stadtkoordinaten : KartenabmessungenRecord.KartenfeldNaturalRecord;
    
    -- Den Record und die LeerUmgebung mal in Globales verschieben? äöü
    type UmgebungRecord is record

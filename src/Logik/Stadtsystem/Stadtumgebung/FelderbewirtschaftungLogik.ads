@@ -4,7 +4,7 @@ with SpeziesDatentypen;
 
 private with ProduktionDatentypen;
 private with KartenDatentypen;
-private with KartenRecords;
+private with KartenabmessungenRecord;
 
 with LeseGrenzen;
 with LeseSpeziesbelegung;
@@ -27,10 +27,10 @@ private
    
    Bewertung : ProduktionDatentypen.Produktion;
          
-   NutzbarerBereich : KartenRecords.UmgebungDreiRecord;
+   NutzbarerBereich : KartenabmessungenRecord.UmgebungDreiRecord;
    
-   Kartenwert : KartenRecords.KartenfeldNaturalRecord;
-   Stadtkoordinaten : KartenRecords.KartenfeldNaturalRecord;
+   Kartenwert : KartenabmessungenRecord.KartenfeldNaturalRecord;
+   Stadtkoordinaten : KartenabmessungenRecord.KartenfeldNaturalRecord;
    
    type FeldRecord is record
       

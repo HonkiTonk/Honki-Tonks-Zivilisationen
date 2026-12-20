@@ -51,11 +51,11 @@ package body KIAufgabenVerteiltLogik is
    function EinheitAufgabeZiel
      (AufgabeExtern : in KIDatentypen.Einheit_Aufgabe_Enum;
       SpeziesExtern : in SpeziesDatentypen.Spezies_Vorhanden_Enum;
-      ZielKoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+      ZielKoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
       return Boolean
    is
       use type KIDatentypen.Einheit_Aufgabe_Enum;
-      use type KartenRecords.KartenfeldNaturalRecord;
+      use type KartenabmessungenRecord.KartenfeldNaturalRecord;
       use type EinheitenDatentypen.EinheitenIDBasis;
    begin
       
@@ -98,10 +98,10 @@ package body KIAufgabenVerteiltLogik is
    -- Gibt es bereits eine Einheit mit diesem Ziel?
    function EinheitZiel
      (SpeziesExtern : in SpeziesDatentypen.Spezies_Vorhanden_Enum;
-      ZielKoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+      ZielKoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
       return Boolean
    is
-      use type KartenRecords.KartenfeldNaturalRecord;
+      use type KartenabmessungenRecord.KartenfeldNaturalRecord;
       use type EinheitenDatentypen.EinheitenIDBasis;
    begin
       

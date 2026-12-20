@@ -118,8 +118,8 @@ package body PZBEingesetztLogik is
    
    
    procedure PlanetenVernichten
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
-      VernichtungsbereichExtern : in KartenRecords.EffektbereichRecord)
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
+      VernichtungsbereichExtern : in KartenabmessungenRecord.EffektbereichRecord)
    is
       use type KartenDatentypen.EbeneBasis;
    begin
@@ -154,7 +154,7 @@ package body PZBEingesetztLogik is
    
    -- Hier die Entfernung von Grund/Verbesserungen nicht durch die Platzierungssysteme vornehmen, da ja alles zerstört wird wäre das hier unsinnig.
    procedure FeldVernichten
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
    is begin
       
       Einheit := EinheitSuchenLogik.KoordinatenEinheitOhneSpeziesSuchen (KoordinatenExtern => KoordinatenExtern,

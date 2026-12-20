@@ -2,7 +2,7 @@ private with SystemDatentypenHTSEB;
 
 with KartenDatentypen;
 
-private with KartenRecords;
+private with KartenabmessungenRecord;
 
 private with LeseWeltkarteneinstellungen;
 
@@ -33,17 +33,17 @@ private
    WaagerechteAnfang : KartenDatentypen.WaagerechteBasis;
    WaagerechteEnde : KartenDatentypen.WaagerechteBasis;
    
-   type LandmassenArray is array (SystemDatentypenHTSEB.Anfang_Ende_Enum'Range) of KartenRecords.KartenfeldumgebungPositivRecord;
+   type LandmassenArray is array (SystemDatentypenHTSEB.Anfang_Ende_Enum'Range) of KartenabmessungenRecord.KartenfeldumgebungPositivRecord;
    Landmassen : LandmassenArray;
    Landabstand : LandmassenArray;
    
    BeliebigerLandwert : SystemDatentypenHTSEB.NullBisHundert;
    Quadrantenwert : SystemDatentypenHTSEB.NullBisHundert;
    
-   KartenWert : KartenRecords.KartenfeldNaturalRecord;
+   KartenWert : KartenabmessungenRecord.KartenfeldNaturalRecord;
    
-   Schleifenbereich : KartenRecords.LandgrößenNaturalRecord;
-   SchleifenbereichZusatz : KartenRecords.LandgrößenNaturalRecord;
+   Schleifenbereich : KartenabmessungenRecord.LandgrößenNaturalRecord;
+   SchleifenbereichZusatz : KartenabmessungenRecord.LandgrößenNaturalRecord;
    
    -- Das mal auslagern. äöü
    type WahrscheinlichkeitenRecord is record
@@ -76,7 +76,7 @@ private
    -- 21, 22, 23, 24, 25
 
    procedure LandVorhanden
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
      with
        Pre => (
                  KoordinatenExtern.Senkrechte <= LeseWeltkarteneinstellungen.Senkrechte
@@ -85,7 +85,7 @@ private
               );
    
    procedure LandmasseAbstandGenerieren
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
      with
        Pre => (
                  KoordinatenExtern.Senkrechte <= LeseWeltkarteneinstellungen.Senkrechte
@@ -94,7 +94,7 @@ private
               );
 
    procedure Wassergrund
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
      with
        Pre => (
                  KoordinatenExtern.Senkrechte <= LeseWeltkarteneinstellungen.Senkrechte
@@ -103,7 +103,7 @@ private
               );
    
    procedure Landgrund
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
      with
        Pre => (
                  KoordinatenExtern.Senkrechte <= LeseWeltkarteneinstellungen.Senkrechte
@@ -112,7 +112,7 @@ private
               );
    
    procedure MeerSchreiben
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
      with
        Pre => (
                  KoordinatenExtern.Senkrechte <= LeseWeltkarteneinstellungen.Senkrechte
@@ -121,7 +121,7 @@ private
               );
    
    procedure LandSchreiben
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
      with
        Pre => (
                  KoordinatenExtern.Senkrechte <= LeseWeltkarteneinstellungen.Senkrechte

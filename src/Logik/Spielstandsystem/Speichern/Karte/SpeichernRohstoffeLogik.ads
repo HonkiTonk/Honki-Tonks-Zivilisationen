@@ -1,6 +1,6 @@
 with Ada.Streams.Stream_IO; use Ada.Streams.Stream_IO;
 
-with KartenRecords;
+with KartenabmessungenRecord;
 with KartenDatentypen;
 
 with LeseWeltkarteneinstellungen;
@@ -11,7 +11,7 @@ package SpeichernRohstoffeLogik is
    use type KartenDatentypen.WaagerechteBasis;
 
    function Rohstoffe
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
       DateiSpeichernExtern : in File_Type)
       return Boolean
      with

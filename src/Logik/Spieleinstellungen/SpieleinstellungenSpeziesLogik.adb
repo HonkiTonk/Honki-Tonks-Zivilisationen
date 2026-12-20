@@ -275,10 +275,10 @@ package body SpieleinstellungenSpeziesLogik is
    
    
    function ZusatzfeldBestimmen
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
       SpeziesExtern : in SpeziesDatentypen.Spezies_Vorhanden_Enum;
       NotAusExtern : in SystemDatentypenHTSEB.Durchläufe100)
-      return KartenRecords.KartenfeldNaturalRecord
+      return KartenabmessungenRecord.KartenfeldNaturalRecord
    is
       use type KartenbasisgrundDatentypen.Basisgrund_Enum;
       use type SystemDatentypenHTSEB.Durchläufe100;
@@ -374,8 +374,8 @@ package body SpieleinstellungenSpeziesLogik is
 
    procedure StartpunktFestlegen
      (SpeziesExtern : in SpeziesDatentypen.Spezies_Vorhanden_Enum;
-      StartkoordinateEinsExtern : in KartenRecords.KartenfeldNaturalRecord;
-      StartkoordinateZweiExtern : in KartenRecords.KartenfeldNaturalRecord)
+      StartkoordinateEinsExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
+      StartkoordinateZweiExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
    is begin
 
       EinheitenErzeugenEntfernenLogik.EinheitErzeugen (KoordinatenExtern        => StartkoordinateEinsExtern,

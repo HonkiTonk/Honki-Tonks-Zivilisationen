@@ -237,7 +237,7 @@ package body LadenKarteLogik is
      (LadenPrüfenExtern : in Boolean;
       DateiLadenExtern : in File_Type;
       KarteneinstellungenExtern : in KartenRecords.PermanenteKartenparameterRecord;
-      EbenenExtern : in KartenRecords.KartenebenenVorhandenRecord)
+      EbenenExtern : in KartenabmessungenRecord.KartenebenenVorhandenRecord)
       return Boolean
    is begin
       
@@ -316,7 +316,7 @@ package body LadenKarteLogik is
      (LadenPrüfenExtern : in Boolean;
       DateiLadenExtern : in File_Type;
       KarteneinstellungenExtern : in KartenRecords.PermanenteKartenparameterRecord;
-      EbenenExtern : in KartenRecords.KartenebenenVorhandenRecord)
+      EbenenExtern : in KartenabmessungenRecord.KartenebenenVorhandenRecord)
       return Boolean
    is begin
       

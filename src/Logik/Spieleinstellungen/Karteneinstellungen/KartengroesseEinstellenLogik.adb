@@ -52,7 +52,7 @@ package body KartengroesseEinstellenLogik is
    
    
    function GrößeSelbstBestimmen
-     return KartenRecords.KartenfeldumgebungPositivRecord
+     return KartenabmessungenRecord.KartenfeldumgebungPositivRecord
    is begin
             
       BenutzerdefinierteGröße := ZahleneingabeLogik.Zahleneingabe (ZahlenMinimumExtern => Positive (KartenKonstanten.MinimaleKartengröße.Senkrechte),

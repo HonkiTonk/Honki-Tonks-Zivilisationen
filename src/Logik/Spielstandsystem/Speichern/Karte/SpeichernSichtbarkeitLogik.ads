@@ -3,7 +3,7 @@ with Ada.Streams.Stream_IO; use Ada.Streams.Stream_IO;
 private with SystemDatentypenHTSEB;
 
 with KartenDatentypen;
-with KartenRecords;
+with KartenabmessungenRecord;
 with SpeziesDatentypen;
 with KartenArrays;
 
@@ -18,7 +18,7 @@ package SpeichernSichtbarkeitLogik is
    
    function SichtbarkeitsbelegungFelderreihe
      (AktuelleSichtbarkeitFelderbelegungExtern : in KartenArrays.SichtbarkeitGesamtArray;
-      KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+      KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
       FelderanzahlExtern : in Positive)
       return KartenArrays.SichtbarkeitGesamtArray
      with
@@ -34,7 +34,7 @@ package SpeichernSichtbarkeitLogik is
       return Boolean;
    
    function SpeicherverbrauchErmitteln
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
       VorhandeneSpeziesExtern : in SpeziesDatentypen.SpeziesnummernVorhanden)
       return Positive
      with
@@ -45,7 +45,7 @@ package SpeichernSichtbarkeitLogik is
               );
    
    function Spezieszeile
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
       VorhandeneSpeziesExtern : in SpeziesDatentypen.SpeziesnummernVorhanden;
       DateiSpeichernExtern : in File_Type)
       return Boolean
@@ -65,7 +65,7 @@ private
    VorhandeneSpezies : SpeziesDatentypen.SpeziesnummernBasis;
    
    SichtbarkeitFelderreiheBelegen : KartenArrays.SichtbarkeitGesamtArray;
-   GesamteSichtbarkeit : KartenRecords.SichtbarkeitArray;
+   GesamteSichtbarkeit : KartenArrays.SichtbarkeitArray;
       
    AktuelleSichtbarkeit : SystemDatentypenHTSEB.EinByte;
    SichtbarkeitVorhanden : SystemDatentypenHTSEB.EinByte;

@@ -1,5 +1,5 @@
 with SpeziesDatentypen;
-with KartenRecords;
+with KartenabmessungenRecord;
 with KartenDatentypen;
 
 with LeseWeltkarteneinstellungen;
@@ -13,7 +13,7 @@ package LeseZeiger is
 
    function KoordinatenAktuell
      (SpeziesExtern : in SpeziesDatentypen.Spezies_Vorhanden_Enum)
-      return KartenRecords.KartenfeldNaturalRecord
+      return KartenabmessungenRecord.KartenfeldNaturalRecord
      with
        Pre => (
                  Contracts.SpeziesBelegt (SpeziesExtern => SpeziesExtern) = True
@@ -35,7 +35,7 @@ package LeseZeiger is
 
    function KoordinatenAlt
      (SpeziesExtern : in SpeziesDatentypen.Spezies_Vorhanden_Enum)
-      return KartenRecords.KartenfeldNaturalRecord
+      return KartenabmessungenRecord.KartenfeldNaturalRecord
      with
        Pre => (
                  Contracts.SpeziesBelegt (SpeziesExtern => SpeziesExtern) = True
@@ -74,7 +74,7 @@ package LeseZeiger is
    
    function GanzerEintrag
      (SpeziesExtern : in SpeziesDatentypen.Spezies_Vorhanden_Enum)
-      return KartenRecords.ZeigerRecord
+      return KartenabmessungenRecord.ZeigerRecord
      with
        Pre => (
                  Contracts.SpeziesBelegt (SpeziesExtern => SpeziesExtern) = True

@@ -3,7 +3,7 @@ with Sf.System.Vector2;
 
 private with Sf.Graphics.Color;
 
-with KartenRecords;
+with KartenabmessungenRecord;
 with SpeziesDatentypen;
 with KartenDatentypen;
 with KartenartDatentypen;
@@ -22,7 +22,7 @@ package WeltkartenzusatzZeichnenGrafik is
    use type SpeziesDatentypen.Spieler_Enum;
    
    procedure AnzeigeFeldbesitzer
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
       PositionExtern : in Sf.System.Vector2.sfVector2f)
      with
        Pre => (
@@ -49,7 +49,7 @@ package WeltkartenzusatzZeichnenGrafik is
               );
    
    procedure RahmenBesetztesFeld
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
       PositionExtern : in Sf.System.Vector2.sfVector2f;
       SpeziesExtern : in SpeziesDatentypen.Spezies_Vorhanden_Enum)
      with
@@ -66,7 +66,7 @@ package WeltkartenzusatzZeichnenGrafik is
               );
    
    procedure StadtnameAnzeigen
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
       PositionExtern : in Sf.System.Vector2.sfVector2f;
       ObenUntenExtern : in Boolean)
      with
@@ -98,11 +98,11 @@ private
    Textposition : Sf.System.Vector2.sfVector2f;
    Textgröße : Sf.System.Vector2.sfVector2f;
    
-   KartenWertRahmen : KartenRecords.KartenfeldNaturalRecord;
+   KartenWertRahmen : KartenabmessungenRecord.KartenfeldNaturalRecord;
    
    Farbe : Sf.Graphics.Color.sfColor;
       
-   type UmgebungArray is array (KartenartDatentypen.Himmelsrichtungen_Enum'Range) of KartenRecords.KartenfeldRecord;
+   type UmgebungArray is array (KartenartDatentypen.Himmelsrichtungen_Enum'Range) of KartenabmessungenRecord.KartenfeldRecord;
    Umgebung : constant UmgebungArray := (
                                          KartenartDatentypen.Norden_Enum => KartenRecordKonstanten.Nordbewegung,
                                          KartenartDatentypen.Westen_Enum => KartenRecordKonstanten.Westbewegung,

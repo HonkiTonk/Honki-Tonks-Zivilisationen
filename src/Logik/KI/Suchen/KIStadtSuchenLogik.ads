@@ -1,6 +1,6 @@
 with SpeziesDatentypen;
 with KartenDatentypen;
-with KartenRecords;
+with KartenabmessungenRecord;
 
 private with StadtDatentypen;
 
@@ -17,8 +17,8 @@ package KIStadtSuchenLogik is
 
    function NähesteFeindlicheStadtSuchen
      (SpeziesExtern : in SpeziesDatentypen.Spezies_Vorhanden_Enum;
-      AnfangKoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
-      return KartenRecords.KartenfeldNaturalRecord
+      AnfangKoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
+      return KartenabmessungenRecord.KartenfeldNaturalRecord
      with
        Pre => (
                  LeseSpeziesbelegung.Belegung (SpeziesExtern => SpeziesExtern) /= SpeziesDatentypen.Leer_Spieler_Enum
@@ -36,7 +36,7 @@ package KIStadtSuchenLogik is
 
    function UnbewachteStadtSuchen
      (FeindlicheSpeziesExtern : in SpeziesDatentypen.Spezies_Vorhanden_Enum)
-      return KartenRecords.KartenfeldNaturalRecord
+      return KartenabmessungenRecord.KartenfeldNaturalRecord
      with
        Pre => (
                  LeseSpeziesbelegung.Belegung (SpeziesExtern => FeindlicheSpeziesExtern) = SpeziesDatentypen.KI_Spieler_Enum
@@ -57,13 +57,13 @@ private
    Entfernung : Natural;
    EntfernungNeu : Natural;
 
-   Stadtkoordinaten : KartenRecords.KartenfeldNaturalRecord;
+   Stadtkoordinaten : KartenabmessungenRecord.KartenfeldNaturalRecord;
 
 
 
    function StadtSuchen
      (SpeziesExtern : in SpeziesDatentypen.Spezies_Vorhanden_Enum;
-      AnfangKoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+      AnfangKoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
       return StadtDatentypen.StädtebereichBasis
      with
        Pre => (

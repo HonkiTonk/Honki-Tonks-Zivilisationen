@@ -1,4 +1,4 @@
-with KartenRecords;
+with KartenabmessungenRecord;
 with EinheitenRecords;
 with EinheitenKonstanten;
 with SpeziesDatentypen;
@@ -15,7 +15,7 @@ package KIEinheitFestlegenWegeLogik is
    use type SpeziesDatentypen.Spieler_Enum;
 
    function WegAnlegbar
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
       EinheitSpeziesNummerExtern : in EinheitenRecords.SpeziesEinheitnummerRecord)
       return Boolean
      with
@@ -31,7 +31,7 @@ package KIEinheitFestlegenWegeLogik is
    
    function StädteVerbinden
      (EinheitSpeziesNummerExtern : in EinheitenRecords.SpeziesEinheitnummerRecord)
-      return KartenRecords.KartenfeldNaturalRecord
+      return KartenabmessungenRecord.KartenfeldNaturalRecord
      with
        Pre => (
                  EinheitSpeziesNummerExtern.Nummer in EinheitenKonstanten.AnfangNummer .. LeseGrenzen.Einheitengrenze (SpeziesExtern => EinheitSpeziesNummerExtern.Spezies)
@@ -47,6 +47,6 @@ package KIEinheitFestlegenWegeLogik is
    
 private
    
-   Koordinaten : KartenRecords.KartenfeldNaturalRecord;
+   Koordinaten : KartenabmessungenRecord.KartenfeldNaturalRecord;
 
 end KIEinheitFestlegenWegeLogik;

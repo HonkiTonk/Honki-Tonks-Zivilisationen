@@ -1,9 +1,9 @@
 with SpeziesDatentypen;
 with EinheitenDatentypen;
 with KartenDatentypen;
-with KartenRecords;
 with EinheitenKonstanten;
 with EinheitenRecords;
+with KartenabmessungenRecord;
 
 with LeseWeltkarteneinstellungen;
 with LeseGrenzen;
@@ -18,7 +18,7 @@ package TransporterSuchenLogik is
 
    function KoordinatenTransporterMitSpeziesSuchen
      (SpeziesExtern : in SpeziesDatentypen.Spezies_Vorhanden_Enum;
-      KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+      KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
       return EinheitenDatentypen.EinheitenbereichBasis
      with
        Pre => (

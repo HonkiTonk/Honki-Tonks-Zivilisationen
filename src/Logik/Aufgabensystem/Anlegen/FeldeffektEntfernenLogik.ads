@@ -1,6 +1,6 @@
 with KartenDatentypen;
-with KartenRecords;
 with AufgabenDatentypen;
+with KartenabmessungenRecord;
 
 with LeseWeltkarteneinstellungen;
 
@@ -10,7 +10,7 @@ package FeldeffektEntfernenLogik is
    use type KartenDatentypen.WaagerechteBasis;
 
    procedure FeldeffektEntfernen
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
       FeldeffektExtern : in AufgabenDatentypen.Einheitenbefehle_Gelände_Enum)
      with
        Pre => (

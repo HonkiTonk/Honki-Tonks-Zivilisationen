@@ -1,7 +1,7 @@
 with KartenDatentypen;
-with KartenRecords;
 with RueckgabeDatentypen;
 with KartenartDatentypen;
+with KartenabmessungenRecord;
 
 package KartenKonstanten is
    pragma Pure;
@@ -40,12 +40,12 @@ package KartenKonstanten is
       
    LeerSichtbar : constant Boolean := False;
    
-   MinimaleKartengröße : constant KartenRecords.KartenfeldumgebungPositivRecord := (
-                                                                                      Senkrechte  => 20,
-                                                                                      Waagerechte => 20
-                                                                                     );
+   MinimaleKartengröße : constant KartenabmessungenRecord.KartenfeldumgebungPositivRecord := (
+                                                                                                Senkrechte  => 20,
+                                                                                                Waagerechte => 20
+                                                                                               );
    
-   type StandardKartengrößenArray is array (RueckgabeDatentypen.Kartengrößen_Standard_Enum'Range) of KartenRecords.KartenfeldumgebungPositivRecord;
+   type StandardKartengrößenArray is array (RueckgabeDatentypen.Kartengrößen_Standard_Enum'Range) of KartenabmessungenRecord.KartenfeldumgebungPositivRecord;
    StandardKartengrößen : constant StandardKartengrößenArray := (
                                                                      RueckgabeDatentypen.Auswahl_Eins_Enum   => (20, 20),
                                                                      RueckgabeDatentypen.Auswahl_Zwei_Enum   => (40, 40),

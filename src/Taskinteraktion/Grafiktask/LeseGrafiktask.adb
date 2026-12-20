@@ -183,7 +183,7 @@ package body LeseGrafiktask is
    
    
    function GeheZu
-     return KartenRecords.KartenfeldNaturalRecord
+     return KartenabmessungenRecord.KartenfeldNaturalRecord
    is begin
       
       return Grafiktask.Aktuell.GeheZu;

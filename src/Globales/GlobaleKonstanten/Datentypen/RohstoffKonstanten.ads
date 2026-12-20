@@ -28,7 +28,7 @@ package RohstoffKonstanten is
                                                                   others                                                     => False
                                                                  ),
 
-                                                               KartenbasisgrundDatentypen.Basisgrund_Eis_Enum'Range =>
+                                                               KartenbasisgrundDatentypen.Eis_Enum =>
                                                                  (
                                                                   KartenrohstoffeDatentypen.Algen_Enum                                   => True,
                                                                   KartenrohstoffeDatentypen.Pilze_Enum                                   => True,
@@ -43,7 +43,7 @@ package RohstoffKonstanten is
                                                                   others                                                                 => False
                                                                  ),
 
-                                                               KartenbasisgrundDatentypen.Basisgrund_Arktis_Enum'Range =>
+                                                               KartenbasisgrundDatentypen.Arktis_Enum =>
                                                                  (
                                                                   KartenrohstoffeDatentypen.Algen_Enum                                   => True,
                                                                   KartenrohstoffeDatentypen.Pilze_Enum                                   => True,
@@ -58,7 +58,7 @@ package RohstoffKonstanten is
                                                                   others                                                                 => False
                                                                  ),
 
-                                                               KartenbasisgrundDatentypen.Basisgrund_Tundra_Enum'Range =>
+                                                               KartenbasisgrundDatentypen.Tundra_Enum =>
                                                                  (
                                                                   KartenrohstoffeDatentypen.Rohstoffe_Pflanzen_Enum'Range         => False,
                                                                   KartenrohstoffeDatentypen.Rohstoffe_Wassertiere_Enum'Range      => False,
@@ -67,7 +67,7 @@ package RohstoffKonstanten is
                                                                   others                                                          => True
                                                                  ),
 
-                                                               KartenbasisgrundDatentypen.Basisgrund_Grasland_Enum'Range =>
+                                                               KartenbasisgrundDatentypen.Grasland_Enum =>
                                                                  (
                                                                   KartenrohstoffeDatentypen.Rohstoffe_Wassertiere_Enum'Range      => False,
                                                                   KartenrohstoffeDatentypen.Rohstoffe_Wassermineralien_Enum'Range => False,
@@ -76,7 +76,7 @@ package RohstoffKonstanten is
                                                                   others                                                          => True
                                                                  ),
 
-                                                               KartenbasisgrundDatentypen.Basisgrund_Steppe_Enum'Range =>
+                                                               KartenbasisgrundDatentypen.Steppe_Enum =>
                                                                  (
                                                                   KartenrohstoffeDatentypen.Rohstoffe_Wassertiere_Enum'Range      => False,
                                                                   KartenrohstoffeDatentypen.Rohstoffe_Wassermineralien_Enum'Range => False,
@@ -85,7 +85,7 @@ package RohstoffKonstanten is
                                                                   others                                                          => True
                                                                  ),
 
-                                                               KartenbasisgrundDatentypen.Basisgrund_Savanne_Enum'Range =>
+                                                               KartenbasisgrundDatentypen.Savanne_Enum =>
                                                                  (
                                                                   KartenrohstoffeDatentypen.Rohstoffe_Wassertiere_Enum'Range      => False,
                                                                   KartenrohstoffeDatentypen.Rohstoffe_Wassermineralien_Enum'Range => False,
@@ -94,7 +94,7 @@ package RohstoffKonstanten is
                                                                   others                                                          => True
                                                                  ),
 
-                                                               KartenbasisgrundDatentypen.Basisgrund_Wüste_Enum'Range =>
+                                                               KartenbasisgrundDatentypen.Wüste_Enum =>
                                                                  (
                                                                   KartenrohstoffeDatentypen.Rohstoffe_Pflanzen_Enum'Range         => False,
                                                                   KartenrohstoffeDatentypen.Rohstoffe_Wassertiere_Enum'Range      => False,

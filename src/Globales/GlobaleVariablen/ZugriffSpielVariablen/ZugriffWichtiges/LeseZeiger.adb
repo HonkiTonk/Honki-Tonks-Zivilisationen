@@ -4,7 +4,7 @@ package body LeseZeiger is
 
    function KoordinatenAktuell
      (SpeziesExtern : in SpeziesDatentypen.Spezies_Vorhanden_Enum)
-      return KartenRecords.KartenfeldNaturalRecord
+      return KartenabmessungenRecord.KartenfeldNaturalRecord
    is begin
       
       return SpielVariablen.Spielzeiger (SpeziesExtern).KoordinatenAktuell;
@@ -26,7 +26,7 @@ package body LeseZeiger is
 
    function KoordinatenAlt
      (SpeziesExtern : in SpeziesDatentypen.Spezies_Vorhanden_Enum)
-      return KartenRecords.KartenfeldNaturalRecord
+      return KartenabmessungenRecord.KartenfeldNaturalRecord
    is begin
       
       return SpielVariablen.Spielzeiger (SpeziesExtern).KoordinatenAlt;
@@ -59,7 +59,7 @@ package body LeseZeiger is
       
    function GanzerEintrag
      (SpeziesExtern : in SpeziesDatentypen.Spezies_Vorhanden_Enum)
-      return KartenRecords.ZeigerRecord
+      return KartenabmessungenRecord.ZeigerRecord
    is begin
       
       return SpielVariablen.Spielzeiger (SpeziesExtern);

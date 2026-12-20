@@ -1,9 +1,9 @@
 with StadtRecords;
-with KartenRecords;
 with ProduktionDatentypen;
 with SpeziesDatentypen;
 with StadtKonstanten;
 with KartenDatentypen;
+with KartenabmessungenRecord;
 
 with LeseSpeziesbelegung;
 with LeseGrenzen;
@@ -17,7 +17,7 @@ package StadtfeldBewertenLogik is
 
    function FeldBewerten
      (StadtSpeziesNummerExtern : in StadtRecords.SpeziesStadtnummerRecord;
-      KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+      KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
       BelegenEntfernenExtern : in Boolean)
       return ProduktionDatentypen.Stadtproduktion
      with
@@ -40,7 +40,7 @@ private
    
    function WissenBewertung
      (StadtSpeziesNummerExtern : in StadtRecords.SpeziesStadtnummerRecord;
-      KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+      KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
       BelegenEntfernenExtern : in Boolean)
       return ProduktionDatentypen.Stadtproduktion
      with
@@ -56,7 +56,7 @@ private
    
    function GeldBewertung
      (StadtSpeziesNummerExtern : in StadtRecords.SpeziesStadtnummerRecord;
-      KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+      KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
       BelegenEntfernenExtern : in Boolean)
       return ProduktionDatentypen.Stadtproduktion
      with
@@ -72,7 +72,7 @@ private
    
    function ProduktionBewertung
      (StadtSpeziesNummerExtern : in StadtRecords.SpeziesStadtnummerRecord;
-      KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+      KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
       BelegenEntfernenExtern : in Boolean)
       return ProduktionDatentypen.Stadtproduktion
      with
@@ -88,7 +88,7 @@ private
    
    function NahrungBewertung
      (StadtSpeziesNummerExtern : in StadtRecords.SpeziesStadtnummerRecord;
-      KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+      KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
       BelegenEntfernenExtern : in Boolean)
       return ProduktionDatentypen.Stadtproduktion
      with

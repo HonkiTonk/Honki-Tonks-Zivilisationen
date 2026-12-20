@@ -2,7 +2,7 @@ private with SystemDatentypenHTSEB;
 private with ZahlenRecordsHTSEB;
 
 private with KartenbasisgrundDatentypen;
-private with KartenRecords;
+private with KartenabmessungenRecord;
 
 private with Contracts;
 
@@ -22,7 +22,7 @@ private
    
    AktuellerGrund : KartenbasisgrundDatentypen.Basisgrund_Kernfläche_Enum;
    
-   Schleifenbereiche : KartenRecords.LandgrößenNaturalRecord;
+   Schleifenbereiche : KartenabmessungenRecord.LandgrößenNaturalRecord;
    
    GezogeneZahl : SystemDatentypenHTSEB.NullBisHundert;
    
@@ -47,7 +47,7 @@ private
                                                                 );
    
    procedure BasisgrundBestimmen
-     (KoordinatenExtern : in KartenRecords.KartenfeldVorhandenRecord)
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldVorhandenRecord)
      with
        Pre => (Contracts.VorhandeneKoordinatenprüfung (KoordinatenExtern => KoordinatenExtern));
    

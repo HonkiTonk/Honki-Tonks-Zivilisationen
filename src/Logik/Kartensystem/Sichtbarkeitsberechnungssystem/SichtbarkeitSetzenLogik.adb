@@ -15,7 +15,7 @@ package body SichtbarkeitSetzenLogik is
    -- Sollte man von der Unterfläche auch den Himmel sehen können? äöü
    procedure EbenenBerechnungen
      (SpeziesExtern : in SpeziesDatentypen.Spezies_Vorhanden_Enum;
-      KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+      KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
    is begin
       
       Basisgrund := LeseWeltkarte.Basisgrund (KoordinatenExtern => KoordinatenExtern);
@@ -80,7 +80,7 @@ package body SichtbarkeitSetzenLogik is
    -- Anders als die Berechnung in BewegungsberechnungLogik, wo geprüft wird ob die Einheit jetzt auf einem Feld steht welches von einer fremden Spezies bereits aufgedeckt wurde.
    procedure SichtbarkeitSetzen
      (SpeziesExtern : in SpeziesDatentypen.Spezies_Vorhanden_Enum;
-      KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+      KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
    is
       use type SpeziesDatentypen.Spezies_Enum;
    begin

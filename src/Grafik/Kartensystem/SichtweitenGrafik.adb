@@ -88,7 +88,7 @@ package body SichtweitenGrafik is
    
    
    function SichtbereichLesen
-     return KartenRecords.KartenfeldumgebungPositivRecord
+     return KartenabmessungenRecord.KartenfeldumgebungPositivRecord
    is
       use type KartenDatentypen.SenkrechteBasis;
       use type KartenDatentypen.WaagerechteBasis;
@@ -125,7 +125,7 @@ package body SichtweitenGrafik is
    
    
    function BewegungsbereichLesen
-     return KartenRecords.KartenfeldumgebungPositivRecord
+     return KartenabmessungenRecord.KartenfeldumgebungPositivRecord
    is
       use type KartenDatentypen.SenkrechteBasis;
       use type KartenDatentypen.WaagerechteBasis;

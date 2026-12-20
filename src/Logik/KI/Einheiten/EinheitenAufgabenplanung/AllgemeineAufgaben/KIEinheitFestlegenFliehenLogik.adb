@@ -13,7 +13,7 @@ package body KIEinheitFestlegenFliehenLogik is
      (EinheitSpeziesNummerExtern : in EinheitenRecords.SpeziesEinheitnummerRecord)
       return Boolean
    is
-      use type KartenRecords.KartenfeldNaturalRecord;
+      use type KartenabmessungenRecord.KartenfeldNaturalRecord;
    begin
       
       ZielKoordinate := Ziel (EinheitSpeziesNummerExtern => EinheitSpeziesNummerExtern);
@@ -40,7 +40,7 @@ package body KIEinheitFestlegenFliehenLogik is
    -- Hier muss noch ein Ziel hinzugefügt werden. äöü
    function Ziel
      (EinheitSpeziesNummerExtern : in EinheitenRecords.SpeziesEinheitnummerRecord)
-      return KartenRecords.KartenfeldNaturalRecord
+      return KartenabmessungenRecord.KartenfeldNaturalRecord
    is begin
       
       MöglicheKoordinate := KIZielSuchenLogik.ZielSuchen (EinheitSpeziesNummerExtern => EinheitSpeziesNummerExtern,

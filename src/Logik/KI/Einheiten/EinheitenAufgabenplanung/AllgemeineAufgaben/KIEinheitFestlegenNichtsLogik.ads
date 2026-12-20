@@ -2,7 +2,7 @@ with SpeziesDatentypen;
 with EinheitenRecords;
 with EinheitenKonstanten;
 
-private with KartenRecords;
+private with KartenabmessungenRecord;
 
 with LeseGrenzen;
 with LeseSpeziesbelegung;
@@ -22,6 +22,6 @@ package KIEinheitFestlegenNichtsLogik is
 
 private
 
-   Zielkoordinaten : KartenRecords.KartenfeldNaturalRecord;
+   Zielkoordinaten : KartenabmessungenRecord.KartenfeldNaturalRecord;
 
 end KIEinheitFestlegenNichtsLogik;

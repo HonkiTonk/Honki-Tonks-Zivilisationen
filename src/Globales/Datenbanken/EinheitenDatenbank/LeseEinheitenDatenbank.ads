@@ -3,7 +3,7 @@ with EinheitenDatentypen;
 with ForschungenDatentypen;
 with ProduktionDatentypen;
 with KampfDatentypen;
-with KartenRecords;
+with KartenabmessungenRecord;
 with StadtDatentypen;
 with KarteneffekteDatentypen;
 
@@ -193,7 +193,7 @@ package LeseEinheitenDatenbank is
      (SpeziesExtern : in SpeziesDatentypen.Spezies_Vorhanden_Enum;
       IDExtern : in EinheitenDatentypen.EinheitenIDBasis;
       EffektExtern : in KarteneffekteDatentypen.Effekt_Vorhanden_Enum)
-      return KartenRecords.EffektbereichRecord
+      return KartenabmessungenRecord.EffektbereichRecord
      with
        Pre => (
                  Contracts.SpeziesBelegt (SpeziesExtern => SpeziesExtern) = True

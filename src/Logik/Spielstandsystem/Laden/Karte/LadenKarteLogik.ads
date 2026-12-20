@@ -2,10 +2,11 @@ with Ada.Streams.Stream_IO; use Ada.Streams.Stream_IO;
 
 private with SystemDatentypenHTSEB;
 
-private with KartenRecords;
+private with KartenabmessungenRecord;
 private with SpeziesDatentypen;
 private with KartenArrays;
 private with KartenDatentypen;
+private with KartenRecords;
 
 package LadenKarteLogik is
    pragma Elaborate_Body;
@@ -30,7 +31,7 @@ private
    LadezeitKarteBasiswert : Float;
    LadezeitSichtbarkeitBasiswert : Float;
    
-   Ebenen : KartenRecords.KartenebenenVorhandenRecord;
+   Ebenen : KartenabmessungenRecord.KartenebenenVorhandenRecord;
 
    Karteneinstellungen : KartenRecords.PermanenteKartenparameterRecord;
          
@@ -43,7 +44,7 @@ private
      (LadenPrüfenExtern : in Boolean;
       DateiLadenExtern : in File_Type;
       KarteneinstellungenExtern : in KartenRecords.PermanenteKartenparameterRecord;
-      EbenenExtern : in KartenRecords.KartenebenenVorhandenRecord)
+      EbenenExtern : in KartenabmessungenRecord.KartenebenenVorhandenRecord)
       return Boolean
      with
        Pre => (
@@ -54,7 +55,7 @@ private
      (LadenPrüfenExtern : in Boolean;
       DateiLadenExtern : in File_Type;
       KarteneinstellungenExtern : in KartenRecords.PermanenteKartenparameterRecord;
-      EbenenExtern : in KartenRecords.KartenebenenVorhandenRecord)
+      EbenenExtern : in KartenabmessungenRecord.KartenebenenVorhandenRecord)
       return Boolean
      with
        Pre => (

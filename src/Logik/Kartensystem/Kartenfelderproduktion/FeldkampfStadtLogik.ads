@@ -1,9 +1,9 @@
 with SpeziesDatentypen;
-with KartenRecords;
 with KartenDatentypen;
 with KampfDatentypen;
 with KartenverbesserungDatentypen;
 with SystemDatentypen;
+with KartenabmessungenRecord;
 
 with LeseSpeziesbelegung;
 with LeseWeltkarteneinstellungen;
@@ -15,7 +15,7 @@ package FeldkampfStadtLogik is
    use type KartenDatentypen.WaagerechteBasis;
 
    function Feldkampf
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
       SpeziesExtern : in SpeziesDatentypen.Spezies_Vorhanden_Enum;
       KampfartExtern : in KampfDatentypen.Kampf_Enum;
       KampfBasiswertExtern : in KampfDatentypen.KampfwerteEinheiten;

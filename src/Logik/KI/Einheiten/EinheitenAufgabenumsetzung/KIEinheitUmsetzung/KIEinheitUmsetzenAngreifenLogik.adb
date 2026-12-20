@@ -1,5 +1,5 @@
 with KartenRecordKonstanten;
-with KartenRecords;
+with KartenabmessungenRecord;
 
 with LeseEinheitenGebaut;
 
@@ -9,7 +9,7 @@ package body KIEinheitUmsetzenAngreifenLogik is
      (EinheitSpeziesNummerExtern : in EinheitenRecords.SpeziesEinheitnummerRecord)
       return Boolean
    is
-      use type KartenRecords.KartenfeldNaturalRecord;
+      use type KartenabmessungenRecord.KartenfeldNaturalRecord;
    begin
       
       case

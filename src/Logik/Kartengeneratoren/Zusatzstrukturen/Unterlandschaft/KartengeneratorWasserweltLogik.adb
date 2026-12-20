@@ -7,7 +7,7 @@ with ZusatzgrundplatzierungssystemLogik;
 package body KartengeneratorWasserweltLogik is
    
    procedure ZusatzgrundBestimmen
-     (KoordinatenExtern : in KartenRecords.KartenfeldVorhandenRecord;
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldVorhandenRecord;
       TemperaturExtern : in KartenartDatentypen.Kartentemperatur_Enum)
    is begin
             

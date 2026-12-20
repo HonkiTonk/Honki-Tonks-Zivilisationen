@@ -2,7 +2,7 @@
 package body FehlermeldungssystemZusatzinformationen is
 
    function Koordinaten
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
       return Wide_Wide_String
    is begin
       

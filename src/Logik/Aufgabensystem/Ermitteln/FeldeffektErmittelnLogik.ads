@@ -1,8 +1,8 @@
 with SpeziesDatentypen;
 with KartenDatentypen;
 with EinheitenRecords;
-with KartenRecords;
 with EinheitenKonstanten;
+with KartenabmessungenRecord;
 
 with LeseWeltkarteneinstellungen;
 with LeseSpeziesbelegung;
@@ -17,7 +17,7 @@ package FeldeffektErmittelnLogik is
    function FeldeffektErmitteln
      (EinheitSpeziesNummerExtern : in EinheitenRecords.SpeziesEinheitnummerRecord;
       AnlegenTestenExtern : in Boolean;
-      KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+      KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
       return Boolean
      with
        Pre => (

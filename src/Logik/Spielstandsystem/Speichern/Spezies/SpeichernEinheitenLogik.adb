@@ -5,7 +5,7 @@ with UmwandlungssystemHTSEB;
 
 with EinheitenRecords;
 with EinheitenKonstanten;
-with KartenRecords;
+with KartenabmessungenRecord;
 with StadtDatentypen;
 with KampfDatentypen;
 with KIDatentypen;
@@ -84,7 +84,7 @@ package body SpeichernEinheitenLogik is
          EinheitenDatentypen.EinheitenIDVorhanden'Write (Stream (File => DateiSpeichernExtern),
                                                          ID);
                   
-         KartenRecords.KartenfeldNaturalRecord'Write (Stream (File => DateiSpeichernExtern),
+         KartenabmessungenRecord.KartenfeldNaturalRecord'Write (Stream (File => DateiSpeichernExtern),
                                                       LeseEinheitenGebaut.Koordinaten (EinheitSpeziesNummerExtern => (SpeziesExtern, EinheitSchleifenwert)));
                   
          StadtDatentypen.StädtebereichBasis'Write (Stream (File => DateiSpeichernExtern),
@@ -109,7 +109,7 @@ package body SpeichernEinheitenLogik is
                                               LeseEinheitenGebaut.BeschäftigungNachfolgerSpeichern (EinheitSpeziesNummerExtern => (SpeziesExtern, EinheitSchleifenwert)));
          
          -- Das hier wird auch für die Festlegung der menschlichen Bewegung verwendet, muss also Belegungsunabhängig gespeichert werden.
-         KartenRecords.KartenfeldNaturalRecord'Write (Stream (File => DateiSpeichernExtern),
+         KartenabmessungenRecord.KartenfeldNaturalRecord'Write (Stream (File => DateiSpeichernExtern),
                                                       LeseEinheitenGebaut.KIZielKoordinaten (EinheitSpeziesNummerExtern => (SpeziesExtern, EinheitSchleifenwert)));
          
          case
@@ -119,7 +119,7 @@ package body SpeichernEinheitenLogik is
                KIDatentypen.Einheit_Aufgabe_Enum'Write (Stream (File => DateiSpeichernExtern),
                                                         LeseEinheitenGebaut.KIBeschäftigt (EinheitSpeziesNummerExtern => (SpeziesExtern, EinheitSchleifenwert)));
                
-               KartenRecords.KartenfeldNaturalRecord'Write (Stream (File => DateiSpeichernExtern),
+               KartenabmessungenRecord.KartenfeldNaturalRecord'Write (Stream (File => DateiSpeichernExtern),
                                                             LeseEinheitenGebaut.KIZielKoordinatenNachfolger (EinheitSpeziesNummerExtern => (SpeziesExtern, EinheitSchleifenwert)));
                
                KIDatentypen.Einheit_Aufgabe_Enum'Write (Stream (File => DateiSpeichernExtern),

@@ -17,7 +17,7 @@ package body SchreibeKIVariablen is
    procedure Stadtverbindung
      (SpeziesExtern : in SpeziesDatentypen.Spezies_Enum;
       AbschnittExtern : in EinheitenDatentypen.BewegungsplanBasis;
-      KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+      KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
    is begin
       
       KIVariablen.Stadtverbindung (SpeziesExtern, AbschnittExtern) := KoordinatenExtern;

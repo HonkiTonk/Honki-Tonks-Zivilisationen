@@ -12,7 +12,7 @@ package body KIKartenfeldbewertungModifizierenLogik is
 
    -- Später Spezies/Technolgie/Sonstigesabhängig die Mindestbewertung ermitteln? äöü
    function BewertungStadtBauen
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
       SpeziesExtern : in SpeziesDatentypen.Spezies_Vorhanden_Enum)
       return Boolean
    is
@@ -53,7 +53,7 @@ package body KIKartenfeldbewertungModifizierenLogik is
    
    -- Das später Speziesspezifische anpassen? äöü
    function StadtabstandVorhanden
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
       return Boolean
    is begin
             
@@ -89,7 +89,7 @@ package body KIKartenfeldbewertungModifizierenLogik is
    
    
    function GutGenug
-     (KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord;
+     (KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord;
       SpeziesExtern : in SpeziesDatentypen.Spezies_Vorhanden_Enum)
       return Boolean
    is begin

@@ -5,7 +5,7 @@ package body SchreibeZeiger is
 
    procedure KoordinatenAktuell
      (SpeziesExtern : in SpeziesDatentypen.Spezies_Vorhanden_Enum;
-      KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+      KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
    is begin
       
       SpielVariablen.Spielzeiger (SpeziesExtern).KoordinatenAktuell := KoordinatenExtern;
@@ -27,7 +27,7 @@ package body SchreibeZeiger is
 
    procedure KoordinatenAlt
      (SpeziesExtern : in SpeziesDatentypen.Spezies_Vorhanden_Enum;
-      KoordinatenExtern : in KartenRecords.KartenfeldNaturalRecord)
+      KoordinatenExtern : in KartenabmessungenRecord.KartenfeldNaturalRecord)
    is begin
       
       SpielVariablen.Spielzeiger (SpeziesExtern).KoordinatenAlt := KoordinatenExtern;
@@ -58,7 +58,7 @@ package body SchreibeZeiger is
    
    procedure GanzerEintrag
      (SpeziesExtern : in SpeziesDatentypen.Spezies_Vorhanden_Enum;
-      EintragExtern : in KartenRecords.ZeigerRecord)
+      EintragExtern : in KartenabmessungenRecord.ZeigerRecord)
    is begin
       
       SpielVariablen.Spielzeiger (SpeziesExtern) := EintragExtern;

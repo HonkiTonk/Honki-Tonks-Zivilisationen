@@ -1,7 +1,7 @@
 private with SystemDatentypenHTSEB;
 
 private with KartenDatentypen;
-private with KartenRecords;
+private with KartenabmessungenRecord;
 
 private with LeseWeltkarteneinstellungen;
 
@@ -31,20 +31,20 @@ private
    WaagerechteAnfang : KartenDatentypen.WaagerechteBasis;
    WaagerechteEnde : KartenDatentypen.WaagerechteBasis;
 
-   type LandmassenArray is array (SystemDatentypenHTSEB.Anfang_Ende_Enum'Range) of KartenRecords.KartenfeldumgebungPositivRecord;
+   type LandmassenArray is array (SystemDatentypenHTSEB.Anfang_Ende_Enum'Range) of KartenabmessungenRecord.KartenfeldumgebungPositivRecord;
    Landmassen : LandmassenArray;
    Landabstand : LandmassenArray;
 
    BeliebigerLandwert : SystemDatentypenHTSEB.NullBisHundert;
    Quadrantenwert : SystemDatentypenHTSEB.NullBisHundert;
 
-   Karteneinstellung : KartenRecords.KartenfeldumgebungRecord;
+   Karteneinstellung : KartenabmessungenRecord.KartenfeldumgebungRecord;
 
-   Kernbereich : KartenRecords.LandgrößenRecord;
+   Kernbereich : KartenabmessungenRecord.LandgrößenRecord;
 
-   KartenWert : KartenRecords.KartenfeldNaturalRecord;
+   KartenWert : KartenabmessungenRecord.KartenfeldNaturalRecord;
 
-   Schleifenbereich : KartenRecords.LandgrößenNaturalRecord;
+   Schleifenbereich : KartenabmessungenRecord.LandgrößenNaturalRecord;
 
    -- Das mal auslagern. äöü
    type WahrscheinlichkeitenRecord is record
