@@ -71,7 +71,8 @@ package GrafikDatentypen is
                                     
                                     Bauen_Enum, Forschung_Enum, Forschungserfolg_Enum, Seitenleiste_Enum,
                                     
-                                    Gewonnen_Enum, Verloren_Enum, Planetenvernichtung_Enum, Leer_Enum
+                                    -- Leer wird beim Abspann als Standardwert benötigt.
+                                    Leer_Enum, Gewonnen_Enum, Verloren_Enum, Planetenvernichtung_Enum
                                    );
    
    subtype Hintergrund_Intro_Enum is Hintergrund_Gesamt_Enum range Hintergrund_Gesamt_Enum'First .. Intro_Eins_Enum;
@@ -84,7 +85,7 @@ package GrafikDatentypen is
    
    subtype Hintergrund_Spezienspezifisch_Anzeige_Enum is Hintergrund_Gesamtanzeige_Enum range Hintergrund_Gesamt_Enum'Succ (Hintergrund_Anzeige_Enum'Last) .. Hintergrund_Gesamtanzeige_Enum'Last;
    
-   subtype Hintergrund_Outro_Enum is Hintergrund_Gesamt_Enum range Hintergrund_Gesamt_Enum'Succ (Hintergrund_Spezienspezifisch_Anzeige_Enum'Last) .. Hintergrund_Gesamt_Enum'Last;
+   subtype Hintergrund_Abspann_Enum is Hintergrund_Gesamt_Enum range Hintergrund_Gesamt_Enum'Succ (Hintergrund_Spezienspezifisch_Anzeige_Enum'Last) .. Hintergrund_Gesamt_Enum'Last;
    
       
       

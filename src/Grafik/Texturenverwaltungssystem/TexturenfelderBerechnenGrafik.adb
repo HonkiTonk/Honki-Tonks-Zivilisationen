@@ -20,7 +20,7 @@ package body TexturenfelderBerechnenGrafik is
       Speziesberechnungen;
       
       IntroBerechnen;
-      OutroBerechnen;
+      AbspannBerechnen;
       AllgemeinesBerechnen;
       Kartenbefehle;
       Einheitenbefehle;
@@ -443,27 +443,27 @@ package body TexturenfelderBerechnenGrafik is
    
    
    
-   procedure OutroBerechnen
+   procedure AbspannBerechnen
    is
       use type Sf.sfUint32;
    begin
       
-      Texturengröße := Sf.Graphics.Texture.getSize (texture => EingeleseneTexturenGrafik.PZBEndeAccess);
+      Texturengröße := Sf.Graphics.Texture.getSize (texture => EingeleseneTexturenGrafik.AbspannAccess);
       
-      Feldgröße := (Texturengröße.x / FelderanzahlOutro.x, Texturengröße.y / FelderanzahlOutro.y);
+      Feldgröße := (Texturengröße.x / FelderanzahlAbspann.x, Texturengröße.y / FelderanzahlAbspann.y);
       
       AktuelleFeldposition := (1, 1);
       
-      OutroSchleife:
-      for OutroSchleifenwert in TexturenfelderVariablenGrafik.OutroArray'Range loop
+      AbspannSchleife:
+      for AbspannSchleifenwert in TexturenfelderVariablenGrafik.AbspannArray'Range loop
          
-         TexturenfelderVariablenGrafik.Outro (OutroSchleifenwert) := (Integer (AktuelleFeldposition.x * Feldgröße.x - Feldgröße.x),
-                                                                      Integer (AktuelleFeldposition.y * Feldgröße.y - Feldgröße.y),
-                                                                      Integer (Feldgröße.x),
-                                                                      Integer (Feldgröße.y));
+         TexturenfelderVariablenGrafik.Abspann (AbspannSchleifenwert) := (Integer (AktuelleFeldposition.x * Feldgröße.x - Feldgröße.x),
+                                                                          Integer (AktuelleFeldposition.y * Feldgröße.y - Feldgröße.y),
+                                                                          Integer (Feldgröße.x),
+                                                                          Integer (Feldgröße.y));
          
          if
-           AktuelleFeldposition.x < FelderanzahlOutro.x
+           AktuelleFeldposition.x < FelderanzahlAbspann.x
          then
             AktuelleFeldposition.x := AktuelleFeldposition.x + 1;
             
@@ -472,9 +472,9 @@ package body TexturenfelderBerechnenGrafik is
             AktuelleFeldposition.y := AktuelleFeldposition.y + 1;
          end if;
          
-      end loop OutroSchleife;
+      end loop AbspannSchleife;
       
-   end OutroBerechnen;
+   end AbspannBerechnen;
    
    
    

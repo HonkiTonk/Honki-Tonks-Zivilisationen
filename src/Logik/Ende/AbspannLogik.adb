@@ -8,7 +8,7 @@ with TasteneingabeLogik;
 package body AbspannLogik is
 
    procedure Abspann
-     (AbspannExtern : in GrafikDatentypen.Hintergrund_Outro_Enum)
+     (AbspannExtern : in GrafikDatentypen.Hintergrund_Abspann_Enum)
    is begin
       
       case

@@ -13,6 +13,7 @@ package KartenbasisgrundDatentypen is
                               
                             -- Oberfläche
                             Meer_Enum,
+                            -- Noch sowas wie gefroren einbauen? äöü
                             -- Wasser zu Küstengewässer in alle Richtungen einzeln und mehrfach. äöü
                             -- Wäre aber auch halt komplett übertrieben, will ich das? äöü
                             Küstengewässer_Enum,

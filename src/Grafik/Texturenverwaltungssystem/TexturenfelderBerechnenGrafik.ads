@@ -51,8 +51,8 @@ private
    FelderanzahlIntro : constant Sf.System.Vector2.sfVector2u := (Sf.sfUint32 (Float'Ceiling (Sqrt (Float (TexturenfelderVariablenGrafik.IntroArray'Length)))),
                                                                  Sf.sfUint32 (Float'Ceiling (Sqrt (Float (TexturenfelderVariablenGrafik.IntroArray'Length)))));
    
-   FelderanzahlOutro : constant Sf.System.Vector2.sfVector2u := (Sf.sfUint32 (Float'Ceiling (Sqrt (Float (TexturenfelderVariablenGrafik.OutroArray'Length)))),
-                                                                 Sf.sfUint32 (Float'Ceiling (Sqrt (Float (TexturenfelderVariablenGrafik.OutroArray'Length)))));
+   FelderanzahlAbspann : constant Sf.System.Vector2.sfVector2u := (Sf.sfUint32 (Float'Ceiling (Sqrt (Float (TexturenfelderVariablenGrafik.AbspannArray'Length)))),
+                                                                   Sf.sfUint32 (Float'Ceiling (Sqrt (Float (TexturenfelderVariablenGrafik.AbspannArray'Length)))));
    
    FelderanzahlAllgemeines : constant Sf.System.Vector2.sfVector2u := (Sf.sfUint32 (Float'Ceiling (Sqrt (Float (TexturenfelderVariablenGrafik.AllgemeinesArray'Length)))),
                                                                        Sf.sfUint32 (Float'Ceiling (Sqrt (Float (TexturenfelderVariablenGrafik.AllgemeinesArray'Length)))));
@@ -61,7 +61,7 @@ private
                                                                          Sf.sfUint32 (Float'Ceiling (Sqrt (Float (TexturenfelderVariablenGrafik.KartenbefehleArray'Length)))));
    
    FelderanzahlEinheitenbefehle : constant Sf.System.Vector2.sfVector2u := (Sf.sfUint32 (Float'Ceiling (Sqrt (Float (TexturenfelderVariablenGrafik.EinheitenbefehleArray'Length)))),
-                                                                        Sf.sfUint32 (Float'Ceiling (Sqrt (Float (TexturenfelderVariablenGrafik.EinheitenbefehleArray'Length)))));
+                                                                            Sf.sfUint32 (Float'Ceiling (Sqrt (Float (TexturenfelderVariablenGrafik.EinheitenbefehleArray'Length)))));
    
    FelderanzahlKartenformen : constant Sf.System.Vector2.sfVector2u := (Sf.sfUint32 (Float'Ceiling (Sqrt (Float (TexturenfelderVariablenGrafik.KartenformenArray'Length)))),
                                                                         Sf.sfUint32 (Float'Ceiling (Sqrt (Float (TexturenfelderVariablenGrafik.KartenformenArray'Length)))));
@@ -69,8 +69,6 @@ private
    
    
    -- FelderanzahlRoterKnopf : constant Sf.System.Vector2.sfVector2u := (1, 1);
-   -- FelderanzahlSeitenleiste : constant Sf.System.Vector2.sfVector2u := (1, 1);
-   -- FelderanzahlPZBEnde : constant Sf.System.Vector2.sfVector2u := (1, 1);
    
    Feldgröße : Sf.System.Vector2.sfVector2u;
    Texturengröße : Sf.System.Vector2.sfVector2u;
@@ -96,7 +94,7 @@ private
      (SpeziesExtern : in SpeziesDatentypen.Spezies_Vorhanden_Enum);
    
    procedure IntroBerechnen;
-   procedure OutroBerechnen;
+   procedure AbspannBerechnen;
    procedure AllgemeinesBerechnen;
    procedure Kartenbefehle;
    procedure Einheitenbefehle;

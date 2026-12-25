@@ -75,13 +75,13 @@ package body TextaccesseTextGrafik is
       
       
       
-      OutroSchleife:
-      for OutroSchleifenwert in TextaccessVariablen.OutroAccess'Range loop
+      AbspannSchleife:
+      for AbspannSchleifenwert in TextaccessVariablen.AbspannAccess'Range loop
          
-         Sf.Graphics.Text.setUnicodeString (text => TextaccessVariablen.OutroAccess (OutroSchleifenwert),
-                                            str  => To_Wide_Wide_String (Source => Sequenzentexte.Outro (OutroSchleifenwert)));
+         Sf.Graphics.Text.setUnicodeString (text => TextaccessVariablen.AbspannAccess (AbspannSchleifenwert),
+                                            str  => To_Wide_Wide_String (Source => Sequenzentexte.Abspann (AbspannSchleifenwert)));
          
-      end loop OutroSchleife;
+      end loop AbspannSchleife;
       
       
       

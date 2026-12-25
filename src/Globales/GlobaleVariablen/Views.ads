@@ -19,7 +19,7 @@ package Views is
    KartenbefehlsviewAccess : constant Sf.Graphics.sfView_Ptr := Sf.Graphics.View.create;
    EinheitenbefehlsviewAccess : constant Sf.Graphics.sfView_Ptr := Sf.Graphics.View.create;
 
-   AbspannviewAccess : constant Sf.Graphics.sfView_Ptr := Sf.Graphics.View.create;
+   SequenzenviewAccess : constant Sf.Graphics.sfView_Ptr := Sf.Graphics.View.create;
 
    StadtEinheitviewAccess : constant Sf.Graphics.sfView_Ptr := Sf.Graphics.View.create;
 

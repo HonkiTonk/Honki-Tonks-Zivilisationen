@@ -13,7 +13,7 @@ with TextaccessverwaltungssystemEinfachGrafik;
 package body AbspannGrafik is
 
    procedure Abspann
-     (AbspannExtern : in GrafikDatentypen.Hintergrund_Outro_Enum;
+     (AbspannExtern : in GrafikDatentypen.Hintergrund_Abspann_Enum;
       SpeziesExtern : in SpeziesDatentypen.Spezies_Vorhanden_Enum)
    is begin
       
@@ -28,7 +28,7 @@ package body AbspannGrafik is
                                                                                          VerhältnisExtern => (GrafikRecordKonstanten.Sequenzbereich.width,
                                                                                                                GrafikRecordKonstanten.Sequenzbereich.height));
       
-      ViewsEinstellenGrafik.ViewEinstellen (ViewExtern           => Views.AbspannviewAccess,
+      ViewsEinstellenGrafik.ViewEinstellen (ViewExtern           => Views.SequenzenviewAccess,
                                             GrößeExtern          => Viewfläche,
                                             AnzeigebereichExtern => GrafikRecordKonstanten.Sequenzbereich);
       
@@ -67,14 +67,14 @@ package body AbspannGrafik is
       Textposition.y := TextberechnungenHoeheGrafik.KleinerZeilenabstand;
       
       AllgemeinSchleife:
-      for AllgemeinSchleifenwert in TextaccessVariablen.OutroAccess'First .. AllgemeineTextzeilen loop
+      for AllgemeinSchleifenwert in TextaccessVariablen.AbspannAccess'First .. AllgemeineTextzeilen loop
          
-         Textbreite := TextberechnungenBreiteGrafik.NeueTextbreiteErmitteln (TextAccessExtern => TextaccessVariablen.OutroAccess (AllgemeinSchleifenwert),
+         Textbreite := TextberechnungenBreiteGrafik.NeueTextbreiteErmitteln (TextAccessExtern => TextaccessVariablen.AbspannAccess (AllgemeinSchleifenwert),
                                                                              TextbreiteExtern => Textbreite);
          Textposition.y := TextberechnungenHoeheGrafik.NeueTextposition (PositionExtern   => Textposition.y,
                                                                          ZusatzwertExtern => TextberechnungenHoeheGrafik.KleinerZeilenabstand);
       
-         TextaccessverwaltungssystemEinfachGrafik.PositionZeichnen (TextaccessExtern => TextaccessVariablen.OutroAccess (AllgemeinSchleifenwert),
+         TextaccessverwaltungssystemEinfachGrafik.PositionZeichnen (TextaccessExtern => TextaccessVariablen.AbspannAccess (AllgemeinSchleifenwert),
                                                                     PositionExtern   => Textposition);
          
       end loop AllgemeinSchleife;
@@ -92,15 +92,15 @@ package body AbspannGrafik is
       
       NeueViewfläche.y := AllgemeinerText (MaximaleTextbreiteExtern => MaximaleTextbreiteExtern);
       
-      Sf.Graphics.Text.setUnicodeString (text => TextaccessVariablen.OutroAccess (1),
+      Sf.Graphics.Text.setUnicodeString (text => TextaccessVariablen.AbspannAccess (1),
                                          str  => "oO");
       
-      Textposition.x := TextberechnungenBreiteGrafik.MittelpositionBerechnen (TextAccessExtern => TextaccessVariablen.OutroAccess (1),
+      Textposition.x := TextberechnungenBreiteGrafik.MittelpositionBerechnen (TextAccessExtern => TextaccessVariablen.AbspannAccess (1),
                                                                               ViewbreiteExtern => MaximaleTextbreiteExtern);
       Textposition.y := NeueViewfläche.y;
       Textbreite := NeueViewfläche.x;
       
-      TextaccessverwaltungssystemEinfachGrafik.PositionZeichnen (TextaccessExtern => TextaccessVariablen.OutroAccess (1),
+      TextaccessverwaltungssystemEinfachGrafik.PositionZeichnen (TextaccessExtern => TextaccessVariablen.AbspannAccess (1),
                                                                  PositionExtern   => Textposition);
       
       return Textposition.y;
@@ -116,15 +116,15 @@ package body AbspannGrafik is
       
       NeueViewfläche.y := AllgemeinerText (MaximaleTextbreiteExtern => MaximaleTextbreiteExtern);
       
-      Sf.Graphics.Text.setUnicodeString (text => TextaccessVariablen.OutroAccess (1),
+      Sf.Graphics.Text.setUnicodeString (text => TextaccessVariablen.AbspannAccess (1),
                                          str  => "\o/");
       
-      Textposition.x := TextberechnungenBreiteGrafik.MittelpositionBerechnen (TextAccessExtern => TextaccessVariablen.OutroAccess (1),
+      Textposition.x := TextberechnungenBreiteGrafik.MittelpositionBerechnen (TextAccessExtern => TextaccessVariablen.AbspannAccess (1),
                                                                               ViewbreiteExtern => MaximaleTextbreiteExtern);
       Textposition.y := NeueViewfläche.y;
       Textbreite := NeueViewfläche.x;
       
-      TextaccessverwaltungssystemEinfachGrafik.PositionZeichnen (TextaccessExtern => TextaccessVariablen.OutroAccess (1),
+      TextaccessverwaltungssystemEinfachGrafik.PositionZeichnen (TextaccessExtern => TextaccessVariablen.AbspannAccess (1),
                                                                  PositionExtern   => Textposition);
       
       return Textposition.y;

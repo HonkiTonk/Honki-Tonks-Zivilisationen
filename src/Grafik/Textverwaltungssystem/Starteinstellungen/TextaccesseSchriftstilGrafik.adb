@@ -105,13 +105,13 @@ package body TextaccesseSchriftstilGrafik is
       
       
       
-      OutroSchleife:
-      for OutroSchleifenwert in TextaccessVariablen.OutroAccess'Range loop
+      AbspannSchleife:
+      for AbspannSchleifenwert in TextaccessVariablen.AbspannAccess'Range loop
          
-         Sf.Graphics.Text.setStyle (text  => TextaccessVariablen.OutroAccess (OutroSchleifenwert),
+         Sf.Graphics.Text.setStyle (text  => TextaccessVariablen.AbspannAccess (AbspannSchleifenwert),
                                     style => StilExtern);
          
-      end loop OutroSchleife;
+      end loop AbspannSchleife;
       
       
       

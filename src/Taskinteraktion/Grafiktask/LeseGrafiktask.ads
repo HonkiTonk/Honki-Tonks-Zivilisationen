@@ -30,7 +30,7 @@ package LeseGrafiktask is
      return GrafikDatentypen.Fenster_Anpassen_Enum;
    
    function Abspann
-     return GrafikDatentypen.Hintergrund_Outro_Enum;
+     return GrafikDatentypen.Hintergrund_Abspann_Enum;
    
    function SchriftartSetzen
      return Boolean;

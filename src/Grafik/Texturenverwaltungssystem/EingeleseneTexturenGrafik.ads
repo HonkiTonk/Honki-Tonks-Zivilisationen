@@ -20,19 +20,15 @@ package EingeleseneTexturenGrafik is
    KartenbefehleAccess : Sf.Graphics.sfTexture_Ptr := null;
    EinheitenbefehleAccess : Sf.Graphics.sfTexture_Ptr := null;
    KartenformenAccess : Sf.Graphics.sfTexture_Ptr := null;
-   -- OutroAccess : Sf.Graphics.sfTexture_Ptr := null;
+   AbspannAccess : Sf.Graphics.sfTexture_Ptr := null;
 
 
 
    RoterKnopfAccess : Sf.Graphics.sfTexture_Ptr := null;
-   PZBEndeAccess : Sf.Graphics.sfTexture_Ptr := null;
 
    type SpeziesAccessArray is array (SpeziesDatentypen.Spezies_Vorhanden_Enum'Range) of Sf.Graphics.sfTexture_Ptr;
    EinheitenAccess : SpeziesAccessArray := (others => null);
    GebäudeAccess : SpeziesAccessArray := (others => null);
    AllgemeinesSpezienAccess : SpeziesAccessArray := (others => null);
-
-
-
 
 end EingeleseneTexturenGrafik;

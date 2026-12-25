@@ -43,7 +43,7 @@ package body LeseGrafiktask is
    
    
    function Abspann
-     return GrafikDatentypen.Hintergrund_Outro_Enum
+     return GrafikDatentypen.Hintergrund_Abspann_Enum
    is begin
       
       return Grafiktask.Grafik.Abspann;

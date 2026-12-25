@@ -15,7 +15,7 @@ private
    use Ada.Strings.Wide_Wide_Unbounded;
    
    Intro : constant Positive := Sequenzentexte.Intro'Last;
-   Outro : constant Positive := Intro + Sequenzentexte.Outro'Last;
+   Abspann : constant Positive := Intro + Sequenzentexte.Abspann'Last;
    
    EinzulesendeZeile : Positive;
    AktuelleZeile : Positive;

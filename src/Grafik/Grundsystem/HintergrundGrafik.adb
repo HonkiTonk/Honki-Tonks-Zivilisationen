@@ -63,8 +63,8 @@ package body HintergrundGrafik is
                             HintergrundExtern   => HintergrundExtern);
             end if;
             
-         when GrafikDatentypen.Hintergrund_Outro_Enum'Range =>
-            Hintergrund (TexturAccessExtern  => EingeleseneTexturenGrafik.PZBEndeAccess,
+         when GrafikDatentypen.Hintergrund_Abspann_Enum'Range =>
+            Hintergrund (TexturAccessExtern  => EingeleseneTexturenGrafik.AbspannAccess,
                          TexturbereichExtern => TexturenfelderVariablenGrafik.AllgemeinesRechteck (HintergrundExtern => HintergrundExtern,
                                                                                                    SpeziesExtern     => SpeziesDatentypen.Leer_Spezies_Enum),
                          AbmessungenExtern   => AbmessungenExtern,

@@ -48,11 +48,11 @@ package body EinlesenTextSequenzenLogik is
                                                                                                   VorhandenerTextExtern  => Sequenzentexte.Intro (AktuelleZeile));
                   
                elsif
-                 AktuelleZeile in Intro + 1 .. Outro
+                 AktuelleZeile in Intro + 1 .. Abspann
                then
-                  Sequenzentexte.Outro (AktuelleZeile - Intro) := EinlesenTextSonstigesLogik.Einsprachig (EinsprachigExtern      => EinsprachigExtern,
-                                                                                                          EingelesenerTextExtern => Zwischenspeicher,
-                                                                                                          VorhandenerTextExtern  => Sequenzentexte.Outro (AktuelleZeile - Intro));
+                  Sequenzentexte.Abspann (AktuelleZeile - Intro) := EinlesenTextSonstigesLogik.Einsprachig (EinsprachigExtern      => EinsprachigExtern,
+                                                                                                            EingelesenerTextExtern => Zwischenspeicher,
+                                                                                                            VorhandenerTextExtern  => Sequenzentexte.Abspann (AktuelleZeile - Intro));
                   
                else
                   MeldungssystemHTSEB.Logik (MeldungExtern => "EinlesenTextSequenzenLogik.Sequenzen: Außerhalb des Einlesebereichs");
@@ -60,7 +60,7 @@ package body EinlesenTextSequenzenLogik is
                end if;
                
                if
-                 AktuelleZeile < Outro
+                 AktuelleZeile < Abspann
                then
                   AktuelleZeile := AktuelleZeile + 1;
                      

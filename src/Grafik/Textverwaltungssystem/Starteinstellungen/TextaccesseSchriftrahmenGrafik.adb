@@ -90,13 +90,13 @@ package body TextaccesseSchriftrahmenGrafik is
       
       
       
-      OutroSchleife:
-      for OutroSchleifenwert in TextaccessVariablen.OutroAccess'Range loop
+      AbspannSchleife:
+      for AbspannSchleifenwert in TextaccessVariablen.AbspannAccess'Range loop
          
-         Sf.Graphics.Text.setOutlineThickness (text      => TextaccessVariablen.OutroAccess (OutroSchleifenwert),
+         Sf.Graphics.Text.setOutlineThickness (text      => TextaccessVariablen.AbspannAccess (AbspannSchleifenwert),
                                                thickness => RahmendickeExtern);
          
-      end loop OutroSchleife;
+      end loop AbspannSchleife;
       
       
       

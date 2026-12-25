@@ -100,13 +100,13 @@ package body TextaccesseSchriftartGrafik is
       
       
       
-      OutroSchleife:
-      for OutroSchleifenwert in TextaccessVariablen.OutroAccess'Range loop
+      AbspannSchleife:
+      for AbspannSchleifenwert in TextaccessVariablen.AbspannAccess'Range loop
          
-         Sf.Graphics.Text.setFont (text => TextaccessVariablen.OutroAccess (OutroSchleifenwert),
+         Sf.Graphics.Text.setFont (text => TextaccessVariablen.AbspannAccess (AbspannSchleifenwert),
                                    font => SchriftaccessExtern);
          
-      end loop OutroSchleife;
+      end loop AbspannSchleife;
       
       
       

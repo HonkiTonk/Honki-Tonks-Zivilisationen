@@ -127,17 +127,18 @@ package ChangelogNovember2026 is
    
    
 
-   -- Version 0.06. => 0.06. (12.11.2026):
+   -- Version 0.06.7875 => 0.06. (12.11.2026):
    
    -- 
    -- Kleinigkeiten korrigiert.
    
    
 
-   -- Version 0.06.7840 => 0.06. (11.11.2026):
+   -- Version 0.06.7840 => 0.06.7875 (11.11.2026):
    
-   -- 
-   -- Kleinigkeiten korrigiert.
+   -- Versucht einen Fehler zu korrigieren der dazu führt dass das Abspannbild nicht korrekt skaliert wird.
+   -- Interne Benennung an einigen Stellen vereinheitlicht.
+   -- Kommentare und Kleinigkeiten korrigiert/angepasst.
    
    
 

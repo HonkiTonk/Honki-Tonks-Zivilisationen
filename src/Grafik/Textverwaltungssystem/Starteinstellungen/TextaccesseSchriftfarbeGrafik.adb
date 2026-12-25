@@ -111,13 +111,13 @@ package body TextaccesseSchriftfarbeGrafik is
       
       
       
-      OutroSchleife:
-      for OutroSchleifenwert in TextaccessVariablen.OutroAccess'Range loop
+      AbspannSchleife:
+      for AbspannSchleifenwert in TextaccessVariablen.AbspannAccess'Range loop
          
-         Sf.Graphics.Text.setColor (text  => TextaccessVariablen.OutroAccess (OutroSchleifenwert),
+         Sf.Graphics.Text.setColor (text  => TextaccessVariablen.AbspannAccess (AbspannSchleifenwert),
                                     color => StandardExtern);
          
-      end loop OutroSchleife;
+      end loop AbspannSchleife;
       
       
       

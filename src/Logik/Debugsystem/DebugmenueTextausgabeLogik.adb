@@ -464,7 +464,7 @@ package body DebugmenueTextausgabeLogik is
          
          New_Line;
          Put_Line ("1 = Intro");
-         Put_Line ("2 = Outro");
+         Put_Line ("2 = Abspann");
          Put_Line ("ESC = Zurück");
          New_Line;
          
@@ -485,14 +485,14 @@ package body DebugmenueTextausgabeLogik is
                end loop IntroSchleife;
                
             when '2' =>
-               OutroSchleife:
-               for OutroSchleifenwert in Sequenzentexte.Outro'Range loop
+               AbspannSchleife:
+               for AbspannSchleifenwert in Sequenzentexte.Abspann'Range loop
          
-                  Put_Line (Item => Zeile'Wide_Wide_Image & " /" & OutroSchleifenwert'Wide_Wide_Image & ": " & To_Wide_Wide_String (Source => Sequenzentexte.Outro (OutroSchleifenwert)));
+                  Put_Line (Item => Zeile'Wide_Wide_Image & " /" & AbspannSchleifenwert'Wide_Wide_Image & ": " & To_Wide_Wide_String (Source => Sequenzentexte.Abspann (AbspannSchleifenwert)));
          
                   Zeile := Zeile + 1;
          
-               end loop OutroSchleife;
+               end loop AbspannSchleife;
                
             when BetriebssystemKonstantenHTSEB.ESC =>
                return;

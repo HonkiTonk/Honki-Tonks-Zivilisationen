@@ -150,9 +150,9 @@ package body EinlesenTexturenLogik is
                                                                                   TexturenpfadExtern   => UmwandlungssystemHTSEB.EncodeUnbounded (TextExtern => GesamterPfad));
                   
                elsif
-                 AktuelleZeile = PZBEnde
+                 AktuelleZeile = Abspann
                then
-                  EingeleseneTexturenGrafik.PZBEndeAccess := TexturFestlegen (TexturenAccessExtern => EingeleseneTexturenGrafik.PZBEndeAccess,
+                  EingeleseneTexturenGrafik.AbspannAccess := TexturFestlegen (TexturenAccessExtern => EingeleseneTexturenGrafik.AbspannAccess,
                                                                               TexturenpfadExtern   => UmwandlungssystemHTSEB.EncodeUnbounded (TextExtern => GesamterPfad));
                                     
                elsif

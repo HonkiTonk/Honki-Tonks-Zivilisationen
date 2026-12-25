@@ -134,13 +134,13 @@ package body TextaccesseSchriftgroesseGrafik is
       
       
       
-      OutroSchleife:
-      for OutroSchleifenwert in TextaccessVariablen.OutroAccess'Range loop
+      AbspannSchleife:
+      for AbspannSchleifenwert in TextaccessVariablen.AbspannAccess'Range loop
          
-         Sf.Graphics.Text.setCharacterSize (text => TextaccessVariablen.OutroAccess (OutroSchleifenwert),
+         Sf.Graphics.Text.setCharacterSize (text => TextaccessVariablen.AbspannAccess (AbspannSchleifenwert),
                                             size => StandardExtern);
          
-      end loop OutroSchleife;
+      end loop AbspannSchleife;
       
       
       

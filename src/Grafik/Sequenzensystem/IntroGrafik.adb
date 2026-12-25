@@ -76,7 +76,7 @@ package body IntroGrafik is
                                                                                          VerhältnisExtern => (GrafikRecordKonstanten.Sequenzbereich.width,
                                                                                                                GrafikRecordKonstanten.Sequenzbereich.height));
       
-      ViewsEinstellenGrafik.ViewEinstellen (ViewExtern           => Views.AbspannviewAccess,
+      ViewsEinstellenGrafik.ViewEinstellen (ViewExtern           => Views.SequenzenviewAccess,
                                             GrößeExtern          => Viewfläche,
                                             AnzeigebereichExtern => GrafikRecordKonstanten.Sequenzbereich);
       

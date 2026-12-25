@@ -251,8 +251,8 @@ package body TexturenfelderVariablenGrafik is
          when GrafikDatentypen.Hintergrund_Spezienspezifisch_Anzeige_Enum'Range =>
             return AllgemeinesSpezien (SpeziesExtern, HintergrundExtern);
             
-         when GrafikDatentypen.Hintergrund_Outro_Enum'Range =>
-            return Outro (HintergrundExtern);
+         when GrafikDatentypen.Hintergrund_Abspann_Enum'Range =>
+            return Abspann (HintergrundExtern);
       end case;
       
       return (1, 1, 1, 1);
@@ -285,8 +285,8 @@ package body TexturenfelderVariablenGrafik is
          when GrafikDatentypen.Hintergrund_Spezienspezifisch_Anzeige_Enum'Range =>
             return (Float (AllgemeinesSpezien (SpeziesExtern, HintergrundExtern).width), Float (AllgemeinesSpezien (SpeziesExtern, HintergrundExtern).height));
                         
-         when GrafikDatentypen.Hintergrund_Outro_Enum'Range =>
-            return (Float (Outro (HintergrundExtern).width), Float (Outro (HintergrundExtern).height));
+         when GrafikDatentypen.Hintergrund_Abspann_Enum'Range =>
+            return (Float (Abspann (HintergrundExtern).width), Float (Abspann (HintergrundExtern).height));
       end case;
       
       return (1.00, 1.00);

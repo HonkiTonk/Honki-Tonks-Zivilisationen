@@ -54,7 +54,7 @@ package TextaccessVariablen is
    type TextaccessArray is array (Positive range <>) of Sf.Graphics.sfText_Ptr;
    
    IntroAccess : constant TextaccessArray (Positive'First .. Sequenzentexte.IntroEnde) := (others => Sf.Graphics.Text.create);
-   OutroAccess : constant TextaccessArray (Positive'First .. Sequenzentexte.OutroEnde) := (others => Sf.Graphics.Text.create);
+   AbspannAccess : constant TextaccessArray (Positive'First .. Sequenzentexte.AbspannEnde) := (others => Sf.Graphics.Text.create);
    -- Allgemeines
 
    

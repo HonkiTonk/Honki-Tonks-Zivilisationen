@@ -29,10 +29,10 @@ private
    Intro : constant Positive := RoterKnopf + 1;
    Kartenformen : constant Positive := Intro + 1;
    Allgemeines : constant Positive := Kartenformen + 1;
-   PZBEnde : constant Positive := Allgemeines + 1;
+   Abspann : constant Positive := Allgemeines + 1;
 
-   HintergründeAnfang : constant Positive := PZBEnde + 1;
-   HintergründeEnde : constant Positive := PZBEnde + SpeziesDatentypen.SpeziesnummernVorhanden'Last;
+   HintergründeAnfang : constant Positive := Abspann + 1;
+   HintergründeEnde : constant Positive := Abspann + SpeziesDatentypen.SpeziesnummernVorhanden'Last;
 
    EinheitenAnfang : constant Positive := HintergründeEnde + 1;
    EinheitenEnde : constant Positive := HintergründeEnde + SpeziesDatentypen.SpeziesnummernVorhanden'Last;

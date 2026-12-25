@@ -30,7 +30,7 @@ package SchreibeGrafiktask is
      (AnpassungExtern : in GrafikDatentypen.Fenster_Anpassen_Enum);
    
    procedure Abspann
-     (AbspannExtern : in GrafikDatentypen.Hintergrund_Outro_Enum);
+     (AbspannExtern : in GrafikDatentypen.Hintergrund_Abspann_Enum);
    
    procedure SchriftartSetzen
      (JaNeinExtern : in Boolean);
